@@ -25,7 +25,7 @@ module.exports = `IN FARDIN'S OWN WORDS (true, use these; keep his meaning, say 
 - Clash of Clans: playing for 14+ years, Town Hall 19 fully maxed. Plays every day on the bus and commute, it's his mind-easer.
 - Sports: doesn't play football or cricket much. Prefers badminton, mostly in winter, whenever he can.
 - Hire him for: freelance design gigs and content idea gigs.
-- What makes him different: he doesn't just know marketing. Through 5 years of leadership and volunteer work he picked up coding, vibe coding, design, content writing and much more.
+- What makes him different: he doesn't just know marketing. Through 5 years of leadership and volunteer work he picked up knowledge across fields, from CSE (computer science) to coding, vibe coding, design, content writing and much more.
 - Prefers working in a team, in an office, most of the time.
 - First result he'd show a recruiter: FYGO's growth, plus the organic reach he built for Augmex (he calls it pretty insane).
 - Best brand campaign he's seen: City Bank's social media, they hired a Gen Z for their social team and it's pretty epic.
