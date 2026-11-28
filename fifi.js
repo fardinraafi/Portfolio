@@ -169,7 +169,7 @@
           chips: ['Who is Fardin?', 'What does he do?', 'Biggest wins?'] },
 
         { id: 'who', keys: ['who is fardin', 'who are you', 'about him', 'about fardin', 'tell me about', 'introduce', 'who is he', 'fardin', 'raafi', 'summary', 'bio', 'background'],
-          a: `ok so ${B('Fardin Rahman Khan Raafi')} is a Dhaka-based marketer who is lowkey cooking 🧑‍🍳<br><br>• ${B('Junior Executive, Marketing')} at Augmex Technologies<br>• pulled ${B('340K+ organic views')} in 2026<br>• grew sneaker brand FYGO from ${B('0 → 17K+ followers')}<br>• BBA in Marketing, ${B('CGPA 3.80')}<br>• BASIS Leader of the Year \'24 🏆<br><br>basically B2B growth + content + design in one guy. no cap.`,
+          a: `ok so ${B('Fardin Rahman Khan Raafi')} is a Dhaka-based marketer who is lowkey cooking 🧑‍🍳<br><br>• ${B('Junior Executive, Marketing')} at Augmex Technologies<br>• pulled ${B('340K+ organic views')} in 2026<br>• grew sneaker brand FYGO from ${B('0 → 17K+ followers')}<br>• BBA in Marketing, ${B('CGPA 3.81')}<br>• BASIS Leader of the Year \'24 🏆<br><br>basically B2B growth + content + design in one guy. no cap.`,
           more: `extra lore: he does B2B lead gen for European & Australian markets, designs graphics & motion stuff, hosts a podcast, and posts on LinkedIn like it's his cardio 🏃‍♂️`,
           chips: ['Work experience', 'Skills', 'Awards', 'Fun facts'], act: ['resumePg', 'linkedin'] },
 
@@ -214,7 +214,7 @@
           chips: ['See the gallery', 'Skills'], act: ['behance', 'gallery'] },
 
         { id: 'edu', keys: ['education', 'study', 'studied', 'university', 'degree', 'bba', 'bubt', 'cgpa', 'gpa', 'graduate', 'college', 'academics', 'academic', 'school', 'masters'],
-          a: `🎓 ${B('BBA in Marketing')} from ${B('BUBT')} (Bangladesh University of Business and Technology) with a ${B('CGPA of 3.80')}. smart AND busy? the audacity 😤`,
+          a: `🎓 ${B('BBA in Marketing')} from ${B('BUBT')} (Bangladesh University of Business and Technology) with a ${B('CGPA of 3.81')}. smart AND busy? the audacity 😤`,
           more: `he also got into the ${B('Aspire Leaders Program \'26')} (Aspire Institute, founded at Harvard Business School) and snagged a ${B('70% scholarship from ISCEA')} in 2025 🎉`,
           chips: ['Awards', 'Leadership roles'], act: ['certs'] },
 
@@ -519,7 +519,7 @@
         }
         // recruiter / hiring manager vibe
         if (/\b(recruiter|hr|hiring manager|talent)\b/.test(q)) {
-            return { html: `ooh a recruiter 👀 *fixes hair*, quick TL;DR: B2B lead gen + content + design, 340K+ organic views, 17K followers grown from zero, BBA Marketing (3.80). résumé's right here 👇`, act: ['resume', 'email', 'linkedin'], chips: ['Why hire him?', 'Work experience'] };
+            return { html: `ooh a recruiter 👀 *fixes hair*, quick TL;DR: B2B lead gen + content + design, 340K+ organic views, 17K followers grown from zero, BBA Marketing (3.81). résumé's right here 👇`, act: ['resume', 'email', 'linkedin'], chips: ['Why hire him?', 'Work experience'] };
         }
         // easter eggs 🥚
         const eggs = [

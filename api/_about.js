@@ -28,6 +28,8 @@ module.exports = `IN FARDIN'S OWN WORDS (true, use these; keep his meaning, say 
 - What makes him different: he doesn't just know marketing. Through 5 years of leadership and volunteer work he picked up coding, vibe coding, design, content writing and much more.
 - Prefers working in a team, in an office, most of the time.
 - First result he'd show a recruiter: FYGO's growth, plus the organic reach he built for Augmex (he calls it pretty insane).
+- Best brand campaign he's seen: City Bank's social media, they hired a Gen Z for their social team and it's pretty epic.
+- Favourite Bangladeshi brands, marketing-wise: City Bank and Prothom Alo, because they follow trends, make trends and stay unique with their marketing.
 - AI and marketing: AI won't replace marketers, but it will massively help marketers who are willing to learn.
 - Platform that matters most to him: LinkedIn. Professional, great for connecting, people are nice there. Instagram and TikTok are mostly people wasting time and messing with each other, in his view.
 - Routine: on workdays he wakes up very early and sleeps around 12 or 1 am. On weekends and days off he turns night owl, stays up very late and wakes up late.

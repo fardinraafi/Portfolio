@@ -26,7 +26,7 @@ ABOUT FARDIN
 - 2026 results: 340K+ organic views total. About 180K organic reach for Augmex (Jan to Nov). FYGO, Augmex's sneaker sub-brand: grew from 0 to 17K+ followers, 20 lakh+ taka in sales, 300+ customers (Jul to Nov). As intern: 67,000+ organic impressions on LinkedIn and Facebook.
 - Head of Corporate & Alumni Relations, BUBT Career Guidance Office (Jan 2026 to now): connects students with alumni and companies, runs career events.
 - Past: Marketing Intern (Branding) at Adviza International (Apr 2025 to Jan 2026). Business Development Intern at YSSE (Jan to Jun 2025).
-- Education: BBA in Marketing, BUBT, CGPA 3.80 (2022 to 2025). HSC Dhaka Commerce College, SSC Adarsha High School.
+- Education: BBA in Marketing, BUBT, CGPA 3.81 (2022 to 2025). HSC Dhaka Commerce College, SSC Adarsha High School.
 - Awards: BASIS Leader of the Year 2024. Selected for Harvard Aspire Leaders Program (ALP'26). 70% CSCA scholarship winner, ISCEA Global Case Competition 2025. 58 professional certificates.
 - Tools: Salesforce, Apollo.io, Sales Navigator, HubSpot, Meta Business Suite, Google Analytics, Buffer, Notion, Photoshop, Illustrator, Figma, Canva, CapCut. AI: Claude, Gemini, NotebookLM, Perplexity.
 FUN FACTS (use these, pick a different one each time, never repeat the work headlines as a fun fact):

@@ -13,7 +13,7 @@ last_updated: "2026-11"
 - **Interactive resume:** https://fardinraafi.com/resume
 
 ## Professional Summary
-Marketing Executive at Augmex Technologies and marketing graduate (BBA, BUBT, CGPA 3.80) working across B2B lead generation, content marketing, brand strategy and creative design. In 2026 I drove 340K+ organic views across Augmex and its sneaker sub-brand FYGO, growing FYGO from 0 to 17K+ followers, ৳20 lakh+ in sales and 300+ customers. Recognised as BASIS Leader of the Year 2024, I combine hands-on design skills with B2B outreach, CRM and leadership experience.
+Marketing Executive at Augmex Technologies and marketing graduate (BBA, BUBT, CGPA 3.81) working across B2B lead generation, content marketing, brand strategy and creative design. In 2026 I drove 340K+ organic views across Augmex and its sneaker sub-brand FYGO, growing FYGO from 0 to 17K+ followers, ৳20 lakh+ in sales and 300+ customers. Recognised as BASIS Leader of the Year 2024, I combine hands-on design skills with B2B outreach, CRM and leadership experience.
 
 ## Core Professional Experience
 
@@ -48,7 +48,7 @@ Marketing Executive at Augmex Technologies and marketing graduate (BBA, BUBT, CG
 - Developed community engagement strategies, significantly increasing organizational outreach.
 
 ## Education
-- **Bachelor of Business Administration (BBA), Marketing** Bangladesh University of Business and Technology (BUBT) | CGPA: 3.80 | Aug 2022 - Dec 2025
+- **Bachelor of Business Administration (BBA), Marketing** Bangladesh University of Business and Technology (BUBT) | CGPA: 3.81 | Aug 2022 - Dec 2025
 - **Higher Secondary Certificate (H.S.C), Business/Commerce** Dhaka Commerce College | Jan 2019 - Dec 2021
 - **Secondary School Certificate (S.S.C), Business/Commerce** Adarsha High School | Jan 2019 - Dec 2019
 
