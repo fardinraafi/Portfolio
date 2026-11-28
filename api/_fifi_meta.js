@@ -1,6 +1,7 @@
 // Fifi's story + changelog. One source for the bot's answers, the version badge and the /fifi page.
 // Add a new entry at the TOP of CHANGELOG with every Fifi upgrade.
 const CHANGELOG = [
+    { v: '4.10', d: '2026-11-28', t: 'Speaks Bangla on request: tap বাংলায় কথা বলো. Also fixed his friends\' names (Tonni, Shuvro, Raiyan)' },
     { v: '4.9', d: '2026-11-28', t: 'Knows Fardin\'s friends and colleagues. Ask him "do you know ..." and see 👀' },
     { v: '4.8', d: '2026-11-28', t: 'Learned some inside jokes. Try saying miles, rose or One Piece 👀' },
     { v: '4.7', d: '2026-11-28', t: 'Interview round 2: knows what to hire Fardin for, his work style, hot takes, daily routine, tea addiction, bird whistling and his signature phrase' },
