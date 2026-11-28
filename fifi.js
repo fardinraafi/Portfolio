@@ -139,7 +139,7 @@
     };
     /* ---------- Fifi info: version, changelog, live stats (one cached fetch per tab) ---------- */
     // FIFI_BUILD must match the newest version in api/_fifi_meta.js (bump both on every Fifi upgrade)
-    const FIFI_BUILD = '4.7';
+    const FIFI_BUILD = '4.8';
     let INFO = null;
     const getInfo = async () => {
         if (location.protocol === 'file:') return null;
@@ -528,6 +528,9 @@
             [/\b(who (made|built|created|coded) you|your (creator|dad|maker)|are you (an? )?(ai|bot|real|automated|chatgpt|gpt)|groq|grok|api key|preset|canned|scripted)\b/, `yep, i\'m AI 🤖 Fardin built me himself (Fifi was his nickname, that's where my name comes from). started as a 4-question bot, now i run on an AI model through the ${B('Groq API')}, plus a coded backup brain for when the AI naps. pretty talented for a non-tech marketing guy to pull allat off ngl 😌`],
             [/\b(i love you|marry me|be my (gf|bf|girlfriend|boyfriend))\b/, `aww 🥹 i\'m a chatbot bestie, my heart is made of if-statements. but i\'ll pass the love to Fardin 💌`],
             [/\b(messi or ronaldo|ronaldo or messi|goat)\b/, `⚽ he supports ${B('Brazil')} 🇧🇷 and loves BOTH Messi and Ronaldo. no goat wars in this house 🕊️`],
+            [/^(miles\s*)+$/, `miles, miles, miles`],
+            [/^(rose+\s*)+$/, `Hello this is roseee from dawain vault`],
+            [/\bone ?piece\b/, `ONE PIECE?!?! 🏴‍☠️🔥 Fardin absolutely LOVESSS One Piece, it's his all-time favourite anime. THE ONE PIECE IS REAL 😤`],
             [/\b(ps+ps+|kitty|kitten|cat pic)\b/, `🐱 *perks up* did someone say cat? Fardin would drop everything for a cat, no joke.`],
             [/\b(anime|manga|naruto|one piece|jjk|jujutsu|demon slayer|aot|attack on titan|solo leveling)\b/, `🍥 an anime enjoyer, i see. Fardin watches anime and reads manga too. ask him for recs, he has opinions 😤`],
             [/\b(ping)\b$/, `pong 🏓 fifi.exe is online and thriving`],

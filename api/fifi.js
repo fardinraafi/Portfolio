@@ -109,6 +109,19 @@ const ROAST_REPLIES = [
     "that's above my pay grade 💀 i just know he built me from scratch, so he's kinda him"
 ];
 const pick = a => a[Math.floor(Math.random() * a.length)];
+/* ---------- Fardin's inside jokes: exact replies, never sent to the AI ---------- */
+const ONE_PIECE = [
+    "ONE PIECE?!?! 🏴‍☠️🔥 bestie you just said the magic words. Fardin absolutely LOVESSS One Piece, it's his all-time favourite anime. THE ONE PIECE IS REAL 😤",
+    "yooo ONE PIECE 🏴‍☠️ Fardin absolutely lovesss it, no cap his #1 anime ever. Luffy would be proud of this question fr 🍖",
+    "say less 🏴‍☠️✨ ONE PIECE is Fardin's favourite anime of ALL TIME, he absolutely lovesss it. peak fiction, we don't debate this here 😤"
+];
+function insideJoke(t) {
+    const w = t.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/^(miles\s*)+$/.test(w)) return 'miles, miles, miles';
+    if (/^(rose+\s*)+$/.test(w)) return 'Hello this is roseee from dawain vault';
+    if (/\bone ?piece\b/.test(w)) return pick(ONE_PIECE) + '\nCHIPS: Favourite manga? | Tell me a fun fact';
+    return null;
+}
 const CANNED_CHIPS = '\nCHIPS: Tell me a fun fact | Who made you?';
 
 async function stats() {
@@ -196,6 +209,8 @@ module.exports = async (req, res) => {
             ['HINCRBY', 'fifi:pages', page || '/', '1']
         ]);
     }
+    const joke = insideJoke(clean[clean.length - 1].content);
+    if (joke) { res.statusCode = 200; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.end(joke); }
     if (SLUR.test(clean[clean.length - 1].content)) {
         res.statusCode = 200; res.setHeader('Content-Type', 'text/plain; charset=utf-8');
         return res.end(pick(SLUR_REPLIES) + CANNED_CHIPS);
