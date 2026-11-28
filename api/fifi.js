@@ -18,6 +18,7 @@ const RECRUIT = /\b(recruit\w*|hiring|hire|hr|talent|vacanc\w*|candidate|job (of
 const KB = require('./_kb.js');
 const META = require('./_fifi_meta.js');
 const ABOUT = require('./_about.js');
+const FRIENDS = require('./_friends.js');
 const FACTS = `
 ABOUT FARDIN
 - Full name: Fardin Rahman Khan Raafi. Based in Dhaka, Bangladesh. Portfolio: fardinraafi.com
@@ -115,6 +116,27 @@ const ONE_PIECE = [
     "yooo ONE PIECE 🏴‍☠️ Fardin absolutely lovesss it, no cap his #1 anime ever. Luffy would be proud of this question fr 🍖",
     "say less 🏴‍☠️✨ ONE PIECE is Fardin's favourite anime of ALL TIME, he absolutely lovesss it. peak fiction, we don't debate this here 😤"
 ];
+/* ---------- friends: "do you know X" gets their line; X inside a bigger question gives the AI their info ---------- */
+const HON = '(?:\\s+(?:bhai|vai|bai|apu|apa|bro))?';
+const FR = FRIENDS.map(f => ({ f, re: new RegExp('\\b(' + f.names.slice().sort((a, b) => b.length - a.length).map(n => n.replace(/ /g, '\\s+')).join('|') + ')' + HON + '\\b', 'i') }));
+function friendOf(t) {
+    const w = t.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    // plain "abdullah" is two people
+    if (/\babdullah\b/.test(w) && !/\babdullah\s+(bhai|vai|fahad)\b/.test(w)) return { ask: true, w };
+    const hit = FR.find(x => x.re.test(w));
+    return hit ? { f: hit.f, w, m: w.match(hit.re)[0] } : null;
+}
+function friendReply(t) {
+    const r = friendOf(t); if (!r) return null;
+    const name = '(?:[a-z]+\\s*){1,3}';
+    const asking = new RegExp('^(?:(?:do|did|does) (?:you|u|fifi) know|(?:you|u) know|know|who(?: is|s|\\s) ?|whos|what about|tell me about|chino|chen[oa]?|ke)?\\s*' + name + '(?:\\s+(?:ke|ke chino|chino|ke chen[oa]?))?$');
+    const me = /^(?:i am|im|i m|this is|ami|its|it s)\s/.test(r.w);
+    if (r.ask) return (asking.test(r.w) || me) ? "which Abdullah tho 👀 Abdullah Bhai the Japan expert 🇯🇵, or Abdullah Fahad the genius uni friend 🧠?\nCHIPS: Abdullah Bhai | Abdullah Fahad" : null;
+    if (me) return `YOOO ${r.m.split(' ').map(x => x[0].toUpperCase() + x.slice(1)).join(' ')} in the chat!! 🎉 ` + r.f.lines[1] + '\nCHIPS: Tell me a fun fact | Who made you?';
+    if (asking.test(r.w)) return pick(r.f.lines) + '\nCHIPS: Tell me a fun fact | Who made you?';
+    return null;
+}
+
 function insideJoke(t) {
     const w = t.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
     if (/^(miles\s*)+$/.test(w)) return 'miles, miles, miles';
@@ -209,7 +231,7 @@ module.exports = async (req, res) => {
             ['HINCRBY', 'fifi:pages', page || '/', '1']
         ]);
     }
-    const joke = insideJoke(clean[clean.length - 1].content);
+    const joke = insideJoke(clean[clean.length - 1].content) || friendReply(clean[clean.length - 1].content);
     if (joke) { res.statusCode = 200; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.end(joke); }
     if (SLUR.test(clean[clean.length - 1].content)) {
         res.statusCode = 200; res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -234,6 +256,10 @@ module.exports = async (req, res) => {
         const hits = searchSite(clean[clean.length - 1].content);
         if (hits.length) extra += '\nSITE SEARCH (quote these and link the post):' + hits.map(h => `\n[${h.t}${h.s ? ' - ' + h.s : ''}](${h.u}): ${h.x}`).join('');
     }
+    // a friend of Fardin's is mentioned: give the AI their info so it can riff kindly
+    const fm = friendOf(clean[clean.length - 1].content);
+    if (fm && fm.f) extra += `\nFRIEND MENTIONED (only if the visitor means Fardin's friend, not a celebrity or someone else with that name; be warm and funny about them, Gen Z style, only use this info): ${fm.f.who}`;
+    else if (fm && fm.ask) extra += '\nFRIEND MENTIONED: there are two Abdullahs in Fardin\'s life: Abdullah Bhai (nice, knows a lot about Japan) and Abdullah Fahad (uni friend, super talented, learns quick). Ask which one if unclear.';
     // recruiter / client mode
     if (RECRUIT.test(clean.map(m => m.role === 'user' ? m.content : '').join(' '))) extra += '\nRECRUITER/CLIENT MODE: the visitor may want to hire or work with Fardin. Give a sharp 30-second pitch: what he does (B2B growth, content, design), then his 3 best receipts (340K+ organic views in 2026, FYGO 0 to 17K+ followers and 20 lakh+ taka sales, 40,000+ CRM records for EU and AU B2B). Then offer to pass him their name and email. ACT must include msg and book, plus resume for recruiters.';
     const sys = { role: 'system', content: SYSTEM + extra };
