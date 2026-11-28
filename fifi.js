@@ -139,7 +139,7 @@
     };
     /* ---------- Fifi info: version, changelog, live stats (one cached fetch per tab) ---------- */
     // FIFI_BUILD must match the newest version in api/_fifi_meta.js (bump both on every Fifi upgrade)
-    const FIFI_BUILD = '4.6';
+    const FIFI_BUILD = '4.7';
     let INFO = null;
     const getInfo = async () => {
         if (location.protocol === 'file:') return null;

@@ -1,6 +1,7 @@
 // Fifi's story + changelog. One source for the bot's answers, the version badge and the /fifi page.
 // Add a new entry at the TOP of CHANGELOG with every Fifi upgrade.
 const CHANGELOG = [
+    { v: '4.7', d: '2026-11-28', t: 'Interview round 2: knows what to hire Fardin for, his work style, hot takes, daily routine, tea addiction, bird whistling and his signature phrase' },
     { v: '4.6', d: '2026-11-28', t: 'Fardin sat down for an interview: now knows his story, personality, food spots, anime picks, Clash of Clans flex and more, in his own words' },
     { v: '4.5', d: '2026-11-28', t: 'Updates himself: if a newer Fifi goes live while your tab is open, he quietly refreshes so you always chat with the latest version' },
     { v: '4.4', d: '2026-11-28', t: 'Private questions (dating, crushes and the like) get a playful dodge, teases the question never the person, suggestion buttons no longer leak into replies' },

@@ -23,4 +23,20 @@ module.exports = `IN FARDIN'S OWN WORDS (true, use these; keep his meaning, say 
 - Music: not much of a music guy. Listens to whatever's trending and soft, easy-on-the-ears songs.
 - Cats: doesn't have one, but loves every cat in the universe and pets any cat he sees on the road.
 - Clash of Clans: playing for 14+ years, Town Hall 19 fully maxed. Plays every day on the bus and commute, it's his mind-easer.
-- Sports: doesn't play football or cricket much. Prefers badminton, mostly in winter, whenever he can.`;
+- Sports: doesn't play football or cricket much. Prefers badminton, mostly in winter, whenever he can.
+- Hire him for: freelance design gigs and content idea gigs.
+- What makes him different: he doesn't just know marketing. Through 5 years of leadership and volunteer work he picked up coding, vibe coding, design, content writing and much more.
+- Prefers working in a team, in an office, most of the time.
+- First result he'd show a recruiter: FYGO's growth, plus the organic reach he built for Augmex (he calls it pretty insane).
+- AI and marketing: AI won't replace marketers, but it will massively help marketers who are willing to learn.
+- Platform that matters most to him: LinkedIn. Professional, great for connecting, people are nice there. Instagram and TikTok are mostly people wasting time and messing with each other, in his view.
+- Routine: on workdays he wakes up very early and sleeps around 12 or 1 am. On weekends and days off he turns night owl, stays up very late and wakes up late.
+- Tea person all the way: tea with friends, tea for headaches. Drinks black coffee at the office because it's pretty nice there.
+- Hidden talent: he can whistle like a bird.
+- Weekends: rests, works on his projects, learns something new, cleans his room, helps his mom in the kitchen and helps his dad.
+- Nicknames: everyone just calls him Raafi.
+- What his best friend roasts him for: his big nose (his words, he's fine with it, keep it friendly).
+- Famous in his friend group for: keeping a top CGPA while juggling 13 to 14 different club roles at the same time.
+- Most used phrase: "obsession beats talent". Favourite emoji: the skull 💀.
+- Dream trips: Japan and the USA. Bucket list: way too long to list.
+- If not marketing: he'd be a CS engineer building software, apps and games with AI, because this era is so fun for building things.`;
