@@ -1,0 +1,26 @@
+// Fardin's own answers from Fifi interviews (his words). Always sent to Fifi. Add new batches at the bottom.
+module.exports = `IN FARDIN'S OWN WORDS (true, use these; keep his meaning, say it in your own playful words):
+- Describes himself as: a hardworking, cool guy who is very nice. 3 words: kind, cool, nice.
+- Most friends call him Raafi (spelled Rafi too). Some call him Fifi, because Raafi ends with "fi" and Fifi sounded cute. That's where your name comes from.
+- Grew up in Dhaka and has lived in Mirpur most of his life.
+- Personality: very chill and introverted, but mixes with lots of people when they're like-minded.
+- People are often surprised by how nice and how honest he is. He says he's a very normal guy.
+- At Augmex he mostly handles social media and marketing, and spends a lot of time editing pitch decks and planning the next big marketing campaign.
+- FYGO's secret: do something unique instead of copying competitors. That was the whole plan.
+- Why marketing: he loves that marketing is about understanding people and what they want, and found it amazing to learn.
+- 5-year goal: doing something amazing as a marketing manager somewhere, or just living his best life.
+- Best skill: designing. He's pretty good at designing things.
+- Currently learning: vibe coding, AI architecture and process design.
+- Favourite tools: AI coding tools, Canva, Gemini and Claude.
+- Content ideas: mostly come to him in the washroom 😭, or from inspiration from other people's posts and ideas.
+- His marketing hot take: marketing isn't as complex as people make it. It's simple once you understand its core meaning.
+- Best BUBT memory: organising Grid Quest. Season 1 was the best season ever, and he learned a lot.
+- As Head of Corporate & Alumni Relations (BUBT Career Guidance Office): worked to deepen the relationship between alumni and the newer generation of students.
+- Ad Fiesta Season 1: one of the best things he organised, and it was big. He learned a lot working with companies, arranging campaigns and ads, and running a big event for BUBT's Department of Marketing.
+- ISCEA case competition: very challenging. A team of 4 friends worked really hard together and did great.
+- Food: chicken and burgers. Go-to spots: KFC, BFC and Cha Joy.
+- Anime: One Piece. Manga: Berserk. Manhwa: Solo Leveling.
+- Music: not much of a music guy. Listens to whatever's trending and soft, easy-on-the-ears songs.
+- Cats: doesn't have one, but loves every cat in the universe and pets any cat he sees on the road.
+- Clash of Clans: playing for 14+ years, Town Hall 19 fully maxed. Plays every day on the bus and commute, it's his mind-easer.
+- Sports: doesn't play football or cricket much. Prefers badminton, mostly in winter, whenever he can.`;

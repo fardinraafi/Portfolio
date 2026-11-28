@@ -17,6 +17,7 @@ const RECRUIT = /\b(recruit\w*|hiring|hire|hr|talent|vacanc\w*|candidate|job (of
 
 const KB = require('./_kb.js');
 const META = require('./_fifi_meta.js');
+const ABOUT = require('./_about.js');
 const FACTS = `
 ABOUT FARDIN
 - Full name: Fardin Rahman Khan Raafi. Based in Dhaka, Bangladesh. Portfolio: fardinraafi.com
@@ -71,6 +72,7 @@ GAP: only if the facts above did NOT contain the answer to a genuine factual que
 CHIPS: 2 or 3 short follow-up questions the visitor might tap next, separated by " | ", each under 6 words, in the visitor's language
 ${META.STORY}
 ${FACTS}
+${ABOUT}
 ${KB.base}`;
 
 const PAGE_HINTS = {
