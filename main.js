@@ -695,9 +695,15 @@ document.addEventListener('DOMContentLoaded', () => {
    16. GOOGLE ANALYTICS 4
 ========================================= */
 (function() {
-  const gaScript = document.createElement('script'); gaScript.async = true; gaScript.src = `https://www.googletagmanager.com/gtag/js?id=G-4QBSVPL8H6`; document.head.appendChild(gaScript);
+  // queue starts now (the visit is recorded), the 178 KB script loads once the page is up or on first interaction
   window.dataLayer = window.dataLayer || []; window.gtag = function() { dataLayer.push(arguments); };
   window.gtag('js', new Date()); window.gtag('config', 'G-4QBSVPL8H6');
+  let done = false;
+  const load = () => { if (done) return; done = true; const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4QBSVPL8H6'; document.head.appendChild(s); };
+  const later = () => setTimeout(load, 2500);
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => window.addEventListener(ev, load, { once: true, passive: true }));
+  window.addEventListener('pagehide', load, { once: true });
 })();
 
 /* =========================================

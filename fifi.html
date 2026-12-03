@@ -31,8 +31,6 @@
     <meta name="twitter:description" content="Meet Fifi, the AI assistant on fardinraafi.com. Named after Fardin's nickname, built by a marketer with no coding background and upgraded every week.">
     <meta name="twitter:image" content="https://fardinraafi.com/misc_img/avatar.jpg">
     <!-- Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Structured data -->
     <script type="application/ld+json">
 {
@@ -94,8 +92,10 @@
 }
     </script>
     <!-- ===== /SEO ===== -->
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261203m">
+    <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css?v=1">
+    <link rel="stylesheet" href="/style.css?v=20261203n">
     <style>
         #neural-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.7; }
         .ff { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 0 1.2rem 4rem; }
@@ -208,7 +208,7 @@
 <footer class="site-footer"></footer>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-<script src="/main.js?v=20261203m"></script>
+<script src="/main.js?v=20261203n"></script>
 
 
 <!-- BLUR TEXT SCRIPT AUTOMATOR -->
@@ -360,6 +360,6 @@
     addEventListener('load', go);
 })();
 </script>
-<script src="/fifi.js?v=20261203m" defer></script>
+<script src="/fifi.js?v=20261203n" defer></script>
 </body>
 </html>

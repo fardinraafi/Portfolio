@@ -97,9 +97,12 @@
 
     <meta name="p:domain_verify" content="a8bdde9ae8654b4b558ad6ea9b73afbd"/>
 
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=Bricolage+Grotesque:wght@800&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203m">
+    <link rel="stylesheet" href="/style.css?v=20261203n">
 
     <style>
 /* =========================================================
@@ -944,7 +947,7 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
 <div class="toast" id="toast" role="status" aria-live="polite">✓ <span id="toastText">Email copied</span></div>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-<script src="/main.js?v=20261203m"></script>
+<script src="/main.js?v=20261203n"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -1759,6 +1762,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateGlobeClock, 1000);
     updateGlobeClock();
 </script>
-<script src="/fifi.js?v=20261203m" defer></script>
+<script src="/fifi.js?v=20261203n" defer></script>
 </body>
 </html>
