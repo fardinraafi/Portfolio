@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203c">
+    <link rel="stylesheet" href="/style.css?v=20261203d">
 
     <style>
 /* =========================================================
@@ -798,6 +798,47 @@ body:not(.dark-mode) .reco-pill { color: #0A66C2; }
 .reco-open { font-size: 0.8rem; font-weight: 700; color: var(--c1); opacity: 0.6; transform: translateX(-4px); transition: all 0.3s; }
 .reco-glass-card:hover .reco-open { opacity: 1; transform: none; }
 .reco-dots { display: none; justify-content: center; gap: 8px; position: relative; z-index: 2; }
+/* Recommendation zoom view */
+.reco-modal { position: fixed; inset: 0; z-index: 10050; display: flex; align-items: center; justify-content: center; padding: 1.2rem;
+    background: rgba(2,6,23,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.reco-modal.open { opacity: 1; visibility: visible; }
+.reco-modal-box { position: relative; width: min(940px, 100%); max-height: calc(100dvh - 2.4rem); display: grid; grid-template-columns: 340px 1fr; gap: 2.2rem; align-items: center;
+    padding: 2.2rem; border-radius: 28px; background: linear-gradient(160deg, rgba(30,27,75,.92), rgba(15,23,42,.95)); border: 1px solid rgba(124,58,237,.35);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(124,58,237,.25); transform: translateY(24px) scale(.96); transition: transform .4s cubic-bezier(.2,.9,.3,1.2); color: #E2E8F0; }
+body:not(.dark-mode) .reco-modal-box { background: linear-gradient(160deg, #ffffff, #F5F3FF); color: #1E293B; }
+.reco-modal.open .reco-modal-box { transform: none; }
+.reco-modal-img { position: relative; width: 100%; aspect-ratio: 1; border-radius: 24px; }
+.reco-modal-img::before { content: ''; position: absolute; inset: -4px; border-radius: 28px; background: conic-gradient(from var(--a, 0deg), var(--c1), var(--c2), var(--c3), var(--c1)); filter: blur(1px); animation: recoModalSpin 6s linear infinite; }
+.reco-modal-img::after { content: ''; position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(124,58,237,.45), transparent 65%); z-index: -1; filter: blur(10px); }
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes recoModalSpin { to { --a: 360deg; } }
+.reco-modal-img img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; display: block; transform: scale(.7); opacity: 0; transition: transform .55s cubic-bezier(.2,.9,.3,1.15) .05s, opacity .35s; }
+.reco-modal.open .reco-modal-img img { transform: none; opacity: 1; }
+.reco-modal-txt { min-width: 0; max-height: calc(100dvh - 7rem); overflow-y: auto; padding-right: .4rem; }
+.reco-modal-txt h3 { font: 800 1.9rem Syne, sans-serif; margin: 0 0 .25rem; }
+.reco-modal-role { font: 700 .8rem 'DM Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #A78BFA; margin: 0 0 1.2rem; }
+body:not(.dark-mode) .reco-modal-role { color: #7C3AED; }
+.reco-modal-q { font: italic 4rem/0.6 Georgia, serif; background: linear-gradient(135deg, var(--c1), var(--c3)); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; height: 1.6rem; }
+.reco-modal-body p { font-size: 1.02rem; line-height: 1.7; margin: 0 0 .9rem; }
+.reco-modal-body strong { font-weight: 700; }
+.reco-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.reco-modal-li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 100px; color: #fff; text-decoration: none; font: 700 .85rem 'DM Sans', sans-serif; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 8px 22px rgba(124,58,237,.35); }
+.reco-modal-nav { display: flex; align-items: center; gap: .6rem; font: 700 .85rem 'DM Sans', sans-serif; color: var(--text-light); }
+.reco-modal-nav button, .reco-modal-x { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(124,58,237,.4); background: rgba(124,58,237,.12); color: inherit; font-size: 1.1rem; cursor: pointer; transition: transform .2s, background .2s; }
+.reco-modal-nav button:hover, .reco-modal-x:hover { transform: scale(1.08); background: rgba(124,58,237,.28); }
+.reco-modal-x { position: absolute; top: 14px; right: 14px; z-index: 2; color: #E2E8F0; }
+body:not(.dark-mode) .reco-modal-x { color: #1E293B; }
+.reco-glass-card { cursor: zoom-in; }
+@media (max-width: 760px) {
+    .reco-modal { padding: .8rem; align-items: flex-end; }
+    .reco-modal-box { grid-template-columns: 1fr; gap: 1.3rem; padding: 1.6rem 1.3rem 1.3rem; border-radius: 26px 26px 20px 20px; max-height: calc(100dvh - 1.6rem); overflow-y: auto; }
+    .reco-modal-img { width: min(240px, 66vw); margin: .4rem auto 0; }
+    .reco-modal-txt { max-height: none; overflow: visible; text-align: left; }
+    .reco-modal-txt h3 { font-size: 1.5rem; text-align: center; }
+    .reco-modal-role { text-align: center; }
+    .reco-modal-body p { font-size: .97rem; }
+}
+@media (prefers-reduced-motion: reduce) { .reco-modal-img::before { animation: none; } .reco-modal-img img { transition: opacity .2s; transform: none; } }
 /* Testimonials header + glowing stacked faces */
 .reco-faces { display: none; }
 @media (max-width: 992px) {
@@ -1567,18 +1608,6 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
         <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
             <div class="reco-quote">“</div>
             <div class="reco-header">
-                <img src="/misc_img/amal.jpg" alt="Amal Mustafa" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Amal+Mustafa&background=EEF2FF&color=2563EB&bold=true'">
-                <div class="reco-info">
-                    <h3>Amal Mustafa <span class="linkedin-icon">in</span></h3>
-                    <p>HR Professional | Augmex Technologies</p>
-                </div>
-            </div>
-            <div class="reco-body">I found him to be a <strong>creative, enthusiastic, and dedicated professional</strong> who always approached his work with a positive attitude. He takes initiative and brings fresh ideas to the table.</div>
-            <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
-        </a>
-        <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
-            <div class="reco-quote">“</div>
-            <div class="reco-header">
                 <img src="/misc_img/nowshin.jpg" alt="Nowshin Anzum" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Nowshin+Anzum&background=EEF2FF&color=2563EB&bold=true'">
                 <div class="reco-info">
                     <h3>Nowshin Anzum <span class="linkedin-icon">in</span></h3>
@@ -1586,6 +1615,20 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
                 </div>
             </div>
             <div class="reco-body">Even at the start of his career, he was <strong>dedicated, responsible, and someone the team could rely on</strong>. He consistently took ownership of his tasks. Apart from work, Rafi brought a great sense of humor to the office.</div>
+            <template class="reco-full"><p>I worked with Raafi at Augmex, where I was his senior while he was an intern. Even at the start of his career, he was dedicated, responsible, and someone the team could rely on. He consistently took ownership of his tasks and was always willing to learn and contribute.</p><p>One of the qualities I appreciated most was his sense of responsibility. It’s not something you see in every intern, and Rafi handled his work with professionalism and commitment.</p><p>Apart from work, Rafi brought a great sense of humor to the office. His jokes kept the atmosphere light and made the workplace more enjoyable for everyone.</p><p>Working with Rafi was a pleasant experience, and I believe his work ethic, positive attitude, and willingness to take responsibility will make him a valuable addition to any team. I wish him all the best in his career.</p></template>
+            <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
+        </a>
+        <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
+            <div class="reco-quote">“</div>
+            <div class="reco-header">
+                <img src="/misc_img/amal.jpg" alt="Amal Mustafa" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Amal+Mustafa&background=EEF2FF&color=2563EB&bold=true'">
+                <div class="reco-info">
+                    <h3>Amal Mustafa <span class="linkedin-icon">in</span></h3>
+                    <p>HR Professional | Augmex Technologies</p>
+                </div>
+            </div>
+            <div class="reco-body">I found him to be a <strong>creative, enthusiastic, and dedicated professional</strong> who always approached his work with a positive attitude. He takes initiative and brings fresh ideas to the table.</div>
+            <template class="reco-full"><p>I had the pleasure of working with Fardin at Augmex Technologies, where he was part of the Marketing team. Throughout our time working together, I found him to be a creative, enthusiastic, and dedicated professional who always approached his work with a positive attitude.</p><p>Fardin is someone who is willing to learn, takes initiative, and brings fresh ideas to the table. He is also friendly, approachable, and maintains a good rapport with his colleagues, making him a valuable part of the team. His positive attitude and willingness to contribute create a pleasant and collaborative work environment.</p><p>It was a pleasure working with him, and I believe his creativity, dedication, and eagerness to grow will help him achieve great success in his career. I wish him all the best in his future endeavors.</p></template>
             <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
         </a>
         <a href="https://www.linkedin.com/in/ikram-khan25/" target="_blank" rel="noopener" class="reco-glass-card reveal">
@@ -1610,6 +1653,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
                 </div>
             </div>
             <div class="reco-body">Whether it is business development, graphic design, B2B brand strategy, or utilizing new AI tools, <strong>Fardin always knows exactly what to do</strong>. He is a natural leader who perfectly blends creative thinking with strong business strategies.</div>
+            <template class="reco-full"><p>I highly recommend Fardin. Having collaborated with him on several projects, I am always amazed by his wide range of knowledge and skills.</p><p>Whether it is business development, graphic design, B2B brand strategy, or utilizing new AI tools, Fardin always knows exactly what to do. He is a natural leader who perfectly blends creative thinking with strong business strategies. His ability to understand so many different aspects of a project makes him an incredible problem-solver and a massive asset to any team or organization.</p></template>
             <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
         </a>
         <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
@@ -1622,6 +1666,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
                 </div>
             </div>
             <div class="reco-body">What stands out about Raafi is how creative he is, and <strong>he doesn’t stop at ideas</strong>. He plans it, builds it and sees it through. His “let’s do it” mentality is one of the best things you can ask for in a person.</div>
+            <template class="reco-full"><p>I’ve known Raafi since our BBA days at BUBT, and honestly, it’s hard to pick where to start. We’ve done so many things together, from creative and IT events to volunteer work and running things at the business club. We even built our own blog website from scratch and teamed up for case competitions.</p><p>What stands out about Raafi is how creative he is, and he doesn’t stop at ideas. He plans it, builds it and sees it through. Whether it was an event, a competition, or a late night before a deadline, he brought energy and a sharp marketing mind to the table.</p><p>I always knew that he would be the person who would always be open to new ideas. His “let’s do it” mentality is one of the best things you can ask for in a person.</p><p>Any team looking for a creative, driven, and reliable marketing professional would be lucky to have him. I recommend Raafi without any hesitation.</p></template>
             <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
         </a>
         <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
@@ -1634,6 +1679,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
                 </div>
             </div>
             <div class="reco-body">It’s been a pleasure knowing and working with Fardin. He is a <strong>genuinely good person</strong> with a positive attitude, a willingness to learn, and a responsible approach to his work.</div>
+            <template class="reco-full"><p>It’s been a pleasure knowing and working with Fardin. He is a genuinely good person with a positive attitude, a willingness to learn, and a responsible approach to his work. I appreciate his friendly nature, dedication, and the way he maintains good relationships with the people around him.</p><p>I believe his commitment and passion for continuous improvement will take him a long way in his career. Wishing him all the best for his future endeavors. Keep growing and achieving great things.....</p></template>
             <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
         </a>
     </div>
@@ -1813,10 +1859,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261203c"></script>
+<script src="/main.js?v=20261203d"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261203c"></script>
+<script src="/techtext.js?v=20261203d"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1827,7 +1873,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261203c" defer></script>
+<script src="/fifi.js?v=20261203d" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
@@ -2004,6 +2050,45 @@ document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll('.reco-face').forEach((f, i) => f.classList.toggle('is-current', desk() ? Math.floor(i / 3) === cur : i === cur));
             if (next) next.disabled = cur >= pages() - 1;
         };
+        // tap a card: zoom view with big photo, name, title and the full recommendation
+        const modal = document.createElement('div');
+        modal.className = 'reco-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Recommendation');
+        modal.innerHTML = `<div class="reco-modal-box"><button type="button" class="reco-modal-x" aria-label="Close">✕</button>
+            <div class="reco-modal-img"><img alt=""></div>
+            <div class="reco-modal-txt"><h3></h3><p class="reco-modal-role"></p><span class="reco-modal-q">“</span><div class="reco-modal-body"></div>
+            <div class="reco-modal-foot"><a class="reco-modal-li" target="_blank" rel="noopener">in&nbsp; View on LinkedIn ↗</a>
+            <div class="reco-modal-nav"><button type="button" data-d="-1" aria-label="Previous">←</button><span class="reco-modal-n"></span><button type="button" data-d="1" aria-label="Next">→</button></div></div></div></div>`;
+        document.body.appendChild(modal);
+        let mIdx = 0, lastFocus = null;
+        const fill = (i) => {
+            mIdx = (i + cards.length) % cards.length;
+            const c = cards[mIdx], img = c.querySelector('.reco-avatar-img'), h = c.querySelector('h3'), full = c.querySelector('template.reco-full');
+            const mi = modal.querySelector('.reco-modal-img img');
+            mi.style.transition = 'none'; mi.style.opacity = '0'; mi.style.transform = 'scale(.85)';
+            mi.src = img ? img.getAttribute('src') : ''; mi.alt = h ? h.firstChild.textContent.trim() : '';
+            modal.querySelector('h3').textContent = h ? h.firstChild.textContent.trim() : '';
+            modal.querySelector('.reco-modal-role').textContent = (c.querySelector('.reco-info p') || {}).textContent || '';
+            modal.querySelector('.reco-modal-body').innerHTML = full ? full.innerHTML : '<p>' + c.querySelector('.reco-body').innerHTML + '</p>';
+            modal.querySelector('.reco-modal-li').href = c.href;
+            modal.querySelector('.reco-modal-n').textContent = (mIdx + 1) + ' / ' + cards.length;
+            modal.querySelector('.reco-modal-txt').scrollTop = 0;
+            requestAnimationFrame(() => requestAnimationFrame(() => { mi.style.transition = ''; mi.style.opacity = ''; mi.style.transform = ''; }));
+        };
+        const openModal = (i) => { lastFocus = document.activeElement; fill(i); modal.classList.add('open'); document.documentElement.style.overflow = 'hidden'; modal.querySelector('.reco-modal-x').focus(); };
+        const closeModal = () => { modal.classList.remove('open'); document.documentElement.style.overflow = ''; if (lastFocus) lastFocus.focus(); goTo(Math.floor(mIdx / per())); };
+        cards.forEach((c, i) => c.addEventListener('click', (e) => { e.preventDefault(); openModal(i); }));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.closest('.reco-modal-x')) closeModal();
+            const d = e.target.closest('[data-d]'); if (d) fill(mIdx + +d.dataset.d);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeModal(); else if (e.key === 'ArrowRight') fill(mIdx + 1); else if (e.key === 'ArrowLeft') fill(mIdx - 1);
+        });
+        let tx = null;
+        modal.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+        modal.addEventListener('touchend', (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) fill(mIdx + (dx < 0 ? 1 : -1)); tx = null; });
+
         // stacked faces (desktop): one per recommendation, click to jump to their card
         const faces = document.getElementById('recoFaces');
         if (faces) {
