@@ -1578,13 +1578,7 @@ body.dark-mode .ft-mail { background: rgba(30,41,59,0.6); border-color: rgba(255
     .ft-cta strong { font-size: .92rem; }
     .ft-cta .ft-cta-sub { display: none; }
     .ft-fifi { text-align: center; margin-top: .8rem; }
-    .ft-nav .ft-h { display: none; }
-    .ft-explore-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; border-radius: 14px; cursor: pointer;
-        font: 700 .9rem 'DM Sans', sans-serif; color: var(--text-main); background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.28); }
-    .ft-explore-btn span { transition: transform .3s; }
-    .ft-nav.open .ft-explore-btn span { transform: rotate(180deg); }
-    .ft-nav .ft-links { display: none !important; }
-    .ft-nav.open .ft-links { display: grid !important; margin-top: .6rem; }
+
     .ft-links a {
         width: auto; text-align: center; font-size: 0.74rem; padding: 8px 2px; border-radius: 10px;
         background: rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.06);

@@ -262,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="footer-col ft-nav">
             <h2 class="ft-h">Explore</h2>
-            <button type="button" class="ft-explore-btn" aria-expanded="false" aria-controls="ftLinks">Explore pages <span>↓</span></button>
             <div class="ft-links" id="ftLinks">
                 <a href="/">Home</a>
                 <a href="/resume">Resume</a>
@@ -367,8 +366,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (navigator.clipboard) navigator.clipboard.writeText('fardinraafi@gmail.com').then(done, () => { window.location.href = 'mailto:fardinraafi@gmail.com'; });
             else window.location.href = 'mailto:fardinraafi@gmail.com';
         });
-        const ftEx = globalFooter.querySelector('.ft-explore-btn');
-        if (ftEx) ftEx.addEventListener('click', () => { const o = globalFooter.querySelector('.ft-nav').classList.toggle('open'); ftEx.setAttribute('aria-expanded', o); ftEx.firstChild.textContent = o ? 'Hide pages ' : 'Explore pages '; });
         const ftFifi = globalFooter.querySelector('.ft-fifi-btn');
         if (ftFifi) ftFifi.addEventListener('click', (e) => { e.stopPropagation(); if (window.FRFifi) window.FRFifi.open(); else { const b = document.getElementById('openChatBtn') || document.querySelector('.chat-bot-btn'); if (b) b.click(); } });
     }
