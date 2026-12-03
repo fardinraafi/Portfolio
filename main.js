@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="footer-grid ft-grid">
         <div class="footer-col ft-brand">
             <h2 class="ft-name">Fardin Rahman<br><span class="gradient-text">Khan Raafi</span></h2>
-            <p class="ft-tag">Marketing professional passionate about brand communication, creative strategies, and growth leadership.</p>
+            <p class="ft-tag">Marketing Executive at Augmex. 340K+ organic views, 13 clubs led, one AI sidekick built.</p>
             <div class="ft-status">
                 <span class="ft-pill"><span class="ft-dot"></span>Open to opportunities</span>
                 <span class="ft-pill ft-time">🕒 <span id="ftClock">--:--</span> in Dhaka</span>
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="ft-cta">
                 <div>
                     <strong>Have a project in mind?</strong>
-                    <span>Let's build something people remember.</span>
+                    <span class="ft-cta-sub">Let's build something people remember.</span>
                 </div>
                 <a href="/contact" class="ft-cta-btn">Let's talk <span>→</span></a>
             </div>
@@ -258,18 +258,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="mailto:fardinraafi@gmail.com" aria-label="Email (Gmail)" data-tip="Gmail"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
                 <a href="#" class="ft-discord" data-copy="equinox.90" aria-label="Copy Discord username equinox.90" data-tip="Discord: equinox.90"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
             </div>
+            <p class="ft-fifi">🤖 Got a question? <button type="button" class="ft-fifi-btn">Ask Fifi →</button></p>
         </div>
         <div class="footer-col ft-nav">
             <h2 class="ft-h">Explore</h2>
-            <div class="ft-links">
+            <button type="button" class="ft-explore-btn" aria-expanded="false" aria-controls="ftLinks">Explore pages <span>↓</span></button>
+            <div class="ft-links" id="ftLinks">
                 <a href="/">Home</a>
-                <a href="/gallery">Gallery</a>
-                <a href="/blog">Blog</a>
-                <a href="/resources">Resources</a>
-                <a href="/certificates">Certificates</a>
-                <a href="/volunteer">Leadership</a>
                 <a href="/resume">Resume</a>
                 <a href="/projects">Projects</a>
+                <a href="/blog">Blog</a>
+                <a href="/volunteer">Leadership</a>
+                <a href="/certificates">Certificates</a>
+                <a href="/gallery">Gallery</a>
+                <a href="/resources">Resources</a>
                 <a href="/contact">Contact</a>
             </div>
         </div>
@@ -289,7 +291,6 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="copyright ft-bottom">
         <span>© <span id="current-year"></span> Fardin Rahman Khan Raafi. Built for Humans &amp; AI.</span>
-        <a href="#top" class="ft-top" id="ftTop">Back to top ↑</a>
     </div>`;
     if (globalNav) {
         globalNav.innerHTML = navHTML;
@@ -366,8 +367,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (navigator.clipboard) navigator.clipboard.writeText('fardinraafi@gmail.com').then(done, () => { window.location.href = 'mailto:fardinraafi@gmail.com'; });
             else window.location.href = 'mailto:fardinraafi@gmail.com';
         });
-        const ftTop = document.getElementById('ftTop');
-        if (ftTop) ftTop.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        const ftEx = globalFooter.querySelector('.ft-explore-btn');
+        if (ftEx) ftEx.addEventListener('click', () => { const o = globalFooter.querySelector('.ft-nav').classList.toggle('open'); ftEx.setAttribute('aria-expanded', o); ftEx.firstChild.textContent = o ? 'Hide pages ' : 'Explore pages '; });
+        const ftFifi = globalFooter.querySelector('.ft-fifi-btn');
+        if (ftFifi) ftFifi.addEventListener('click', (e) => { e.stopPropagation(); if (window.FRFifi) window.FRFifi.open(); else { const b = document.getElementById('openChatBtn') || document.querySelector('.chat-bot-btn'); if (b) b.click(); } });
     }
 
     /* =========================================
