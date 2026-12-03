@@ -2153,7 +2153,7 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.innerHTML = `<div class="reco-modal-box"><button type="button" class="reco-modal-x" aria-label="Close">✕</button>
             <div class="reco-modal-img"><img alt=""></div>
             <div class="reco-modal-txt"><h3></h3><p class="reco-modal-role"></p><span class="reco-modal-q">“</span><div class="reco-modal-body"></div>
-            <div class="reco-modal-foot"><a class="reco-modal-li" target="_blank" rel="noopener">in&nbsp; View on LinkedIn ↗</a>
+            <div class="reco-modal-foot"><a class="reco-modal-li" href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener">in&nbsp; View on LinkedIn ↗</a>
             <div class="reco-modal-nav"><button type="button" data-d="-1" aria-label="Previous">←</button><span class="reco-modal-n"></span><button type="button" data-d="1" aria-label="Next">→</button></div></div></div></div>`;
         document.body.appendChild(modal);
         let mIdx = 0, lastFocus = null;
@@ -2621,6 +2621,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const linkedinBtn = document.createElement("a");
         linkedinBtn.className = "gc-linkedin-btn";
         linkedinBtn.textContent = "Open LinkedIn ➔";
+        linkedinBtn.href = "https://www.linkedin.com/in/fardinraafi/recent-activity/all/"; // real default, swapped per post
         linkedinBtn.target = "_blank";
         linkedinBtn.rel = "noopener";
 
