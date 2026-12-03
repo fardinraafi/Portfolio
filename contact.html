@@ -99,7 +99,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=Bricolage+Grotesque:wght@800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203j">
+    <link rel="stylesheet" href="/style.css?v=20261203k">
 
     <style>
 /* =========================================================
@@ -316,6 +316,9 @@ body:not(.dark-mode) .book-step { background: rgba(255, 255, 255, 0.75); border-
 .social-head .section-title::before { content: ''; flex: 1; max-width: 100px; height: 1px; background: linear-gradient(270deg, rgba(124, 58, 237, 0.5), transparent); }
 .social-head .section-title::after { flex: 1; max-width: 100px; }
 .social-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
+.soc-extra { text-align: center; margin: 1.4rem 0 0; font-size: .8rem; }
+.soc-extra a { color: var(--text-light, #94A3B8); text-decoration: none; opacity: .75; border-bottom: 1px dashed currentColor; transition: opacity .2s, color .2s; }
+.soc-extra a:hover { opacity: 1; color: var(--c2); }
 .social-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 1280px) { .social-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -712,14 +715,6 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
                     <p class="c-note"><i></i>I'm most active here! 🚀</p>
                 </div>
             </a>
-
-            <a href="https://linko.page/fardin-rahman?s=url" target="_blank" rel="noopener" class="c-card">
-                <div class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="7" y="7" width="3" height="3"></rect><rect x="14" y="7" width="3" height="3"></rect><rect x="7" y="14" width="3" height="3"></rect><rect x="14" y="14" width="3" height="3"></rect></svg></div>
-                <div class="c-txt">
-                    <p class="label">Digital Card</p>
-                    <p class="value">QR Code Chimp</p>
-                </div>
-            </a>
         </div>
 
         <div class="faq-section">
@@ -938,6 +933,7 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
             <span class="soc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></span>
         </a>
     </div>
+    <p class="soc-extra"><a href="https://linko.page/fardin-rahman?s=url" target="_blank" rel="noopener">Digital business card · QR Code Chimp ↗</a></p>
 </section>
 
 <!-- Footer content is injected by main.js -->
@@ -948,7 +944,7 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
 <div class="toast" id="toast" role="status" aria-live="polite">✓ <span id="toastText">Email copied</span></div>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-<script src="/main.js?v=20261203j"></script>
+<script src="/main.js?v=20261203k"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -1763,6 +1759,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateGlobeClock, 1000);
     updateGlobeClock();
 </script>
-<script src="/fifi.js?v=20261203j" defer></script>
+<script src="/fifi.js?v=20261203k" defer></script>
 </body>
 </html>
