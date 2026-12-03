@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203k">
+    <link rel="stylesheet" href="/style.css?v=20261203l">
 
     <style>
 /* =========================================================
@@ -976,8 +976,14 @@ body:not(.dark-mode) .reco-arrow { background: rgba(255,255,255,.7); }
     .reco-dots { display: flex; }
 }
 @media (max-width: 992px) { .reco-arrow, .reco-spacer { display: none; } .reco-nav { margin-top: 0; } }
-.reco-dots button { width: 8px; height: 8px; border-radius: 100px; border: none; padding: 0; background: var(--text-light); opacity: 0.5; transition: all 0.3s; cursor: pointer; }
-.reco-dots button.is-active { width: 24px; opacity: 1; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+/* Dots: small visible pill, 24px+ invisible tap area (Google touch-target rule) */
+.reco-dots { gap: 0 !important; }
+.reco-dots button { position: relative; width: 24px !important; height: 24px !important; min-width: 24px; border: none; padding: 0; background: none !important; cursor: pointer; opacity: 1 !important; }
+.reco-dots button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 100px;
+    background: var(--text-light); opacity: .5; transition: width .3s, opacity .3s, background .3s; }
+.reco-dots button.is-active::before { width: 22px; opacity: 1; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.reco-dots button.is-active { width: 30px !important; }
+@media (max-width: 992px) { .reco-dots button { width: 32px !important; height: 32px !important; padding: 0 !important; margin: 0 !important; box-sizing: border-box !important; } .reco-dots button.is-active { width: 36px !important; } }
 
 /* Spinner for FIFI loading bubble (moved here so it isn't re-added each message) */
 @keyframes spin { 100% { transform: rotate(360deg); } }
@@ -1956,10 +1962,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261203k"></script>
+<script src="/main.js?v=20261203l"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261203k"></script>
+<script src="/techtext.js?v=20261203l"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1970,7 +1976,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261203k" defer></script>
+<script src="/fifi.js?v=20261203l" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
