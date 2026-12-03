@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203f">
+    <link rel="stylesheet" href="/style.css?v=20261203g">
 
     <style>
 /* =========================================================
@@ -231,7 +231,7 @@ body.dark-mode .gl-k { color: #A78BFA; }
 .ls-link { font-weight: 700; color: var(--c1) !important; text-decoration: none; white-space: nowrap; padding: 8px 0; }
 .ls-link span { display: inline-block; transition: transform .3s; }
 .ls-link:hover span { transform: translateX(4px); }
-.ls-logos { display: flex; gap: .75rem; flex-wrap: wrap; padding-top: .3rem; }
+.ls-logos { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; padding-top: .9rem; }
 .ls-org { --oc: var(--c2); position: relative; display: block; width: 58px; height: 58px; border-radius: 16px; flex-shrink: 0; text-decoration: none;
     transition: transform .35s cubic-bezier(.2,.9,.3,1.4); }
 .lead-strip.fx-in .ls-org, .lead-strip.is-visible .ls-org, .lead-strip .ls-org { animation: lsPop .55s cubic-bezier(.2,.9,.3,1.4) var(--d) backwards; }
@@ -242,9 +242,19 @@ body.dark-mode .gl-k { color: #A78BFA; }
 @property --la { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes lsSpin { to { --la: 360deg; } }
 .ls-org img { width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block; background: #fff;
-    border: 1px solid color-mix(in srgb, var(--oc) 45%, transparent); box-shadow: 0 4px 14px rgba(0,0,0,.25), 0 0 0 0 var(--oc); transition: box-shadow .35s, transform .35s; }
+    border: 1px solid color-mix(in srgb, var(--oc) 65%, transparent);
+    box-shadow: 0 4px 14px rgba(0,0,0,.25), 0 0 12px color-mix(in srgb, var(--oc) 40%, transparent);
+    transition: box-shadow .35s, transform .35s;
+    animation: lsWave 7.15s ease-in-out calc(1.2s + var(--w, 0s)) infinite; }
+/* auto pop: a wave runs through the logos forever, each glowing in its own colour */
+@keyframes lsWave {
+    0%, 14%, 100% { transform: none; box-shadow: 0 4px 14px rgba(0,0,0,.25), 0 0 12px color-mix(in srgb, var(--oc) 40%, transparent); }
+    5% { transform: translateY(-9px) scale(1.1); box-shadow: 0 12px 26px color-mix(in srgb, var(--oc) 55%, transparent), 0 0 26px color-mix(in srgb, var(--oc) 85%, transparent); }
+    9% { transform: translateY(1px) scale(.98); }
+}
+.ls-logos:hover .ls-org img { animation-play-state: paused; }
 .ls-org:hover, .ls-org:focus-visible { transform: translateY(-8px) scale(1.12); z-index: 3; outline: none; }
-.ls-org:hover img, .ls-org:focus-visible img { box-shadow: 0 10px 26px color-mix(in srgb, var(--oc) 55%, transparent), 0 0 22px color-mix(in srgb, var(--oc) 70%, transparent); }
+.ls-org:hover img, .ls-org:focus-visible img { animation: none; box-shadow: 0 10px 26px color-mix(in srgb, var(--oc) 55%, transparent), 0 0 22px color-mix(in srgb, var(--oc) 70%, transparent); }
 .ls-org:hover::before, .ls-org:focus-visible::before { opacity: 1; animation: lsSpin 2.2s linear infinite; }
 .ls-logos:hover .ls-org:not(:hover) { transform: scale(.94); }
 .ls-tip { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translate(-50%, 6px); width: max-content; max-width: 220px; pointer-events: none; z-index: 5;
@@ -255,7 +265,7 @@ body.dark-mode .gl-k { color: #A78BFA; }
 .ls-org:hover .ls-tip, .ls-org:focus-visible .ls-tip { opacity: 1; transform: translate(-50%, 0); }
 .ls-org:first-child .ls-tip { left: 0; transform: translate(0, 6px); } .ls-org:first-child:hover .ls-tip { transform: none; }
 .ls-org:last-child .ls-tip { left: auto; right: 0; transform: translate(0, 6px); } .ls-org:last-child:hover .ls-tip { transform: none; }
-@media (prefers-reduced-motion: reduce) { .ls-org, .ls-org::before { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ls-org, .ls-org::before, .ls-org img { animation: none !important; } }
 
 /* ===== Mobile: tighter rhythm ===== */
 @media (max-width: 900px) {
@@ -1313,19 +1323,19 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
                 <a href="/volunteer" class="ls-link">See my leadership journey <span aria-hidden="true">→</span></a>
             </div>
             <div class="ls-logos">
-                <a class="ls-org" href="/volunteer#org-bubt-cgo" style="--oc:#2563EB;--d:0.00s" aria-label="BUBT Career Guidance Office, Head of Corporate &amp; Alumni Relations"><img src="/leadership/sm/bubt.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>BUBT Career Guidance Office</b>Head of Corporate &amp; Alumni Relations</span></a>
-                <a class="ls-org" href="/volunteer#org-tedx" style="--oc:#E62B1E;--d:0.06s" aria-label="TEDxUttara, Graphic Designer &amp; Branding Expert"><img src="/leadership/sm/tedx.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>TEDxUttara</b>Graphic Designer &amp; Branding Expert</span></a>
-                <a class="ls-org" href="/volunteer#org-rotaract" style="--oc:#D41367;--d:0.12s" aria-label="Rotaract Club of Dhaka Dynamic, Secretary"><img src="/leadership/sm/rotaract.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Rotaract Club of Dhaka Dynamic</b>Secretary</span></a>
-                <a class="ls-org" href="/volunteer#org-swc" style="--oc:#7C3AED;--d:0.18s" aria-label="BUBT Social Welfare Club, Media &amp; Publications Secretary"><img src="/leadership/sm/swc.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>BUBT Social Welfare Club</b>Media &amp; Publications Secretary</span></a>
-                <a class="ls-org" href="/volunteer#org-leo" style="--oc:#EAB308;--d:0.24s" aria-label="Leo Club of Dhaka Platinum Unique, Media &amp; Publications Coordinator"><img src="/leadership/sm/leo.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Leo Club of Dhaka Platinum Unique</b>Media &amp; Publications Coordinator</span></a>
-                <a class="ls-org" href="/volunteer#org-hult" style="--oc:#E11D48;--d:0.30s" aria-label="Hult Prize 2025, Lead Brand Designer"><img src="/leadership/sm/hult.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Hult Prize 2025</b>Lead Brand Designer</span></a>
-                <a class="ls-org" href="/volunteer#org-mkt" style="--oc:#F59E0B;--d:0.36s" aria-label="Department of Marketing, BUBT, Organizer"><img src="/leadership/sm/mkt.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Department of Marketing, BUBT</b>Organizer</span></a>
-                <a class="ls-org" href="/volunteer#org-bbc" style="--oc:#1D4ED8;--d:0.42s" aria-label="BUBT Business Club, Sub Executive Member"><img src="/leadership/sm/bbc.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>BUBT Business Club</b>Sub Executive Member</span></a>
-                <a class="ls-org" href="/volunteer#org-lead" style="--oc:#10B981;--d:0.48s" aria-label="LEAD Academy, Lead Luminary 4.0"><img src="/leadership/sm/lead.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>LEAD Academy</b>Lead Luminary 4.0</span></a>
-                <a class="ls-org" href="/volunteer#org-adviza" style="--oc:#0EA5E9;--d:0.54s" aria-label="Adviza International, Marketing Intern, Branding"><img src="/leadership/sm/adviza.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Adviza International</b>Marketing Intern, Branding</span></a>
-                <a class="ls-org" href="/volunteer#org-skill" style="--oc:#8B5CF6;--d:0.60s" aria-label="Skill Catalyst Bangladesh, Graphics Designer &amp; Campus Ambassador"><img src="/leadership/sm/skill.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Skill Catalyst Bangladesh</b>Graphics Designer &amp; Campus Ambassador</span></a>
-                <a class="ls-org" href="/volunteer#org-ysse" style="--oc:#DB2777;--d:0.66s" aria-label="Youth School for Social Entrepreneurs, BD Intern &amp; Ambassador"><img src="/leadership/sm/ysse.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Youth School for Social Entrepreneurs</b>BD Intern &amp; Ambassador</span></a>
-                <a class="ls-org" href="/volunteer#org-cit" style="--oc:#F97316;--d:0.72s" aria-label="Creative IT Institute, Campus Ambassador"><img src="/leadership/sm/creative.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Creative IT Institute</b>Campus Ambassador</span></a>
+                <a class="ls-org" href="/volunteer#org-bubt-cgo" style="--oc:#E0457B;--d:0.00s;--w:0.00s" aria-label="BUBT Career Guidance Office, Head of Corporate &amp; Alumni Relations"><img src="/leadership/sm/bubt.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>BUBT Career Guidance Office</b>Head of Corporate &amp; Alumni Relations</span></a>
+                <a class="ls-org" href="/volunteer#org-tedx" style="--oc:#E62B1E;--d:0.06s;--w:0.55s" aria-label="TEDxUttara, Graphic Designer &amp; Branding Expert"><img src="/leadership/sm/tedx.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>TEDxUttara</b>Graphic Designer &amp; Branding Expert</span></a>
+                <a class="ls-org" href="/volunteer#org-rotaract" style="--oc:#D41367;--d:0.12s;--w:1.10s" aria-label="Rotaract Club of Dhaka Dynamic, Secretary"><img src="/leadership/sm/rotaract.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Rotaract Club of Dhaka Dynamic</b>Secretary</span></a>
+                <a class="ls-org" href="/volunteer#org-swc" style="--oc:#22C55E;--d:0.18s;--w:1.65s" aria-label="BUBT Social Welfare Club, Media &amp; Publications Secretary"><img src="/leadership/sm/swc.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>BUBT Social Welfare Club</b>Media &amp; Publications Secretary</span></a>
+                <a class="ls-org" href="/volunteer#org-leo" style="--oc:#EAB308;--d:0.24s;--w:2.20s" aria-label="Leo Club of Dhaka Platinum Unique, Media &amp; Publications Coordinator"><img src="/leadership/sm/leo.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Leo Club of Dhaka Platinum Unique</b>Media &amp; Publications Coordinator</span></a>
+                <a class="ls-org" href="/volunteer#org-hult" style="--oc:#E11D48;--d:0.30s;--w:2.75s" aria-label="Hult Prize 2025, Lead Brand Designer"><img src="/leadership/sm/hult.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Hult Prize 2025</b>Lead Brand Designer</span></a>
+                <a class="ls-org" href="/volunteer#org-mkt" style="--oc:#3B82F6;--d:0.36s;--w:3.30s" aria-label="Department of Marketing, BUBT, Organizer"><img src="/leadership/sm/mkt.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Department of Marketing, BUBT</b>Organizer</span></a>
+                <a class="ls-org" href="/volunteer#org-bbc" style="--oc:#16A34A;--d:0.42s;--w:3.85s" aria-label="BUBT Business Club, Sub Executive Member"><img src="/leadership/sm/bbc.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>BUBT Business Club</b>Sub Executive Member</span></a>
+                <a class="ls-org" href="/volunteer#org-lead" style="--oc:#60A5FA;--d:0.48s;--w:4.40s" aria-label="LEAD Academy, Lead Luminary 4.0"><img src="/leadership/sm/lead.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>LEAD Academy</b>Lead Luminary 4.0</span></a>
+                <a class="ls-org" href="/volunteer#org-adviza" style="--oc:#C9A96E;--d:0.54s;--w:4.95s" aria-label="Adviza International, Marketing Intern, Branding"><img src="/leadership/sm/adviza.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Adviza International</b>Marketing Intern, Branding</span></a>
+                <a class="ls-org" href="/volunteer#org-skill" style="--oc:#FACC15;--d:0.60s;--w:5.50s" aria-label="Skill Catalyst Bangladesh, Graphics Designer &amp; Campus Ambassador"><img src="/leadership/sm/skill.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Skill Catalyst Bangladesh</b>Graphics Designer &amp; Campus Ambassador</span></a>
+                <a class="ls-org" href="/volunteer#org-ysse" style="--oc:#4ADE80;--d:0.66s;--w:6.05s" aria-label="Youth School for Social Entrepreneurs, BD Intern &amp; Ambassador"><img src="/leadership/sm/ysse.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Youth School for Social Entrepreneurs</b>BD Intern &amp; Ambassador</span></a>
+                <a class="ls-org" href="/volunteer#org-cit" style="--oc:#EF4444;--d:0.72s;--w:6.60s" aria-label="Creative IT Institute, Campus Ambassador"><img src="/leadership/sm/creative.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="ls-tip"><b>Creative IT Institute</b>Campus Ambassador</span></a>
             </div>
         </section>
 
@@ -1888,10 +1898,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261203f"></script>
+<script src="/main.js?v=20261203g"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261203f"></script>
+<script src="/techtext.js?v=20261203g"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1902,7 +1912,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261203f" defer></script>
+<script src="/fifi.js?v=20261203g" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
