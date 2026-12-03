@@ -181,13 +181,13 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="nav-menu">
         <span class="nav-ind" aria-hidden="true"></span>
         <a href="/">Home</a>
-        <a href="/gallery">Gallery</a>
-        <a href="/blog">Blog</a>
-        <a href="/resources">Resources</a>
-        <a href="/certificates">Certificates</a>
-        <a href="/volunteer">Leadership</a>
         <a href="/resume">Resume</a>
         <a href="/projects">Projects</a>
+        <a href="/blog">Blog</a>
+        <a href="/volunteer">Leadership</a>
+        <a href="/certificates">Certificates</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/resources">Resources</a>
     </div>
     <div class="nav-actions">
         <a href="/contact" class="btn btn-primary">Let's Talk</a>
@@ -210,14 +210,19 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="nav-drawer" id="navDrawer">
         <div class="nav-drawer-inner">
             <div class="nav-drawer-links">
-<a href="/"><small>01</small>Home</a>
-                <a href="/gallery"><small>02</small>Gallery</a>
-                <a href="/blog"><small>03</small>Blog</a>
-                <a href="/resources"><small>04</small>Resources</a>
-                <a href="/certificates"><small>05</small>Certificates</a>
-                <a href="/volunteer"><small>06</small>Leadership</a>
-                <a href="/resume"><small>07</small>Resume</a>
-                <a href="/projects"><small>08</small>Projects</a>
+                <a href="/"><small>01</small><span class="nd-t">Home<em>Start here</em></span></a>
+                <a href="/resume"><small>02</small><span class="nd-t">Resume<em>30-second rundown</em></span></a>
+                <a href="/projects"><small>03</small><span class="nd-t">Projects<em>Tools I built</em></span></a>
+                <a href="/blog"><small>04</small><span class="nd-t">Blog<em>Case studies & takes</em></span></a>
+                <a href="/volunteer"><small>05</small><span class="nd-t">Leadership<em>13 clubs & orgs</em></span></a>
+                <a href="/certificates"><small>06</small><span class="nd-t">Certificates<em>58 credentials</em></span></a>
+                <a href="/gallery"><small>07</small><span class="nd-t">Gallery<em>Design work</em></span></a>
+                <a href="/resources"><small>08</small><span class="nd-t">Resources<em>Free playbooks</em></span></a>
+            </div>
+            <div class="nav-drawer-quick">
+                <a href="https://www.linkedin.com/in/fardinraafi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+                <a href="/Fardin_Resume.pdf" target="_blank" rel="noopener" aria-label="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>CV</a>
+                <button type="button" class="nd-fifi" aria-label="Chat with Fifi"><span aria-hidden="true">🤖</span>Ask Fifi</button>
             </div>
             <a href="/contact" class="nav-drawer-cta">Let's Talk <span>→</span></a>
         </div>
@@ -328,13 +333,25 @@ document.addEventListener('DOMContentLoaded', () => {
         globalNav.querySelectorAll('.nav-drawer a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
         // Scrolled state + hide on scroll down
-        let lastY = window.scrollY;
-        window.addEventListener('scroll', () => {
-            const y = window.scrollY;
+        // desktop: shrinks once you scroll. phones: slides away on scroll down, back on scroll up
+        let lastY = window.scrollY, ticking = false;
+        const phone = window.matchMedia('(max-width: 900px)');
+        const onScroll = () => {
+            ticking = false;
+            const y = window.scrollY, dy = y - lastY;
             globalNav.classList.toggle('scrolled', y > 20);
-            if (!globalNav.classList.contains('menu-open')) globalNav.classList.toggle('nav-hidden', y > lastY && y > 300);
+            if (!phone.matches || globalNav.classList.contains('menu-open') || y < 120) { globalNav.classList.remove('nav-hidden'); lastY = y; return; }
+            if (Math.abs(dy) < 8) return;               // ignore tiny jitters
+            globalNav.classList.toggle('nav-hidden', dy > 0);
             lastY = y;
-        }, { passive: true });
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        phone.addEventListener('change', onScroll);
+        const ndFifi = globalNav.querySelector('.nd-fifi');
+        if (ndFifi) ndFifi.addEventListener('click', (e) => {
+            e.stopPropagation(); setMenu(false);
+            setTimeout(() => { if (window.FRFifi) window.FRFifi.open(); else { const b = document.getElementById('openChatBtn') || document.querySelector('.chat-bot-btn'); if (b) b.click(); } }, 250);
+        });
     }
 
     if (globalFooter) globalFooter.innerHTML = footerHTML;
