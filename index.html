@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203g">
+    <link rel="stylesheet" href="/style.css?v=20261203h">
 
     <style>
 /* =========================================================
@@ -244,15 +244,14 @@ body.dark-mode .gl-k { color: #A78BFA; }
 .ls-org img { width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block; background: #fff;
     border: 1px solid color-mix(in srgb, var(--oc) 65%, transparent);
     box-shadow: 0 4px 14px rgba(0,0,0,.25), 0 0 12px color-mix(in srgb, var(--oc) 40%, transparent);
-    transition: box-shadow .35s, transform .35s;
-    animation: lsWave 7.15s ease-in-out calc(1.2s + var(--w, 0s)) infinite; }
+    transition: box-shadow .35s, transform .35s; }
+.ls-org.ls-pop img { animation: lsWave 1.6s ease-in-out; }
 /* auto pop: a wave runs through the logos forever, each glowing in its own colour */
 @keyframes lsWave {
-    0%, 14%, 100% { transform: none; box-shadow: 0 4px 14px rgba(0,0,0,.25), 0 0 12px color-mix(in srgb, var(--oc) 40%, transparent); }
-    5% { transform: translateY(-9px) scale(1.1); box-shadow: 0 12px 26px color-mix(in srgb, var(--oc) 55%, transparent), 0 0 26px color-mix(in srgb, var(--oc) 85%, transparent); }
-    9% { transform: translateY(1px) scale(.98); }
+    0%, 100% { transform: none; box-shadow: 0 4px 14px rgba(0,0,0,.25), 0 0 12px color-mix(in srgb, var(--oc) 40%, transparent); }
+    38% { transform: translateY(-10px) scale(1.1); box-shadow: 0 12px 26px color-mix(in srgb, var(--oc) 55%, transparent), 0 0 28px color-mix(in srgb, var(--oc) 85%, transparent); }
+    70% { transform: translateY(1px) scale(.98); }
 }
-.ls-logos:hover .ls-org img { animation-play-state: paused; }
 .ls-org:hover, .ls-org:focus-visible { transform: translateY(-8px) scale(1.12); z-index: 3; outline: none; }
 .ls-org:hover img, .ls-org:focus-visible img { animation: none; box-shadow: 0 10px 26px color-mix(in srgb, var(--oc) 55%, transparent), 0 0 22px color-mix(in srgb, var(--oc) 70%, transparent); }
 .ls-org:hover::before, .ls-org:focus-visible::before { opacity: 1; animation: lsSpin 2.2s linear infinite; }
@@ -1339,6 +1338,21 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
             </div>
         </section>
 
+        <script>
+        /* Leadership logos: one at a time, in order, forever. One timer so they never drift; pauses on hover, off-screen or hidden tab */
+        (() => {
+            const wrap = document.querySelector('.ls-logos'); if (!wrap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const items = [...wrap.querySelectorAll('.ls-org')]; let i = 0, hover = false, seen = false;
+            wrap.addEventListener('mouseenter', () => hover = true); wrap.addEventListener('mouseleave', () => hover = false);
+            new IntersectionObserver(e => seen = e[0].isIntersecting).observe(wrap);
+            setInterval(() => {
+                if (hover || !seen || document.hidden) return;
+                const el = items[i % items.length]; el.classList.remove('ls-pop'); void el.offsetWidth; el.classList.add('ls-pop');
+                setTimeout(() => el.classList.remove('ls-pop'), 1700); i++;
+            }, 1100);
+        })();
+        </script>
+
         <section class="glass-card fx-reveal">
             <div class="section-title">Featured Blogs</div>
             <div class="blog-marquee-wrap">
@@ -1647,7 +1661,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
         <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
             <div class="reco-quote">“</div>
             <div class="reco-header">
-                <img src="/misc_img/nowshin.jpg" alt="Nowshin Anzum" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Nowshin+Anzum&background=EEF2FF&color=2563EB&bold=true'">
+                <img src="/misc_img/nowshin.jpg" data-full="/misc_img/nowshin-full.jpg" alt="Nowshin Anzum" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Nowshin+Anzum&background=EEF2FF&color=2563EB&bold=true'">
                 <div class="reco-info">
                     <h3>Nowshin Anzum <span class="linkedin-icon">in</span></h3>
                     <p>Relationship Manager | Applystart.com</p>
@@ -1898,10 +1912,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261203g"></script>
+<script src="/main.js?v=20261203h"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261203g"></script>
+<script src="/techtext.js?v=20261203h"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1912,7 +1926,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261203g" defer></script>
+<script src="/fifi.js?v=20261203h" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
@@ -2104,7 +2118,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const c = cards[mIdx], img = c.querySelector('.reco-avatar-img'), h = c.querySelector('h3'), full = c.querySelector('template.reco-full');
             const mi = modal.querySelector('.reco-modal-img img');
             mi.style.transition = 'none'; mi.style.opacity = '0'; mi.style.transform = 'scale(.85)';
-            mi.src = img ? img.getAttribute('src') : ''; mi.alt = h ? h.firstChild.textContent.trim() : '';
+            mi.src = img ? (img.dataset.full || img.getAttribute('src')) : ''; mi.alt = h ? h.firstChild.textContent.trim() : '';
             modal.querySelector('h3').textContent = h ? h.firstChild.textContent.trim() : '';
             modal.querySelector('.reco-modal-role').textContent = (c.querySelector('.reco-info p') || {}).textContent || '';
             modal.querySelector('.reco-modal-body').innerHTML = full ? full.innerHTML : '<p>' + c.querySelector('.reco-body').innerHTML + '</p>';
