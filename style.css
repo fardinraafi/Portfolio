@@ -40,7 +40,6 @@ body.dark-mode .blog-card,
 body.dark-mode .doc-link, 
 body.dark-mode .metric-card, 
 body.dark-mode .award-card, 
-body.dark-mode .timeline-item h3,
 body.dark-mode .info-card { 
     background: rgba(30, 41, 59, 0.6);
     border-color: rgba(255, 255, 255, 0.1); 
@@ -401,43 +400,41 @@ body:not(.dark-mode) .clock-widget {
     filter: grayscale(80%);
 }
 
-.timeline-item { 
-    position: relative; 
-    padding-left: 2rem; 
-    margin-bottom: 2.5rem; 
-    border-left: 2px solid rgba(124,58,237,0.15); 
-    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+.timeline-item {
+    position: relative;
+    padding-left: 2.1rem;
+    margin-bottom: 2.4rem;
+    transition: opacity .35s ease, filter .35s ease;
 }
-
-/* The Timeline Node */
-.timeline-item::before { 
-    content: ''; 
-    position: absolute; 
-    left: -7px; 
-    top: 0; 
-    width: 12px; 
-    height: 12px; 
-    background: var(--bg-page); 
-    border: 2px solid var(--c2);
-    border-radius: 50%; 
-    box-shadow: 0 0 0 4px rgba(124,58,237,0.1); 
-    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+/* Track: one continuous line from this node down to the next */
+.timeline-item::after {
+    content: ''; position: absolute; left: 0; top: 10px; width: 2px; border-radius: 2px;
+    height: calc(100% + 2.4rem - 4px);
+    background: linear-gradient(180deg, rgba(124,58,237,.35), rgba(124,58,237,.12));
+    transition: background .4s ease, box-shadow .4s ease;
 }
-
-/* Hover Magic: Node Glows & Track Highlights */
-.timeline-item:hover {
-    border-left-color: var(--c1);
-    transform: translateX(8px);
+.timeline-item:last-of-type::after { height: calc(100% - 14px); background: linear-gradient(180deg, rgba(124,58,237,.3), transparent); }
+/* The node: a full circle centred on the track */
+.timeline-item::before {
+    content: ''; position: absolute; z-index: 2; box-sizing: border-box;
+    left: -6px; top: 4px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg-page, #0B1020); border: 2px solid var(--c2);
+    box-shadow: 0 0 0 4px rgba(124,58,237,.12);
+    transition: background .35s, border-color .35s, box-shadow .35s, transform .35s cubic-bezier(.2,.9,.3,1.4);
 }
-
+@media (max-width: 900px) { section:not(.m-open) > .timeline-item:has(+ .m-more)::after { height: calc(100% - 14px); background: linear-gradient(180deg, rgba(124,58,237,.3), transparent); } }
+.timeline-item:first-of-type::before { background: var(--c2); box-shadow: 0 0 0 4px rgba(124,58,237,.18), 0 0 14px rgba(124,58,237,.6); }
+/* Hover: node lights up, its track segment glows, content nudges (the line stays put) */
 .timeline-item:hover::before {
-    background: var(--c1);
-    border-color: var(--c1);
-    box-shadow: 0 0 15px var(--c1), 0 0 0 6px rgba(37,99,235,0.2);
-    transform: scale(1.3);
+    background: var(--c1); border-color: var(--c1); transform: scale(1.2);
+    box-shadow: 0 0 0 5px rgba(37,99,235,.18), 0 0 16px rgba(37,99,235,.8);
 }
+.timeline-item:hover::after { background: linear-gradient(180deg, var(--c1), var(--c2) 60%, rgba(124,58,237,.15)); box-shadow: 0 0 10px rgba(37,99,235,.45); }
+.timeline-item > :not(.tl-logo) { transition: transform .35s ease; }
+.timeline-item:hover > :not(.tl-logo) { transform: translateX(6px); }
 
 .timeline-item h3 { 
+    background: none !important; border: 0; padding: 0; line-height: 1.35; margin: 0 0 .25rem;
     font-size: 1.15rem; 
     font-weight: 800; 
     color: var(--text-main); 
