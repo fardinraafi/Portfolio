@@ -1571,6 +1571,8 @@ body.dark-mode .ft-mail { background: rgba(30,41,59,0.6); border-color: rgba(255
     .ft-cta span { font-size: 0.78rem; }
     .ft-cta-btn { padding: 9px 14px; font-size: 0.85rem; }
     .ft-top { display: none; }
+    .ft-name, .ft-tag { text-align: center; }
+    .ft-tag { max-width: 340px; margin-left: auto; margin-right: auto; }
     /* shorter phone footer */
     .ft-status { flex-wrap: nowrap; justify-content: center; gap: .4rem; }
     .ft-status .ft-pill { font-size: .74rem; padding: 6px 10px; white-space: nowrap; }
