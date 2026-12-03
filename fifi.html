@@ -95,7 +95,7 @@
     <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="/style.css?v=20261203u">
+    <link rel="stylesheet" href="/style.css?v=20261203v">
     <style>
         #neural-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.7; }
         .ff { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 0 1.2rem 4rem; }
@@ -154,7 +154,7 @@
             <button type="button" class="btn btn-outline" id="ffNew">🆕 Ask what's new</button>
         </div>
         <div class="ff-stats">
-            <div class="glass-card no-hover"><b id="sV">v4.11</b><span>Current version</span></div>
+            <div class="glass-card no-hover"><b id="sV">v4.12</b><span>Current version</span></div>
             <div class="glass-card no-hover"><b id="sQ">-</b><span>Questions answered</span></div>
             <div class="glass-card no-hover"><b id="sL">-</b><span>Answers learned</span></div>
         </div>
@@ -183,6 +183,7 @@
     <section>
         <h2>Changelog</h2>
         <ol class="ff-tl" id="ffTl">
+            <li><div class="tl-v">v4.12</div><div><time>3 Dec 2026</time><p>Security tune-up: only works on fardinraafi.com, harder to trick, and the Fifi Run leaderboard only takes real runs with clean names</p></div></li>
             <li><div class="tl-v">v4.11</div><div><time>3 Dec 2026</time><p>English only: cleaner, simpler chats</p></div></li>
             <li><div class="tl-v">v4.10</div><div><time>28 Nov 2026</time><p>Fixed his friends&#x27; names (Tonni, Shuvro, Raiyan)</p></div></li>
             <li><div class="tl-v">v4.9</div><div><time>28 Nov 2026</time><p>Knows Fardin&#x27;s friends and colleagues. Ask him &quot;do you know ...&quot; and see 👀</p></div></li>
@@ -208,7 +209,7 @@
 <footer class="site-footer"></footer>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-<script src="/main.js?v=20261203u"></script>
+<script src="/main.js?v=20261203v"></script>
 
 
 <!-- BLUR TEXT SCRIPT AUTOMATOR -->
@@ -360,6 +361,6 @@
     addEventListener('load', go);
 })();
 </script>
-<script src="/fifi.js?v=20261203u" defer></script>
+<script src="/fifi.js?v=20261203v" defer></script>
 </body>
 </html>

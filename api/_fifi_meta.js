@@ -1,6 +1,7 @@
 // Fifi's story + changelog. One source for the bot's answers, the version badge and the /fifi page.
 // Add a new entry at the TOP of CHANGELOG with every Fifi upgrade.
 const CHANGELOG = [
+    { v: '4.12', d: '2026-12-03', t: 'Security tune-up: only works on fardinraafi.com, harder to trick, and the Fifi Run leaderboard only takes real runs with clean names' },
     { v: '4.11', d: '2026-12-03', t: 'English only: cleaner, simpler chats' },
     { v: '4.10', d: '2026-11-28', t: 'Fixed his friends\' names (Tonni, Shuvro, Raiyan)' },
     { v: '4.9', d: '2026-11-28', t: 'Knows Fardin\'s friends and colleagues. Ask him "do you know ..." and see 👀' },
