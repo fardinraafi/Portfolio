@@ -992,16 +992,16 @@ body:not(.dark-mode) .reco-arrow { background: rgba(255,255,255,.7); }
    MOBILE
 ========================================================= */
 @media (max-width: 992px) {
-    .hero-section { flex-direction: column; text-align: center; gap: 0; padding: 3rem 1.25rem 0; min-height: auto; }
+    .hero-section { flex-direction: column; text-align: center; gap: 0; padding: 1rem 1.25rem 0; min-height: auto; }
     .hero-left .typewriter { align-self: center; }
     .hero-left { align-items: center; padding: 0; width: 100%; max-width: 100%; order: 2; }
     .hero-intro { max-width: 100%; font-size: 1.02rem; }
     .hero-right {
-        position: relative; width: 100%; height: min(48vh, 560px); min-height: 340px; right: auto; bottom: auto;
-        margin-top: 0; margin-bottom: 2rem; order: 1;
+        position: relative; width: 100%; height: min(44vh, 500px); min-height: 320px; right: auto; bottom: auto;
+        margin-top: -0.6rem; margin-bottom: 2rem; order: 1;
     }
     .hero-img-mask { justify-content: center; -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%); mask-image: linear-gradient(to bottom, black 70%, transparent 100%); }
-    .hero-img { object-position: bottom center; width: 130%; max-width: 500px; transform: translateY(0); }
+    .hero-img { object-position: bottom center; width: 116%; max-width: 450px; transform: translateY(0); }
     .hero-badge { padding: 5px 9px; gap: 5px; font-size: 0.62rem; border-radius: 10px; }
     .hero-badge.hb-stack { padding: 5px 9px; gap: 1px; }
     .hb-stack .hb-label { font-size: 0.52rem; }
@@ -1010,7 +1010,7 @@ body:not(.dark-mode) .reco-arrow { background: rgba(255,255,255,.7); }
     .hb-1 { top: 56%; left: 0; }
     .hb-2 { top: 46%; right: 0; left: auto; }
     .hb-3 { bottom: 9%; left: 2%; }
-    .hb-4 { bottom: 6%; right: 14%; }
+    .hb-4 { bottom: calc(6% + 8px); right: 14%; }
     .contact-links, .status-row { justify-content: center !important; }
     .spec-block { width: 100%; }
     .spec-title { text-align: center; }
