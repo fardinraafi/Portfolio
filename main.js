@@ -188,7 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="/volunteer">Leadership</a>
         <a href="/resume">Resume</a>
         <a href="/projects">Projects</a>
-        <a href="/contact">Contact</a>
     </div>
     <div class="nav-actions">
         <a href="/contact" class="btn btn-primary">Let's Talk</a>
@@ -219,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="/volunteer"><small>06</small>Leadership</a>
                 <a href="/resume"><small>07</small>Resume</a>
                 <a href="/projects"><small>08</small>Projects</a>
-                <a href="/contact"><small>09</small>Contact</a>
             </div>
             <a href="/contact" class="nav-drawer-cta">Let's Talk <span>→</span></a>
         </div>
