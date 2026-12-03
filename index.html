@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261128m">
+    <link rel="stylesheet" href="/style.css?v=20261203a">
 
     <style>
 /* =========================================================
@@ -798,6 +798,25 @@ body:not(.dark-mode) .reco-pill { color: #0A66C2; }
 .reco-open { font-size: 0.8rem; font-weight: 700; color: var(--c1); opacity: 0.6; transform: translateX(-4px); transition: all 0.3s; }
 .reco-glass-card:hover .reco-open { opacity: 1; transform: none; }
 .reco-dots { display: none; justify-content: center; gap: 8px; position: relative; z-index: 2; }
+/* Desktop: 3 at a time, slide with arrows/dots (keeps the staggered look per group of 3) */
+.reco-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; position: relative; z-index: 2; margin-top: 2.2rem; }
+.reco-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(124,58,237,.35); background: rgba(15,23,42,.45); color: var(--text-main); font-size: 1.15rem; cursor: pointer; backdrop-filter: blur(10px); transition: transform .25s, border-color .25s, opacity .25s; }
+body:not(.dark-mode) .reco-arrow { background: rgba(255,255,255,.7); }
+.reco-arrow:hover:not(:disabled) { transform: scale(1.08); border-color: var(--c2); }
+.reco-arrow:disabled { opacity: .3; cursor: default; }
+@media (min-width: 993px) {
+    .reco-showcase { flex-direction: column; }
+    .reco-cards-container { overflow-x: hidden; scroll-behavior: smooth; align-items: flex-start; padding: 0.5rem 0 1rem; }
+    .reco-cards-container::-webkit-scrollbar { display: none; }
+    .reco-cards-container > .reco-glass-card, .reco-spacer { flex: 0 0 calc((100% - 4rem) / 3); align-self: flex-start; }
+    .reco-spacer { visibility: hidden; }
+    .reco-cards-container > .reco-glass-card:nth-child(n+4) { opacity: 1 !important; transform: none !important; }
+    .reco-cards-container > .reco-glass-card:nth-child(3n+1) { margin-top: 0; }
+    .reco-cards-container > .reco-glass-card:nth-child(3n+2) { margin-top: 6rem; }
+    .reco-cards-container > .reco-glass-card:nth-child(3n) { margin-top: 12rem; }
+    .reco-dots { display: flex; }
+}
+@media (max-width: 992px) { .reco-arrow, .reco-spacer { display: none; } .reco-nav { margin-top: 0; } }
 .reco-dots button { width: 8px; height: 8px; border-radius: 100px; border: none; padding: 0; background: var(--text-light); opacity: 0.5; transition: all 0.3s; cursor: pointer; }
 .reco-dots button.is-active { width: 24px; opacity: 1; background: linear-gradient(90deg, var(--c1), var(--c2)); }
 
@@ -1485,6 +1504,18 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
             <div class="reco-body">I hired him as a Growth Intern, and he <strong>instantly stood out for his adaptability</strong>. He took full ownership of his responsibilities, delivering absolute quality across CRM, research, and outreach.</div>
             <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
         </a>
+        <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
+            <div class="reco-quote">“</div>
+            <div class="reco-header">
+                <img src="/misc_img/amal.jpg" alt="Amal Mustafa" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Amal+Mustafa&background=EEF2FF&color=2563EB&bold=true'">
+                <div class="reco-info">
+                    <h3>Amal Mustafa <span class="linkedin-icon">in</span></h3>
+                    <p>HR Professional | Augmex Technologies</p>
+                </div>
+            </div>
+            <div class="reco-body">I found him to be a <strong>creative, enthusiastic, and dedicated professional</strong> who always approached his work with a positive attitude. He takes initiative and brings fresh ideas to the table.</div>
+            <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
+        </a>
         <a href="https://www.linkedin.com/in/ikram-khan25/" target="_blank" rel="noopener" class="reco-glass-card reveal">
             <div class="reco-quote">“</div>
             <div class="reco-header">
@@ -1497,8 +1528,48 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
             <div class="reco-body">We cleaned and processed over 50,000 leads together. That kind of rigorous work tests your consistency, and Raafi <strong>never dropped the ball</strong>. Dedicated, reliable, and exactly who you want on your team.</div>
             <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
         </a>
+        <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
+            <div class="reco-quote">“</div>
+            <div class="reco-header">
+                <img src="/misc_img/toni.jpg" alt="Anika Akter Toni" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Anika+Akter+Toni&background=EEF2FF&color=2563EB&bold=true'">
+                <div class="reco-info">
+                    <h3>Anika Akter Toni <span class="linkedin-icon">in</span></h3>
+                    <p>Marketing Executive | Intelligent Card Limited</p>
+                </div>
+            </div>
+            <div class="reco-body">Whether it is business development, graphic design, B2B brand strategy, or utilizing new AI tools, <strong>Fardin always knows exactly what to do</strong>. He is a natural leader who perfectly blends creative thinking with strong business strategies.</div>
+            <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
+        </a>
+        <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
+            <div class="reco-quote">“</div>
+            <div class="reco-header">
+                <img src="/misc_img/fahad.jpg" alt="Abdullah Al Fahad" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Abdullah+Al+Fahad&background=EEF2FF&color=2563EB&bold=true'">
+                <div class="reco-info">
+                    <h3>Abdullah Al Fahad <span class="linkedin-icon">in</span></h3>
+                    <p>Executive, Supply Chain | Rani Food Industries</p>
+                </div>
+            </div>
+            <div class="reco-body">What stands out about Raafi is how creative he is, and <strong>he doesn’t stop at ideas</strong>. He plans it, builds it and sees it through. His “let’s do it” mentality is one of the best things you can ask for in a person.</div>
+            <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
+        </a>
+        <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
+            <div class="reco-quote">“</div>
+            <div class="reco-header">
+                <img src="/misc_img/shamim.jpg" alt="MD Shamim Hossain" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=MD+Shamim+Hossain&background=EEF2FF&color=2563EB&bold=true'">
+                <div class="reco-info">
+                    <h3>MD Shamim Hossain <span class="linkedin-icon">in</span></h3>
+                    <p>Sr. Executive, IT &amp; Admin</p>
+                </div>
+            </div>
+            <div class="reco-body">It’s been a pleasure knowing and working with Fardin. He is a <strong>genuinely good person</strong> with a positive attitude, a willingness to learn, and a responsible approach to his work.</div>
+            <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
+        </a>
     </div>
-    <div class="reco-dots" id="recoDots"></div>
+    <div class="reco-nav" aria-label="More recommendations">
+        <button type="button" class="reco-arrow" id="recoPrev" aria-label="Previous recommendations">←</button>
+        <div class="reco-dots" id="recoDots"></div>
+        <button type="button" class="reco-arrow" id="recoNext" aria-label="Next recommendations">→</button>
+    </div>
 </section>
 
 <!-- 3D WEBGL GLASS CAROUSEL FOR LINKEDIN CONTENT -->
@@ -1670,10 +1741,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261128m"></script>
+<script src="/main.js?v=20261203a"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261128m"></script>
+<script src="/techtext.js?v=20261203a"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1684,7 +1755,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261128m" defer></script>
+<script src="/fifi.js?v=20261203a" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
@@ -1819,25 +1890,53 @@ document.addEventListener("DOMContentLoaded", () => {
         blogWrap.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     }
 
-    /* ---------- 8. Recommendations: dots for the mobile swipe row ---------- */
+    /* ---------- 8. Recommendations: swipe row on mobile, 3-at-a-time carousel on desktop ---------- */
     const recoRow = document.querySelector('.reco-cards-container');
     const recoDots = document.getElementById('recoDots');
     if (recoRow && recoDots) {
         const cards = Array.from(recoRow.querySelectorAll('.reco-glass-card'));
-        cards.forEach((card, i) => {
-            const b = document.createElement('button');
-            b.type = 'button'; b.setAttribute('aria-label', `Show recommendation ${i + 1}`);
-            b.addEventListener('click', () => recoRow.scrollTo({ left: card.offsetLeft - (recoRow.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' }));
-            recoDots.appendChild(b);
-        });
-        const update = () => {
+        const prev = document.getElementById('recoPrev'), next = document.getElementById('recoNext');
+        const desk = () => window.innerWidth > 992;
+        const stride = () => recoRow.clientWidth + parseFloat(getComputedStyle(recoRow).columnGap || getComputedStyle(recoRow).gap || 32);
+        // pad the last desktop page to a full 3 so the zig-zag stays in step
+        for (let i = 0; i < (3 - cards.length % 3) % 3; i++) { const sp = document.createElement('div'); sp.className = 'reco-spacer'; sp.setAttribute('aria-hidden', 'true'); recoRow.appendChild(sp); }
+        const per = () => desk() ? 3 : 1;
+        const pages = () => Math.ceil(cards.length / per());
+        const goTo = (p) => {
+            const c = cards[Math.max(0, Math.min(pages() - 1, p)) * per()];
+            if (!c) return;
+            const left = desk() ? Math.max(0, Math.min(pages() - 1, p)) * stride() : c.offsetLeft - (recoRow.clientWidth - c.offsetWidth) / 2;
+            recoRow.scrollTo({ left, behavior: 'smooth' });
+        };
+        const current = () => {
+            if (desk()) return Math.round(recoRow.scrollLeft / stride()) || 0;
             const mid = recoRow.scrollLeft + recoRow.clientWidth / 2;
             let best = 0, bestD = Infinity;
             cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
-            recoDots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('is-active', i === best));
+            return best;
         };
+        const build = () => {
+            recoDots.innerHTML = '';
+            for (let i = 0; i < pages(); i++) {
+                const b = document.createElement('button');
+                b.type = 'button'; b.setAttribute('aria-label', desk() ? `Show recommendations ${i * 3 + 1} to ${Math.min(cards.length, i * 3 + 3)}` : `Show recommendation ${i + 1}`);
+                b.addEventListener('click', () => goTo(i));
+                recoDots.appendChild(b);
+            }
+            update();
+        };
+        const update = () => {
+            const cur = current();
+            recoDots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('is-active', i === cur));
+            if (prev) prev.disabled = cur <= 0;
+            if (next) next.disabled = cur >= pages() - 1;
+        };
+        prev && prev.addEventListener('click', () => goTo(current() - 1));
+        next && next.addEventListener('click', () => goTo(current() + 1));
         recoRow.addEventListener('scroll', update, { passive: true });
-        update();
+        let lastDesk = desk();
+        window.addEventListener('resize', () => { if (desk() !== lastDesk) { lastDesk = desk(); build(); } else if (desk()) { recoRow.style.scrollBehavior = 'auto'; recoRow.scrollLeft = current() * stride(); recoRow.style.scrollBehavior = ''; update(); } else update(); });
+        build();
     }
 
 });
