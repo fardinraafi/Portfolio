@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203i">
+    <link rel="stylesheet" href="/style.css?v=20261203j">
 
     <style>
 /* =========================================================
@@ -632,6 +632,9 @@ body.dark-mode .cr-full .cr-tag { color: #C4B5FD; }
     .cr-mixrow div { height: 10px; }
 }
 
+.cr-plan-btn { display: none; }
+.cr-story-btn { display: none; }
+@media (max-width: 900px) { .cr-story-btn { display: inline-flex; align-items: center; } }
 @media (max-width: 900px) {
     .cr { padding: 4rem 1rem 3rem; }
     .cr-plan { grid-template-columns: 1fr; }
@@ -646,6 +649,20 @@ body.dark-mode .cr-full .cr-tag { color: #C4B5FD; }
     .cr-swipe { display: flex !important; }
     .cr-card { padding: 1.4rem; border-radius: 18px; }
     .cr-post small { display: none; }
+    /* mobile: headline numbers only, planner behind a tap */
+    .cr-grid > .cr-full { display: none; }
+    .cr-card .cr-chart { display: none; }
+    .cr-card:not(.cr-full) { display: flex; flex-direction: column; }
+    .cr-card:not(.cr-full) .cr-stats { order: 2; margin-top: .2rem; }
+    .cr-card:not(.cr-full) .cr-steps { order: 4; display: none; margin-top: .9rem; }
+    .cr-card.story-open .cr-steps { display: grid; }
+    .cr-story-btn { order: 3; align-self: flex-start; margin-top: .9rem; min-height: 40px; padding: 0 14px; border-radius: 100px; cursor: pointer;
+        font: 700 .82rem 'DM Sans', sans-serif; color: var(--c1); background: rgba(37,99,235,.08); border: 1px solid rgba(37,99,235,.3); }
+    .cr-plan-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 1rem 0 0; border-radius: 14px; cursor: pointer;
+        font: 700 .95rem 'DM Sans', sans-serif; color: var(--text-main); background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.4); }
+    .cr-plan-btn span { transition: transform .3s; }
+    .cr-plan-btn[aria-expanded="true"] span { transform: rotate(180deg); }
+    .cr-plan-slot > .cr-full { margin-top: 1rem; opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 @media (max-width: 520px) {
     .cr-step { grid-template-columns: 1fr; gap: 6px; }
@@ -1525,7 +1542,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
             </div>
         </div>
 
-        <div class="cr-swipe" aria-hidden="true"><span>Augmex</span><span>FYGO</span><span>Planner</span><em>swipe →</em></div>
+        <div class="cr-swipe" aria-hidden="true"><span>Augmex</span><span>FYGO</span><em>swipe →</em></div>
         <div class="cr-grid">
             <!-- AUGMEX -->
             <article class="cr-card cr-reveal">
@@ -1628,6 +1645,8 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
                 </div>
             </article>
         </div>
+        <button type="button" class="cr-plan-btn" aria-expanded="false">🗓️ See how I planned it <span>↓</span></button>
+        <div class="cr-plan-slot"></div>
         <p class="cr-note">Figures from Meta &amp; Buffer insights, Jan-Nov 2026.</p>
     </div>
 </section>
@@ -1863,6 +1882,12 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     .faq-it[open] summary::after { transform: translateY(-50%) rotate(45deg); }
     .faq-it p { margin: 0; padding: 0 1.2rem 1.1rem; color: var(--text-muted); line-height: 1.65; font-size: .98rem; }
     .faq-it p a { color: var(--c1); font-weight: 600; }
+    .faq-more { display: none; }
+    @media (max-width: 900px) {
+        .faq-sec:not(.faq-all) .faq-it:nth-of-type(n+3) { display: none; }
+        .faq-more { display: block; width: 100%; min-height: 48px; margin-top: .2rem; border-radius: 14px; cursor: pointer; font: 700 .95rem 'DM Sans', sans-serif; color: var(--c1); background: rgba(37,99,235,.07); border: 1px dashed rgba(37,99,235,.35); }
+        .faq-sec.faq-all .faq-more { display: none; }
+    }
     body.dark-mode .faq-it p a { color: #93C5FD; }
     </style>
     <h2 class="gradient-text" id="faqTitle">Quick answers</h2>
@@ -1874,6 +1899,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
         <details class="faq-it"><summary>Where did Fardin Raafi study?</summary><p>He has a <b>BBA in Marketing</b> from Bangladesh University of Business and Technology (BUBT), graduating with a <b>CGPA of 3.81</b>, and is Head of Corporate &amp; Alumni Relations at the BUBT Career Guidance Office.</p></details>
         <details class="faq-it"><summary>What free tools has Fardin Raafi built?</summary><p>He built <a href="/projects/hook-lab">Hook Lab</a> (a hook analyzer with a scroll-stop score), <a href="/projects/swipe-the-hook">Swipe the Hook</a> (a Tinder-style hook game), <a href="/projects/caption-maker">Caption Maker</a> (AI captions in 7 styles) and <a href="/projects/bookmarks">My Bookmarks</a> (120 free tools).</p></details>
         <details class="faq-it"><summary>How can I contact or hire Fardin Raafi?</summary><p>Use the <a href="/contact">contact form</a>, email <a href="mailto:fardinraafi@gmail.com">fardinraafi@gmail.com</a>, or <a href="#" data-calendly>book a 30-minute call</a>.</p></details>
+        <button type="button" class="faq-more" onclick="this.closest('.faq-sec').classList.add('faq-all')">More questions (5) ↓</button>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Fardin Rahman Khan Raafi (Fardin Raafi) is a B2B Marketing Executive at Augmex Technologies in Dhaka, Bangladesh, specialising in lead generation, content marketing and design. In 2026 he drove 340K+ organic views and grew the sneaker brand FYGO from 0 to 17K+ followers."}}, {"@type": "Question", "name": "What does Fardin Raafi do at Augmex Technologies?", "acceptedAnswer": {"@type": "Answer", "text": "As Marketing Executive at Augmex Technologies Ltd., he runs B2B lead generation for European and Australian markets, manages and enriches CRM data (40,000+ records), and handles content marketing and graphic and motion design for Augmex and its sneaker brand FYGO."}}, {"@type": "Question", "name": "What are Fardin Raafi's biggest marketing results?", "acceptedAnswer": {"@type": "Answer", "text": "In 2026 his content drove 340K+ organic views: about 180K organic reach for Augmex, and FYGO grew from 0 to 17K+ followers with over 20 lakh taka in sales and 300+ customers in five months."}}, {"@type": "Question", "name": "What awards has Fardin Raafi won?", "acceptedAnswer": {"@type": "Answer", "text": "He is BASIS Leader of the Year 2024, was selected for the Aspire Leaders Program 2026 (Aspire Institute, founded at Harvard Business School), and won a 70% CSCA scholarship at the ISCEA Global Case Competition 2025. He holds 58 professional certificates."}}, {"@type": "Question", "name": "Where did Fardin Raafi study?", "acceptedAnswer": {"@type": "Answer", "text": "He has a BBA in Marketing from Bangladesh University of Business and Technology (BUBT), graduating with a CGPA of 3.81, and is Head of Corporate & Alumni Relations at the BUBT Career Guidance Office."}}, {"@type": "Question", "name": "What free tools has Fardin Raafi built?", "acceptedAnswer": {"@type": "Answer", "text": "He built Hook Lab (a hook analyzer with a scroll-stop score), Swipe the Hook (a Tinder-style hook game), Caption Maker (AI captions in 7 styles) and My Bookmarks (120 free tools), all free at fardinraafi.com/projects."}}, {"@type": "Question", "name": "How can I contact or hire Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Use the contact form at fardinraafi.com/contact, email fardinraafi@gmail.com, or book a 30-minute call at calendly.com/fardinraafi/30min."}}]}</script>
 </section>
 
@@ -1920,15 +1946,21 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
             for (let r = 0; r < 3; r++) half += items.map(i => chip(i, r > 0)).join('');
             el.innerHTML = half + half.replace(/<span class="tk-chip">/g, '<span class="tk-chip" aria-hidden="true">');
         };
-        fill('tkRow1', row1);
-        fill('tkRow2', row2);
+        if (matchMedia('(max-width: 900px)').matches) {
+            // phones: one row with every tool instead of two
+            fill('tkRow1', row1.concat(row2));
+            const r2 = document.getElementById('tkRow2'); if (r2) r2.parentElement.style.display = 'none';
+        } else {
+            fill('tkRow1', row1);
+            fill('tkRow2', row2);
+        }
     })();
 </script>
 
-<script src="/main.js?v=20261203i"></script>
+<script src="/main.js?v=20261203j"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261203i"></script>
+<script src="/techtext.js?v=20261203j"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1939,7 +1971,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261203i" defer></script>
+<script src="/fifi.js?v=20261203j" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
@@ -2287,7 +2319,7 @@ document.addEventListener("DOMContentLoaded", () => {
 (() => {
     const grid = document.querySelector('.cr-grid'), tabs = [...document.querySelectorAll('.cr-swipe span')];
     if (!grid || !tabs.length) return;
-    const cards = [...grid.children];
+    const cards = [...grid.children].filter(c => !c.classList.contains('cr-full'));
     const sync = () => {
         const x = grid.scrollLeft; let best = 0, d = Infinity;
         cards.forEach((c, i) => { const dd = Math.abs(c.offsetLeft - grid.offsetLeft - x - parseFloat(getComputedStyle(grid).paddingLeft)); if (dd < d) { d = dd; best = i; } });
@@ -2957,6 +2989,28 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!raf) raf = requestAnimationFrame(step);
     }, { passive: true });
     document.addEventListener('mouseleave', () => glow.classList.remove('on'));
+})();
+</script>
+<script>
+/* Mobile: each result card shows numbers first, the story is one tap away */
+document.querySelectorAll('.cr-grid > .cr-card:not(.cr-full)').forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cr-story-btn'; b.textContent = 'Read the story ↓';
+    b.addEventListener('click', () => { const o = c.classList.toggle('story-open'); b.textContent = o ? 'Hide the story ↑' : 'Read the story ↓'; });
+    c.querySelector('.cr-stats').after(b);
+});
+/* Mobile: the planner card lives behind "See how I planned it" */
+(() => {
+    const btn = document.querySelector('.cr-plan-btn'), slot = document.querySelector('.cr-plan-slot'), card = document.querySelector('.cr-grid > .cr-full, .cr-plan-slot > .cr-full');
+    if (!btn || !slot || !card) return;
+    const grid = document.querySelector('.cr-grid'), mq = matchMedia('(max-width: 900px)');
+    btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open);
+        btn.firstChild.textContent = open ? '🗓️ Hide the planner ' : '🗓️ See how I planned it ';
+        if (open) { slot.appendChild(card); card.classList.add('cr-in'); window.dispatchEvent(new Event('scroll')); setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
+        else { grid.appendChild(card); btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+    mq.addEventListener('change', () => { if (!mq.matches && card.parentElement === slot) { grid.appendChild(card); btn.setAttribute('aria-expanded', 'false'); btn.firstChild.textContent = '🗓️ See how I planned it '; } });
 })();
 </script>
 </body>
