@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203b">
+    <link rel="stylesheet" href="/style.css?v=20261203c">
 
     <style>
 /* =========================================================
@@ -800,6 +800,26 @@ body:not(.dark-mode) .reco-pill { color: #0A66C2; }
 .reco-dots { display: none; justify-content: center; gap: 8px; position: relative; z-index: 2; }
 /* Testimonials header + glowing stacked faces */
 .reco-faces { display: none; }
+@media (max-width: 992px) {
+    .reco-faces { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; position: relative; padding: 16px 0 4px 14px; }
+    .reco-faces::before { content: ''; position: absolute; inset: 4px 10%; border-radius: 100px; pointer-events: none; z-index: -1;
+        background: radial-gradient(60% 70% at 50% 50%, rgba(124,58,237,.35), rgba(37,99,235,.15) 45%, transparent 75%); filter: blur(12px); animation: recoAura 4s ease-in-out infinite; }
+    .reco-face { --g: var(--c2); position: relative; width: 42px; height: 42px; margin-left: -12px; padding: 0; border: none; background: none; border-radius: 50%; transition: transform .3s cubic-bezier(.2,.9,.3,1.3); animation: recoFaceIn .6s ease backwards; -webkit-tap-highlight-color: transparent; }
+    .reco-face:nth-child(3n+1) { --g: var(--c1); } .reco-face:nth-child(3n+2) { --g: var(--c2); } .reco-face:nth-child(3n) { --g: var(--c3); }
+    .reco-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #0B1020; box-shadow: 0 0 0 2px var(--g), 0 0 12px color-mix(in srgb, var(--g) 70%, transparent); transition: box-shadow .3s; }
+    body:not(.dark-mode) .reco-face img { border-color: #fff; }
+    .reco-face.is-current { transform: translateY(-6px) scale(1.18); z-index: 5; }
+    .reco-face.is-current img { box-shadow: 0 0 0 2px var(--g), 0 0 22px var(--g); }
+    .reco-face .ring { position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; opacity: 0; background: conic-gradient(from 0deg, var(--c1), var(--c2), var(--c3), var(--c1));
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); animation: recoSpin 3s linear infinite; }
+    .reco-face.is-current .ring { opacity: 1; }
+    .reco-faces-count { flex-basis: 100%; text-align: center; margin-top: 8px; font: 700 .78rem 'DM Sans', sans-serif; color: var(--text-light); }
+    .reco-faces-count b { background: linear-gradient(90deg, var(--c1), var(--c3)); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1rem; }
+}
+@keyframes recoAura { 50% { opacity: .55; transform: scale(1.06); } }
+@keyframes recoSpin { to { transform: rotate(360deg); } }
+@keyframes recoFaceIn { from { opacity: 0; transform: translateX(-14px) scale(.8); } }
+@media (prefers-reduced-motion: reduce) { .reco-faces::before, .reco-face .ring { animation: none !important; } }
 @media (min-width: 993px) {
     .reco-mobile-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; width: 100%; max-width: 1200px; text-align: left; padding: 0 0 3rem; }
     .reco-mobile-head .section-title { justify-content: flex-start; }
@@ -1556,6 +1576,18 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
             <div class="reco-body">I found him to be a <strong>creative, enthusiastic, and dedicated professional</strong> who always approached his work with a positive attitude. He takes initiative and brings fresh ideas to the table.</div>
             <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
         </a>
+        <a href="https://www.linkedin.com/in/fardinraafi/details/recommendations/" target="_blank" rel="noopener" class="reco-glass-card reveal">
+            <div class="reco-quote">“</div>
+            <div class="reco-header">
+                <img src="/misc_img/nowshin.jpg" alt="Nowshin Anzum" class="reco-avatar-img" loading="lazy" width="400" height="400" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Nowshin+Anzum&background=EEF2FF&color=2563EB&bold=true'">
+                <div class="reco-info">
+                    <h3>Nowshin Anzum <span class="linkedin-icon">in</span></h3>
+                    <p>Senior colleague | Augmex Technologies</p>
+                </div>
+            </div>
+            <div class="reco-body">Even at the start of his career, he was <strong>dedicated, responsible, and someone the team could rely on</strong>. He consistently took ownership of his tasks. Apart from work, Rafi brought a great sense of humor to the office.</div>
+            <div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div>
+        </a>
         <a href="https://www.linkedin.com/in/ikram-khan25/" target="_blank" rel="noopener" class="reco-glass-card reveal">
             <div class="reco-quote">“</div>
             <div class="reco-header">
@@ -1781,10 +1813,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261203b"></script>
+<script src="/main.js?v=20261203c"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261203b"></script>
+<script src="/techtext.js?v=20261203c"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1795,7 +1827,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261203b" defer></script>
+<script src="/fifi.js?v=20261203c" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
@@ -1969,7 +2001,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const cur = current();
             recoDots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('is-active', i === cur));
             if (prev) prev.disabled = cur <= 0;
-            document.querySelectorAll('.reco-face').forEach((f, i) => f.classList.toggle('is-current', desk() && Math.floor(i / 3) === cur));
+            document.querySelectorAll('.reco-face').forEach((f, i) => f.classList.toggle('is-current', desk() ? Math.floor(i / 3) === cur : i === cur));
             if (next) next.disabled = cur >= pages() - 1;
         };
         // stacked faces (desktop): one per recommendation, click to jump to their card
