@@ -145,7 +145,7 @@
     <link rel="preload" as="image" href="/misc_img/me.webp" type="image/webp">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261203h">
+    <link rel="stylesheet" href="/style.css?v=20261203i">
 
     <style>
 /* =========================================================
@@ -618,6 +618,19 @@ body.dark-mode .cr-full .cr-tag { color: #C4B5FD; }
 .cr-mixrow div span { display: block; height: 100%; width: 0; border-radius: 8px; transition: width 1.3s ease; }
 .cr-mixrow em { font-style: normal; color: var(--cr-mute); text-align: right; }
 .cr-note { font-size: 0.72rem; color: var(--cr-faint); margin-top: 1.2rem; text-align: right; }
+/* Desktop: content mix moves under the calendar to fill the space; pipeline runs down the right */
+@media (min-width: 901px) {
+    .cr-plan { grid-template-columns: 1.6fr 1fr; grid-template-areas: "cal pipe" "mix pipe"; grid-template-rows: auto 1fr; }
+    .cr-side { display: contents; }
+    .cr-cal { grid-area: cal; }
+    .cr-pipe { grid-area: pipe; align-self: stretch; display: flex; flex-direction: column; }
+    .cr-pipe .cr-stages { flex: 1; grid-auto-rows: 1fr; }
+    .cr-pipe .cr-stage { font-size: .95rem; }
+    .cr-mix { grid-area: mix; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.2rem; row-gap: 14px; align-content: center; }
+    .cr-mix h4 { grid-column: 1 / -1; margin-bottom: 4px; }
+    .cr-mixrow { margin-bottom: 0; grid-template-columns: 88px 1fr 44px; font-size: .9rem; }
+    .cr-mixrow div { height: 10px; }
+}
 
 @media (max-width: 900px) {
     .cr { padding: 4rem 1rem 3rem; }
@@ -1912,10 +1925,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261203h"></script>
+<script src="/main.js?v=20261203i"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261203h"></script>
+<script src="/techtext.js?v=20261203i"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1926,7 +1939,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261203h" defer></script>
+<script src="/fifi.js?v=20261203i" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS
