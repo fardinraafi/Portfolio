@@ -1,7 +1,8 @@
 // Fifi's story + changelog. One source for the bot's answers, the version badge and the /fifi page.
 // Add a new entry at the TOP of CHANGELOG with every Fifi upgrade.
 const CHANGELOG = [
-    { v: '4.10', d: '2026-11-28', t: 'Speaks Bangla on request: tap বাংলায় কথা বলো. Also fixed his friends\' names (Tonni, Shuvro, Raiyan)' },
+    { v: '4.11', d: '2026-12-03', t: 'English only: cleaner, simpler chats' },
+    { v: '4.10', d: '2026-11-28', t: 'Fixed his friends\' names (Tonni, Shuvro, Raiyan)' },
     { v: '4.9', d: '2026-11-28', t: 'Knows Fardin\'s friends and colleagues. Ask him "do you know ..." and see 👀' },
     { v: '4.8', d: '2026-11-28', t: 'Learned some inside jokes. Try saying miles, rose or One Piece 👀' },
     { v: '4.7', d: '2026-11-28', t: 'Interview round 2: knows what to hire Fardin for, his work style, hot takes, daily routine, tea addiction, bird whistling and his signature phrase' },
@@ -14,7 +15,7 @@ const CHANGELOG = [
     { v: '4.0', d: '2026-11-28', t: 'Learns answers Fardin teaches him, searches every blog post, recruiter mode, lead capture, voice input' },
     { v: '3.2', d: '2026-11-27', t: 'Moved onto every main page with page-aware starter questions' },
     { v: '3.1', d: '2026-11-26', t: 'Private insights dashboard, logs questions he could not answer so Fardin can fill the gaps' },
-    { v: '3.0', d: '2026-11-23', t: 'Got a real AI brain through the Groq API: streaming replies, page modes, Bangla and Banglish, message form, moods, Easter eggs' },
+    { v: '3.0', d: '2026-11-23', t: 'Got a real AI brain through the Groq API: streaming replies, page modes, message form, moods, Easter eggs' },
     { v: '2.1', d: '2026-11-22', t: 'Moved onto the resume and 404 pages, book-a-call popup' },
     { v: '2.0', d: '2026-11-21', t: 'Hand-coded brain with typing, suggestion chips, action buttons and chat memory' },
     { v: '1.0', d: '', t: 'A simple bot built right after the portfolio launched. Answered 4 questions: who Fardin is, what he does, his resume and his volunteer leadership' }

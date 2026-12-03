@@ -95,7 +95,7 @@
     <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="/style.css?v=20261203t">
+    <link rel="stylesheet" href="/style.css?v=20261203u">
     <style>
         #neural-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.7; }
         .ff { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 0 1.2rem 4rem; }
@@ -154,7 +154,7 @@
             <button type="button" class="btn btn-outline" id="ffNew">🆕 Ask what's new</button>
         </div>
         <div class="ff-stats">
-            <div class="glass-card no-hover"><b id="sV">v4.10</b><span>Current version</span></div>
+            <div class="glass-card no-hover"><b id="sV">v4.11</b><span>Current version</span></div>
             <div class="glass-card no-hover"><b id="sQ">-</b><span>Questions answered</span></div>
             <div class="glass-card no-hover"><b id="sL">-</b><span>Answers learned</span></div>
         </div>
@@ -174,7 +174,6 @@
             <div class="glass-card no-hover"><span class="ic">🔎</span><h3>Searches the blog</h3><p>Finds the exact paragraph in any post and links you to it.</p></div>
             <div class="glass-card no-hover"><span class="ic">📈</span><h3>Learns every week</h3><p>Questions he can't answer go to my private dashboard. I teach him, and he knows it from the next chat.</p></div>
             <div class="glass-card no-hover"><span class="ic">🤝</span><h3>Recruiter mode</h3><p>Hiring? He gives a 30-second pitch and passes your message straight to me.</p></div>
-            <div class="glass-card no-hover"><span class="ic">🇧🇩</span><h3>Speaks your language</h3><p>English, Bangla or Banglish. He replies the way you write.</p></div>
             <div class="glass-card no-hover"><span class="ic">🎙️</span><h3>Voice input</h3><p>Tap the mic and just ask.</p></div>
             <div class="glass-card no-hover"><span class="ic">🧭</span><h3>Page-aware</h3><p>Summarises the post you're reading, picks a project for you, finds the right free tool.</p></div>
             <div class="glass-card no-hover"><span class="ic">🎮</span><h3>Has a game</h3><p>Star of <a href="/404">Fifi Run</a> on the 404 page, with a live leaderboard.</p></div>
@@ -184,7 +183,8 @@
     <section>
         <h2>Changelog</h2>
         <ol class="ff-tl" id="ffTl">
-            <li><div class="tl-v">v4.10</div><div><time>28 Nov 2026</time><p>Speaks Bangla on request: tap বাংলায় কথা বলো. Also fixed his friends&#x27; names (Tonni, Shuvro, Raiyan)</p></div></li>
+            <li><div class="tl-v">v4.11</div><div><time>3 Dec 2026</time><p>English only: cleaner, simpler chats</p></div></li>
+            <li><div class="tl-v">v4.10</div><div><time>28 Nov 2026</time><p>Fixed his friends&#x27; names (Tonni, Shuvro, Raiyan)</p></div></li>
             <li><div class="tl-v">v4.9</div><div><time>28 Nov 2026</time><p>Knows Fardin&#x27;s friends and colleagues. Ask him &quot;do you know ...&quot; and see 👀</p></div></li>
             <li><div class="tl-v">v4.8</div><div><time>28 Nov 2026</time><p>Learned some inside jokes. Try saying miles, rose or One Piece 👀</p></div></li>
             <li><div class="tl-v">v4.7</div><div><time>28 Nov 2026</time><p>Interview round 2: knows what to hire Fardin for, his work style, hot takes, daily routine, tea addiction, bird whistling and his signature phrase</p></div></li>
@@ -197,7 +197,7 @@
             <li><div class="tl-v">v4.0</div><div><time>28 Nov 2026</time><p>Learns answers Fardin teaches him, searches every blog post, recruiter mode, lead capture, voice input</p></div></li>
             <li><div class="tl-v">v3.2</div><div><time>27 Nov 2026</time><p>Moved onto every main page with page-aware starter questions</p></div></li>
             <li><div class="tl-v">v3.1</div><div><time>26 Nov 2026</time><p>Private insights dashboard, logs questions he could not answer so Fardin can fill the gaps</p></div></li>
-            <li><div class="tl-v">v3.0</div><div><time>23 Nov 2026</time><p>Got a real AI brain through the Groq API: streaming replies, page modes, Bangla and Banglish, message form, moods, Easter eggs</p></div></li>
+            <li><div class="tl-v">v3.0</div><div><time>23 Nov 2026</time><p>Got a real AI brain through the Groq API: streaming replies, page modes, message form, moods, Easter eggs</p></div></li>
             <li><div class="tl-v">v2.1</div><div><time>22 Nov 2026</time><p>Moved onto the resume and 404 pages, book-a-call popup</p></div></li>
             <li><div class="tl-v">v2.0</div><div><time>21 Nov 2026</time><p>Hand-coded brain with typing, suggestion chips, action buttons and chat memory</p></div></li>
             <li><div class="tl-v">v1.0</div><div><time>The beginning</time><p>A simple bot built right after the portfolio launched. Answered 4 questions: who Fardin is, what he does, his resume and his volunteer leadership</p></div></li>
@@ -208,7 +208,7 @@
 <footer class="site-footer"></footer>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-<script src="/main.js?v=20261203t"></script>
+<script src="/main.js?v=20261203u"></script>
 
 
 <!-- BLUR TEXT SCRIPT AUTOMATOR -->
@@ -360,6 +360,6 @@
     addEventListener('load', go);
 })();
 </script>
-<script src="/fifi.js?v=20261203t" defer></script>
+<script src="/fifi.js?v=20261203u" defer></script>
 </body>
 </html>
