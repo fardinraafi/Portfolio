@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="/">Home</a>
         <a href="/resume">Resume</a>
         <a href="/projects">Projects</a>
-        <a href="/blog">Blog</a>
+        <a href="/blog">Newsletter</a>
         <a href="/volunteer">Leadership</a>
         <a href="/certificates">Certificates</a>
         <a href="/gallery">Gallery</a>
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="/"><small>01</small><span class="nd-t">Home<em>Start here</em></span></a>
                 <a href="/resume"><small>02</small><span class="nd-t">Resume<em>30-second rundown</em></span></a>
                 <a href="/projects"><small>03</small><span class="nd-t">Projects<em>Tools I built</em></span></a>
-                <a href="/blog"><small>04</small><span class="nd-t">Blog<em>Case studies & takes</em></span></a>
+                <a href="/blog"><small>04</small><span class="nd-t">Newsletter<em>Posts in your inbox</em></span></a>
                 <a href="/volunteer"><small>05</small><span class="nd-t">Leadership<em>13 clubs & orgs</em></span></a>
                 <a href="/certificates"><small>06</small><span class="nd-t">Certificates<em>58 credentials</em></span></a>
                 <a href="/gallery"><small>07</small><span class="nd-t">Gallery<em>Design work</em></span></a>
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="/">Home</a>
                 <a href="/resume">Resume</a>
                 <a href="/projects">Projects</a>
-                <a href="/blog">Blog</a>
+                <a href="/blog">Newsletter</a>
                 <a href="/volunteer">Leadership</a>
                 <a href="/certificates">Certificates</a>
                 <a href="/gallery">Gallery</a>

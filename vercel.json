@@ -230,5 +230,16 @@
         }
       ]
     }
+  ],
+  "functions": {
+    "api/newsletter-send.js": {
+      "includeFiles": "blog/*.md"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/newsletter-send",
+      "schedule": "0 4 * * *"
+    }
   ]
 }

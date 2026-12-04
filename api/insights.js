@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
         else return res.status(400).json({ error: 'Bad action.' });
         return res.status(200).json({ ok: true });
     }
-    const out = await R.pipeline([['LRANGE', 'fifi:q', '0', '2999'], ['HGETALL', 'fifi:days'], ['HGETALL', 'fifi:pages'], ['LRANGE', 'fifi:gaps', '0', '999'], ['HGETALL', 'fifi:learned'], ['LRANGE', 'fifi:leads', '0', '499'], ['HGETALL', 'fifi:clicks']]);
+    const out = await R.pipeline([['LRANGE', 'fifi:q', '0', '2999'], ['HGETALL', 'fifi:days'], ['HGETALL', 'fifi:pages'], ['LRANGE', 'fifi:gaps', '0', '999'], ['HGETALL', 'fifi:learned'], ['LRANGE', 'fifi:leads', '0', '499'], ['HGETALL', 'fifi:clicks'], ['SCARD', 'nl:subs']]);
     if (!out) return res.status(502).json({ error: 'Could not reach Upstash.' });
     const qs = (out[0] || []).map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean);
     const pairs = arr => { const o = {}; for (let i = 0; i < (arr || []).length; i += 2) o[arr[i]] = +arr[i + 1]; return o; };
@@ -37,5 +37,5 @@ module.exports = async (req, res) => {
     const top = Object.entries(words).sort((a, b) => b[1] - a[1]).slice(0, 30);
     const withRaw = arr => (arr || []).map(x => { try { return Object.assign(JSON.parse(x), { raw: x }); } catch (e) { return null; } }).filter(Boolean);
     const gaps = withRaw(out[3]);
-    return res.status(200).json({ learned: pairsStr(out[4]), leads: withRaw(out[5]), clicks: pairs(out[6]), hours: hours(qs), gaps, all: qs.map(x => x.q), total: qs.length, days: pairs(out[1]), pages: pairs(out[2]), words: top, recent: qs.slice(0, 300) });
+    return res.status(200).json({ learned: pairsStr(out[4]), subs: out[7] || 0, leads: withRaw(out[5]), clicks: pairs(out[6]), hours: hours(qs), gaps, all: qs.map(x => x.q), total: qs.length, days: pairs(out[1]), pages: pairs(out[2]), words: top, recent: qs.slice(0, 300) });
 };

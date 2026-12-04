@@ -63,6 +63,7 @@ td.p { color: #93C5FD; white-space: nowrap; width: 1%; }
             <div class="card kpi" style="margin:0"><b id="k7">0</b><span>Last 7 days</span></div>
             <div class="card kpi" style="margin:0"><b id="kToday">0</b><span>Today</span></div>
             <div class="card kpi" style="margin:0"><b id="kConv">0</b><span>Avg msgs / chat</span></div>
+            <div class="card kpi" style="margin:0"><b id="kSubs">0</b><span>Newsletter subscribers</span></div>
         </div>
         <div class="card"><b>Questions per day</b> <span class="mut">(last 30 days)</span><div class="chart" id="chart"></div></div>
         <div class="cols">
@@ -96,7 +97,7 @@ function draw() {
     const d = DATA, today = new Date().toISOString().slice(0, 10);
     const days = [...Array(30)].map((_, i) => new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10));
     const max = Math.max(1, ...days.map(k => d.days[k] || 0));
-    $('kT').textContent = d.total;
+    $('kT').textContent = d.total; $('kSubs').textContent = d.subs || 0;
     $('k7').textContent = days.slice(-7).reduce((a, k) => a + (d.days[k] || 0), 0);
     $('kToday').textContent = d.days[today] || 0;
     const firsts = d.recent.filter(x => x.n === 1).length; $('kConv').textContent = firsts ? (d.recent.length / firsts).toFixed(1) : '-';
