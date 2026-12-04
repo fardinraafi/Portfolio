@@ -316,6 +316,10 @@ body.dark-mode .gl-k { color: #A78BFA; }
 .hero-right {
     position: absolute; right: 1vw; bottom: 14%; height: 76vh; width: 48vw; z-index: 1; pointer-events: none;
 }
+/* desktop: never let the photo start under the nav bar (big screens pushed the head behind it) */
+@media (min-width: 993px) {
+    .hero-right { top: -12px; height: auto; max-height: 76vh; }
+}
 .hero-img-mask {
     position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-end;
     -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
