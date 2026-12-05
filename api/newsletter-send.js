@@ -23,9 +23,9 @@ function posts() {
 function authed(req) {
     const cron = process.env.CRON_SECRET, pass = process.env.INSIGHTS_PASSWORD || '';
     if (cron && req.headers.authorization === 'Bearer ' + cron) return true;
-    if (!pass) return false;
-    const a = crypto.createHash('sha256').update(String(req.query.key || '')).digest(), b = crypto.createHash('sha256').update(pass).digest();
-    return crypto.timingSafeEqual(a, b);
+    const h = x => crypto.createHash('sha256').update(String(x).trim()).digest();
+    const got = h(req.query.key || '');
+    return [pass, cron].some(v => v && crypto.timingSafeEqual(got, h(v)));
 }
 
 module.exports = async (req, res) => {
