@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · fardinraafi.com</title>
+<link rel="icon" type="image/png" href="/misc_img/site_favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<style>
+:root { --c1: #2563EB; --c2: #7C3AED; --c3: #DB2777; --bg: #020617; --side: #070d1f; --card: #0F172A; --line: rgba(255,255,255,.08); --mut: #94A3B8; --txt: #E2E8F0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.55 'DM Sans', system-ui, sans-serif; }
+a { color: #93C5FD; }
+button { font: inherit; cursor: pointer; }
+.btn { padding: 9px 16px; border: 0; border-radius: 11px; color: #fff; font-weight: 700; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--txt); font-weight: 600; }
+.btn.red { background: #b91c1c; }
+.btn.sm { padding: 6px 11px; font-size: .82rem; border-radius: 9px; }
+.btn:disabled { opacity: .5; cursor: default; }
+input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--line); background: #020617; color: var(--txt); font: inherit; outline: none; }
+input:focus, textarea:focus { border-color: var(--c2); }
+textarea { resize: vertical; }
+.mut { color: var(--mut); }
+.grad { background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* login */
+.login { max-width: 380px; margin: 18vh auto 0; padding: 0 1rem; text-align: center; }
+.login h1 { font: 800 2rem 'Syne', system-ui; margin: 0 0 .3rem; }
+.login form { display: grid; gap: .7rem; margin-top: 1.2rem; }
+.login label { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: .88rem; color: var(--mut); }
+.login label input { width: auto; }
+.err { color: #F87171; min-height: 1.3em; font-size: .9rem; }
+
+/* shell */
+.shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.side { background: var(--side); border-right: 1px solid var(--line); padding: 1.3rem .9rem; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: .2rem; }
+.brand { font: 800 1.25rem 'Syne', system-ui; padding: 0 .6rem .9rem; }
+.brand small { display: block; font: 600 .7rem 'DM Sans'; color: var(--mut); letter-spacing: .08em; text-transform: uppercase; }
+.side a.tab { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 11px; color: var(--mut); text-decoration: none; font-weight: 600; }
+.side a.tab:hover { background: rgba(255,255,255,.04); color: var(--txt); }
+.side a.tab.on { background: linear-gradient(90deg, rgba(37,99,235,.25), rgba(124,58,237,.18)); color: #fff; }
+.side a.tab .n { margin-left: auto; font-size: .72rem; background: rgba(124,58,237,.3); padding: 1px 8px; border-radius: 99px; }
+.side .grow { flex: 1; }
+main { padding: 1.6rem 2rem 4rem; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.head h2 { margin: 0; font: 800 1.6rem 'Syne', system-ui; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; text-decoration: none; color: inherit; transition: border-color .2s; }
+a.kpi:hover { border-color: rgba(124,58,237,.6); }
+.kpi b { display: block; font: 800 1.9rem system-ui; }
+.kpi span { color: var(--mut); font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+td, th { padding: .55rem .5rem; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { color: var(--mut); font-weight: 600; font-size: .78rem; text-transform: uppercase; border-top: 0; }
+td.r { text-align: right; white-space: nowrap; }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .8rem; }
+.links a { display: block; padding: 1rem; border-radius: 14px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--txt); }
+.links a:hover { border-color: rgba(124,58,237,.6); }
+.links a b { display: block; } .links a span { color: var(--mut); font-size: .84rem; }
+iframe.panel { width: 100%; height: calc(100vh - 120px); border: 0; border-radius: 16px; background: var(--bg); }
+
+/* wall */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; }
+.wall .m { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px; position: relative; }
+.wall img { width: 100%; aspect-ratio: 1; border-radius: 11px; display: block; background: #bbb; }
+.wall b { display: block; margin: 6px 4px 0; font-size: .9rem; overflow-wrap: anywhere; }
+.wall span { display: block; margin: 0 4px 4px; font-size: .8rem; color: var(--mut); overflow-wrap: anywhere; }
+.wall .x { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #dc2626; color: #fff; font-weight: 800; }
+
+/* testimonials */
+.tl { display: grid; gap: .6rem; }
+.ti { display: grid; grid-template-columns: 52px 1fr auto; gap: .9rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; }
+.ti.off { opacity: .5; }
+.ti img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #1e293b; }
+.ti b { display: block; } .ti small { color: var(--mut); }
+.ti .acts { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+.ed { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.ed label { display: grid; gap: .3rem; font-size: .85rem; color: var(--mut); }
+.ed .full { grid-column: 1 / -1; }
+.ph { display: flex; gap: .8rem; align-items: center; }
+.ph img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #1e293b; flex: none; }
+.bar { position: sticky; bottom: 0; display: flex; gap: .6rem; align-items: center; justify-content: flex-end; padding: .9rem 0; background: linear-gradient(transparent, var(--bg) 35%); }
+.dirty { color: #FBBF24; font-size: .88rem; margin-right: auto; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--line); padding: 10px 18px; border-radius: 12px; font-weight: 600; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 99; }
+.toast.on { opacity: 1; }
+.burger { display: none; }
+
+@media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .side { position: fixed; inset: 0 30% 0 0; z-index: 50; transform: translateX(-102%); transition: transform .25s; height: 100dvh; }
+    .side.open { transform: none; box-shadow: 0 0 0 100vw rgba(0,0,0,.5); }
+    .burger { display: inline-flex; }
+    main { padding: 1rem 1rem 4rem; }
+    .ed { grid-template-columns: 1fr; }
+    .ti { grid-template-columns: 44px 1fr; } .ti .acts { grid-column: 1 / -1; justify-content: flex-start; }
+    iframe.panel { height: calc(100dvh - 110px); }
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+    <h1 class="grad">Admin 🔒</h1>
+    <p class="mut">One place for every private tool on fardinraafi.com.</p>
+    <form id="lf">
+        <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" required>
+        <label><input type="checkbox" id="rem" checked> Remember this browser</label>
+        <button class="btn">Unlock</button>
+    </form>
+    <div class="err" id="lerr"></div>
+</div>
+
+<div id="shell" class="shell" hidden>
+    <aside class="side" id="side">
+        <div class="brand grad">FRKR<small>Admin CMS</small></div>
+        <a class="tab" href="#overview">📊 Overview</a>
+        <a class="tab" href="#fifi">🤖 Fifi &amp; leads</a>
+        <a class="tab" href="#newsletter">📬 Newsletter <span class="n" id="nSubs"></span></a>
+        <a class="tab" href="#wall">🎨 Visitors wall <span class="n" id="nMarks"></span></a>
+        <a class="tab" href="#testimonials">💬 Testimonials</a>
+        <a class="tab" href="#run">🏃 Fifi Run</a>
+        <a class="tab" href="#links">🔗 Quick links</a>
+        <div class="grow"></div>
+        <a class="tab" href="/" target="_blank">↗ View site</a>
+        <a class="tab" href="#" id="logout">⎋ Log out</a>
+    </aside>
+    <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = t => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+let PW = '';
+const store = { get() { try { return sessionStorage.getItem('adm-pw') || localStorage.getItem('adm-pw') || ''; } catch (e) { return ''; } },
+    set(p, rem) { try { sessionStorage.setItem('adm-pw', p); if (rem) localStorage.setItem('adm-pw', p); } catch (e) {} },
+    clear() { try { sessionStorage.removeItem('adm-pw'); localStorage.removeItem('adm-pw'); } catch (e) {} } };
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+
+async function api(path, opts = {}) {
+    const r = await fetch(path, { ...opts, headers: { 'x-pass': PW, 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) { store.clear(); location.reload(); throw new Error('Wrong password'); }
+    if (!r.ok) throw new Error(d.error || ('Error ' + r.status));
+    return d;
+}
+const post = (body) => api('/api/admin', { method: 'POST', body: JSON.stringify(body) });
+
+/* ---------- login ---------- */
+async function unlock(p, rem) {
+    PW = p; $('lerr').textContent = '';
+    try {
+        const d = await api('/api/admin?s=overview');
+        store.set(p, rem);
+        $('login').hidden = true; $('shell').hidden = false;
+        badges(d); route();
+    } catch (e) { $('lerr').textContent = e.message; }
+}
+$('lf').addEventListener('submit', e => { e.preventDefault(); unlock($('pw').value, $('rem').checked); });
+$('logout').addEventListener('click', e => { e.preventDefault(); store.clear(); location.href = '/admin'; });
+const badges = d => { $('nSubs').textContent = d.subs || ''; $('nMarks').textContent = d.marks || ''; };
+
+/* ---------- router ---------- */
+const VIEWS = {};
+let leaveGuard = null;
+async function route() {
+    const v = (location.hash || '#overview').slice(1);
+    document.querySelectorAll('.side a.tab').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
+    $('side').classList.remove('open');
+    leaveGuard = null;
+    const main = $('main');
+    main.innerHTML = '<p class="mut">Loading…</p>';
+    try { await (VIEWS[v] || VIEWS.overview)(main); } catch (e) { main.innerHTML = `<div class="card err">${esc(e.message)}</div>`; }
+}
+window.addEventListener('hashchange', () => {
+    if (leaveGuard && leaveGuard() && !confirm('You have unsaved changes. Leave anyway?')) { history.back(); return; }
+    route();
+});
+window.addEventListener('beforeunload', e => { if (leaveGuard && leaveGuard()) { e.preventDefault(); e.returnValue = ''; } });
+const head = (title, right = '') => `<div class="head"><div style="display:flex;gap:.7rem;align-items:center"><button class="btn ghost sm burger" onclick="document.getElementById('side').classList.add('open')">☰</button><h2>${title}</h2></div><div style="display:flex;gap:.5rem;flex-wrap:wrap">${right}</div></div>`;
+
+/* ---------- overview ---------- */
+VIEWS.overview = async (m) => {
+    const d = await api('/api/admin?s=overview'); badges(d);
+    const k = (n, l, href) => `<a class="kpi" href="${href}"><b>${Number(n).toLocaleString('en-US')}</b><span>${l}</span></a>`;
+    m.innerHTML = head('Overview', '<button class="btn ghost sm" onclick="route()">↻ Refresh</button>') + `<div class="kpis">
+        ${k(d.views, 'Site views (all time)', '#links')}${k(d.chatsToday, 'Fifi chats today', '#fifi')}${k(d.chatsTotal, 'Fifi chats total', '#fifi')}
+        ${k(d.leads, 'Fifi leads', '#fifi')}${k(d.subs, 'Newsletter subscribers', '#newsletter')}${k(d.marks, 'Wall marks', '#wall')}
+        ${k(d.runners, 'Fifi Run players', '#run')}${k(d.testimonials == null ? 0 : d.testimonials, d.testimonials == null ? 'Testimonials (built-in)' : 'Testimonials', '#testimonials')}</div>
+        <p class="mut" style="margin-top:1.2rem">Traffic details, email delivery and deploys live in the outside tools under <a href="#links">Quick links</a>.</p>`;
+};
+
+/* ---------- fifi (existing insights panel) ---------- */
+VIEWS.fifi = async (m) => {
+    try { sessionStorage.setItem('adm-pw', PW); } catch (e) {}
+    m.innerHTML = head('Fifi &amp; leads', '<a class="btn ghost sm" href="/fifi" target="_blank">Fifi page ↗</a>') + '<iframe class="panel" src="/admin-fifi" title="Fifi insights"></iframe>';
+};
+
+/* ---------- newsletter ---------- */
+VIEWS.newsletter = async (m) => {
+    const d = await api('/api/admin?s=newsletter');
+    m.innerHTML = head('Newsletter', `<button class="btn ghost sm" id="nlCsv">⬇ Export CSV</button><button class="btn ghost sm" id="nlPrev">👁 Preview next email</button><button class="btn sm" id="nlSend">📤 Send latest post now</button>`) + `
+        <div class="kpis" style="margin-bottom:1rem"><div class="kpi"><b>${d.subs.length}</b><span>Confirmed subscribers</span></div><div class="kpi"><b>${d.sentCount}</b><span>Posts already sent / skipped</span></div></div>
+        <div class="card"><b>Subscribers</b><input id="nlQ" placeholder="Search emails…" style="margin:.6rem 0"><table><thead><tr><th>Email</th><th>Joined</th><th></th></tr></thead><tbody id="nlT"></tbody></table></div>
+        <div class="card"><b>Send log</b><table><tbody>${d.log.length ? d.log.map(l => `<tr><td>${fmt(l.t)}</td><td>${esc(l.slug)}</td><td class="r">${l.sent} sent${l.err ? ' · <span style="color:#F87171">' + esc(l.err.slice(0, 80)) + '</span>' : ''}</td></tr>`).join('') : '<tr><td class="mut">Nothing sent yet. New posts go out automatically at 10am Dhaka time.</td></tr>'}</tbody></table></div>
+        <div id="nlPv"></div>`;
+    const draw = () => {
+        const q = $('nlQ').value.toLowerCase();
+        const rows = d.subs.filter(s => s.email.includes(q));
+        $('nlT').innerHTML = rows.length ? rows.map(s => `<tr><td>${esc(s.email)}</td><td class="mut">${fmt(s.t)}</td><td class="r"><button class="btn ghost sm" data-un="${esc(s.email)}">Remove</button></td></tr>`).join('') : '<tr><td class="mut" colspan="3">No subscribers yet.</td></tr>';
+    };
+    draw(); $('nlQ').oninput = draw;
+    $('nlT').onclick = async e => {
+        const em = e.target.dataset.un; if (!em || !confirm('Remove ' + em + ' from the list?')) return;
+        await post({ action: 'unsub', email: em }); d.subs = d.subs.filter(s => s.email !== em); draw(); toast('Removed');
+    };
+    $('nlCsv').onclick = () => {
+        const csv = 'email,joined\n' + d.subs.map(s => `${s.email},${s.t ? new Date(s.t).toISOString() : ''}`).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'subscribers.csv'; a.click();
+    };
+    $('nlPrev').onclick = async () => {
+        const r = await api('/api/newsletter-send?dry=1');
+        $('nlPv').innerHTML = r.wouldSend ? `<div class="card"><b>Next email:</b> ${esc(r.wouldSend.title)} → ${r.to} subscriber(s)<iframe style="width:100%;height:560px;border:0;border-radius:12px;margin-top:.7rem;background:#0b1020" srcdoc="${esc(r.preview)}"></iframe></div>`
+            : `<div class="card mut">${r.initialised != null ? 'First run done: existing posts marked as sent.' : 'No new post waiting. Publish a blog post (with a Published date in the last 14 days) and it will show here.'}</div>`;
+    };
+    $('nlSend').onclick = async () => {
+        if (!confirm('Email the newest unsent post to all subscribers now?')) return;
+        const r = await api('/api/newsletter-send');
+        toast(r.nothing ? 'No new post to send' : r.slug ? `Sent "${r.slug}" to ${r.sent}` : 'Done'); route();
+    };
+};
+
+/* ---------- visitors wall ---------- */
+VIEWS.wall = async (m) => {
+    let page = 0, all = [];
+    m.innerHTML = head('Visitors wall', '<a class="btn ghost sm" href="/visitors" target="_blank">Open wall ↗</a>') + '<p class="mut" style="margin-top:-.4rem">Drawings go live instantly. Delete anything rude here.</p><div class="wall" id="wl"></div><p style="text-align:center"><button class="btn ghost" id="wm" hidden>Load more</button></p>';
+    const load = async () => {
+        const d = await (await fetch('/api/visitors?list=1&page=' + page)).json();
+        all = all.concat(d.marks || []);
+        $('wl').insertAdjacentHTML('beforeend', (d.marks || []).map(x => `<div class="m" data-id="${esc(x.id)}"><img src="${x.img}" alt="" loading="lazy"><button class="x" title="Delete" data-del="${esc(x.id)}">✕</button><b>${esc(x.name)}</b><span>${esc(x.msg)}</span><span>${fmt(x.t)}</span></div>`).join(''));
+        if (!all.length) $('wl').innerHTML = '<p class="mut">No marks yet.</p>';
+        $('wm').hidden = !d.more;
+    };
+    $('wm').onclick = () => { page++; load(); };
+    $('wl').onclick = async e => {
+        const id = e.target.dataset.del; if (!id || !confirm('Delete this mark? It disappears from the wall.')) return;
+        await api('/api/visitors?id=' + encodeURIComponent(id), { method: 'DELETE' });
+        e.target.closest('.m').remove(); toast('Deleted');
+    };
+    await load();
+};
+
+/* ---------- fifi run ---------- */
+VIEWS.run = async (m) => {
+    const d = await api('/api/admin?s=run');
+    m.innerHTML = head('Fifi Run leaderboard', '<a class="btn ghost sm" href="/404" target="_blank">Play ↗</a>') + `<div class="card"><table><thead><tr><th>#</th><th>Name</th><th>Score</th><th></th></tr></thead><tbody>${d.board.length ? d.board.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.s}</td><td class="r"><button class="btn ghost sm" data-del="${esc(r.name)}">Delete</button></td></tr>`).join('') : '<tr><td class="mut">No scores yet.</td></tr>'}</tbody></table></div>`;
+    m.querySelector('tbody').onclick = async e => {
+        const n = e.target.dataset.del; if (!n || !confirm('Delete ' + n + "'s score?")) return;
+        await post({ action: 'delrun', name: n }); e.target.closest('tr').remove(); toast('Deleted');
+    };
+};
+
+/* ---------- testimonials ---------- */
+async function importFromHome() {
+    const html = await (await fetch('/?nocount=1', { cache: 'no-store' })).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return [...doc.querySelectorAll('.reco-cards-container .reco-glass-card')].map(c => {
+        const img = c.querySelector('.reco-avatar-img'), h = c.querySelector('h3'), tpl = c.querySelector('template.reco-full');
+        const md = el => el ? el.innerHTML.replace(/<strong>(.*?)<\/strong>/g, '**$1**').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim() : '';
+        return {
+            name: h ? h.firstChild.textContent.trim() : '', role: (c.querySelector('.reco-info p') || {}).textContent || '',
+            link: c.getAttribute('href') || '', photo: img ? img.getAttribute('src') : '', photoFull: img ? (img.dataset.full || '') : '',
+            short: md(c.querySelector('.reco-body')), full: tpl ? [...tpl.content.querySelectorAll('p')].map(md).join('\n\n') : '', hidden: false
+        };
+    });
+}
+function shrink(file, size = 240) {
+    return new Promise((ok, bad) => {
+        const img = new Image();
+        img.onload = () => {
+            const c = document.createElement('canvas'); c.width = c.height = size;
+            const s = Math.min(img.width, img.height), x = (img.width - s) / 2, y = (img.height - s) / 2;
+            c.getContext('2d').drawImage(img, x, y, s, s, 0, 0, size, size);
+            let u = c.toDataURL('image/webp', 0.82); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', 0.85);
+            ok(u);
+        };
+        img.onerror = bad; img.src = URL.createObjectURL(file);
+    });
+}
+VIEWS.testimonials = async (m) => {
+    const d = await api('/api/admin?s=testimonials');
+    const fromCms = Array.isArray(d.items);
+    let items = fromCms ? d.items : await importFromHome();
+    let saved = JSON.stringify(items), edit = -1;
+    leaveGuard = () => JSON.stringify(items) !== saved;
+
+    const render = () => {
+        const dirty = leaveGuard();
+        m.innerHTML = head('Testimonials', `<button class="btn sm" id="tAdd">＋ Add testimonial</button>`) +
+            `<p class="mut" style="margin-top:-.4rem">${fromCms ? 'Showing what is live on the homepage.' : 'Loaded from the current homepage. Hit <b>Publish</b> once to start managing them here.'} Use **double stars** for <b>bold</b> in the short quote, and a blank line between paragraphs in the full text.</p>
+            <div class="tl" id="tl">${items.map((t, i) => edit === i ? editor(t, i) : row(t, i)).join('')}${edit === items.length ? editor({ name: '', role: '', link: '', photo: '', short: '', full: '' }, items.length) : ''}</div>
+            <div class="bar">${dirty ? '<span class="dirty">● Unsaved changes</span>' : '<span class="mut" style="margin-right:auto;font-size:.88rem">All changes published</span>'}${fromCms ? '<button class="btn ghost sm" id="tReset">Reset to built-in</button>' : ''}<button class="btn ghost" id="tUndo" ${dirty ? '' : 'disabled'}>Discard</button><button class="btn" id="tSave" ${dirty || !fromCms ? '' : 'disabled'}>Publish to homepage</button></div>`;
+        bind();
+    };
+    const row = (t, i) => `<div class="ti ${t.hidden ? 'off' : ''}"><img src="${esc(t.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(t.name))}" alt=""><div><b>${esc(t.name)}</b><small>${esc(t.role)}${t.hidden ? ' · hidden' : ''}</small></div>
+        <div class="acts"><button class="btn ghost sm" data-a="up" data-i="${i}" ${i ? '' : 'disabled'}>↑</button><button class="btn ghost sm" data-a="down" data-i="${i}" ${i < items.length - 1 ? '' : 'disabled'}>↓</button><button class="btn ghost sm" data-a="hide" data-i="${i}">${t.hidden ? 'Show' : 'Hide'}</button><button class="btn ghost sm" data-a="edit" data-i="${i}">Edit</button><button class="btn ghost sm" data-a="del" data-i="${i}">Delete</button></div></div>`;
+    const editor = (t, i) => `<div class="card" style="margin:0"><form class="ed" id="tf" data-i="${i}">
+        <div class="full ph"><img id="tfImg" src="${esc(t.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(t.name || '?'))}" alt=""><div style="display:grid;gap:.4rem;flex:1"><label style="display:block">Photo <input type="file" id="tfFile" accept="image/*"></label><small class="mut">Square crop, resized automatically. Or keep the current one.</small></div></div>
+        <label>Name *<input name="name" value="${esc(t.name)}" required maxlength="60"></label>
+        <label>Title / company<input name="role" value="${esc(t.role)}" maxlength="80" placeholder="Founder | Company"></label>
+        <label class="full">LinkedIn profile URL<input name="link" value="${esc(t.link)}" placeholder="https://www.linkedin.com/in/..."></label>
+        <label class="full">Short quote (shown on the card) *<textarea name="short" rows="3" maxlength="400" required>${esc(t.short)}</textarea></label>
+        <label class="full">Full recommendation (shown when the card is opened)<textarea name="full" rows="7" maxlength="4000">${esc(t.full)}</textarea></label>
+        <div class="full" style="display:flex;gap:.5rem;justify-content:flex-end"><button type="button" class="btn ghost" id="tfCancel">Cancel</button><button class="btn">Done</button></div></form></div>`;
+    let pendingPhoto = null;
+    const bind = () => {
+        $('tAdd').onclick = () => { edit = items.length; pendingPhoto = null; render(); };
+        $('tl').onclick = e => {
+            const b = e.target.closest('[data-a]'); if (!b) return;
+            const i = +b.dataset.i, a = b.dataset.a;
+            if (a === 'up') [items[i - 1], items[i]] = [items[i], items[i - 1]];
+            if (a === 'down') [items[i + 1], items[i]] = [items[i], items[i + 1]];
+            if (a === 'hide') items[i].hidden = !items[i].hidden;
+            if (a === 'del' && !confirm('Delete ' + items[i].name + '?')) return;
+            if (a === 'del') items.splice(i, 1);
+            if (a === 'edit') { edit = i; pendingPhoto = null; }
+            render();
+        };
+        const f = $('tf');
+        if (f) {
+            f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            $('tfFile').onchange = async e => { const file = e.target.files[0]; if (!file) return; pendingPhoto = await shrink(file); $('tfImg').src = pendingPhoto; };
+            $('tfCancel').onclick = () => { edit = -1; render(); };
+            f.onsubmit = e => {
+                e.preventDefault();
+                const fd = new FormData(f), i = +f.dataset.i, old = items[i] || {};
+                const t = { ...old, name: fd.get('name').trim(), role: fd.get('role').trim(), link: fd.get('link').trim(), short: fd.get('short').trim(), full: fd.get('full').trim(), hidden: !!old.hidden };
+                if (pendingPhoto) { t.photo = pendingPhoto; t.photoFull = ''; }
+                if (t.link && !/^https:\/\/([\w-]+\.)*linkedin\.com\//.test(t.link)) return alert('LinkedIn URL should start with https://www.linkedin.com/');
+                items[i] = t; edit = -1; render();
+            };
+        }
+        $('tUndo').onclick = () => { items = JSON.parse(saved); edit = -1; render(); };
+        $('tSave').onclick = async () => {
+            $('tSave').disabled = true;
+            try { const r = await post({ action: 'savetesti', items }); saved = JSON.stringify(items); toast(`Published ${r.count} testimonials. Live within a minute.`); VIEWS.testimonials(m); }
+            catch (e) { toast(e.message); $('tSave').disabled = false; }
+        };
+        const rs = $('tReset'); if (rs) rs.onclick = async () => { if (!confirm('Go back to the built-in testimonials from the site code? Your CMS edits will be removed.')) return; await post({ action: 'resettesti' }); toast('Reset'); VIEWS.testimonials(m); };
+    };
+    render();
+};
+
+/* ---------- quick links ---------- */
+VIEWS.links = async (m) => {
+    const L = [['Vercel Analytics', 'Visitors, pages, referrers', 'https://vercel.com/fardin-rahman-khan-raafi-s-projects/portfolio/analytics'],
+        ['Vercel Deployments', 'Deploys, logs, env vars', 'https://vercel.com/fardin-rahman-khan-raafi-s-projects/portfolio'],
+        ['Google Analytics', 'All-time traffic', 'https://analytics.google.com/'],
+        ['Google Search Console', 'Search rankings and indexing', 'https://search.google.com/search-console'],
+        ['Resend', 'Newsletter email delivery', 'https://resend.com/emails'],
+        ['Web3Forms', 'Contact form messages', 'https://app.web3forms.com/'],
+        ['Upstash Redis', 'Database behind Fifi, wall, counter', 'https://console.upstash.com/'],
+        ['GitHub repo', 'Site code', 'https://github.com/fardinraafi/Portfolio'],
+        ['Groq console', "Fifi's AI usage", 'https://console.groq.com/']];
+    m.innerHTML = head('Quick links') + '<div class="links">' + L.map(([t, s, u]) => `<a href="${u}" target="_blank" rel="noopener"><b>${t} ↗</b><span>${s}</span></a>`).join('') + '</div>';
+};
+
+/* ---------- boot ---------- */
+const saved = store.get();
+if (saved) unlock(saved, !!localStorage.getItem('adm-pw')); else $('pw').focus();
+</script>
+</body>
+</html>

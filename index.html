@@ -2129,7 +2129,24 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ---------- 8. Recommendations: swipe row on mobile, 3-at-a-time carousel on desktop ---------- */
     const recoRow = document.querySelector('.reco-cards-container');
     const recoDots = document.getElementById('recoDots');
+    // testimonials edited in /admin replace the built-in cards (built-in ones stay as the fallback)
+    const recoEsc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const recoCard = t => {
+        const link = t.link || 'https://www.linkedin.com/in/fardinraafi/details/recommendations/';
+        const short = recoEsc(t.short).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const full = t.full ? '<template class="reco-full">' + t.full.split(/\n\s*\n/).map(p => '<p>' + recoEsc(p.trim()).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</p>').join('') + '</template>' : '';
+        const fb = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(t.name) + '&background=EEF2FF&color=2563EB&bold=true';
+        return `<a href="${recoEsc(link)}" target="_blank" rel="noopener" class="reco-glass-card"><div class="reco-quote">“</div><div class="reco-header"><img src="${recoEsc(t.photo || fb)}"${t.photoFull ? ` data-full="${recoEsc(t.photoFull)}"` : ''} alt="${recoEsc(t.name)}" class="reco-avatar-img" loading="lazy" onerror="this.onerror=null;this.src='${fb}'"><div class="reco-info"><h3>${recoEsc(t.name)} <span class="linkedin-icon">in</span></h3><p>${recoEsc(t.role)}</p></div></div><div class="reco-body">${short}</div>${full}<div class="reco-foot"><span class="reco-pill">LinkedIn recommendation</span><span class="reco-open">View ↗</span></div></a>`;
+    };
     if (recoRow && recoDots) {
+        let recoStarted = false;
+        const startReco = () => { if (recoStarted) return; recoStarted = true; runReco(); };
+        fetch('/api/admin?public=testimonials').then(r => r.ok ? r.json() : null).then(d => {
+            if (!recoStarted && d && Array.isArray(d.items) && d.items.length) recoRow.innerHTML = d.items.map(recoCard).join('');
+        }).catch(() => {}).finally(startReco);
+        setTimeout(startReco, 2500);
+    }
+    function runReco() {
         const cards = Array.from(recoRow.querySelectorAll('.reco-glass-card'));
         const prev = document.getElementById('recoPrev'), next = document.getElementById('recoNext');
         const desk = () => window.innerWidth > 992;

@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/fifi-insights",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
       "source": "/work",
       "destination": "/projects",
       "permanent": true
@@ -158,11 +163,11 @@
       ]
     },
     {
-      "source": "/(message-sent|playbook|404|fifi-insights)",
+      "source": "/(message-sent|playbook|404|admin|admin-fifi)",
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, follow"
+          "value": "noindex, nofollow"
         }
       ]
     },

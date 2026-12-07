@@ -5,6 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
 const R = require('./_redis.js');
 const N = require('./_nl.js');
+const A = require('./_auth.js');
 
 function posts() {
     const dir = path.join(process.cwd(), 'blog');
@@ -21,11 +22,11 @@ function posts() {
 }
 
 function authed(req) {
-    const cron = process.env.CRON_SECRET, pass = process.env.INSIGHTS_PASSWORD || '';
+    const cron = process.env.CRON_SECRET;
     if (cron && req.headers.authorization === 'Bearer ' + cron) return true;
     const h = x => crypto.createHash('sha256').update(String(x).trim()).digest();
     const got = h(req.query.key || '');
-    return [pass, cron].some(v => v && crypto.timingSafeEqual(got, h(v)));
+    return (cron && crypto.timingSafeEqual(got, h(cron))) || A.match(req.headers['x-pass'] || '');
 }
 
 module.exports = async (req, res) => {

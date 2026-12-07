@@ -6,18 +6,12 @@
 // DELETE ?id=  (x-pass)  -> remove a mark (from Fifi Insights)
 const crypto = require('crypto');
 const R = require('./_redis.js');
+const A = require('./_auth.js');
 
 const BASE = 6100; // lifetime views from Google Analytics on 2026-12-07, before this counter existed
 const PAGE = 24, MAX = 1000;
 const words = s => String(s).trim().split(/\s+/).filter(Boolean).length;
 const clean = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim();
-
-function isAdmin(req) {
-    const pass = process.env.INSIGHTS_PASSWORD || '';
-    if (!pass) return false;
-    const h = x => crypto.createHash('sha256').update(String(x)).digest();
-    return crypto.timingSafeEqual(h(req.headers['x-pass'] || ''), h(pass));
-}
 
 module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -65,7 +59,7 @@ module.exports = async (req, res) => {
     }
 
     if (req.method === 'DELETE') {
-        if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
+        if (!(await A.requireAdmin(req, res))) return;
         const id = String(req.query.id || '');
         const [all] = await R.pipeline([['LRANGE', 'marks', '0', '-1']]);
         const hit = (all || []).find(s => s.includes('"id":"' + id + '"'));

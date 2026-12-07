@@ -1,18 +1,12 @@
-// Private Fifi insights for /fifi-insights. Requires header x-pass === INSIGHTS_PASSWORD env var.
+// Private Fifi insights for the /admin Fifi tab. Requires the admin password in header x-pass.
 const R = require('./_redis.js');
-const crypto = require('crypto');
+const A = require('./_auth.js');
 const STOP = new Set('the a an and or but of to in on at for with from by is are was were be been am i we you he his him it its this that these those what who how why when where which does do did can could would should will about me my your fardin raafi fifi tell any some there their them they has have had just like also not no yes ok please email number pls'.split(' '));
 
 module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex');
-    const pass = process.env.INSIGHTS_PASSWORD || '';
-    if (!pass) return res.status(503).json({ error: 'Set INSIGHTS_PASSWORD in Vercel first.' });
-    const ip = R.ipOf(req);
-    if (await R.limited('ins:' + ip, 20, 900)) return res.status(429).json({ error: 'Too many tries, wait 15 minutes.' });
-    const got = String(req.headers['x-pass'] || '');
-    const a = crypto.createHash('sha256').update(got).digest(), b = crypto.createHash('sha256').update(pass).digest();
-    if (!crypto.timingSafeEqual(a, b)) return res.status(401).json({ error: 'Wrong password.' });
+    if (!(await A.requireAdmin(req, res))) return;
     if (!R.enabled) return res.status(503).json({ error: 'Upstash is not connected yet.' });
 
     // actions: teach Fifi an answer, forget one, dismiss a gap, delete a lead

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Fifi Insights (private)</title>
+<title>Fifi panel (admin)</title>
 <link rel="icon" type="image/png" href="/misc_img/site_favicon.png">
 <style>
 :root { --c1: #2563EB; --c2: #7C3AED; --c3: #DB2777; --bg: #020617; --card: #0F172A; --line: rgba(255,255,255,.08); --mut: #94A3B8; --txt: #E2E8F0; }
@@ -46,6 +46,8 @@ td.p { color: #93C5FD; white-space: nowrap; width: 1%; }
 .top button { width: auto; margin: 0; padding: 8px 14px; font-size: .85rem; background: transparent; border: 1px solid var(--line); }
 #q { margin-top: .8rem; }
 @media (max-width: 700px) { .kpis { grid-template-columns: 1fr 1fr; } .cols { grid-template-columns: 1fr; } td.p { display: none; } }
+body.embed .wrap { padding-top: .5rem; }
+body.embed .top h1 { font-size: 1.3rem; }
 </style>
 </head>
 <body>
@@ -90,7 +92,7 @@ async function load(pw) {
         const r = await fetch('/api/insights', { headers: { 'x-pass': pw } });
         const d = await r.json();
         if (!r.ok) { $('err').textContent = d.error || 'Error'; return false; }
-        DATA = d; sessionStorage.setItem('fi-pw', pw); draw(); $('login').hidden = true; $('app').hidden = false; return true;
+        DATA = d; sessionStorage.setItem('adm-pw', pw); draw(); $('login').hidden = true; $('app').hidden = false; return true;
     } catch (e) { $('err').textContent = 'Network error.'; return false; }
 }
 function draw() {
@@ -121,9 +123,9 @@ function list() {
     $('list').innerHTML = DATA.recent.filter(x => !f || x.q.toLowerCase().includes(f)).map(x => `<tr><td class="d">${new Date(x.t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(x.q)}</td><td class="p">${esc(x.p)}</td></tr>`).join('') || '<tr><td class="mut">No questions yet.</td></tr>';
 }
 async function act(body) {
-    const r = await fetch('/api/insights', { method: 'POST', headers: { 'x-pass': sessionStorage.getItem('fi-pw') || '', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const r = await fetch('/api/insights', { method: 'POST', headers: { 'x-pass': sessionStorage.getItem('adm-pw') || '', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!r.ok) { alert('Could not save, try again.'); return; }
-    load(sessionStorage.getItem('fi-pw') || '');
+    load(sessionStorage.getItem('adm-pw') || '');
 }
 document.addEventListener('click', e => {
     const t = e.target, g = DATA && DATA.gaps;
@@ -137,9 +139,11 @@ $('f').addEventListener('submit', e => { e.preventDefault(); load($('pw').value)
 $('q').addEventListener('input', list);
 $('cpAll').addEventListener('click', e => copy('Questions visitors asked Fifi (newest first):\n\n' + (DATA.all || []).map(q => '- ' + q).join('\n'), e.target));
 $('cpGaps').addEventListener('click', e => copy('Things Fifi could not answer:\n\n' + (DATA.gaps || []).map(x => `- ${x.gap} (asked: "${x.q}")`).join('\n'), e.target));
-$('re').addEventListener('click', () => load(sessionStorage.getItem('fi-pw') || ''));
-$('out').addEventListener('click', () => { sessionStorage.removeItem('fi-pw'); location.reload(); });
-const saved = sessionStorage.getItem('fi-pw'); if (saved) load(saved);
+$('re').addEventListener('click', () => load(sessionStorage.getItem('adm-pw') || ''));
+$('out').addEventListener('click', () => { sessionStorage.removeItem('adm-pw'); (window.top || window).location.href = '/admin'; });
+if (window.top !== window) document.body.classList.add('embed');
+else location.replace('/admin#fifi');
+const saved = sessionStorage.getItem('adm-pw'); if (saved) load(saved);
 </script>
 </body>
 </html>

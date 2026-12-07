@@ -140,16 +140,7 @@ body:not(.dark-mode) .vw-card { background: #fff; border-color: rgba(15,23,42,.1
     const words = s => s.trim().split(/\s+/).filter(Boolean).length;
     const ord = n => { const t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); };
 
-    /* ---------- admin (delete) mode: visit /visitors?admin once ---------- */
-    let admin = '';
-    try {
-        if (new URLSearchParams(location.search).has('admin')) {
-            const p = prompt('Insights password (to delete marks):');
-            if (p) localStorage.setItem('vw-admin', p);
-            history.replaceState(null, '', '/visitors');
-        }
-        admin = localStorage.getItem('vw-admin') || '';
-    } catch (e) {}
+    const admin = '';
 
     /* ---------- counter ---------- */
     fetch('/api/visitors?n=1').then(r => r.json()).then(d => {
@@ -175,12 +166,6 @@ body:not(.dark-mode) .vw-card { background: #fff; border-color: rgba(15,23,42,.1
         } catch (e) { $('vwEmpty').hidden = false; $('vwEmpty').textContent = "Couldn't load the wall right now."; }
     }
     $('vwMoreBtn').onclick = () => { page++; load(); };
-    $('vwGrid').addEventListener('click', async e => {
-        const b = e.target.closest('.vw-del'); if (!b || !confirm('Delete this mark?')) return;
-        const r = await fetch('/api/visitors?id=' + encodeURIComponent(b.dataset.id), { method: 'DELETE', headers: { 'x-pass': admin } });
-        if (r.ok) b.closest('.vw-card').remove();
-        else { alert('Delete failed (wrong password?)'); try { localStorage.removeItem('vw-admin'); } catch (err) {} }
-    });
     load();
 
     /* ---------- drawing ---------- */
