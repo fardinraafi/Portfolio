@@ -145,7 +145,7 @@
     <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
 
-    <link rel="stylesheet" href="/style.css?v=20261204a">
+    <link rel="stylesheet" href="/style.css?v=20261207a">
 
     <style>
 /* =========================================================
@@ -332,6 +332,16 @@ body.dark-mode .gl-k { color: #A78BFA; }
 }
 
 /* Floating metric badges */
+
+/* "You're the Nth visitor" pill */
+.visit-pill { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin-bottom: -0.6rem; padding: 6px 13px; border-radius: 999px; border: 1px dashed rgba(148,163,184,.45); background: rgba(15,23,42,.45); color: var(--text-muted); font: 500 .8rem ui-monospace, 'SFMono-Regular', Consolas, monospace; text-decoration: none; opacity: 0; transform: translateY(-4px); transition: opacity .5s, transform .5s, border-color .25s, color .25s; }
+.visit-pill.on { opacity: 1; transform: none; }
+.visit-pill b { color: var(--text-main); font-weight: 700; }
+.visit-pill sup { font-size: .6em; }
+.visit-pill svg { width: 13px; height: 13px; }
+.visit-pill:hover { border-color: #818cf8; color: var(--text-main); }
+body:not(.dark-mode) .visit-pill { background: rgba(255,255,255,.7); }
+@media (max-width: 992px) { .visit-pill { align-self: center; margin: 0 auto .6rem; font-size: .72rem; } }
 .hero-badge {
     position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px;
     padding: 8px 13px; border-radius: 14px; white-space: nowrap;
@@ -1105,6 +1115,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
 ========================================= -->
 <section class="hero-section">
     <div class="hero-left">
+        <a href="/visitors" class="visit-pill" id="visitPill" aria-label="Open the visitors wall">You're the <b>…</b> visitor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <div class="typewriter" style="margin-bottom: -10px;">
             <span id="tw-text"></span><span class="caret"></span>
         </div>
@@ -1966,10 +1977,10 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     })();
 </script>
 
-<script src="/main.js?v=20261204a"></script>
+<script src="/main.js?v=20261207a"></script>
 
 <!-- Tech-text title -->
-<script src="/techtext.js?v=20261204a"></script>
+<script src="/techtext.js?v=20261207a"></script>
 <script>
 /* createTechText lives in /techtext.js */
 
@@ -1980,7 +1991,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
     createTechText(wrap, document.getElementById('tt2'), 'Khan Raafi', align, 1.15);
 })();
 </script>
-<script src="/fifi.js?v=20261204a" defer></script>
+<script src="/fifi.js?v=20261207a" defer></script>
 
 <!-- =========================================
      HOME PAGE SCRIPTS

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitors Wall - Leave your mark | Fardin Rahman Khan Raafi</title>
+    <meta name="description" content="The visitors wall of fardinraafi.com. Draw something, write your name and a message, and leave your mark.">
+    <meta name="author" content="Fardin Rahman Khan Raafi">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://fardinraafi.com/visitors">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="icon" type="image/png" href="/misc_img/site_favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fardinraafi.com/visitors">
+    <meta property="og:title" content="Visitors Wall - Leave your mark">
+    <meta property="og:description" content="Draw something, add your name and a message, and leave your mark on fardinraafi.com.">
+    <meta property="og:image" content="https://fardinraafi.com/misc_img/og/home.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css?v=1">
+    <link rel="stylesheet" href="/style.css?v=20261207a">
+    <style>
+html, body { overflow-x: clip !important; }
+.vw-page { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 130px 2rem 4rem; }
+.vw-head { text-align: center; margin-bottom: 2.6rem; }
+.vw-count { display: inline-block; font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; font-size: .82rem; color: var(--text-muted); border: 1px dashed rgba(148,163,184,.4); border-radius: 999px; padding: 6px 14px; margin-bottom: 1.4rem; }
+.vw-count b { color: var(--text-main); }
+.vw-cta { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(129,140,248,.45); background: linear-gradient(135deg, rgba(79,70,229,.28), rgba(124,58,237,.22)); color: var(--text-main); font: 700 1.05rem 'DM Sans', sans-serif; cursor: pointer; box-shadow: 0 0 30px -8px rgba(124,58,237,.7); transition: transform .2s, box-shadow .2s; }
+.vw-cta:hover { transform: translateY(-2px); box-shadow: 0 0 40px -6px rgba(124,58,237,.9); }
+.vw-cta svg { width: 20px; height: 20px; }
+.vw-head h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); margin: 1.4rem 0 .6rem; }
+.vw-head p { color: var(--text-muted); max-width: 560px; margin: 0 auto; line-height: 1.6; }
+
+.vw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.4rem; }
+.vw-card { position: relative; border-radius: 26px; padding: 12px; background: rgba(15,23,42,.6); border: 1px solid rgba(148,163,184,.18); transition: transform .25s, border-color .25s, box-shadow .25s; animation: vwIn .45s ease both; }
+.vw-card:hover { transform: translateY(-4px) rotate(-.4deg); border-color: rgba(129,140,248,.5); box-shadow: 0 14px 40px -16px rgba(99,102,241,.6); }
+@keyframes vwIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.vw-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; background: #bbb; object-fit: cover; }
+.vw-card b { display: block; margin: 12px 6px 4px; font-size: 1rem; color: var(--text-main); overflow-wrap: anywhere; }
+.vw-card span { display: block; margin: 0 6px 6px; font-size: .88rem; line-height: 1.5; color: var(--text-muted); overflow-wrap: anywhere; }
+.vw-card small { display: block; margin: 0 6px 4px; font-size: .72rem; color: #64748b; }
+.vw-del { position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #dc2626; color: #fff; font-weight: 800; cursor: pointer; }
+body:not(.dark-mode) .vw-card { background: #fff; border-color: rgba(15,23,42,.1); }
+.vw-empty, .vw-more { text-align: center; color: var(--text-muted); margin: 2rem 0; }
+.vw-more button { padding: 12px 24px; border-radius: 999px; border: 1px solid rgba(148,163,184,.35); background: transparent; color: var(--text-main); font: 600 .95rem 'DM Sans', sans-serif; cursor: pointer; }
+
+/* Modal */
+.vw-modal { position: fixed; inset: 0; z-index: 3000; display: none; place-items: center; padding: 16px; background: rgba(2,6,23,.72); backdrop-filter: blur(6px); }
+.vw-modal.open { display: grid; }
+.vw-box { width: min(100%, 640px); max-height: calc(100dvh - 32px); overflow-y: auto; background: #111318; border: 1px solid rgba(255,255,255,.1); border-radius: 26px; padding: 18px 20px 20px; color: #f1f5f9; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); }
+.vw-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.vw-top h2 { margin: 0; font-size: 1.5rem; font-family: 'DM Sans', sans-serif; }
+.vw-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); background: #1c1f26; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.vw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; background: #0b0d11; margin-bottom: 12px; }
+.vw-sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.vw-sw.on { outline: 2px solid #fff; outline-offset: 2px; }
+.vw-bg { width: 26px; height: 26px; border-radius: 7px; border: 1px solid rgba(255,255,255,.3); padding: 0; cursor: pointer; background: none; }
+.vw-sep { width: 1px; height: 22px; background: rgba(255,255,255,.15); }
+.vw-size { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: #cbd5e1; }
+.vw-size input { width: 64px; accent-color: #818cf8; }
+.vw-ib { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); background: #1c1f26; color: #e2e8f0; cursor: pointer; display: grid; place-items: center; }
+.vw-ib.on { background: #4f46e5; border-color: #818cf8; }
+.vw-ib svg { width: 16px; height: 16px; }
+#vwCanvas { display: block; width: 100%; aspect-ratio: 1.8; border-radius: 18px; background: #b8b8b8; touch-action: none; cursor: crosshair; }
+.vw-in { width: 100%; box-sizing: border-box; margin-top: 12px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: #0b0d11; color: #f1f5f9; font: 1rem 'DM Sans', sans-serif; resize: vertical; }
+.vw-in:focus { outline: 2px solid #818cf8; outline-offset: 0; }
+.vw-wc { text-align: right; font-size: .8rem; color: #94a3b8; margin-top: 5px; }
+.vw-wc.bad { color: #f87171; }
+.vw-err { min-height: 1.2em; color: #f87171; font-size: .88rem; margin-top: 8px; }
+.vw-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.vw-actions button { padding: 13px 24px; border-radius: 999px; font: 700 1rem 'DM Sans', sans-serif; cursor: pointer; }
+.vw-cancel { background: transparent; color: #f1f5f9; border: 1px solid rgba(255,255,255,.2); }
+.vw-save { background: #fff; color: #0b0d11; border: 0; }
+.vw-save:disabled { opacity: .5; cursor: wait; }
+.vw-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 600px) {
+    .vw-page { padding: 100px 1rem 3rem; }
+    .vw-grid { grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .vw-card { padding: 8px; border-radius: 20px; }
+    .vw-card img { border-radius: 14px; }
+    .vw-card b { font-size: .9rem; margin: 8px 4px 2px; }
+    .vw-card span { font-size: .8rem; margin: 0 4px 4px; }
+    #vwCanvas { aspect-ratio: 1.3; }
+    .vw-size input { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .vw-card { animation: none; } }
+    </style>
+</head>
+<body class="dark-mode">
+<nav class="top-nav"></nav>
+
+<main class="vw-page">
+    <header class="vw-head">
+        <div class="vw-count" id="vwCount">You're the <b>…</b> visitor</div><br>
+        <button class="vw-cta" id="vwOpen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            Leave your mark
+        </button>
+        <h1 class="gradient-text">The Visitors Wall</h1>
+        <p>This blank canvas is waiting for you. Draw, write, and leave a mark worth remembering.</p>
+    </header>
+    <section class="vw-grid" id="vwGrid" aria-live="polite"></section>
+    <div class="vw-more" id="vwMore" hidden><button id="vwMoreBtn">Load more marks</button></div>
+    <p class="vw-empty" id="vwEmpty" hidden>No marks yet. Be the first! ✨</p>
+</main>
+
+<div class="vw-modal" id="vwModal" role="dialog" aria-modal="true" aria-labelledby="vwTitle">
+    <form class="vw-box" id="vwForm" novalidate>
+        <div class="vw-top"><h2 id="vwTitle">Leave your mark</h2><button type="button" class="vw-x" id="vwX" aria-label="Close">✕</button></div>
+        <div class="vw-tools" id="vwTools">
+            <span id="vwSwatches" style="display:flex;gap:7px;flex-wrap:wrap"></span>
+            <span class="vw-sep"></span>
+            <label title="Background colour" style="display:flex"><input type="color" class="vw-bg" id="vwBg" value="#b8b8b8" aria-label="Background colour"></label>
+            <span class="vw-sep"></span>
+            <label class="vw-size">Size <input type="range" id="vwSize" min="2" max="40" value="12"> <span id="vwSizeV">12px</span></label>
+            <span class="vw-sep"></span>
+            <button type="button" class="vw-ib" id="vwUndo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+            <button type="button" class="vw-ib" id="vwRedo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+            <button type="button" class="vw-ib" id="vwClear" aria-label="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+            <button type="button" class="vw-ib" id="vwEraser" aria-label="Eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4-4 10-10 8 8-6 6H7z"/><path d="M22 21H7"/></svg></button>
+        </div>
+        <canvas id="vwCanvas"></canvas>
+        <label class="vw-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <input class="vw-in" id="vwName" placeholder="Your name" maxlength="40" autocomplete="name">
+        <div class="vw-wc" id="vwNameWc">0/5 words</div>
+        <textarea class="vw-in" id="vwMsg" rows="2" placeholder="Leave a message..." maxlength="160"></textarea>
+        <div class="vw-wc" id="vwMsgWc">0/20 words</div>
+        <div class="vw-err" id="vwErr" role="alert"></div>
+        <div class="vw-actions"><button type="button" class="vw-cancel" id="vwCancel">Cancel</button><button type="submit" class="vw-save" id="vwSave">Save Sketch</button></div>
+    </form>
+</div>
+
+<footer class="site-footer"></footer>
+<button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+<script src="/main.js?v=20261207a"></script>
+<script>
+(() => {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const words = s => s.trim().split(/\s+/).filter(Boolean).length;
+    const ord = n => { const t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); };
+
+    /* ---------- admin (delete) mode: visit /visitors?admin once ---------- */
+    let admin = '';
+    try {
+        if (new URLSearchParams(location.search).has('admin')) {
+            const p = prompt('Insights password (to delete marks):');
+            if (p) localStorage.setItem('vw-admin', p);
+            history.replaceState(null, '', '/visitors');
+        }
+        admin = localStorage.getItem('vw-admin') || '';
+    } catch (e) {}
+
+    /* ---------- counter ---------- */
+    fetch('/api/visitors?n=1').then(r => r.json()).then(d => {
+        if (d.n) $('vwCount').innerHTML = `You're the <b>${ord(d.n).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')}</b> visitor`;
+    }).catch(() => {});
+
+    /* ---------- wall ---------- */
+    let page = 0;
+    const card = m => {
+        const d = new Date(m.t);
+        const el = document.createElement('article');
+        el.className = 'vw-card';
+        el.innerHTML = `<img src="${m.img}" alt="Drawing by ${esc(m.name)}" loading="lazy" width="320" height="320"><b>${esc(m.name)}</b>${m.msg ? `<span>${esc(m.msg)}</span>` : ''}<small>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small>${admin ? `<button class="vw-del" title="Delete" data-id="${esc(m.id)}">✕</button>` : ''}`;
+        return el;
+    };
+    async function load() {
+        try {
+            const r = await fetch('/api/visitors?list=1&page=' + page);
+            const d = await r.json();
+            (d.marks || []).forEach(m => $('vwGrid').appendChild(card(m)));
+            $('vwEmpty').hidden = !!(d.total);
+            $('vwMore').hidden = !d.more;
+        } catch (e) { $('vwEmpty').hidden = false; $('vwEmpty').textContent = "Couldn't load the wall right now."; }
+    }
+    $('vwMoreBtn').onclick = () => { page++; load(); };
+    $('vwGrid').addEventListener('click', async e => {
+        const b = e.target.closest('.vw-del'); if (!b || !confirm('Delete this mark?')) return;
+        const r = await fetch('/api/visitors?id=' + encodeURIComponent(b.dataset.id), { method: 'DELETE', headers: { 'x-pass': admin } });
+        if (r.ok) b.closest('.vw-card').remove();
+        else { alert('Delete failed (wrong password?)'); try { localStorage.removeItem('vw-admin'); } catch (err) {} }
+    });
+    load();
+
+    /* ---------- drawing ---------- */
+    const COLORS = ['#000000', '#ffffff', '#ef4444', '#3b82f6', '#22c55e', '#eab308', '#f97316', '#a855f7', '#14b8a6'];
+    const cv = $('vwCanvas'), ctx = cv.getContext('2d');
+    let color = COLORS[0], size = 12, erasing = false, bg = '#b8b8b8';
+    let strokes = [], redo = [], cur = null;
+    COLORS.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'vw-sw' + (i ? '' : ' on'); b.style.background = c; b.setAttribute('aria-label', 'Colour ' + c);
+        if (c === '#000000') b.style.borderColor = '#555';
+        b.onclick = () => { color = c; erasing = false; $('vwEraser').classList.remove('on'); document.querySelectorAll('.vw-sw').forEach(x => x.classList.toggle('on', x === b)); };
+        $('vwSwatches').appendChild(b);
+    });
+    $('vwSize').oninput = e => { size = +e.target.value; $('vwSizeV').textContent = size + 'px'; };
+    $('vwBg').oninput = e => { bg = e.target.value; draw(); };
+    $('vwEraser').onclick = () => { erasing = !erasing; $('vwEraser').classList.toggle('on', erasing); };
+    $('vwUndo').onclick = () => { if (strokes.length) { redo.push(strokes.pop()); draw(); } };
+    $('vwRedo').onclick = () => { if (redo.length) { strokes.push(redo.pop()); draw(); } };
+    $('vwClear').onclick = () => { if (strokes.length && confirm('Clear the canvas?')) { strokes = []; redo = []; draw(); } };
+
+    function fit() {
+        const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+        draw();
+    }
+    // points are stored 0..1 so the drawing survives resizing
+    function paint(c, w, h, list, background) {
+        c.fillStyle = background; c.fillRect(0, 0, w, h);
+        c.lineCap = c.lineJoin = 'round';
+        const k = w / 600;
+        list.forEach(s => {
+            c.strokeStyle = s.erase ? background : s.color; c.fillStyle = c.strokeStyle; c.lineWidth = s.size * k;
+            if (s.pts.length === 1) { c.beginPath(); c.arc(s.pts[0][0] * w, s.pts[0][1] * h, s.size * k / 2, 0, 7); c.fill(); return; }
+            c.beginPath(); c.moveTo(s.pts[0][0] * w, s.pts[0][1] * h);
+            for (let i = 1; i < s.pts.length - 1; i++) {
+                const mx = (s.pts[i][0] + s.pts[i + 1][0]) / 2 * w, my = (s.pts[i][1] + s.pts[i + 1][1]) / 2 * h;
+                c.quadraticCurveTo(s.pts[i][0] * w, s.pts[i][1] * h, mx, my);
+            }
+            const l = s.pts[s.pts.length - 1]; c.lineTo(l[0] * w, l[1] * h); c.stroke();
+        });
+    }
+    const draw = () => paint(ctx, cv.width, cv.height, cur ? [...strokes, cur] : strokes, bg);
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); cur = { color, size, erase: erasing, pts: [pt(e)] }; draw(); });
+    cv.addEventListener('pointermove', e => { if (!cur) return; cur.pts.push(pt(e)); draw(); });
+    const end = () => { if (!cur) return; strokes.push(cur); redo = []; cur = null; draw(); };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+
+    /* export: square crop-to-fit at 320px, WebP (PNG fallback) */
+    function exportImg() {
+        const out = document.createElement('canvas'); out.width = out.height = 320;
+        const o = out.getContext('2d');
+        const ar = cv.width / cv.height, w = ar >= 1 ? 320 : 320 * ar, h = ar >= 1 ? 320 / ar : 320;
+        o.fillStyle = bg; o.fillRect(0, 0, 320, 320);
+        const tmp = document.createElement('canvas'); tmp.width = Math.round(w); tmp.height = Math.round(h);
+        paint(tmp.getContext('2d'), tmp.width, tmp.height, strokes, bg);
+        o.drawImage(tmp, (320 - tmp.width) / 2, (320 - tmp.height) / 2);
+        let url = out.toDataURL('image/webp', 0.8);
+        if (!url.startsWith('data:image/webp')) url = out.toDataURL('image/png');
+        return url;
+    }
+
+    /* ---------- modal ---------- */
+    const open = () => { $('vwModal').classList.add('open'); document.body.style.overflow = 'hidden'; requestAnimationFrame(fit); };
+    const close = () => { $('vwModal').classList.remove('open'); document.body.style.overflow = ''; };
+    $('vwOpen').onclick = open; $('vwX').onclick = close; $('vwCancel').onclick = close;
+    $('vwModal').addEventListener('click', e => { if (e.target === $('vwModal')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('vwModal').classList.contains('open')) close(); });
+    window.addEventListener('resize', () => { if ($('vwModal').classList.contains('open')) fit(); });
+    if (location.hash === '#draw') open();
+
+    const wc = (inp, out, max) => inp.addEventListener('input', () => { const n = words(inp.value); out.textContent = `${n}/${max} words`; out.classList.toggle('bad', n > max); });
+    wc($('vwName'), $('vwNameWc'), 5); wc($('vwMsg'), $('vwMsgWc'), 20);
+
+    $('vwForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = $('vwName').value.trim(), msg = $('vwMsg').value.trim(), err = $('vwErr');
+        err.textContent = '';
+        if (!strokes.length) return err.textContent = 'Draw something first! 🎨';
+        if (!name) return err.textContent = 'Please add your name.';
+        if (words(name) > 5) return err.textContent = 'Name can be 5 words max.';
+        if (words(msg) > 20) return err.textContent = 'Message can be 20 words max.';
+        $('vwSave').disabled = true; $('vwSave').textContent = 'Saving...';
+        try {
+            const r = await fetch('/api/visitors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, msg, img: exportImg(), website: e.target.website.value }) });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(d.error || 'Something went wrong.');
+            if (d.mark) { $('vwGrid').prepend(card(d.mark)); $('vwEmpty').hidden = true; }
+            strokes = []; redo = []; $('vwName').value = $('vwMsg').value = ''; $('vwNameWc').textContent = '0/5 words'; $('vwMsgWc').textContent = '0/20 words';
+            close();
+            if (window.gtag) gtag('event', 'visitor_mark');
+        } catch (x) { err.textContent = x.message; }
+        $('vwSave').disabled = false; $('vwSave').textContent = 'Save Sketch';
+    });
+})();
+</script>
+<script src="/fifi.js?v=20261207a" defer></script>
+</body>
+</html>

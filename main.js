@@ -795,3 +795,15 @@ document.addEventListener('click', (e) => {
     const done = () => { a.setAttribute('data-tip', 'Copied ✓'); setTimeout(() => a.setAttribute('data-tip', tip), 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText('equinox.90').then(done, done); else done();
 });
+
+/* Visitor counter: every page view counts; the home hero shows "You're the Nth visitor" */
+(function () {
+    if ( /[?&]nocount/.test(location.search)) return;
+    const pill = document.getElementById('visitPill');
+    fetch('/api/visitors?hit=1', { keepalive: true }).then(r => r.json()).then(d => {
+        if (!pill || !d.n) return;
+        const n = d.n, t = n % 100, sfx = t > 10 && t < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+        pill.querySelector('b').innerHTML = n.toLocaleString('en-US') + '<sup>' + sfx + '</sup>';
+        pill.classList.add('on');
+    }).catch(function () {});
+})();
