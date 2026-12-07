@@ -7,7 +7,7 @@
 const crypto = require('crypto');
 const R = require('./_redis.js');
 
-const BASE = 523; // views before the counter existed (Vercel Analytics, last 30 days on 2026-12-07)
+const BASE = 6100; // lifetime views from Google Analytics on 2026-12-07, before this counter existed
 const PAGE = 24, MAX = 1000;
 const words = s => String(s).trim().split(/\s+/).filter(Boolean).length;
 const clean = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim();
