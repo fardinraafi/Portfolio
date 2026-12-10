@@ -27,6 +27,10 @@ Now imagine this happening in Dhaka.
 
 Let's call the brand **Brewly**. It's a small cold coffee startup, good product, fair price, and one small bottling setup.
 
+![Brewly brand identity board: logo, amber 250ml bottle, label, colour palette and 4-pack carrier](https://fardinraafi.com/blogs/opt/blog-11-brand-1200.webp)
+
+ Meet Brewly, our fictional Dhaka cold brew brand.
+
 And imagine I'm running their marketing.
 
 ## The plan
@@ -48,15 +52,19 @@ Then one video hits.
 A rickshaw puller takes a sip, frowns, and asks:
 "Eta ki cha? Naki shorbot?"
 
-Or an auntie tastes it, hears the price, and her face says it all: "Eto kom dame eto moja?"   ▶ 2.0M views❤️
-184K💬
-12.4K↗
-31K**@brewly.bd**
-Rickshaw mama tries cold coffee for the first time ☕😂  rickshaw mama, in the reel"Eta ki cha? Naki shorbot?" 🤔 @auntie_of_dhanmondi"Eto kom dame eto moja?" 😳 @tahmid.eatsWhere can I buy this?? Need it NOW @nabila.rOrdered 6 bottles for the office 🫡   A fictional Brewly reel. The brand is made up; the reactions feel very real.
+Or an auntie tastes it, hears the price, and her face says it all: "Eto kom dame eto moja?"
+
+![Comic: a rickshaw puller sips Brewly cold coffee asking Eta ki cha? Naki shorbot?, an auntie gasps Eto kom dame eto moja?, a creator films it, 2M views](https://fardinraafi.com/blogs/opt/blog-11-reel-1200.webp)
+
+ A fictional Brewly reel. The brand is made up; the reactions feel very real.
 
 That's the one. **2 million views in three days.** The comments are a war zone. My DMs won't stop.
 
-Orders jump from 300 a day to 8,000.       300Before 8,000Day 1 Day 2 Day 3  We can make ~500/day    Demand jumps 26x overnight. The bottling machine doesn't.
+Orders jump from 300 a day to 8,000.
+
+![Comic: a giant 8,000 orders bar smashes through the bottling room wall, next to 300 orders, while the line says we can make 500 per day](https://fardinraafi.com/blogs/opt/blog-11-spike-1200.webp)
+
+ Demand jumps 26x overnight. The bottling machine doesn't.
 
 As a marketer, this is the dream.
 
