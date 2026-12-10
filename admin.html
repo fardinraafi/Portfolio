@@ -119,6 +119,7 @@ iframe.panel { width: 100%; height: calc(100vh - 120px); border: 0; border-radiu
         <a class="tab" href="#fifi">🤖 Fifi &amp; leads</a>
         <a class="tab" href="#newsletter">📬 Newsletter <span class="n" id="nSubs"></span></a>
         <a class="tab" href="#wall">🎨 Visitors wall <span class="n" id="nMarks"></span></a>
+        <a class="tab" href="#collab">🗳️ Article votes &amp; comments</a>
         <a class="tab" href="#testimonials">💬 Testimonials</a>
         <a class="tab" href="#run">🏃 Fifi Run</a>
         <a class="tab" href="#links">🔗 Quick links</a>
@@ -260,6 +261,24 @@ VIEWS.run = async (m) => {
     m.querySelector('tbody').onclick = async e => {
         const n = e.target.dataset.del; if (!n || !confirm('Delete ' + n + "'s score?")) return;
         await post({ action: 'delrun', name: n }); e.target.closest('tr').remove(); toast('Deleted');
+    };
+};
+
+
+/* ---------- collab article: votes + shared comments ---------- */
+VIEWS.collab = async (m) => {
+    const post = 'viral-empty-shelves';
+    const d = await (await fetch('/api/collab?post=' + post)).json();
+    const v = d.votes || {}, tot = Object.values(v).reduce((a, b) => a + b, 0);
+    const pct = k => tot ? Math.round(v[k] / tot * 100) : 0;
+    m.innerHTML = head('Article votes &amp; comments', '<a class="btn ghost sm" href="/blog/viral-campaign-empty-shelves-marketing" target="_blank">Open article ↗</a>') +
+        `<p class="mut" style="margin-top:-.4rem">"It Went Viral. Then the Shelves Went Empty." Shared with abdullahalfahad.me. Comments go live instantly; delete anything bad here.</p>
+        <div class="kpis" style="margin-bottom:1rem"><div class="kpi"><b>${tot}</b><span>Total votes</span></div><div class="kpi"><b>${pct('marketing')}%</b><span>Marketing (${v.marketing || 0})</span></div><div class="kpi"><b>${pct('scm')}%</b><span>Supply chain (${v.scm || 0})</span></div><div class="kpi"><b>${pct('both')}%</b><span>Both (${v.both || 0})</span></div><div class="kpi"><b>${(d.comments || []).length}</b><span>Comments</span></div></div>
+        <div class="card"><table><thead><tr><th>Name</th><th>Comment</th><th>Site</th><th>When</th><th></th></tr></thead><tbody id="ccT">${(d.comments || []).length ? d.comments.map(c => `<tr><td>${esc(c.name)}</td><td style="max-width:420px">${esc(c.msg)}</td><td class="mut">${esc(c.site)}</td><td class="mut">${fmt(c.t)}</td><td class="r"><button class="btn ghost sm" data-del="${esc(c.id)}">Delete</button></td></tr>`).join('') : '<tr><td class="mut" colspan="5">No comments yet.</td></tr>'}</tbody></table></div>`;
+    $('ccT').onclick = async e => {
+        const id = e.target.dataset.del; if (!id || !confirm('Delete this comment from both sites?')) return;
+        await api('/api/collab?post=' + post + '&id=' + encodeURIComponent(id), { method: 'DELETE' });
+        e.target.closest('tr').remove(); toast('Deleted');
     };
 };
 
