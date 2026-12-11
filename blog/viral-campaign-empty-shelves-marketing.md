@@ -7,6 +7,8 @@ Original: https://fardinraafi.com/blog/viral-campaign-empty-shelves-marketing
 
 ![Courtroom comic: supply chain says demand's too high, marketing says not my fault, the campaign went viral](https://fardinraafi.com/blogs/opt/blog-11-1200.webp)
 
+MarketingPart 1 of 2, with [Abdullah Al Fahad](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain)
+
 What happens when marketing creates demand that supply chain can't meet. [*
 
 ![](https://fardinraafi.com/misc_img/avatar-320.webp)
@@ -16,6 +18,14 @@ What happens when marketing creates demand that supply chain can't meet. [*
 ![](https://fardinraafi.com/misc_img/fahad-320.webp)
 
 *Abdullah Al Fahad Supply Chain](https://abdullahalfahad.me/)
+
+![](https://fardinraafi.com/misc_img/avatar-320.webp)
+
+Part 1 · Marketing side**It went viral. Then the shelves went empty.***You're reading it* [
+
+![](https://fardinraafi.com/misc_img/fahad-320.webp)
+
+Part 2 · Supply chain side**The morning after a viral campaign***By Abdullah Al Fahad on abdullahalfahad.me**↗*](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain)
 
 Remember the Stanley cup craze?
 
@@ -52,19 +62,15 @@ Then one video hits.
 A rickshaw puller takes a sip, frowns, and asks:
 "Eta ki cha? Naki shorbot?"
 
-Or an auntie tastes it, hears the price, and her face says it all: "Eto kom dame eto moja?"
-
-![Comic: a rickshaw puller sips Brewly cold coffee asking Eta ki cha? Naki shorbot?, an auntie gasps Eto kom dame eto moja?, a creator films it, 2M views](https://fardinraafi.com/blogs/opt/blog-11-reel-1200.webp)
-
- A fictional Brewly reel. The brand is made up; the reactions feel very real.
+Or an auntie tastes it, hears the price, and her face says it all: "Eto kom dame eto moja?"    ▶ **0** views ** *❤**❤**❤**❤**❤**❤* ❤️
+**0**💬
+**0**↗
+**0** **@brewly.bd**
+Rickshaw mama tries cold coffee for the first time ☕😂 **   rickshaw mama, in the reel"Eta ki cha? Naki shorbot?" 🤔 @auntie_of_dhanmondi"Eto kom dame eto moja?" 😳 @tahmid.eatsWhere can I buy this?? Need it NOW @nabila.rOrdered 6 bottles for the office 🫡 📩 DMs **99+**   A fictional Brewly reel. The brand is made up; the reactions feel very real.
 
 That's the one. **2 million views in three days.** The comments are a war zone. My DMs won't stop.
 
-Orders jump from 300 a day to 8,000.
-
-![Comic: a giant 8,000 orders bar smashes through the bottling room wall, next to 300 orders, while the line says we can make 500 per day](https://fardinraafi.com/blogs/opt/blog-11-spike-1200.webp)
-
- Demand jumps 26x overnight. The bottling machine doesn't.
+Orders jump from 300 a day to 8,000.    **300****Before **0****After the reel *We can make ~500/day*  **26x** demand overnight  Demand jumps 26x overnight. The bottling machine doesn't.
 
 As a marketer, this is the dream.
 
@@ -78,7 +84,13 @@ I do three things every marketer is tempted to do.
 
 From my screen, everything looks perfect. Views up. Followers up. Engagement through the roof.
 
-But behind the screen, orders are piling up that nobody can fill. Customers are waiting. Superstores are calling. And the comments slowly change from "I need this" to "Where is my order??" The same virality that built the brand is now burning it.
+But behind the screen, orders are piling up that nobody can fill. Customers are waiting. Superstores are calling. And the comments slowly change from "I need this" to "Where is my order??"
+
+![](https://fardinraafi.com/misc_img/avatar-320.webp)
+
+@same_customer
+
+I need this!! 😍Where is my order?? 🤨scam page. 1 star. 😡 Day 1Day 4Day 10  The same virality that built the brand is now burning it.
 
 ## Try it yourself
 
@@ -100,25 +112,37 @@ Sales will.
 
 And sales only happen when the product actually reaches the customer.
 
+Supply chainUp next: Part 2
+
 ## But that's only my side
 
-While I was celebrating views, someone else was waking up to 8,000 orders and one small bottling machine. That's [Abdullah Al Fahad](https://www.linkedin.com/in/abdullah-al-fahad1/), an Executive in Supply Chain Management who plans imports and runs S&OP for a living. Here's the short version of what he'd be facing the next morning.
+While I was celebrating views, someone else was waking up to 8,000 orders and one small bottling machine. My collab partner [Abdullah Al Fahad](https://www.linkedin.com/in/abdullah-al-fahad1/) plans imports and runs S&OP for a living, and he wrote what that same reel looks like from his side of the table.
 
-We can make about **500 bottles a day**, and a small cold coffee brand hits four walls almost immediately:  **🏭 Capacity**One small bottling setup can't double overnight because Instagram said so. **🥛 Fresh milk**It comes in daily, in fixed amounts. You can't stockpile a month of it. **🍾 Packaging**Bottles and labels take 2 to 3 weeks to arrive, after the hype has cooled. **🧊 Cold chain**Four hours in a courier bag in Dhaka traffic and it's not cold coffee anymore. It's a complaint.
+Marketing gets the screenshot. **Supply chain gets the phone call.**
 
-The math hurts: at 500 a day, one day of orders takes **16 days** to clear. Three viral days means almost **50 days of backlog**, and the reviews turn from "need this!!" to "scam page."
+The short version: one viral day means **16 days of work**, three days means almost **50 days behind**, and you can't "just make more" because of four walls:  **📦 MOQ**Suppliers have minimum orders. You can't quickly order "a little extra." **🚢 Imports**One import delay can cost months. The launch just has to wait. **🧾 Quotations**Some raw material prices are only valid for 6 to 7 days. **🧊 Cold chain**Four hours in Dhaka traffic and it's a complaint, not a coffee.
 
-That was the marketing side. To read Fahad's full supply chain side, with his fix and the real lesson, visit his article. [
+His fix is planning the campaign in the same room as supply, on the S&OP table. He even built a 12-day simulator for it. Read Part 2 next: [
 
-![](https://fardinraafi.com/blogs/opt/blog-11-600.webp)
+![](https://abdullahalfahad.me/img/posts/viral-empty-shelves-cover.jpg)
 
-Read the supply chain side →**It Went Viral. Then the Shelves Went Empty.**By Abdullah Al Fahad · abdullahalfahad.me](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain)
+Part 2 · Supply chain side →**The Morning After a Viral Campaign: What Supply Chain Sees**By Abdullah Al Fahad · abdullahalfahad.me · 6 min read](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain)
 
-## So, who's really to blame?
+## So when the shelf goes empty, who's really to blame?
 
-Marketing sells the promise. Supply chain has to deliver it through Dhaka traffic at 35°C. Cast your vote. The results are live and shared with Fahad's site.
+Marketing sells the promise. Supply chain has to deliver it through Dhaka traffic at 35°C. Read [Fahad's side](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain) too, then vote. The results and the comments are live and shared between both our sites.
 
 Have you seen a brand in Bangladesh go viral and then run out? Tell us in the comments. Same thread on both our sites.
+
+## Quick answers  Why do viral campaigns cause stockouts?
+
+A viral post can multiply demand overnight, while production, raw materials and packaging can't grow that fast. In this example, orders jumped from 300 a day to 8,000 against a setup that bottles 500 a day. Should you keep boosting a post that's going viral?
+
+Only if you can deliver. Check stock and capacity first. If you can't fulfil the orders, every taka spent on ads buys angry customers instead of sales. How can marketing turn sudden demand into sales instead of complaints?
+
+Switch from "order now" to pre-orders with delivery dates, run limited batches, and say "sold out" out loud. Scarcity that is communicated honestly still sells. How should marketing and supply chain plan a campaign together?
+
+Share the campaign calendar with supply chain before launch, ideally in the monthly S&OP meeting, so capacity, materials and delivery promises are planned before the post goes live.
 
 ---
 
