@@ -27,13 +27,9 @@ Part 1 · Marketing side**It went viral. Then the shelves went empty.***You're r
 
 Part 2 · Supply chain side**The morning after a viral campaign***By Abdullah Al Fahad on abdullahalfahad.me**↗*](https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain)
 
-Remember the Stanley cup craze?
+Remember the Stanley cup craze? A regular water cup hit TikTok, and suddenly people were lining up at dawn, shelves were empty in minutes, and resellers were charging double.  **************** SOLD OUTEveryone called it a marketing win.
 
-A regular water cup. Then TikTok got hold of it. Suddenly people were lining up outside stores at dawn, shelves were empty in minutes, and resellers were selling the cups at double the price.
-
-Everyone called it a marketing win. But here's the question nobody asked: **what was happening in the warehouse?**
-
-Now imagine this happening in Dhaka.
+But here's the question nobody asked: **what was happening in the warehouse?** Now imagine the same thing in Dhaka.
 
 Let's call the brand **Brewly**. It's a small cold coffee startup, good product, fair price, and one small bottling setup.
 
@@ -88,9 +84,9 @@ I need this!! 😍Where is my order?? 🤨scam page. 1 star. 😡 Day 1Day 4Day 
 
 Here's Brewly's problem in one box. Push the campaign reach and watch what one small bottling setup can and can't handle. Then flip on pre-orders.
 
-## What I would do instead
+## What I would do instead The campaign is never the problem. The timing and the silence are.
 
-Looking back, the campaign is never the problem. **The timing and the silence are.** Here's what I'd do the moment that reel starts blowing up:   01
+Here's what I'd do the moment that reel starts blowing up:   01
 
 ### Talk to supply chain before the boost
 
@@ -99,7 +95,7 @@ Before a single taka goes into ads, I'd send one message: *"How many bottles can
 - Get the weekly capacity from supply chain
 - Boost only what we can deliver
 - Put every campaign on the S&OP calendar, a month early
- How many can we ship this week? 👀~3,500 if we start todayBoosting for 3,500. Not a bottle more ✅   02
+ SC**Supply Chain**online   02
 
 ### Pause ads when stock is low
 
@@ -129,11 +125,9 @@ Sold out isn't a failure if you say it out loud. *"We sold out in 6 hours. You g
  @brewly.bd · story
 
 Batch 1 gone in 6 hours 🤯
-Next drop: Friday 8 PMSOLD OUT
+Next drop: Friday 8 PMSOLD OUT   At the end of the day, 8 million views of Tung Tung Sahur won't pay any bills.
 
-Because at the end of the day, 8 million views of Tung Tung Sahur won't pay any bills.
-
-Sales will.
+*S**a**l**e**s** **w**i**l**l**.*
 
 And sales only happen when the product actually reaches the customer.
 

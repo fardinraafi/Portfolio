@@ -70,7 +70,7 @@
         el.className = 'cbx';
         const VIEWS = `<div class="${focus === 'views' ? 'cbx-main' : ''}"><label>Campaign reach (views) <b data-v></b></label><input type="range" min="0" max="1000" step="1" data-views aria-label="Campaign reach"></div>`;
         const PROD = `<div class="${focus === 'production' ? 'cbx-main' : ''}"><label>Daily production (bottles/day) <b data-p></b></label><input type="range" min="100" max="2000" step="50" value="500" data-prod aria-label="Daily production"></div>`;
-        el.innerHTML = `<h3>🧪 Demand vs Supply simulator</h3><p class="cbx-sub">Push the campaign, set the factory, and see what happens to Brewly. A more successful campaign creates bigger delivery problems.</p>
+        el.innerHTML = `<h3>Demand vs Supply simulator</h3><p class="cbx-sub">Push the campaign, set the factory, and see what happens to Brewly. A more successful campaign creates bigger delivery problems.</p>
 ${focus === 'views' ? VIEWS + PROD : PROD + VIEWS}
 <div class="cbx-tog" role="switch" aria-checked="false" tabindex="0" data-tog><i></i>Pre-orders with delivery dates</div>
 <div class="cbx-bars"><div class="cbx-row">Orders/day<div class="cbx-track"><div class="cbx-fill" data-dem></div><div class="cbx-line" data-cap title="What we can make per day"></div></div></div>

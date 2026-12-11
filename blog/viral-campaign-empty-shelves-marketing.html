@@ -401,6 +401,39 @@
         .faq details { border: 1px solid rgba(148,163,184,.25); border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: .7rem; background: rgba(148,163,184,.05); }
         .faq summary { cursor: pointer; font-weight: 700; color: var(--text-main); font-size: 1.05rem; }
         .faq details p { margin: .7rem 0 0 !important; font-size: 1.02rem !important; }
+        .shelf { position: relative; height: 170px; margin: 1.4rem 0 1.8rem; border-radius: 18px; background: linear-gradient(160deg,#0f172a,#1e1b4b); border: 1px solid rgba(167,139,250,.25); overflow: hidden; }
+        .sh-row { position: absolute; left: 6%; right: 6%; bottom: 48px; display: flex; justify-content: space-between; }
+        .sh-row i { width: 30px; height: 62px; border-radius: 6px 6px 10px 10px; background: linear-gradient(90deg,#0e7490,#22d3ee 45%,#0e7490); position: relative; }
+        .sh-row i::before { content: ''; position: absolute; left: -3px; right: -3px; top: -8px; height: 10px; border-radius: 4px; background: #e2e8f0; }
+        .sh-row i::after { content: ''; position: absolute; right: -11px; top: 14px; width: 9px; height: 26px; border: 3px solid #0e7490; border-left: 0; border-radius: 0 8px 8px 0; }
+        .sh-row i:nth-child(3n+2) { filter: hue-rotate(250deg); } .sh-row i:nth-child(3n) { filter: hue-rotate(120deg); }
+        .sh-board { position: absolute; left: 3%; right: 3%; bottom: 38px; height: 10px; border-radius: 4px; background: linear-gradient(#8b5e34,#5b3a1e); }
+        .sh-sign { position: absolute; left: 50%; top: 18px; padding: .35rem 1rem; border: 3px solid #ef4444; border-radius: 8px; color: #ef4444; font: 800 1.2rem 'Syne', sans-serif; letter-spacing: .06em; transform: translate(-50%,-90px) rotate(-4deg); background: rgba(2,6,23,.8); }
+        .sh-q { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: .85rem; color: #94a3b8; }
+        .go .sh-row i { animation: shGone .45s cubic-bezier(.5,0,.8,.4) forwards; animation-delay: calc(.3s + var(--k) * .22s); }
+        .go .sh-sign { transition: transform .6s 2.3s cubic-bezier(.3,1.6,.5,1); transform: translate(-50%,0) rotate(-4deg); }
+        @keyframes shGone { 30% { transform: translateY(-14px) rotate(-6deg); } 100% { transform: translateY(-120px) rotate(14deg); opacity: 0; } }
+        blockquote.pull { position: relative; margin: 2.2rem 0 !important; padding: .4rem 0 .4rem 3.4rem !important; border: 0 !important; background: none !important; font: 800 1.65rem/1.3 'Syne', sans-serif !important; font-style: normal !important; color: var(--text-main) !important; }
+        blockquote.pull::before { content: '\201C'; position: absolute; left: 0; top: -.6rem; font: 800 5rem/1 'Syne', sans-serif; background: linear-gradient(135deg,#2563eb,#7c3aed,#db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .punch span { display: inline-block; background: linear-gradient(90deg,#22c55e,#7c3aed,#db2777,#22c55e) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; }
+        .punch span i { display: inline-block; font-style: normal; opacity: 0; transform: translateY(30px) rotate(8deg); }
+        .go.punch span i { transition: opacity .35s, transform .55s cubic-bezier(.2,1.6,.4,1); transition-delay: calc(var(--k) * 55ms); opacity: 1; transform: none; }
+        .go.punch span { animation: punchShine 3s 1.2s linear infinite; }
+        @keyframes punchShine { to { background-position: -200% 0; } }
+        .vote-peek { display: inline-block; padding: .4rem .9rem; border-radius: 99px; background: rgba(124,58,237,.15); border: 1px solid rgba(167,139,250,.4); font-size: .95rem !important; color: var(--text-main) !important; margin: 0 0 .4rem !important; }
+        .vote-peek[hidden] { display: none; }
+        .vote-peek b { color: #c4b5fd; }
+        .toc { display: none; }
+        @media (min-width: 1480px) {
+            .toc { display: grid; gap: .15rem; position: fixed; top: 140px; left: calc(50% - 475px - 245px); width: 215px; padding: 1rem; border-radius: 16px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.15); backdrop-filter: blur(10px); z-index: 5; }
+            .toc small { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .3rem; }
+            .toc a { display: block; padding: .38rem .7rem; border-left: 2px solid rgba(148,163,184,.2); font-size: .86rem; font-weight: 600; color: var(--text-muted); text-decoration: none !important; transition: color .2s, border-color .2s, background .2s; border-radius: 0 8px 8px 0; }
+            .toc a:hover { color: var(--text-main); }
+            .toc a.on { color: #fff; border-color: #7c3aed; background: rgba(124,58,237,.15); }
+            body:not(.dark-mode) .toc { background: rgba(255,255,255,.7); } body:not(.dark-mode) .toc a.on { color: var(--c2); }
+        }
+        @media (max-width: 700px) { blockquote.pull { font-size: 1.3rem !important; padding-left: 2.6rem !important; } blockquote.pull::before { font-size: 4rem; } .sh-row i { width: 22px; height: 48px; } .shelf { height: 150px; } }
+        @media (prefers-reduced-motion: reduce) { .sh-row i { opacity: .25; } .sh-sign { transform: translate(-50%,0) rotate(-4deg) !important; } .punch span i { opacity: 1 !important; transform: none !important; } }
 .note, .hire { display: flex; gap: 1rem; align-items: center; margin: 2rem 0 1rem; padding: 1.3rem 1.4rem; border-radius: 18px; opacity: 0; transform: translateY(16px); }
         .go.note, .go.hire { transition: opacity .5s, transform .6s cubic-bezier(.2,1,.3,1); opacity: 1; transform: none; }
         .note { border: 1px dashed rgba(167,139,250,.5); background: rgba(124,58,237,.07); align-items: flex-start; }
@@ -533,6 +566,8 @@
 <nav class="top-nav"></nav>
 
 <div class="layout-wrapper single-column">
+<nav class="toc" aria-label="In this article"><small>In this article</small><a href="#plan" data-toc="plan">The plan</a><a href="#blows-up" data-toc="blows-up">It blows up</a><a href="#usual-marketer" data-toc="usual-marketer">What a usual marketer does</a><a href="#simulator" data-toc="simulator">Try the simulator</a><a href="#what-id-do" data-toc="what-id-do">What I'd do instead</a><a href="#part-2" data-toc="part-2">Part 2: supply chain</a><a href="#vote" data-toc="vote">Who's to blame?</a><a href="#faq" data-toc="faq">Quick answers</a></nav>
+
  <nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog">Blog</a> <span>/</span> <span aria-current="page">It Went Viral. Then the Shelves Went Empty.</span></nav>
   <article class="glass-card no-hover">
     <img src="/blogs/opt/blog-11-1200.webp" srcset="/blogs/opt/blog-11-600.webp 600w, /blogs/opt/blog-11-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 820px" alt="Courtroom comic: supply chain says demand's too high, marketing says not my fault, the campaign went viral" class="article-hero-img" width="1200" height="675" fetchpriority="high" decoding="async">
@@ -546,12 +581,14 @@
       <div class="side is-here"><img src="/misc_img/avatar-320.webp" alt="" width="44" height="44"><span><small>Part 1 · Marketing side</small><b>It went viral. Then the shelves went empty.</b><em>You're reading it</em></span></div>
       <a class="side" href="https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain" target="_blank" rel="noopener"><img src="/misc_img/fahad-320.webp" alt="" width="44" height="44"><span><small>Part 2 · Supply chain side</small><b>The morning after a viral campaign</b><em>By Abdullah Al Fahad on abdullahalfahad.me</em></span><i class="side-go" aria-hidden="true">↗</i></a>
     </nav>
-    <div class="ai-tldr"><b>TL;DR</b> A viral reel, 8,000 orders and one bottling machine. A marketer and a supply chain executive break down what happens when demand beats supply, and how pre-orders, stock-aware ads and S&amp;OP fix it.</div>
+    <div class="ai-tldr"><b>TL;DR</b> A reel brings 8,000 orders to a brand that makes 500 a day. Here's how marketing turns that into sales, not refunds.</div>
 
-    <p>Remember the Stanley cup craze?</p>
-    <p>A regular water cup. Then TikTok got hold of it. Suddenly people were lining up outside stores at dawn, shelves were empty in minutes, and resellers were selling the cups at double the price.</p>
-    <p>Everyone called it a marketing win. But here's the question nobody asked: <strong>what was happening in the warehouse?</strong></p>
-    <p>Now imagine this happening in Dhaka.</p>
+    <p>Remember the Stanley cup craze? A regular water cup hit TikTok, and suddenly people were lining up at dawn, shelves were empty in minutes, and resellers were charging double.</p>
+    <div class="shelf anim" data-anim aria-label="Animation: a store shelf of cups empties one by one until a sold out sign drops">
+      <div class="sh-row"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></div>
+      <div class="sh-board"></div><span class="sh-sign">SOLD OUT</span><span class="sh-q">Everyone called it a marketing win.</span>
+    </div>
+    <p>But here's the question nobody asked: <strong>what was happening in the warehouse?</strong> Now imagine the same thing in Dhaka.</p>
     <p>Let's call the brand <strong>Brewly</strong>. It's a small cold coffee startup, good product, fair price, and one small bottling setup.</p>
     <figure class="fig">
       <img src="/blogs/opt/blog-11-brand-1200.webp" srcset="/blogs/opt/blog-11-brand-600.webp 600w, /blogs/opt/blog-11-brand-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 820px" alt="Brewly brand identity board: logo, amber 250ml bottle, label, colour palette and 4-pack carrier" class="blog-inner-img" style="margin:0" width="1200" height="675" loading="lazy" decoding="async">
@@ -559,14 +596,14 @@
     </figure>
     <p>And imagine I'm running their marketing.</p>
 
-    <h2>The plan</h2>
+    <h2 id="plan">The plan</h2>
     <p>I'd go all in on social media. Reels, daily posts, every platform.</p>
     <p>But not the cheap kind of viral. I'm not making Brewly interns dance to "Tung Tung Sahur." That gets millions of views and zero sales.</p>
     <p>Everything would be about the product.</p>
     <p>Phonk edits of a sweating Brewly bottle. "Guess the price and win a free cup" street challenges. Handing random people in Dhanmondi a cup and filming their first sip.</p>
     <p>Organic first. Real reactions. No fake hype.</p>
 
-    <h2>The moment it blows up</h2>
+    <h2 id="blows-up">The moment it blows up</h2>
     <p>Then one video hits.</p>
     <p>A rickshaw puller takes a sip, frowns, and asks:<br>"Eta ki cha? Naki shorbot?"</p>
     <p>Or an auntie tastes it, hears the price, and her face says it all: "Eto kom dame eto moja?"</p>
@@ -632,7 +669,7 @@
 
     <p>As a marketer, this is the dream.</p>
 
-    <h2>What a usual marketer would do next</h2>
+    <h2 id="usual-marketer">What a usual marketer would do next</h2>
     <p>This is the exact moment most marketers get it wrong. Not because they're bad at marketing, but because everything on their screen says "keep going." A usual marketer would do three things:</p>
     <div class="wrongs anim" data-anim>
       <div class="wr" style="--d:0"><i>✗</i><div><b>Boost the viral post.</b> It's already working, so why not pour money on it? Nobody asks whether the factory can actually make that many bottles.</div></div>
@@ -645,21 +682,22 @@
       <div class="ad-c"><span class="ad-av" aria-hidden="true">🙂</span><div><small>@same_customer</small><p aria-live="polite"><span class="ad-t t1 on">I need this!! 😍</span><span class="ad-t t2">Where is my order?? 🤨</span><span class="ad-t t3">scam page. 1 star. 😡</span></p></div></div>
       <div class="ad-days" role="tablist" aria-label="Pick a day"><button type="button" class="on" data-i="0">Day 1</button><button type="button" data-i="1">Day 4</button><button type="button" data-i="2">Day 10</button></div>
     </div>
-    <blockquote>The same virality that built the brand is now burning it.</blockquote>
+    <blockquote class="pull">The same virality that built the brand is now burning it.</blockquote>
 
-    <h2>Try it yourself</h2>
+    <h2 id="simulator">Try it yourself</h2>
     <p>Here's Brewly's problem in one box. Push the campaign reach and watch what one small bottling setup can and can't handle. Then flip on pre-orders.</p>
     <div data-collab-sim data-focus="views"></div>
 
-    <h2>What I would do instead</h2>
-    <p>Looking back, the campaign is never the problem. <strong>The timing and the silence are.</strong> Here's what I'd do the moment that reel starts blowing up:</p>
+    <h2 id="what-id-do">What I would do instead</h2>
+    <blockquote class="pull">The campaign is never the problem. The timing and the silence are.</blockquote>
+    <p>Here's what I'd do the moment that reel starts blowing up:</p>
     <div class="dos">
       <section class="do anim" data-anim>
         <div class="do-n">01</div>
         <div class="do-txt"><h3>Talk to supply chain before the boost</h3>
           <p>Before a single taka goes into ads, I'd send one message: <em>"How many bottles can we actually ship this week?"</em> That number becomes my ceiling.</p>
           <ul><li>Get the weekly capacity from supply chain</li><li>Boost only what we can deliver</li><li>Put every campaign on the S&amp;OP calendar, a month early</li></ul></div>
-        <div class="do-vis v-chat" aria-hidden="true"><div class="vc-head"><span class="vc-av">SC</span><div><b>Supply Chain</b><small class="vc-st">online</small></div></div><div class="vc-body"></div></div></div>
+        <div class="do-vis v-chat" aria-hidden="true"><div class="vc-head"><span class="vc-av">SC</span><div><b>Supply Chain</b><small class="vc-st">online</small></div></div><div class="vc-body"></div></div>
       </section>
       <section class="do anim" data-anim>
         <div class="do-n">02</div>
@@ -683,26 +721,27 @@
         <div class="do-vis v-sold" aria-hidden="true"><div class="post"><small>@brewly.bd · story</small><p>Batch 1 gone in 6 hours 🤯<br>Next drop: Friday 8 PM</p></div><span class="ink"></span><span class="stamp">SOLD OUT</span></div>
       </section>
     </div>
-    <p>Because at the end of the day, 8 million views of Tung Tung Sahur won't pay any bills.</p>
-    <p class="punch"><span>Sales will.</span></p>
+    <blockquote class="pull">At the end of the day, 8 million views of Tung Tung Sahur won't pay any bills.</blockquote>
+    <p class="punch anim" data-anim aria-label="Sales will."><span aria-hidden="true"><i style="--k:0">S</i><i style="--k:1">a</i><i style="--k:2">l</i><i style="--k:3">e</i><i style="--k:4">s</i><i style="--k:5">&nbsp;</i><i style="--k:6">w</i><i style="--k:7">i</i><i style="--k:8">l</i><i style="--k:9">l</i><i style="--k:10">.</i></span></p>
     <p>And sales only happen when the product actually reaches the customer.</p>
 
     <section class="teaser" aria-label="Part 2: the supply chain side">
       <p class="part-kick"><span class="pk-tag scm">Supply chain</span>Up next: Part 2</p>
-      <h2>But that's only my side</h2>
+      <h2 id="part-2">But that's only my side</h2>
       <p>While I was celebrating views, someone else was waking up to 8,000 orders and one small bottling machine. My collab partner <a href="https://www.linkedin.com/in/abdullah-al-fahad1/" target="_blank" rel="noopener">Abdullah Al Fahad</a> plans imports and runs S&amp;OP for a living, and he wrote what that same reel looks like from his side of the table.</p>
+      <p class="vote-peek" hidden></p>
       <p class="teaser-big">Marketing gets the screenshot. <b>Supply chain gets the phone call.</b></p>
       <p>His fix is planning the campaign in the same room as supply, on the S&amp;OP table. He even built a 12-day simulator for it. Read Part 2 next:</p>
       <a class="xlink" href="https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain" target="_blank" rel="noopener"><img src="https://abdullahalfahad.me/img/posts/viral-empty-shelves-cover.jpg" alt="" loading="lazy" onerror="this.src='/blogs/opt/blog-11-600.webp'"><div><small>Part 2 · Supply chain side →</small><strong>The Morning After a Viral Campaign: What Supply Chain Sees</strong><span>By Abdullah Al Fahad · abdullahalfahad.me · 6 min read</span></div></a>
     </section>
 
-    <h2>So when the shelf goes empty, who's really to blame?</h2>
+    <h2 id="vote">So when the shelf goes empty, who's really to blame?</h2>
     <p>Marketing sells the promise. Supply chain has to deliver it through Dhaka traffic at 35°C. Read <a href="https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain" target="_blank" rel="noopener">Fahad's side</a> too, then vote. The results and the comments are live and shared between both our sites.</p>
     <div data-collab-vote data-post="viral-empty-shelves"></div>
     <p>Have you seen a brand in Bangladesh go viral and then run out? Tell us in the comments. Same thread on both our sites.</p>
     <div data-collab-comments data-post="viral-empty-shelves"></div>
 
-    <h2>Quick answers</h2>
+    <h2 id="faq">Quick answers</h2>
     <div class="faq">
       <details><summary>Why do viral campaigns cause stockouts?</summary><p>A viral post can multiply demand overnight, while production, raw materials and packaging can't grow that fast. In this example, orders jumped from 300 a day to 8,000 against a setup that bottles 500 a day.</p></details>
       <details><summary>Should you keep boosting a post that's going viral?</summary><p>Only if you can deliver. Check stock and capacity first. If you can't fulfil the orders, every taka spent on ads buys angry customers instead of sales.</p></details>
@@ -859,7 +898,7 @@
 </script>
 <script src="/fifi.js?v=20261207a" defer></script>
 <script src="/newsletter.js?v=2" defer></script>
-<script src="/collab-embed.js?v=1" defer></script>
+<script src="/collab-embed.js?v=2" defer></script>
 <script>
 /* this post only: play the animated figures when they scroll into view, count numbers up */
 (() => {
@@ -935,6 +974,22 @@
       await sleep(3200);
     });
   }
+
+
+  /* desktop table of contents: highlight the section you're in */
+  const tocLinks = [...document.querySelectorAll('.toc a')];
+  if (tocLinks.length) {
+    const heads = tocLinks.map(a => document.getElementById(a.dataset.toc)).filter(Boolean);
+    const mark = () => { let cur = heads[0]; heads.forEach(h => { if (h.getBoundingClientRect().top < innerHeight * .35) cur = h; }); tocLinks.forEach(a => a.classList.toggle('on', a.dataset.toc === cur.id)); };
+    addEventListener('scroll', mark, { passive: true }); mark();
+  }
+  /* live vote peek in the Part 2 teaser */
+  const peek = document.querySelector('.vote-peek');
+  if (peek) fetch('/api/collab?post=viral-empty-shelves').then(r => r.json()).then(d => {
+    const v = d.votes || {}, tot = Object.values(v).reduce((a, b) => a + b, 0); if (!tot) return;
+    const L = { marketing: 'Marketing', scm: 'Supply Chain', both: 'Both' }, top = Object.keys(v).sort((a, b) => v[b] - v[a])[0];
+    peek.innerHTML = `🗳️ So far <b>${Math.round(v[top] / tot * 100)}%</b> of readers blame <b>${L[top]}</b>. What do you think?`; peek.hidden = false;
+  }).catch(() => {});
 
   /* comment drift: auto-plays Day 1 -> 4 -> 10, days are clickable */
   document.querySelectorAll('[data-drift]').forEach(box => {
