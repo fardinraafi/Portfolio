@@ -433,11 +433,6 @@
         .do-txt li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #22c55e; font-weight: 800; }
         .do-vis { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: 1rem; border-radius: 14px; background: rgba(2,6,23,.55); border: 1px solid rgba(148,163,184,.18); color: #e2e8f0; font-size: .85rem; min-height: 150px; }
         .do-vis small { color: #94a3b8; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
-        .v-chat .ch { max-width: 92%; padding: .5rem .7rem; border-radius: 12px; line-height: 1.35; opacity: 0; transform: translateY(8px); }
-        .v-chat .me { align-self: flex-end; background: #4f46e5; border-bottom-right-radius: 3px; }
-        .v-chat .them { align-self: flex-start; background: rgba(148,163,184,.18); border-bottom-left-radius: 3px; }
-        .go .v-chat .ch { transition: opacity .4s, transform .5s cubic-bezier(.2,1.4,.4,1); opacity: 1; transform: none; }
-        .go .v-chat .ch:nth-child(1) { transition-delay: .5s; } .go .v-chat .ch:nth-child(2) { transition-delay: 1.4s; } .go .v-chat .ch:nth-child(3) { transition-delay: 2.3s; }
         .stk { position: relative; height: 22px; border-radius: 8px; background: rgba(148,163,184,.15); overflow: hidden; }
         .stk i { position: absolute; inset: 0 auto 0 0; width: 92%; background: linear-gradient(90deg,#22c55e,#86efac); border-radius: 8px; }
         .stk .line { position: absolute; left: 25%; top: -2px; bottom: -2px; width: 3px; background: #ef4444; }
@@ -452,17 +447,48 @@
         @keyframes tgDot { 0%, 40% { background: #22c55e; } 45%, 85% { background: #ef4444; } 90%, 100% { background: #22c55e; } }
         @keyframes tgOn { 0%, 40% { opacity: 1; } 45%, 85% { opacity: 0; } 90%, 100% { opacity: 1; } }
         @keyframes tgOff { 0%, 40% { opacity: 0; } 45%, 85% { opacity: 1; } 90%, 100% { opacity: 0; } }
+.v-chat { padding: 0; overflow: hidden; gap: 0; justify-content: flex-start; min-height: 300px; }
+        .vc-head { display: flex; align-items: center; gap: .55rem; padding: .6rem .8rem; background: rgba(148,163,184,.1); border-bottom: 1px solid rgba(148,163,184,.15); }
+        .vc-av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 .7rem 'DM Sans'; color: #fff; background: linear-gradient(135deg,#ef4444,#f97316); }
+        .vc-head b { display: block; font-size: .85rem; color: #fff; line-height: 1.1; }
+        .vc-head small { font-size: .68rem !important; letter-spacing: 0 !important; text-transform: none !important; color: #4ade80 !important; font-weight: 600 !important; }
+        .vc-body { display: flex; flex-direction: column; gap: .4rem; padding: .7rem .7rem .8rem; }
+        .vc-m { max-width: 86%; padding: .45rem .7rem; border-radius: 14px; line-height: 1.35; font-size: .84rem; animation: vcIn .35s cubic-bezier(.2,1.4,.4,1) both; }
+        .vc-m.me { align-self: flex-end; background: #4f46e5; color: #fff; border-bottom-right-radius: 4px; }
+        .vc-m.them { align-self: flex-start; background: rgba(148,163,184,.2); color: #e2e8f0; border-bottom-left-radius: 4px; }
+        .vc-m time { display: block; text-align: right; font-size: .62rem; opacity: .65; margin-top: 2px; }
+        .vc-typing { display: inline-flex; gap: 4px; padding: .55rem .75rem; }
+        .vc-typing i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; animation: vcDot 1s infinite; }
+        .vc-typing i:nth-child(2) { animation-delay: .15s; } .vc-typing i:nth-child(3) { animation-delay: .3s; }
+        .vc-seen { align-self: flex-end; font-size: .65rem; color: #94a3b8; animation: vcIn .3s both; }
+        @keyframes vcIn { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+        @keyframes vcDot { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+        .vp-n { display: inline-block; min-width: 3.2ch; text-align: right; }
+        .v-pre .cnt.tick .vp-n { animation: vpTick .18s; }
+        @keyframes vpTick { 50% { transform: translateY(-2px); color: #86efac; } }
+        .pbar i { transition: width .12s linear; }
+        .v-pre { position: relative; }
+        .vp-pops { position: absolute; right: 1rem; top: 2.4rem; pointer-events: none; }
+        .vp-pops span { position: absolute; right: 0; white-space: nowrap; font-size: .75rem; font-weight: 800; color: #86efac; animation: vpPop 1s ease-out forwards; }
+        @keyframes vpPop { from { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; } to { opacity: 0; transform: translateY(-26px); } }
+        .v-pre .full { transition: opacity .3s, transform .45s cubic-bezier(.2,1.6,.4,1); }
+        .v-pre .full.show { opacity: 1; transform: none; }
+        .v-sold .stamp { transform-origin: center; }
+        .v-sold .stamp.slam { animation: stampSlam .5s cubic-bezier(.3,1.5,.5,1) forwards; }
+        .v-sold .post.hit { animation: stampHit .35s .22s; }
+        .v-sold .ink { position: absolute; right: 18px; top: 4px; width: 120px; height: 46px; border-radius: 50%; background: radial-gradient(rgba(239,68,68,.35), transparent 70%); opacity: 0; pointer-events: none; }
+        .v-sold .ink.go2 { animation: inkPuff .7s .25s ease-out; }
+        @keyframes stampSlam { 0% { opacity: 0; transform: rotate(-24deg) scale(3); } 55% { opacity: 1; transform: rotate(-10deg) scale(.88); } 75% { transform: rotate(-13deg) scale(1.06); } 100% { opacity: 1; transform: rotate(-12deg) scale(1); } }
+        @keyframes stampHit { 25% { transform: translate(2px,3px) scale(.98); } 50% { transform: translate(-2px,-1px); } }
+        @keyframes inkPuff { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
         .v-pre .cnt { font-size: 1.05rem; color: #fff; font-variant-numeric: tabular-nums; }
         .pbar { height: 12px; border-radius: 99px; background: rgba(148,163,184,.15); overflow: hidden; }
         .pbar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg,#7c3aed,#22c55e); }
-        .go .pbar i { transition: width 2.6s .2s cubic-bezier(.4,0,.2,1); width: 100%; }
         .v-pre .full { align-self: flex-start; padding: .3rem .7rem; border-radius: 99px; background: rgba(34,197,94,.2); color: #86efac; font-weight: 700; font-size: .78rem; opacity: 0; transform: scale(.7); }
-        .go .v-pre .full { transition: opacity .4s 2.9s, transform .5s 2.9s cubic-bezier(.2,1.6,.4,1); opacity: 1; transform: none; }
         .v-sold { position: relative; }
         .v-sold .post { padding: 2.2rem .8rem .8rem; border-radius: 12px; background: linear-gradient(160deg,#78350f,#1c1917); }
         .v-sold .post p { margin: .3rem 0 0 !important; color: #fff !important; font-size: .95rem !important; font-weight: 700; line-height: 1.4; }
-        .v-sold .stamp { position: absolute; right: 8px; top: 6px; padding: .3rem .8rem; border: 3px solid #ef4444; border-radius: 8px; color: #ef4444; font: 800 1.1rem 'Syne', sans-serif; letter-spacing: .06em; background: rgba(2,6,23,.75); transform: rotate(-12deg) scale(2.4); opacity: 0; }
-        .go .v-sold .stamp { transition: opacity .2s .7s, transform .45s .7s cubic-bezier(.3,1.6,.5,1); opacity: 1; transform: rotate(-12deg) scale(1); }
+        .v-sold .stamp { position: absolute; right: 12px; top: 14px; padding: .3rem .8rem; border: 3px solid #ef4444; border-radius: 8px; color: #ef4444; font: 800 1.1rem 'Syne', sans-serif; letter-spacing: .06em; background: rgba(2,6,23,.75); transform: rotate(-12deg) scale(2.4); opacity: 0; }
         .punch { margin: .4rem 0 1rem !important; }
         .punch span { display: inline-block; font: 800 2.2rem 'Syne', sans-serif; background: linear-gradient(90deg,#22c55e,#7c3aed,#db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }
         @media (max-width: 760px) {
@@ -633,7 +659,7 @@
         <div class="do-txt"><h3>Talk to supply chain before the boost</h3>
           <p>Before a single taka goes into ads, I'd send one message: <em>"How many bottles can we actually ship this week?"</em> That number becomes my ceiling.</p>
           <ul><li>Get the weekly capacity from supply chain</li><li>Boost only what we can deliver</li><li>Put every campaign on the S&amp;OP calendar, a month early</li></ul></div>
-        <div class="do-vis v-chat" aria-hidden="true"><div class="ch me">How many can we ship this week? 👀</div><div class="ch them">~3,500 if we start today</div><div class="ch me">Boosting for 3,500. Not a bottle more ✅</div></div>
+        <div class="do-vis v-chat" aria-hidden="true"><div class="vc-head"><span class="vc-av">SC</span><div><b>Supply Chain</b><small class="vc-st">online</small></div></div><div class="vc-body"></div></div></div>
       </section>
       <section class="do anim" data-anim>
         <div class="do-n">02</div>
@@ -647,14 +673,14 @@
         <div class="do-txt"><h3>Turn hype into pre-orders</h3>
           <p>Instead of "order now," I'd say <em>"Batch 2 drops Friday. Reserve yours."</em> The demand doesn't disappear. It gets organized.</p>
           <ul><li>Every pre-order gets a real delivery date</li><li>Each batch is capped at what the factory can make</li><li>When it fills, the next batch opens with a waitlist</li></ul></div>
-        <div class="do-vis v-pre" aria-hidden="true"><small>Batch 2 · drops Friday</small><b class="cnt"><span data-count="1000">0</span> / 1,000 reserved</b><div class="pbar"><i></i></div><span class="full">Batch full · Batch 3 opens Monday</span></div>
+        <div class="do-vis v-pre" aria-hidden="true"><small>Batch 2 · drops Friday</small><b class="cnt"><span class="vp-n">0</span> / 1,000 reserved</b><div class="pbar"><i></i></div><div class="vp-pops"></div><span class="full">Batch full · Batch 3 opens Monday</span></div>
       </section>
       <section class="do anim" data-anim>
         <div class="do-n">04</div>
         <div class="do-txt"><h3>Make "sold out" part of the content</h3>
           <p>Sold out isn't a failure if you say it out loud. <em>"We sold out in 6 hours. You guys are crazy. Next batch is coming."</em> That's scarcity, and scarcity sells.</p>
           <ul><li>Post the sell-out the same day, with real numbers</li><li>Show the bottling line working behind the scenes</li><li>Count down to the next drop so people come back</li></ul></div>
-        <div class="do-vis v-sold" aria-hidden="true"><div class="post"><small>@brewly.bd · story</small><p>Batch 1 gone in 6 hours 🤯<br>Next drop: Friday 8 PM</p></div><span class="stamp">SOLD OUT</span></div>
+        <div class="do-vis v-sold" aria-hidden="true"><div class="post"><small>@brewly.bd · story</small><p>Batch 1 gone in 6 hours 🤯<br>Next drop: Friday 8 PM</p></div><span class="ink"></span><span class="stamp">SOLD OUT</span></div>
       </section>
     </div>
     <p>Because at the end of the day, 8 million views of Tung Tung Sahur won't pay any bills.</p>
@@ -848,6 +874,67 @@
   });
   const io = !('IntersectionObserver' in window) ? (els.forEach(el => { el.classList.add('go'); count(el); }), { observe() {} }) : new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('go'); count(e.target); }), { threshold: .35 });
   els.forEach(el => io.observe(el));
+
+
+  /* "What I'd do" mini demos: real chat with typing, live pre-order counter, stamp slam. Each loops while visible. */
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const loopWhileVisible = (el, run) => {
+    let on = false, busy = false;
+    const go = async () => { if (busy) return; busy = true; while (on) { await run(); if (on) await sleep(1800); } busy = false; };
+    if (!('IntersectionObserver' in window) || calm) { on = true; run(); return; }
+    new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; if (on) go(); }), { threshold: .4 }).observe(el);
+  };
+  const chat = document.querySelector('.v-chat');
+  if (chat) {
+    const body = chat.querySelector('.vc-body'), st = chat.querySelector('.vc-st');
+    const MSG = [['me', 'How many can we ship this week? 👀'], ['them', '~3,500 if we start today'], ['me', 'Boosting for 3,500. Not a bottle more ✅']];
+    const add = (who, html) => { const d = document.createElement('div'); d.className = 'vc-m ' + who; d.innerHTML = html; body.appendChild(d); return d; };
+    loopWhileVisible(chat, async () => {
+      body.innerHTML = ''; st.textContent = 'online';
+      if (calm) { MSG.forEach(([w, t]) => add(w, t)); return; }
+      for (const [who, text] of MSG) {
+        const typ = add(who, '<span class="vc-typing"><i></i><i></i><i></i></span>');
+        typ.style.padding = '0';
+        if (who === 'them') st.textContent = 'typing…';
+        await sleep(who === 'me' ? 900 : 1500);
+        typ.remove(); st.textContent = 'online';
+        add(who, text + '<time>9:4' + (MSG.indexOf(MSG.find(m => m[1] === text)) + 1) + ' AM</time>');
+        await sleep(700);
+      }
+      const seen = document.createElement('div'); seen.className = 'vc-seen'; seen.textContent = 'Seen ✓✓'; body.appendChild(seen);
+      await sleep(2400);
+    });
+  }
+  const pre = document.querySelector('.v-pre');
+  if (pre) {
+    const n = pre.querySelector('.vp-n'), bar = pre.querySelector('.pbar i'), full = pre.querySelector('.full'), pops = pre.querySelector('.vp-pops'), cnt = pre.querySelector('.cnt');
+    loopWhileVisible(pre, async () => {
+      full.classList.remove('show'); let v = 0; n.textContent = '0'; bar.style.width = '0%';
+      if (calm) { n.textContent = '1,000'; bar.style.width = '100%'; full.classList.add('show'); return; }
+      await sleep(400);
+      while (v < 1000) {
+        const step = Math.min(1000 - v, Math.round(8 + Math.random() * (v > 800 ? 18 : 42)));
+        v += step; n.textContent = v.toLocaleString('en-US'); bar.style.width = (v / 10) + '%';
+        cnt.classList.remove('tick'); void cnt.offsetWidth; cnt.classList.add('tick');
+        if (Math.random() < .35) { const p = document.createElement('span'); p.textContent = '+' + step; pops.appendChild(p); setTimeout(() => p.remove(), 1000); }
+        await sleep(60 + Math.random() * 70);
+      }
+      full.classList.add('show');
+      await sleep(2600);
+    });
+  }
+  const sold = document.querySelector('.v-sold');
+  if (sold) {
+    const stamp = sold.querySelector('.stamp'), post = sold.querySelector('.post'), ink = sold.querySelector('.ink');
+    loopWhileVisible(sold, async () => {
+      [stamp, post, ink].forEach(e => e.classList.remove('slam', 'hit', 'go2'));
+      stamp.style.opacity = 0;
+      if (calm) { stamp.style.opacity = 1; stamp.style.transform = 'rotate(-12deg)'; return; }
+      await sleep(900);
+      void stamp.offsetWidth; stamp.style.opacity = ''; stamp.classList.add('slam'); post.classList.add('hit'); ink.classList.add('go2');
+      await sleep(3200);
+    });
+  }
 
   /* comment drift: auto-plays Day 1 -> 4 -> 10, days are clickable */
   document.querySelectorAll('[data-drift]').forEach(box => {
