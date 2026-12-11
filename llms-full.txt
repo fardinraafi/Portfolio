@@ -762,7 +762,7 @@ Then one video hits.
 A rickshaw puller takes a sip, frowns, and asks:
 "Eta ki cha? Naki shorbot?"
 
-Or an auntie tastes it, hears the price, and her face says it all: "Eto kom dame eto moja?"    ▶ **0** views ** *❤**❤**❤**❤**❤**❤* ❤️
+Or an auntie tastes it, hears the price, and her face says it all: "Eto kom dame eto moja?"    ▶ **0** views                BREWLY COLD BREW ICED COFFEE 250 ML       *❤**❤**❤**❤**❤**❤* ❤️
 **0**💬
 **0**↗
 **0** **@brewly.bd**
@@ -774,15 +774,11 @@ Orders jump from 300 a day to 8,000.    **300****Before **0****After the reel *W
 
 As a marketer, this is the dream.
 
-## And this is where I mess up
+## What a usual marketer would do next
 
-I do three things every marketer is tempted to do.
+This is the exact moment most marketers get it wrong. Not because they're bad at marketing, but because everything on their screen says "keep going." A usual marketer would do three things:  *✗***Boost the viral post.** It's already working, so why not pour money on it? Nobody asks whether the factory can actually make that many bottles. *✗***Promise fast delivery.** "Order now, get it today!" sounds great in a caption. It's a promise made without asking the people who have to keep it. *✗***Keep the hype going.** Stock is running low, but the posts keep coming. More reels, more giveaways, more noise.
 
-1. **I boost the viral post.** It's already working, so why not pour money on it? I never ask whether we can actually make that many bottles.
-1. **I promise fast delivery.** "Order now, get it today!" sounds great in a caption. It's a promise I made without asking anyone who has to keep it.
-1. **I keep the hype going.** Even when stock is running low, I keep posting. More reels, more giveaways, more noise.
-
-From my screen, everything looks perfect. Views up. Followers up. Engagement through the roof.
+From their screen, everything looks perfect. Views up. Followers up. Engagement through the roof.
 
 But behind the screen, orders are piling up that nobody can fill. Customers are waiting. Superstores are calling. And the comments slowly change from "I need this" to "Where is my order??"
 
@@ -796,15 +792,48 @@ I need this!! 😍Where is my order?? 🤨scam page. 1 star. 😡 Day 1Day 4Day 
 
 Here's Brewly's problem in one box. Push the campaign reach and watch what one small bottling setup can and can't handle. Then flip on pre-orders.
 
-## What I'd do differently
+## What I would do instead
 
-Looking back, the campaign wasn't the problem. The timing and the silence were.
+Looking back, the campaign is never the problem. **The timing and the silence are.** Here's what I'd do the moment that reel starts blowing up:   01
 
-**Pause ads when stock is low.** If we can't deliver, every taka spent on ads is a taka spent on angry customers.
+### Talk to supply chain before the boost
 
-**Turn hype into pre-orders.** Instead of "order now," say "Batch 2 drops Friday. Reserve yours." The demand doesn't disappear. It gets organized.
+Before a single taka goes into ads, I'd send one message: *"How many bottles can we actually ship this week?"* That number becomes my ceiling.
 
-**Make "sold out" part of the content.** Sold out isn't a failure if you say it out loud. "We sold out in 6 hours. You guys are crazy. Next batch is coming." That's scarcity, and scarcity sells.
+- Get the weekly capacity from supply chain
+- Boost only what we can deliver
+- Put every campaign on the S&OP calendar, a month early
+ How many can we ship this week? 👀~3,500 if we start todayBoosting for 3,500. Not a bottle more ✅   02
+
+### Pause ads when stock is low
+
+If we can't deliver, every taka spent on ads is a taka spent on angry customers. So the ads follow the stock, not the views.
+
+- Agree on a stock line with supply chain, like 2 days of orders
+- Below the line, the boost pauses automatically
+- The budget moves to brand content that doesn't sell yet
+ Stock left******Boost: ONBoost: PAUSED   03
+
+### Turn hype into pre-orders
+
+Instead of "order now," I'd say *"Batch 2 drops Friday. Reserve yours."* The demand doesn't disappear. It gets organized.
+
+- Every pre-order gets a real delivery date
+- Each batch is capped at what the factory can make
+- When it fills, the next batch opens with a waitlist
+ Batch 2 · drops Friday**0 / 1,000 reserved****Batch full · Batch 3 opens Monday   04
+
+### Make "sold out" part of the content
+
+Sold out isn't a failure if you say it out loud. *"We sold out in 6 hours. You guys are crazy. Next batch is coming."* That's scarcity, and scarcity sells.
+
+- Post the sell-out the same day, with real numbers
+- Show the bottling line working behind the scenes
+- Count down to the next drop so people come back
+ @brewly.bd · story
+
+Batch 1 gone in 6 hours 🤯
+Next drop: Friday 8 PMSOLD OUT
 
 Because at the end of the day, 8 million views of Tung Tung Sahur won't pay any bills.
 

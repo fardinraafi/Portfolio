@@ -333,7 +333,8 @@
         .side span { display: grid; gap: 2px; min-width: 0; }
         .side small { font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--c2); }
         a.side small { color: #f97316; }
-        .side b { font-family: 'Syne', sans-serif; color: var(--text-main); font-size: 1rem; line-height: 1.25; }
+        .side b { font-family: 'Syne', sans-serif !important; font-weight: 800 !important; color: var(--text-main) !important; font-size: 1.05rem !important; line-height: 1.25 !important; letter-spacing: 0 !important; }
+        .side small, .side em { font-family: 'DM Sans', sans-serif !important; }
         .side em { font-style: normal; font-size: .8rem; color: var(--text-muted); font-weight: 500; }
         .side-go { margin-left: auto; font-style: normal; color: #f97316; font-size: 1.2rem; }
         /* animated reel */
@@ -341,10 +342,9 @@
         .ar-phone { position: relative; width: 100%; aspect-ratio: 9/16; border-radius: 24px; background: radial-gradient(120% 80% at 50% 25%, #b45309, #1c1917 70%); border: 3px solid #334155; overflow: hidden; color: #fff; box-shadow: 0 20px 40px -10px rgba(0,0,0,.6); }
         .ar-views { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 4px 10px; border-radius: 99px; background: rgba(0,0,0,.6); font-size: 12px; font-weight: 700; }
         .ar-views b { font-variant-numeric: tabular-nums; }
-        .ar-bottle { position: absolute; left: 50%; top: 20%; width: 66px; height: 150px; margin-left: -33px; border-radius: 20px 20px 12px 12px; background: linear-gradient(90deg,#78350f,#c27d38 45%,#78350f); box-shadow: inset 0 0 0 3px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.5); }
-        .ar-bottle::before { content: ''; position: absolute; left: 50%; top: -20px; width: 28px; height: 24px; margin-left: -14px; border-radius: 6px 6px 2px 2px; background: linear-gradient(#e7c27d,#b8860b); }
-        .ar-bottle::after { content: 'BREWLY'; position: absolute; left: 0; right: 0; top: 44%; text-align: center; font: 800 12px 'Syne', sans-serif; letter-spacing: .08em; background: #f6efe3; color: #241611; padding: 7px 0; }
-        .ar-bottle i { position: absolute; inset: 8px 10px auto auto; width: 6px; height: 60%; border-radius: 6px; background: rgba(255,255,255,.25); }
+        .ar-bottle { position: absolute; left: 50%; top: 12%; width: 46%; height: auto; transform: translateX(-50%); filter: drop-shadow(0 14px 22px rgba(0,0,0,.55)); }
+        .go .ar-bottle { animation: arFloat 3.2s ease-in-out infinite; }
+        @keyframes arFloat { 50% { transform: translate(-50%, -6px) rotate(-2deg); } }
         .ar-hearts i { position: absolute; right: 22px; bottom: 120px; font-style: normal; color: #f43f5e; font-size: 18px; opacity: 0; }
         .ar-side { position: absolute; right: 8px; bottom: 74px; display: grid; gap: 10px; text-align: center; font-size: 11px; font-weight: 700; }
         .ar-side b { font-variant-numeric: tabular-nums; }
@@ -400,6 +400,66 @@
         .faq details { border: 1px solid rgba(148,163,184,.25); border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: .7rem; background: rgba(148,163,184,.05); }
         .faq summary { cursor: pointer; font-weight: 700; color: var(--text-main); font-size: 1.05rem; }
         .faq details p { margin: .7rem 0 0 !important; font-size: 1.02rem !important; }
+        .wrongs { display: grid; gap: .7rem; margin: 1.2rem 0 1.6rem; }
+        .wr { display: flex; gap: .9rem; align-items: flex-start; padding: 1rem 1.2rem; border-radius: 14px; border: 1px solid rgba(239,68,68,.25); background: rgba(239,68,68,.06); color: var(--text-muted); font-size: 1.08rem; line-height: 1.6; opacity: 0; transform: translateX(-16px); }
+        .wr i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; background: #ef4444; transform: scale(0); }
+        .wr b { color: var(--text-main); }
+        .go .wr { transition: opacity .5s, transform .6s cubic-bezier(.2,1,.3,1); transition-delay: calc(var(--d) * .35s); opacity: 1; transform: none; }
+        .go .wr i { transition: transform .45s cubic-bezier(.2,1.8,.4,1); transition-delay: calc(.3s + var(--d) * .35s); transform: scale(1); }
+        .dos { display: grid; gap: 1.1rem; margin: 1.6rem 0 2rem; }
+        .do { position: relative; display: grid; grid-template-columns: auto 1fr 250px; gap: 1.2rem; align-items: center; padding: 1.5rem; border-radius: 20px; border: 1px solid rgba(34,197,94,.3); background: linear-gradient(135deg, rgba(34,197,94,.08), rgba(124,58,237,.08)); overflow: hidden; opacity: 0; transform: translateY(26px); }
+        .go.do { transition: opacity .6s, transform .7s cubic-bezier(.2,1,.3,1); opacity: 1; transform: none; }
+        .do-n { align-self: start; font: 800 2.4rem/1 'Syne', sans-serif; background: linear-gradient(135deg,#22c55e,#7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .do h3 { margin: 0 0 .5rem; font: 800 1.3rem 'Syne', sans-serif; color: var(--text-main); }
+        .do-txt p { margin: 0 0 .7rem !important; font-size: 1.05rem !important; }
+        .do-txt em { font-style: normal; color: var(--text-main); background: rgba(124,58,237,.15); padding: 1px 6px; border-radius: 6px; }
+        .do-txt ul { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: .35rem; }
+        .do-txt li { position: relative; padding-left: 1.6rem; margin: 0 !important; font-size: .98rem; }
+        .do-txt li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #22c55e; font-weight: 800; }
+        .do-vis { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: 1rem; border-radius: 14px; background: rgba(2,6,23,.55); border: 1px solid rgba(148,163,184,.18); color: #e2e8f0; font-size: .85rem; min-height: 150px; }
+        .do-vis small { color: #94a3b8; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+        .v-chat .ch { max-width: 92%; padding: .5rem .7rem; border-radius: 12px; line-height: 1.35; opacity: 0; transform: translateY(8px); }
+        .v-chat .me { align-self: flex-end; background: #4f46e5; border-bottom-right-radius: 3px; }
+        .v-chat .them { align-self: flex-start; background: rgba(148,163,184,.18); border-bottom-left-radius: 3px; }
+        .go .v-chat .ch { transition: opacity .4s, transform .5s cubic-bezier(.2,1.4,.4,1); opacity: 1; transform: none; }
+        .go .v-chat .ch:nth-child(1) { transition-delay: .5s; } .go .v-chat .ch:nth-child(2) { transition-delay: 1.4s; } .go .v-chat .ch:nth-child(3) { transition-delay: 2.3s; }
+        .stk { position: relative; height: 22px; border-radius: 8px; background: rgba(148,163,184,.15); overflow: hidden; }
+        .stk i { position: absolute; inset: 0 auto 0 0; width: 92%; background: linear-gradient(90deg,#22c55e,#86efac); border-radius: 8px; }
+        .stk .line { position: absolute; left: 25%; top: -2px; bottom: -2px; width: 3px; background: #ef4444; }
+        .go .stk i { animation: stkDrain 4.5s 0.4s ease-in-out infinite; }
+        @keyframes stkDrain { 0% { width: 92%; background: #22c55e; } 55%, 85% { width: 18%; background: #ef4444; } 100% { width: 92%; background: #22c55e; } }
+        .adtg { position: relative; display: flex; align-items: center; gap: .5rem; height: 34px; padding: 0 .8rem; border-radius: 99px; background: rgba(34,197,94,.18); font-weight: 800; }
+        .adtg .dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
+        .adtg .off { display: none; color: #fca5a5; }
+        .go .adtg { animation: tgBg 4.5s .4s infinite; } .go .adtg .dot { animation: tgDot 4.5s .4s infinite; }
+        .go .adtg .on { animation: tgOn 4.5s .4s infinite; } .go .adtg .off { display: inline; position: absolute; left: 2rem; animation: tgOff 4.5s .4s infinite; opacity: 0; }
+        @keyframes tgBg { 0%, 40% { background: rgba(34,197,94,.18); } 45%, 85% { background: rgba(239,68,68,.2); } 90%, 100% { background: rgba(34,197,94,.18); } }
+        @keyframes tgDot { 0%, 40% { background: #22c55e; } 45%, 85% { background: #ef4444; } 90%, 100% { background: #22c55e; } }
+        @keyframes tgOn { 0%, 40% { opacity: 1; } 45%, 85% { opacity: 0; } 90%, 100% { opacity: 1; } }
+        @keyframes tgOff { 0%, 40% { opacity: 0; } 45%, 85% { opacity: 1; } 90%, 100% { opacity: 0; } }
+        .v-pre .cnt { font-size: 1.05rem; color: #fff; font-variant-numeric: tabular-nums; }
+        .pbar { height: 12px; border-radius: 99px; background: rgba(148,163,184,.15); overflow: hidden; }
+        .pbar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg,#7c3aed,#22c55e); }
+        .go .pbar i { transition: width 2.6s .2s cubic-bezier(.4,0,.2,1); width: 100%; }
+        .v-pre .full { align-self: flex-start; padding: .3rem .7rem; border-radius: 99px; background: rgba(34,197,94,.2); color: #86efac; font-weight: 700; font-size: .78rem; opacity: 0; transform: scale(.7); }
+        .go .v-pre .full { transition: opacity .4s 2.9s, transform .5s 2.9s cubic-bezier(.2,1.6,.4,1); opacity: 1; transform: none; }
+        .v-sold { position: relative; }
+        .v-sold .post { padding: 2.2rem .8rem .8rem; border-radius: 12px; background: linear-gradient(160deg,#78350f,#1c1917); }
+        .v-sold .post p { margin: .3rem 0 0 !important; color: #fff !important; font-size: .95rem !important; font-weight: 700; line-height: 1.4; }
+        .v-sold .stamp { position: absolute; right: 8px; top: 6px; padding: .3rem .8rem; border: 3px solid #ef4444; border-radius: 8px; color: #ef4444; font: 800 1.1rem 'Syne', sans-serif; letter-spacing: .06em; background: rgba(2,6,23,.75); transform: rotate(-12deg) scale(2.4); opacity: 0; }
+        .go .v-sold .stamp { transition: opacity .2s .7s, transform .45s .7s cubic-bezier(.3,1.6,.5,1); opacity: 1; transform: rotate(-12deg) scale(1); }
+        .punch { margin: .4rem 0 1rem !important; }
+        .punch span { display: inline-block; font: 800 2.2rem 'Syne', sans-serif; background: linear-gradient(90deg,#22c55e,#7c3aed,#db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        @media (max-width: 760px) {
+            .do { grid-template-columns: 1fr; gap: .8rem; padding: 1.2rem; }
+            .do-n { font-size: 1.8rem; }
+            .do-vis { min-height: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .wr, .wr i, .do, .v-chat .ch, .v-pre .full, .v-sold .stamp { opacity: 1 !important; transform: none !important; }
+            .pbar i { width: 100% !important; }
+            .v-sold .stamp { transform: rotate(-12deg) !important; }
+        }
         @media (max-width: 700px) {
             .sides { grid-template-columns: 1fr; }
             .ar { grid-template-columns: 1fr; } .ar-phone { max-width: 230px; margin: 0 auto; }
@@ -473,7 +533,30 @@
       <div class="ar" role="img" aria-label="Animated mock reel: a Brewly cold coffee video climbs to 2 million views while comments pour in">
         <div class="ar-phone">
           <span class="ar-views">▶ <b data-count="2000000" data-fmt="m">0</b> views</span>
-          <div class="ar-bottle"><i></i></div>
+          <svg class="ar-bottle" viewBox="0 0 120 230" aria-hidden="true">
+            <defs>
+              <linearGradient id="bgl" x1="0" x2="1"><stop offset="0" stop-color="#3b1a08"/><stop offset=".18" stop-color="#7a3a12"/><stop offset=".42" stop-color="#a8581c"/><stop offset=".6" stop-color="#8a4314"/><stop offset="1" stop-color="#2e1406"/></linearGradient>
+              <linearGradient id="bcap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".35" stop-color="#e8c77a"/><stop offset=".55" stop-color="#c79a3e"/><stop offset="1" stop-color="#6e5220"/></linearGradient>
+              <linearGradient id="blab" x1="0" x2="1"><stop offset="0" stop-color="#d9cdb8"/><stop offset=".3" stop-color="#f6efe3"/><stop offset=".7" stop-color="#f1e8d8"/><stop offset="1" stop-color="#bfb29c"/></linearGradient>
+              <clipPath id="bclip"><path d="M44 30h32v14c0 8 4 12 12 20 10 10 14 20 14 34v100c0 12-8 20-20 20H38c-12 0-20-8-20-20V98c0-14 4-24 14-34 8-8 12-12 12-20z"/></clipPath>
+            </defs>
+            <path d="M44 30h32v14c0 8 4 12 12 20 10 10 14 20 14 34v100c0 12-8 20-20 20H38c-12 0-20-8-20-20V98c0-14 4-24 14-34 8-8 12-12 12-20z" fill="url(#bgl)"/>
+            <g clip-path="url(#bclip)">
+              <rect x="0" y="0" width="120" height="230" fill="url(#bgl)" opacity=".2"/>
+              <path d="M30 70c-6 10-8 20-8 30v96" stroke="rgba(255,255,255,.28)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect x="14" y="104" width="92" height="76" fill="url(#blab)"/>
+              <path d="M14 108c20-8 72-8 92 0" stroke="#6b4423" stroke-width="1.6" fill="none"/>
+              <path d="M14 176c20 6 72 6 92 0" stroke="#6b4423" stroke-width="1.6" fill="none"/>
+              <g transform="translate(60 124) rotate(-28)"><ellipse rx="7.5" ry="10.5" fill="#241611"/><path d="M0-10c-4 6 4 14 0 20" stroke="#f6efe3" stroke-width="1.8" fill="none"/></g>
+              <text x="60" y="153" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="800" font-size="17" fill="#241611" letter-spacing=".5">BREWLY</text>
+              <text x="60" y="163.5" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="600" font-size="5.2" fill="#3b2a1e" letter-spacing=".4">COLD BREW ICED COFFEE</text>
+              <text x="60" y="171.5" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="4.8" fill="#3b2a1e">250 ML</text>
+              <g fill="rgba(255,255,255,.55)"><circle cx="28" cy="88" r="1.6"/><circle cx="90" cy="96" r="1.3"/><circle cx="34" cy="192" r="1.8"/><circle cx="86" cy="200" r="1.4"/><circle cx="96" cy="84" r="1"/><circle cx="24" cy="206" r="1.2"/><circle cx="70" cy="190" r="1"/><ellipse cx="40" cy="96" rx="1.2" ry="2"/><ellipse cx="80" cy="210" rx="1.3" ry="2.2"/></g>
+            </g>
+            <rect x="41" y="14" width="38" height="18" rx="3" fill="url(#bcap)"/>
+            <path d="M41 30h38" stroke="#5a4218" stroke-width="2"/>
+            <g stroke="#7a5c22" stroke-width="1.2" opacity=".7"><path d="M45 15v15M49 15v15M53 15v15M57 15v15M61 15v15M65 15v15M69 15v15M73 15v15M77 15v15"/></g>
+          </svg>
           <div class="ar-hearts" aria-hidden="true"><i>❤</i><i>❤</i><i>❤</i><i>❤</i><i>❤</i><i>❤</i></div>
           <div class="ar-side"><span>❤️<br><b data-count="184000" data-fmt="k">0</b></span><span>💬<br><b data-count="12400" data-fmt="k">0</b></span><span>↗<br><b data-count="31000" data-fmt="k">0</b></span></div>
           <div class="ar-meta"><b>@brewly.bd</b><br>Rickshaw mama tries cold coffee for the first time ☕😂</div>
@@ -507,14 +590,14 @@
 
     <p>As a marketer, this is the dream.</p>
 
-    <h2>And this is where I mess up</h2>
-    <p>I do three things every marketer is tempted to do.</p>
-    <ol>
-      <li><strong>I boost the viral post.</strong> It's already working, so why not pour money on it? I never ask whether we can actually make that many bottles.</li>
-      <li><strong>I promise fast delivery.</strong> "Order now, get it today!" sounds great in a caption. It's a promise I made without asking anyone who has to keep it.</li>
-      <li><strong>I keep the hype going.</strong> Even when stock is running low, I keep posting. More reels, more giveaways, more noise.</li>
-    </ol>
-    <p>From my screen, everything looks perfect. Views up. Followers up. Engagement through the roof.</p>
+    <h2>What a usual marketer would do next</h2>
+    <p>This is the exact moment most marketers get it wrong. Not because they're bad at marketing, but because everything on their screen says "keep going." A usual marketer would do three things:</p>
+    <div class="wrongs anim" data-anim>
+      <div class="wr" style="--d:0"><i>✗</i><div><b>Boost the viral post.</b> It's already working, so why not pour money on it? Nobody asks whether the factory can actually make that many bottles.</div></div>
+      <div class="wr" style="--d:1"><i>✗</i><div><b>Promise fast delivery.</b> "Order now, get it today!" sounds great in a caption. It's a promise made without asking the people who have to keep it.</div></div>
+      <div class="wr" style="--d:2"><i>✗</i><div><b>Keep the hype going.</b> Stock is running low, but the posts keep coming. More reels, more giveaways, more noise.</div></div>
+    </div>
+    <p>From their screen, everything looks perfect. Views up. Followers up. Engagement through the roof.</p>
     <p>But behind the screen, orders are piling up that nobody can fill. Customers are waiting. Superstores are calling. And the comments slowly change from "I need this" to "Where is my order??"</p>
     <div class="ad anim" data-anim aria-label="How one comment changes over a week: I need this, then where is my order, then scam page">
       <div class="ad-c"><img src="/misc_img/avatar-320.webp" alt="" aria-hidden="true" style="filter:grayscale(1) blur(1px);opacity:.5"><div><small>@same_customer</small><p><span class="ad-t t1">I need this!! 😍</span><span class="ad-t t2">Where is my order?? 🤨</span><span class="ad-t t3">scam page. 1 star. 😡</span></p></div></div>
@@ -526,13 +609,40 @@
     <p>Here's Brewly's problem in one box. Push the campaign reach and watch what one small bottling setup can and can't handle. Then flip on pre-orders.</p>
     <div data-collab-sim data-focus="views"></div>
 
-    <h2>What I'd do differently</h2>
-    <p>Looking back, the campaign wasn't the problem. The timing and the silence were.</p>
-    <p><strong>Pause ads when stock is low.</strong> If we can't deliver, every taka spent on ads is a taka spent on angry customers.</p>
-    <p><strong>Turn hype into pre-orders.</strong> Instead of "order now," say "Batch 2 drops Friday. Reserve yours." The demand doesn't disappear. It gets organized.</p>
-    <p><strong>Make "sold out" part of the content.</strong> Sold out isn't a failure if you say it out loud. "We sold out in 6 hours. You guys are crazy. Next batch is coming." That's scarcity, and scarcity sells.</p>
+    <h2>What I would do instead</h2>
+    <p>Looking back, the campaign is never the problem. <strong>The timing and the silence are.</strong> Here's what I'd do the moment that reel starts blowing up:</p>
+    <div class="dos">
+      <section class="do anim" data-anim>
+        <div class="do-n">01</div>
+        <div class="do-txt"><h3>Talk to supply chain before the boost</h3>
+          <p>Before a single taka goes into ads, I'd send one message: <em>"How many bottles can we actually ship this week?"</em> That number becomes my ceiling.</p>
+          <ul><li>Get the weekly capacity from supply chain</li><li>Boost only what we can deliver</li><li>Put every campaign on the S&amp;OP calendar, a month early</li></ul></div>
+        <div class="do-vis v-chat" aria-hidden="true"><div class="ch me">How many can we ship this week? 👀</div><div class="ch them">~3,500 if we start today</div><div class="ch me">Boosting for 3,500. Not a bottle more ✅</div></div>
+      </section>
+      <section class="do anim" data-anim>
+        <div class="do-n">02</div>
+        <div class="do-txt"><h3>Pause ads when stock is low</h3>
+          <p>If we can't deliver, every taka spent on ads is a taka spent on angry customers. So the ads follow the stock, not the views.</p>
+          <ul><li>Agree on a stock line with supply chain, like 2 days of orders</li><li>Below the line, the boost pauses automatically</li><li>The budget moves to brand content that doesn't sell yet</li></ul></div>
+        <div class="do-vis v-stock" aria-hidden="true"><small>Stock left</small><div class="stk"><i></i><b class="line"></b></div><div class="adtg"><span class="dot"></span><span class="on">Boost: ON</span><span class="off">Boost: PAUSED</span></div></div>
+      </section>
+      <section class="do anim" data-anim>
+        <div class="do-n">03</div>
+        <div class="do-txt"><h3>Turn hype into pre-orders</h3>
+          <p>Instead of "order now," I'd say <em>"Batch 2 drops Friday. Reserve yours."</em> The demand doesn't disappear. It gets organized.</p>
+          <ul><li>Every pre-order gets a real delivery date</li><li>Each batch is capped at what the factory can make</li><li>When it fills, the next batch opens with a waitlist</li></ul></div>
+        <div class="do-vis v-pre" aria-hidden="true"><small>Batch 2 · drops Friday</small><b class="cnt"><span data-count="1000">0</span> / 1,000 reserved</b><div class="pbar"><i></i></div><span class="full">Batch full · Batch 3 opens Monday</span></div>
+      </section>
+      <section class="do anim" data-anim>
+        <div class="do-n">04</div>
+        <div class="do-txt"><h3>Make "sold out" part of the content</h3>
+          <p>Sold out isn't a failure if you say it out loud. <em>"We sold out in 6 hours. You guys are crazy. Next batch is coming."</em> That's scarcity, and scarcity sells.</p>
+          <ul><li>Post the sell-out the same day, with real numbers</li><li>Show the bottling line working behind the scenes</li><li>Count down to the next drop so people come back</li></ul></div>
+        <div class="do-vis v-sold" aria-hidden="true"><div class="post"><small>@brewly.bd · story</small><p>Batch 1 gone in 6 hours 🤯<br>Next drop: Friday 8 PM</p></div><span class="stamp">SOLD OUT</span></div>
+      </section>
+    </div>
     <p>Because at the end of the day, 8 million views of Tung Tung Sahur won't pay any bills.</p>
-    <p>Sales will.</p>
+    <p class="punch"><span>Sales will.</span></p>
     <p>And sales only happen when the product actually reaches the customer.</p>
 
     <section class="teaser" aria-label="Part 2: the supply chain side">
