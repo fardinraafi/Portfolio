@@ -384,22 +384,37 @@
         /* comment drift */
         .ad { margin: 1.2rem 0 2rem; padding: 1.3rem 1.4rem; border-radius: 18px; border: 1px solid rgba(148,163,184,.25); background: rgba(148,163,184,.06); }
         .ad-c { display: flex; gap: .8rem; align-items: flex-start; }
-        .ad-c img { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+        .ad-av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 1.3rem; background: rgba(148,163,184,.18); transition: background .3s; }
         .ad-c small { color: var(--text-muted); font-size: .78rem; }
         .ad-c p { position: relative; height: 1.9rem; margin: .1rem 0 0 !important; font-size: 1.3rem !important; font-weight: 700; }
-        .ad-t { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+        .ad-t { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .4s cubic-bezier(.2,1.4,.4,1); }
+        .ad-t.on { opacity: 1; transform: none; }
         .t1 { color: #22c55e; } .t2 { color: #eab308; } .t3 { color: #ef4444; }
         .ad-days { display: flex; gap: .5rem; margin-top: .9rem; }
-        .ad-days span { flex: 1; text-align: center; font-size: .75rem; font-weight: 700; padding: 4px 0; border-radius: 99px; background: rgba(148,163,184,.12); color: var(--text-muted); }
-        .go .ad-t { animation: adCycle 7.5s ease infinite; } .go .t2 { animation-delay: 2.5s; } .go .t3 { animation-delay: 5s; }
-        .go .ad-days span { animation: adDay 7.5s ease infinite; } .go .d2 { animation-delay: 2.5s; } .go .d3 { animation-delay: 5s; }
-        @keyframes adCycle { 0% { opacity: 0; transform: translateY(12px); } 6%, 30% { opacity: 1; transform: none; } 36%, 100% { opacity: 0; transform: translateY(-12px); } }
-        @keyframes adDay { 0%, 33% { background: rgba(124,58,237,.35); color: #fff; } 34%, 100% { background: rgba(148,163,184,.12); color: inherit; } }
+        .ad-days button { flex: 1; text-align: center; font: 700 .8rem 'DM Sans', sans-serif; padding: 6px 0; border: 1px solid transparent; border-radius: 99px; background: rgba(148,163,184,.12); color: var(--text-muted); cursor: pointer; transition: background .3s, color .3s, transform .15s; }
+        .ad-days button:hover { border-color: rgba(167,139,250,.5); }
+        .ad-days button:active { transform: scale(.95); }
+        .ad-days button.on { background: #7c3aed; color: #fff; }
+        .ad-days button.on[data-i="1"] { background: #ca8a04; } .ad-days button.on[data-i="2"] { background: #dc2626; }
         .teaser-big { font-family: 'Syne', sans-serif; font-size: 1.45rem !important; line-height: 1.35 !important; color: var(--text-main) !important; margin: 1.2rem 0 !important; }
         .teaser-big b { color: #f97316; }
         .faq details { border: 1px solid rgba(148,163,184,.25); border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: .7rem; background: rgba(148,163,184,.05); }
         .faq summary { cursor: pointer; font-weight: 700; color: var(--text-main); font-size: 1.05rem; }
         .faq details p { margin: .7rem 0 0 !important; font-size: 1.02rem !important; }
+.note, .hire { display: flex; gap: 1rem; align-items: center; margin: 2rem 0 1rem; padding: 1.3rem 1.4rem; border-radius: 18px; opacity: 0; transform: translateY(16px); }
+        .go.note, .go.hire { transition: opacity .5s, transform .6s cubic-bezier(.2,1,.3,1); opacity: 1; transform: none; }
+        .note { border: 1px dashed rgba(167,139,250,.5); background: rgba(124,58,237,.07); align-items: flex-start; }
+        .note img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+        .note small, .hire small { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c2); margin-bottom: .25rem; }
+        .note p, .hire p { margin: 0 !important; font-size: 1.05rem !important; }
+        .hire { justify-content: space-between; flex-wrap: wrap; border: 1px solid rgba(37,99,235,.35); background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(124,58,237,.12)); margin-top: 0; }
+        .hire > div:first-child { flex: 1 1 320px; }
+        .hire-btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .hire-btns a { padding: .75rem 1.3rem; border-radius: 99px; font-weight: 700; text-decoration: none !important; transition: transform .2s; }
+        .hire-btns a:hover { transform: translateY(-2px); }
+        .hb1 { background: linear-gradient(135deg,#2563eb,#7c3aed); color: #fff !important; }
+        .hb2 { border: 1px solid rgba(148,163,184,.4); color: var(--text-main) !important; }
+        @media (prefers-reduced-motion: reduce) { .note, .hire { opacity: 1 !important; transform: none !important; } }
         .wrongs { display: grid; gap: .7rem; margin: 1.2rem 0 1.6rem; }
         .wr { display: flex; gap: .9rem; align-items: flex-start; padding: 1rem 1.2rem; border-radius: 14px; border: 1px solid rgba(239,68,68,.25); background: rgba(239,68,68,.06); color: var(--text-muted); font-size: 1.08rem; line-height: 1.6; opacity: 0; transform: translateX(-16px); }
         .wr i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; background: #ef4444; transform: scale(0); }
@@ -470,7 +485,8 @@
             .anim * { animation: none !important; transition: none !important; }
             .ar-c, .ar-dm, .as-col b, .as-cap, .as-tag { opacity: 1 !important; transform: none !important; }
             .as-col i { transform: none !important; }
-            .ad-t { position: static; display: block; opacity: 1 !important; } .ad-c p { height: auto; }
+            .ad-t { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .4s cubic-bezier(.2,1.4,.4,1); }
+        .ad-t.on { opacity: 1; transform: none; }
         }
         @media (max-width: 700px) { .reel, .xlink { grid-template-columns: 1fr; } .reel-phone { width: 100%; max-width: 220px; margin: 0 auto; } .walls { grid-template-columns: 1fr; } }
     </style>
@@ -599,9 +615,9 @@
     </div>
     <p>From their screen, everything looks perfect. Views up. Followers up. Engagement through the roof.</p>
     <p>But behind the screen, orders are piling up that nobody can fill. Customers are waiting. Superstores are calling. And the comments slowly change from "I need this" to "Where is my order??"</p>
-    <div class="ad anim" data-anim aria-label="How one comment changes over a week: I need this, then where is my order, then scam page">
-      <div class="ad-c"><img src="/misc_img/avatar-320.webp" alt="" aria-hidden="true" style="filter:grayscale(1) blur(1px);opacity:.5"><div><small>@same_customer</small><p><span class="ad-t t1">I need this!! 😍</span><span class="ad-t t2">Where is my order?? 🤨</span><span class="ad-t t3">scam page. 1 star. 😡</span></p></div></div>
-      <div class="ad-days"><span class="d1">Day 1</span><span class="d2">Day 4</span><span class="d3">Day 10</span></div>
+    <div class="ad anim" data-anim data-drift aria-label="How one customer's comment changes: Day 1 I need this, Day 4 where is my order, Day 10 scam page">
+      <div class="ad-c"><span class="ad-av" aria-hidden="true">🙂</span><div><small>@same_customer</small><p aria-live="polite"><span class="ad-t t1 on">I need this!! 😍</span><span class="ad-t t2">Where is my order?? 🤨</span><span class="ad-t t3">scam page. 1 star. 😡</span></p></div></div>
+      <div class="ad-days" role="tablist" aria-label="Pick a day"><button type="button" class="on" data-i="0">Day 1</button><button type="button" data-i="1">Day 4</button><button type="button" data-i="2">Day 10</button></div>
     </div>
     <blockquote>The same virality that built the brand is now burning it.</blockquote>
 
@@ -650,13 +666,6 @@
       <h2>But that's only my side</h2>
       <p>While I was celebrating views, someone else was waking up to 8,000 orders and one small bottling machine. My collab partner <a href="https://www.linkedin.com/in/abdullah-al-fahad1/" target="_blank" rel="noopener">Abdullah Al Fahad</a> plans imports and runs S&amp;OP for a living, and he wrote what that same reel looks like from his side of the table.</p>
       <p class="teaser-big">Marketing gets the screenshot. <b>Supply chain gets the phone call.</b></p>
-      <p>The short version: one viral day means <strong>16 days of work</strong>, three days means almost <strong>50 days behind</strong>, and you can't "just make more" because of four walls:</p>
-      <div class="walls">
-        <div><b>📦 MOQ</b>Suppliers have minimum orders. You can't quickly order "a little extra."</div>
-        <div><b>🚢 Imports</b>One import delay can cost months. The launch just has to wait.</div>
-        <div><b>🧾 Quotations</b>Some raw material prices are only valid for 6 to 7 days.</div>
-        <div><b>🧊 Cold chain</b>Four hours in Dhaka traffic and it's a complaint, not a coffee.</div>
-      </div>
       <p>His fix is planning the campaign in the same room as supply, on the S&amp;OP table. He even built a 12-day simulator for it. Read Part 2 next:</p>
       <a class="xlink" href="https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain" target="_blank" rel="noopener"><img src="https://abdullahalfahad.me/img/posts/viral-empty-shelves-cover.jpg" alt="" loading="lazy" onerror="this.src='/blogs/opt/blog-11-600.webp'"><div><small>Part 2 · Supply chain side →</small><strong>The Morning After a Viral Campaign: What Supply Chain Sees</strong><span>By Abdullah Al Fahad · abdullahalfahad.me · 6 min read</span></div></a>
     </section>
@@ -675,6 +684,17 @@
       <details><summary>How should marketing and supply chain plan a campaign together?</summary><p>Share the campaign calendar with supply chain before launch, ideally in the monthly S&amp;OP meeting, so capacity, materials and delivery promises are planned before the post goes live.</p></details>
     </div>
 
+    <aside class="note anim" data-anim>
+      <img src="/misc_img/avatar-320.webp" alt="Fardin Rahman Khan Raafi" width="52" height="52" loading="lazy">
+      <div><small>A note from Fardin</small>
+        <p>This was a collaborative post to show how closely marketing and supply chain are connected. A big shout out to <a href="https://abdullahalfahad.me/" target="_blank" rel="noopener">Fahad</a> for the amazing effort on his side, the 12-day simulator and every detail from the real supply chain world. 🙌</p>
+      </div>
+    </aside>
+    <aside class="hire anim" data-anim>
+      <div><small>Work with me</small>
+        <p>I plan marketing campaigns and content engines for brands, the kind that sell <b>and</b> keep their promises. Want the full story of what I've built?</p></div>
+      <div class="hire-btns"><a href="/resume" class="hb1">See my resume →</a><a href="/contact" class="hb2">Let's talk</a></div>
+    </aside>
     <div class="ai-author"><img src="/misc_img/avatar-320.webp" alt="Fardin Rahman Khan Raafi" width="64" height="64" loading="lazy"><div><span class="ai-a-k">Written by</span><a class="ai-a-n" href="/" rel="author">Fardin Rahman Khan Raafi</a><p>Fardin Rahman Khan Raafi (Fardin Raafi) is a B2B Marketing Executive at Augmex Technologies in Dhaka, Bangladesh, specialising in lead generation, content marketing and design. In 2026 he drove 340K+ organic views and grew the sneaker brand FYGO from 0 to 17K+ followers.</p><div class="ai-a-l"><a href="/resume">Resume</a><a href="https://www.linkedin.com/in/fardinraafi" target="_blank" rel="noopener">LinkedIn</a><a href="/blog">More posts</a><a href="/blog/viral-campaign-empty-shelves-marketing.md">Markdown</a></div></div></div>
     <div class="ai-author"><img src="/misc_img/fahad-320.webp" alt="Abdullah Al Fahad" width="64" height="64" loading="lazy"><div><span class="ai-a-k">Co-written with</span><a class="ai-a-n" href="https://abdullahalfahad.me/" target="_blank" rel="noopener">Abdullah Al Fahad</a><p>Abdullah Al Fahad is an Executive in Supply Chain Management at Rani Food Industries Limited in Dhaka, working on import planning, S&amp;OP and demand and supply planning. Ex Pathao (last-mile delivery operations). BBA in Marketing from BUBT and a Post Graduate Diploma in Supply Chain Management from ISCEA. He wrote the supply chain side of this story.</p><div class="ai-a-l"><a href="https://abdullahalfahad.me/" target="_blank" rel="noopener">Website</a><a href="https://www.linkedin.com/in/abdullah-al-fahad1/" target="_blank" rel="noopener">LinkedIn</a><a href="https://abdullahalfahad.me/blog/viral-campaign-empty-shelves-supply-chain" target="_blank" rel="noopener">His article</a></div></div></div>
     <section class="keep-reading" aria-label="More articles">
@@ -826,9 +846,19 @@
     const step = now => { const k = Math.min(1, Math.max(0, (now - t0 - wait) / dur)), e = 1 - Math.pow(1 - k, 3); b.textContent = fmt(to * e, f); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
-  if (!('IntersectionObserver' in window)) { els.forEach(el => { el.classList.add('go'); count(el); }); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('go'); count(e.target); }), { threshold: .35 });
+  const io = !('IntersectionObserver' in window) ? (els.forEach(el => { el.classList.add('go'); count(el); }), { observe() {} }) : new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('go'); count(e.target); }), { threshold: .35 });
   els.forEach(el => io.observe(el));
+
+  /* comment drift: auto-plays Day 1 -> 4 -> 10, days are clickable */
+  document.querySelectorAll('[data-drift]').forEach(box => {
+    const ts = box.querySelectorAll('.ad-t'), bs = box.querySelectorAll('.ad-days button'), av = box.querySelector('.ad-av'), faces = ['🙂', '😐', '😠'], bg = ['rgba(34,197,94,.2)', 'rgba(234,179,8,.2)', 'rgba(239,68,68,.22)'];
+    let i = 0, timer = null;
+    const show = k => { i = k; ts.forEach((t, j) => t.classList.toggle('on', j === k)); bs.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-selected', j === k); }); av.textContent = faces[k]; av.style.background = bg[k]; };
+    const auto = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show((i + 1) % 3), 2600); };
+    bs.forEach(b => b.addEventListener('click', () => { show(+b.dataset.i); clearInterval(timer); timer = setTimeout(auto, 6000); }));
+    show(0);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (timer === null || true) && auto() : clearInterval(timer)), { threshold: .4 }).observe(box); else auto();
+  });
 })();
 </script>
 
