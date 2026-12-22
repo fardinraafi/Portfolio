@@ -1117,6 +1117,41 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
 .wk-cta p{margin:0;color:var(--text-muted)}.wk-cta b{color:var(--text-main)}
 .wk-cta .btns{display:flex;gap:.6rem;flex-wrap:wrap}
 @media (max-width:860px){.wk-grid{grid-template-columns:1fr}.wk{padding:0 1.25rem}}
+
+/* ===== TEDx featured thumbnail (shared) ===== */
+.txf{position:relative;display:block;max-width:1240px;margin:3rem auto;border-radius:30px;overflow:hidden;background:#070000;color:#fff;text-decoration:none;isolation:isolate;min-height:520px;border:1px solid rgba(230,43,30,.55);animation:txfGlow 3s ease-in-out infinite;transform-style:preserve-3d;transition:transform .25s ease-out}
+@keyframes txfGlow{0%,100%{box-shadow:0 0 30px rgba(230,43,30,.35),0 40px 100px -40px rgba(230,43,30,.7)}50%{box-shadow:0 0 70px rgba(255,45,30,.75),0 50px 130px -30px rgba(230,43,30,1)}}
+.txf-bg{position:absolute;inset:-3%;z-index:-2;transition:transform .3s ease-out}
+.txf-bg img{width:100%;height:100%;object-fit:cover;object-position:68% center;filter:saturate(1.15)}
+.txf::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070000 0%,rgba(7,0,0,.88) 34%,rgba(7,0,0,.25) 62%,transparent),linear-gradient(0deg,rgba(7,0,0,.85),transparent 45%)}
+.txf::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,70%) var(--my,40%),rgba(255,60,40,.38),transparent 70%);mix-blend-mode:screen;opacity:.8}
+.txf-ring{position:absolute;inset:0;border-radius:30px;padding:2px;z-index:3;pointer-events:none;background:conic-gradient(from var(--txa,0deg),transparent 0 70%,#ff3b2a 82%,#fff 86%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:txfSpin 5s linear infinite}
+@property --txa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes txfSpin{to{--txa:360deg}}
+.txf-body{position:relative;z-index:2;padding:clamp(2rem,5vw,4rem);max-width:640px;display:flex;flex-direction:column;gap:1.1rem;min-height:520px;justify-content:center}
+.txf-k{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:700;letter-spacing:.24em;color:#ff5a48;text-transform:uppercase}
+.txf-k i{width:9px;height:9px;border-radius:50%;background:#ff2a1a;box-shadow:0 0 12px #ff2a1a;animation:txfDot 1.2s infinite}
+@keyframes txfDot{50%{opacity:.2}}
+.txf-t{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.92;letter-spacing:-.03em;margin:0}
+.txf-t b{color:#E62B1E;text-shadow:0 0 30px rgba(230,43,30,.9),0 0 80px rgba(230,43,30,.6);animation:txfPulse 2.4s ease-in-out infinite}
+.txf-t sup{color:#E62B1E;font-size:.42em}
+@keyframes txfPulse{50%{text-shadow:0 0 50px rgba(255,60,40,1),0 0 120px rgba(230,43,30,.9)}}
+.txf-t span{display:block;background:linear-gradient(110deg,#fff 30%,#ffb3a8 45%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:txfShine 4s linear infinite}
+@keyframes txfShine{from{background-position:150% 0}to{background-position:-100% 0}}
+.txf-p{margin:0;color:#e6d6d4;font-size:1.12rem;line-height:1.55;max-width:520px}
+.txf-s{display:flex;gap:1.6rem;flex-wrap:wrap}
+.txf-s div{font-size:.88rem;color:#d4b8b4}.txf-s b{display:block;font-family:'Syne',sans-serif;font-size:2rem;color:#fff;text-shadow:0 0 20px rgba(230,43,30,.7)}
+.txf-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 2rem;border-radius:999px;background:#E62B1E;color:#fff;font-weight:800;font-size:1.08rem;box-shadow:0 0 0 0 rgba(230,43,30,.7);animation:txfBtn 2s infinite;transition:gap .3s,transform .3s}
+@keyframes txfBtn{70%{box-shadow:0 0 0 18px rgba(230,43,30,0)}100%{box-shadow:0 0 0 0 rgba(230,43,30,0)}}
+.txf:hover .txf-btn{gap:1.2rem;transform:scale(1.05)}
+.txf-badge{position:absolute;top:22px;right:22px;z-index:3;padding:.55rem 1rem;border-radius:999px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);border:1px solid rgba(230,43,30,.6);font-weight:700;font-size:.9rem;box-shadow:0 0 20px rgba(230,43,30,.5)}
+.txf-th{position:absolute;z-index:2;width:120px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 24px rgba(230,43,30,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.txf-th img{display:block;width:100%}
+.txf-th.a{right:22%;bottom:30px;transform:rotate(-8deg)}.txf-th.b{right:8%;bottom:70px;width:140px;transform:rotate(6deg)}.txf-th.c{right:3%;top:90px;width:110px;transform:rotate(-4deg)}
+.txf:hover .txf-th.a{transform:rotate(-14deg) translate(-16px,-18px) scale(1.08)}.txf:hover .txf-th.b{transform:rotate(10deg) translate(10px,-24px) scale(1.1)}.txf:hover .txf-th.c{transform:rotate(-8deg) translate(8px,10px) scale(1.08)}
+.txf:hover .txf-bg{transform:scale(1.06)}
+@media (max-width:820px){.txf{min-height:0;margin:2rem 0}.txf-body{min-height:0;padding:4.2rem 1.4rem 12rem}.txf-t{font-size:2rem}.txf-badge{top:14px;right:14px;font-size:.8rem}.txf::before{background:linear-gradient(0deg,#070000 15%,rgba(7,0,0,.85) 55%,rgba(7,0,0,.35))}.txf-th{width:86px}.txf-th.b{width:96px}.txf-th.c{display:none}.txf-th.a{right:auto;left:20px;bottom:24px}.txf-th.b{right:20px;bottom:30px}}
+@media (prefers-reduced-motion:reduce){.txf,.txf-ring,.txf-t b,.txf-t span,.txf-btn,.txf-k i{animation:none}}
 </style>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -1275,6 +1310,33 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
         <p><b>Want a website like these?</b> I design, build and launch personal brand and business sites.</p>
         <div class="btns"><a href="/contact" class="btn btn-primary">Let's build yours ➔</a><a href="/projects" class="btn btn-outline">See my free tools</a></div>
     </div>
+</section>
+
+<!-- TEDx FEATURED -->
+<section style="position:relative;z-index:2;padding:0 clamp(1rem,3vw,2rem)">
+<a class="txf" id="txfHome" href="/tedx" aria-label="Open the TEDxUttara 2025 branding case study by Fardin Rahman Khan Raafi">
+    <div class="txf-bg"><img src="/misc_img/tedx/x-monument.webp" alt="TEDxUttara 2025 key visual: a giant red X beside the Uttara metro, designed by Fardin Raafi" loading="lazy" decoding="async"></div>
+    <span class="txf-ring" aria-hidden="true"></span>
+    <span class="txf-badge">🏆 Best Department</span>
+    <div class="txf-th a" aria-hidden="true"><img src="/misc_img/tedx/earlybird-type.webp" alt="" loading="lazy"></div>
+    <div class="txf-th b" aria-hidden="true"><img src="/misc_img/tedx/intro.webp" alt="" loading="lazy"></div>
+    <div class="txf-th c" aria-hidden="true"><img src="/misc_img/tedx/vendors.webp" alt="" loading="lazy"></div>
+    <div class="txf-body">
+        <div class="txf-k"><i></i>Featured case study · Event branding</div>
+        <h2 class="txf-t"><b>TED</b><sup>x</sup>Uttara<span>A Brand Journey</span></h2>
+        <p class="txf-p">Uttara had no landmark, so I built one. How I led the visual identity of TEDxUttara 2025, from a giant red X to ticket funnels, and our team won Best Department.</p>
+        <div class="txf-s"><div><b>150+</b>assets</div><div><b>47</b>partners</div><div><b>312K+</b>organic reach</div></div>
+        <span class="txf-btn">Explore the brand journey ➔</span>
+    </div>
+</a>
+<script>
+(() => { const el = document.getElementById('txfHome'); if (!el) return; const bg = el.querySelector('.txf-bg');
+  if (!matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+    el.style.transform = `perspective(1400px) rotateY(${(x - .5) * 6}deg) rotateX(${(.5 - y) * 5}deg)`; bg.style.transform = `translate(${(x - .5) * -24}px,${(y - .5) * -16}px) scale(1.06)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; bg.style.transform = ''; }); })();
+</script>
 </section>
 
 <!-- EPIC SAAS-STYLE FULL-WIDTH CTA SECTION -->
@@ -2015,10 +2077,11 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
         <details class="faq-it"><summary>What are Fardin Raafi&#x27;s biggest marketing results?</summary><p>In 2026 his content drove <b>340K+ organic views</b>: about 180K organic reach for Augmex, and <b>FYGO grew from 0 to 17K+ followers</b> with over 20 lakh taka in sales and 300+ customers in five months.</p></details>
         <details class="faq-it"><summary>What awards has Fardin Raafi won?</summary><p>He is <b>BASIS Leader of the Year 2024</b>, was selected for the <b>Aspire Leaders Program 2026</b> (Aspire Institute, founded at Harvard Business School), and won a 70% CSCA scholarship at the ISCEA Global Case Competition 2025. He holds <a href="/certificates">58 professional certificates</a>.</p></details>
         <details class="faq-it"><summary>Where did Fardin Raafi study?</summary><p>He has a <b>BBA in Marketing</b> from Bangladesh University of Business and Technology (BUBT), graduating with a <b>CGPA of 3.81</b>, and is Head of Corporate &amp; Alumni Relations at the BUBT Career Guidance Office.</p></details>
+        <details class="faq-it"><summary>What did Fardin Raafi do at TEDxUttara?</summary><p>He was Executive, Branding &amp; Graphics for TEDxUttara 2025. He led 150+ assets, a 47-partner sponsor cover, ticket funnels and the giant red X key visual, and his team won Best Department. Read the <a href="/tedx">TEDxUttara brand journey</a>.</p></details>
         <details class="faq-it"><summary>What free tools has Fardin Raafi built?</summary><p>He built <a href="/projects/hook-lab">Hook Lab</a> (a hook analyzer with a scroll-stop score), <a href="/projects/swipe-the-hook">Swipe the Hook</a> (a Tinder-style hook game), <a href="/projects/caption-maker">Caption Maker</a> (AI captions in 7 styles) and <a href="/projects/bookmarks">My Bookmarks</a> (120 free tools).</p></details>
         <details class="faq-it"><summary>How can I contact or hire Fardin Raafi?</summary><p>Use the <a href="/contact">contact form</a>, email <a href="mailto:fardinraafi@gmail.com">fardinraafi@gmail.com</a>, or <a href="#" data-calendly>book a 30-minute call</a>.</p></details>
         <button type="button" class="faq-more" onclick="this.closest('.faq-sec').classList.add('faq-all')">More questions (5) ↓</button>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Fardin Rahman Khan Raafi (Fardin Raafi) is a B2B Marketing Executive at Augmex Technologies in Dhaka, Bangladesh, specialising in lead generation, content marketing and design. In 2026 he drove 340K+ organic views and grew the sneaker brand FYGO from 0 to 17K+ followers."}}, {"@type": "Question", "name": "What does Fardin Raafi do at Augmex Technologies?", "acceptedAnswer": {"@type": "Answer", "text": "As Marketing Executive at Augmex Technologies Ltd., he runs B2B lead generation for European and Australian markets, manages and enriches CRM data (40,000+ records), and handles content marketing and graphic and motion design for Augmex and its sneaker brand FYGO."}}, {"@type": "Question", "name": "What are Fardin Raafi's biggest marketing results?", "acceptedAnswer": {"@type": "Answer", "text": "In 2026 his content drove 340K+ organic views: about 180K organic reach for Augmex, and FYGO grew from 0 to 17K+ followers with over 20 lakh taka in sales and 300+ customers in five months."}}, {"@type": "Question", "name": "What awards has Fardin Raafi won?", "acceptedAnswer": {"@type": "Answer", "text": "He is BASIS Leader of the Year 2024, was selected for the Aspire Leaders Program 2026 (Aspire Institute, founded at Harvard Business School), and won a 70% CSCA scholarship at the ISCEA Global Case Competition 2025. He holds 58 professional certificates."}}, {"@type": "Question", "name": "Where did Fardin Raafi study?", "acceptedAnswer": {"@type": "Answer", "text": "He has a BBA in Marketing from Bangladesh University of Business and Technology (BUBT), graduating with a CGPA of 3.81, and is Head of Corporate & Alumni Relations at the BUBT Career Guidance Office."}}, {"@type": "Question", "name": "What free tools has Fardin Raafi built?", "acceptedAnswer": {"@type": "Answer", "text": "He built Hook Lab (a hook analyzer with a scroll-stop score), Swipe the Hook (a Tinder-style hook game), Caption Maker (AI captions in 7 styles) and My Bookmarks (120 free tools), all free at fardinraafi.com/projects."}}, {"@type": "Question", "name": "How can I contact or hire Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Use the contact form at fardinraafi.com/contact, email fardinraafi@gmail.com, or book a 30-minute call at calendly.com/fardinraafi/30min."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Fardin Rahman Khan Raafi (Fardin Raafi) is a B2B Marketing Executive at Augmex Technologies in Dhaka, Bangladesh, specialising in lead generation, content marketing and design. In 2026 he drove 340K+ organic views and grew the sneaker brand FYGO from 0 to 17K+ followers."}}, {"@type": "Question", "name": "What does Fardin Raafi do at Augmex Technologies?", "acceptedAnswer": {"@type": "Answer", "text": "As Marketing Executive at Augmex Technologies Ltd., he runs B2B lead generation for European and Australian markets, manages and enriches CRM data (40,000+ records), and handles content marketing and graphic and motion design for Augmex and its sneaker brand FYGO."}}, {"@type": "Question", "name": "What are Fardin Raafi's biggest marketing results?", "acceptedAnswer": {"@type": "Answer", "text": "In 2026 his content drove 340K+ organic views: about 180K organic reach for Augmex, and FYGO grew from 0 to 17K+ followers with over 20 lakh taka in sales and 300+ customers in five months."}}, {"@type": "Question", "name": "What awards has Fardin Raafi won?", "acceptedAnswer": {"@type": "Answer", "text": "He is BASIS Leader of the Year 2024, was selected for the Aspire Leaders Program 2026 (Aspire Institute, founded at Harvard Business School), and won a 70% CSCA scholarship at the ISCEA Global Case Competition 2025. He holds 58 professional certificates."}}, {"@type": "Question", "name": "Where did Fardin Raafi study?", "acceptedAnswer": {"@type": "Answer", "text": "He has a BBA in Marketing from Bangladesh University of Business and Technology (BUBT), graduating with a CGPA of 3.81, and is Head of Corporate & Alumni Relations at the BUBT Career Guidance Office."}}, {"@type": "Question", "name": "What did Fardin Raafi do at TEDxUttara?", "acceptedAnswer": {"@type": "Answer", "text": "He was Executive, Branding & Graphics for TEDxUttara 2025. He led 150+ assets, a 47-partner sponsor cover, ticket funnels and the giant red X key visual, and his team won Best Department. Case study: fardinraafi.com/tedx"}}, {"@type": "Question", "name": "What free tools has Fardin Raafi built?", "acceptedAnswer": {"@type": "Answer", "text": "He built Hook Lab (a hook analyzer with a scroll-stop score), Swipe the Hook (a Tinder-style hook game), Caption Maker (AI captions in 7 styles) and My Bookmarks (120 free tools), all free at fardinraafi.com/projects."}}, {"@type": "Question", "name": "How can I contact or hire Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Use the contact form at fardinraafi.com/contact, email fardinraafi@gmail.com, or book a 30-minute call at calendly.com/fardinraafi/30min."}}]}</script>
 </section>
 
 <footer class="site-footer"></footer>
