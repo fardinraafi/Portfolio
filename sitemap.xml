@@ -38,6 +38,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fardinraafi.com/tedx</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fardinraafi.com/gallery</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
