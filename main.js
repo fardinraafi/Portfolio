@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ========================================= */
     const twText = document.getElementById('tw-text');
     if (twText) {
-        const words = ['Marketing Specialist', 'Content Architect', 'Growth Associate', 'B2B Strategist', 'Branding Expert', 'ALP 2026 Fellow', 'SaaS Marketer', 'RevOps Certified', 'B2B Sales Expert', 'Lead Gen Specialist', 'LinkedIn Strategist'];
+        const words = ['MarTech & AI Marketer', 'Builds Websites with AI', 'Marketing Specialist', 'Content Architect', 'B2B Strategist', 'Branding Expert', 'ALP 2026 Fellow', 'SaaS Marketer', 'RevOps Certified', 'B2B Sales Expert', 'Lead Gen Specialist', 'LinkedIn Strategist'];
         let i = 0, j = 0, isDeleting = false;
         function type() {
             const currentWord = words[i];

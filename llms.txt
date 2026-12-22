@@ -51,3 +51,7 @@
 - LinkedIn: https://www.linkedin.com/in/fardinraafi
 - Behance: https://www.behance.net/fardinraafi
 - GitHub: https://github.com/fardinraafi
+
+## Websites Fardin built
+- [Mobin Shuvro](https://mobinshuvro.com/): personal brand site for a Rotaractor, designed and coded by Fardin with AI.
+- [Anika Akter Toni](https://anikatonni.vercel.app/): personal brand site for a Marketing Executive at ICL, designed and coded by Fardin with AI.
