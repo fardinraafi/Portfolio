@@ -18,7 +18,7 @@ function createTechText(wrap, container, TEXT, ALIGN, INTRO_DELAY) {
     const LABEL_FONT = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
     const SPRING = 320;
     const S = {
-        text: TEXT, fontFamily: "'Syne', sans-serif", fontWeight: 800, letterSpacing: -0.03,
+        text: TEXT, fontFamily: "'Clash Display', 'Syne', sans-serif", fontWeight: 800, letterSpacing: -0.03,
         sideMargin: 24, dashLength: 4, dashGap: 2, strokeWidth: 1.5, specks: 15,
         bounce: 0.4, speed: 1, introDuration: 1.6, gradientSeconds: 5
     };

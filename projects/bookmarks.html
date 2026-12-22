@@ -264,8 +264,8 @@
 
     <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="/style.css?v=20261207a">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2">
+    <link rel="stylesheet" href="/style.css?v=20261223a">
     <link rel="stylesheet" href="/projects/hook-lab.css?v=20261207a">
     <style>
         .bm-tools { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: .8rem; margin: 0 auto 1.6rem; max-width: 980px; border-radius: 20px;
@@ -283,7 +283,7 @@
         .bm-chips .hl-chip b { opacity: .6; font-weight: 700; margin-left: 4px; }
         .bm-sec { margin: 0 0 2.4rem; scroll-margin-top: 200px; }
         .bm-sec-h { display: flex; align-items: baseline; gap: .7rem; margin-bottom: 1rem; }
-        .bm-sec-h h2 { font-family: 'Syne', sans-serif; font-size: 1.45rem; margin: 0; color: var(--text-main); }
+        .bm-sec-h h2 { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.45rem; margin: 0; color: var(--text-main); }
         .bm-sec-h > span { font: 700 .8rem 'DM Sans', sans-serif; color: var(--text-muted); }
         .bm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .75rem; }
         .bm { position: relative; display: flex; align-items: center; gap: .85rem; padding: .85rem 2.2rem .85rem .9rem; border-radius: 16px; text-decoration: none !important;
@@ -291,7 +291,7 @@
         .bm:hover { transform: translateY(-3px); border-color: var(--c2); background: rgba(124,58,237,.08); box-shadow: 0 10px 24px rgba(124,58,237,.14); }
         .bm-ic { flex-shrink: 0; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); overflow: hidden; }
         .bm-ic img { width: 24px; height: 24px; }
-        .bm-ic b, .bm-l { font: 800 .95rem 'Syne', sans-serif; color: #fff; }
+        .bm-ic b, .bm-l { font: 800 .95rem 'Clash Display', 'Syne', sans-serif; color: #fff; }
         .bm-ic:has(.bm-l) { background: linear-gradient(135deg, var(--c1), var(--c2) 60%, var(--c3)); }
         .bm-chips { cursor: grab; user-select: none; -webkit-user-select: none; }
         .bm-chips.dragging { cursor: grabbing; }
@@ -317,7 +317,7 @@
         .bm-star { position: absolute; top: .85rem; right: 2.2rem; font-size: .85rem; }
         .bm-most { display: flex; gap: .6rem; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
         .bm-most .bm { flex: 0 0 auto; padding-right: 2rem; min-height: 54px; }
-        .bm-rank { font: 800 .75rem 'Syne', sans-serif; color: var(--c2); width: 22px; }
+        .bm-rank { font: 800 .75rem 'Clash Display', 'Syne', sans-serif; color: var(--c2); width: 22px; }
         .bm-empty { text-align: center; color: var(--text-muted); padding: 2rem 0; display: none; }
         .bm-meta { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
         .bm-meta span { font: 700 .78rem 'DM Sans', sans-serif; padding: 6px 12px; border-radius: 100px; color: var(--text-main); background: rgba(148,163,184,.1); border: 1px solid rgba(148,163,184,.2); }
@@ -389,7 +389,7 @@
 
 <footer class="site-footer reveal"></footer>
 <button class="scroll-to-top" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
-<script src="/main.js?v=20261207a"></script>
+<script src="/main.js?v=20261223a"></script>
 <script src="/techtext.js?v=20261207a"></script>
 <script>
 (() => { createTechText(document.getElementById('ttWrap'), document.getElementById('tt1'), 'Bookmarks', () => 'center', 0.15); })();

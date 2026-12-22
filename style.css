@@ -78,7 +78,7 @@ body.dark-mode .tag { background: rgba(30, 41, 59, 0.8); color: #F1F5F9; }
     display: flex; justify-content: space-between; align-items: center; 
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); transition: all 0.3s ease; 
 }
-.nav-brand { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--text-main); text-decoration: none; letter-spacing: -0.02em; }
+.nav-brand { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--text-main); text-decoration: none; letter-spacing: -0.02em; }
 .nav-menu { display: flex; gap: 1.2rem; align-items: center; } /* Tighter gap */
 
 /* ── Premium Nav Link Hover Effects (Sleeker) ── */
@@ -220,7 +220,7 @@ body.dark-mode .theme-btn:hover .ti-rays { transform: rotate(45deg) scale(1.05);
 .glass-card.no-hover:hover { transform: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); }
 
 /* Typography */
-h1 { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 0.5rem; letter-spacing: -0.03em; }
+h1 { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 0.5rem; letter-spacing: -0.03em; }
 .center-h1 { text-align: center; margin-bottom: 3rem; font-size: 3rem; }
 .gradient-text { 
     background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); 
@@ -229,7 +229,7 @@ h1 { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; line-
 }
 @keyframes gradientShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 .section-title { 
-    font-family: 'Syne', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; 
+    font-family: 'Clash Display', 'Syne', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; 
     color: var(--c2); margin-bottom: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 1rem; 
 }
 .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(124,58,237,0.3), transparent); }
@@ -352,7 +352,7 @@ body:not(.dark-mode) .clock-widget {
 }
 
 .clock-time {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Clash Display', 'Syne', sans-serif;
     font-size: min(3rem, 21cqw);
     font-weight: 800;
     color: var(--text-main);
@@ -376,7 +376,7 @@ body:not(.dark-mode) .clock-widget {
 }
 .content-feed { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
 .typewriter { 
-    display: inline-block; font-family: 'Syne', sans-serif; font-weight: 700; color: var(--c1); 
+    display: inline-block; font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 700; color: var(--c1); 
     font-size: 1.2rem; margin-bottom: 1.5rem; background: rgba(37,99,235,0.1); padding: 4px 12px; border-radius: 8px; 
 }
 .caret { display: inline-block; width: 2px; height: 1em; background: var(--c1); vertical-align: middle; animation: blink 1s infinite; margin-left: 2px; }
@@ -388,7 +388,7 @@ body:not(.dark-mode) .clock-widget {
     text-decoration: none; color: var(--text-main); margin-bottom: 1rem; transition: all 0.3s ease; 
 }
 .doc-link:hover { background: #FFF; border-color: var(--c1); transform: translateX(5px); box-shadow: 0 5px 15px rgba(37,99,235,0.1); }
-.doc-link h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--c1); }
+.doc-link h3 { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.1rem; color: var(--c1); }
 .doc-link p { font-size: 0.85rem; color: var(--text-muted); }
 
 /* =========================================
@@ -499,7 +499,7 @@ body:not(.dark-mode) .clock-widget {
 .metric-card:hover::after { transform: scaleX(1); }
 .metric-card:hover { transform: translateY(-5px); background: #FFF; box-shadow: 0 10px 25px rgba(37,99,235,0.1); }
 .metric-num { 
-    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, var(--c1), var(--c2)); 
+    font-family: 'Clash Display', 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, var(--c1), var(--c2)); 
     -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 0.5rem; 
 }
 .metric-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -544,7 +544,7 @@ body:not(.dark-mode) .clock-widget {
 }
 .blog-card:hover { background: #FFF; border-color: var(--c2); transform: translateY(-5px); box-shadow: 0 15px 35px rgba(124,58,237,0.15); }
 .blog-date { font-size: 0.85rem; color: var(--c1); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
-.blog-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.2; }
+.blog-title { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.2; }
 .blog-excerpt { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
 
 .article-hero-img { width: 100%; aspect-ratio: 1200 / 627; object-fit: cover; border-radius: 16px; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
@@ -680,7 +680,7 @@ body.dark-mode .site-footer::after {
         linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; position: relative; z-index: 2; }
-.footer-col h4, .footer-col .ft-h { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.3s;}
+.footer-col h4, .footer-col .ft-h { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.3s;}
 .footer-col-links { display: flex; flex-direction: column; gap: 1rem; }
 .footer-col-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: all 0.3s; display: inline-flex; align-items: center; width: max-content; }
 .footer-col-links a:hover { color: var(--c1); transform: translateX(5px); }
@@ -758,7 +758,7 @@ body.dark-mode .footer-col-links a.btn {
 body.dark-mode .ticker-wrap { background: rgba(15, 23, 42, 0.4); border-color: rgba(255,255,255,0.05); }
 .ticker-track { display: flex; width: max-content; animation: tickerScroll 20s linear infinite; }
 .ticker-track:hover { animation-play-state: paused; }
-.ticker-item { display: flex; align-items: center; gap: 12px; padding: 0 3rem; font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text-muted); transition: color 0.3s; cursor: default; }
+.ticker-item { display: flex; align-items: center; gap: 12px; padding: 0 3rem; font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text-muted); transition: color 0.3s; cursor: default; }
 .ticker-item img { height: 28px; width: 28px; object-fit: contain; filter: grayscale(100%) opacity(0.6); transition: all 0.4s ease; }
 .ticker-item:hover img { filter: grayscale(0%) opacity(1); transform: scale(1.1); }
 .ticker-item:hover { color: var(--text-main); }
@@ -861,7 +861,7 @@ body.fade-out {
 .pl-canvas { display: block; filter: drop-shadow(0 0 18px rgba(139,92,246,.45)); }
 .pl-text { position: absolute; top: 0; left: 0; right: 0; display: none; }
 .pl-static .pl-canvas { display: none; }
-.pl-static .pl-text { position: static; display: block; font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: #F8FAFC; letter-spacing: 4px; margin-bottom: 1rem; }
+.pl-static .pl-text { position: static; display: block; font-family: 'Clash Display', 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: #F8FAFC; letter-spacing: 4px; margin-bottom: 1rem; }
 #preloader.pl-done .pl-canvas { animation: plGlow 1s ease-in-out infinite alternate; }
 @keyframes plGlow { to { filter: drop-shadow(0 0 30px rgba(244,114,182,.55)); } }
 .pl-meta { display: flex; justify-content: space-between; width: min(260px, 70vw); margin-top: .4rem; font: 600 .72rem 'DM Sans', monospace; letter-spacing: .14em; text-transform: uppercase; color: #94A3B8; }
@@ -1040,7 +1040,7 @@ body.dark-mode .chat-header { background: rgba(15, 23, 42, 0.4); border-bottom-c
 
 .chat-header-title { display: flex; align-items: center; gap: 10px; }
 .live-dot { width: 8px; height: 8px; background: var(--c1); border-radius: 50%; box-shadow: 0 0 10px rgba(37, 99, 235, 0.8); animation: pulse 2s infinite; }
-.chat-header h4 { font-size: 1.1rem; margin-bottom: 0; font-weight: 800; font-family: 'Syne', sans-serif; color: var(--text-main); line-height: 1;}
+.chat-header h4 { font-size: 1.1rem; margin-bottom: 0; font-weight: 800; font-family: 'Clash Display', 'Syne', sans-serif; color: var(--text-main); line-height: 1;}
 .bot-subtitle { color: var(--c2); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
 
 .close-chat { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; transition: color 0.2s; line-height: 1; }
@@ -1125,7 +1125,7 @@ body:not(.dark-mode) .final-cta-section {
     top: 65%; /* ⬇️ Changed from 50% to move it down */
     left: 50%;
     transform: translate(-50%, -50%);
-    font-family: 'Syne', sans-serif;
+    font-family: 'Clash Display', 'Syne', sans-serif;
     font-size: 18vw; 
     font-weight: 900;
     color: rgba(255, 255, 255, 0.06); /* 🔆 Changed from 0.02 to 0.06 for higher opacity */
@@ -1148,7 +1148,7 @@ body:not(.dark-mode) .watermark-bg { color: rgba(0, 0, 0, 0.03); }
 }
 
 .final-cta-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Clash Display', 'Syne', sans-serif;
     font-size: 4rem;
     font-weight: 800;
     color: #F8FAFC;
@@ -1397,7 +1397,7 @@ body:not(.dark-mode) .reco-avatar-img { border-color: var(--c1); }
 
 .reco-info h4, .reco-info h3 {
     margin: 0;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Clash Display', 'Syne', sans-serif;
     font-size: 1.1rem;
     color: #F8FAFC;
     display: flex;
@@ -1461,13 +1461,13 @@ body:not(.dark-mode) .reco-body { color: var(--text-muted); }
 ========================================= */
 .ft-watermark {
     position: absolute; left: 50%; bottom: -0.18em; transform: translateX(-50%);
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(6rem, 22vw, 18rem); line-height: 1;
+    font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 800; font-size: clamp(6rem, 22vw, 18rem); line-height: 1;
     letter-spacing: -0.04em; pointer-events: none; z-index: 0; user-select: none;
     background: linear-gradient(180deg, rgba(124,58,237,0.10), transparent 75%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .ft-grid { grid-template-columns: 1.6fr 1fr 1fr; align-items: start; }
-.ft-name { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.8rem; line-height: 1.15; }
+.ft-name { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.8rem; line-height: 1.15; }
 .ft-tag { color: var(--text-muted); max-width: 380px; line-height: 1.6; margin-bottom: 1.4rem; }
 
 .ft-status { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.4rem; }
@@ -1488,7 +1488,7 @@ body.dark-mode .ft-pill { background: rgba(30,41,59,0.6); border-color: rgba(255
                 linear-gradient(135deg, var(--c1), var(--c2), var(--c3)) border-box;
     border: 1px solid transparent;
 }
-.ft-cta strong { display: block; font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--text-main); }
+.ft-cta strong { display: block; font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1rem; color: var(--text-main); }
 .ft-cta span { font-size: 0.85rem; color: var(--text-muted); }
 .ft-cta-btn {
     flex-shrink: 0; padding: 10px 18px; border-radius: 100px; font-weight: 700; font-size: 0.9rem; color: #fff !important;
@@ -1719,7 +1719,7 @@ body:has(#openChatBtn) .scroll-to-top { right: 165px; }
 .fifi-av i { position: absolute; bottom: 1px; right: 1px; width: 11px; height: 11px; border-radius: 50%; background: #10B981; border: 2px solid #3B5BEB; box-shadow: 0 0 8px rgba(16,185,129,0.8); }
 .fifi-av.sm img { width: 36px; height: 36px; border-color: var(--c1); }
 .fifi-av.sm i { border-color: var(--bg-page); width: 10px; height: 10px; }
-.fifi-label { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.05em; }
+.fifi-label { font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.05em; }
 body.fifi-open .chat-bot-btn::before { animation: none; opacity: 0; }
 
 .chat-bot-modal { width: 370px; max-height: min(620px, calc(100vh - 120px)); overflow: hidden; transform-origin: bottom right; }
@@ -1731,7 +1731,7 @@ body.fifi-open .chat-bot-btn::before { animation: none; opacity: 0; }
 .chat-icon-btn:hover { color: var(--c1); background: rgba(37,99,235,0.08); transform: rotate(-180deg); }
 .close-chat { width: 30px; height: 30px; border-radius: 8px; }
 .chat-scroll-area { flex: 1; max-height: none; min-height: 260px; overscroll-behavior: contain; }
-.chat-greeting h2 { font-family: 'Syne', sans-serif; margin: 0.3rem 0; }
+.chat-greeting h2 { font-family: 'Clash Display', 'Syne', sans-serif; margin: 0.3rem 0; }
 .fifi-wave { font-size: 2rem; display: inline-block; animation: fifiWave 2.2s ease-in-out infinite; transform-origin: 70% 70%; }
 @keyframes fifiWave { 0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-8deg); } }
 .opt-ic { margin-right: 4px; }
@@ -1838,7 +1838,7 @@ body.dark-mode .fifi-form input { background: rgba(255,255,255,0.05); border-col
 .tech-text { display: none; }
 .tt-wrap.tt-on .tt-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 .tt-wrap.tt-on .tech-text {
-    display: block; position: relative; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 6.4vw, 5rem);
+    display: block; position: relative; font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 6.4vw, 5rem);
     height: 1.55em; width: calc(100% + 48px); margin: -0.3em -24px -0.42em; touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
 .tt-wrap.tt-on .tech-text.tt-2 { margin-bottom: 0; }
@@ -1964,3 +1964,6 @@ body.dark-mode .section-title { color: #A78BFA; }
 body.dark-mode .typewriter { color: #93C5FD; }
 body.dark-mode .caret { background: #93C5FD; }
 .chat-opt-btn:last-child:nth-child(odd) { grid-column: 1 / -1; justify-content: center; }
+
+/* FRKR brand mark stays in Syne */
+.nav-brand,.pl-text,.preloader-text,.watermark-bg,.brand-mark{font-family:'Syne',sans-serif!important}

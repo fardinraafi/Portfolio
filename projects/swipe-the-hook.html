@@ -104,8 +104,8 @@
 
     <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="/style.css?v=20261207a">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2">
+    <link rel="stylesheet" href="/style.css?v=20261223a">
     <link rel="stylesheet" href="/projects/hook-lab.css?v=20261207a">
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -120,12 +120,12 @@
 .sh-screen { display: none; }
 .sh-screen.on { display: block; animation: fadeInUp .35s ease both; }
 .sh-start { text-align: center; padding: 2rem 1.5rem; }
-.sh-start h2 { font: 800 1.5rem 'Syne', sans-serif; margin: .6rem 0 .4rem; color: var(--text-main); }
+.sh-start h2 { font: 800 1.5rem 'Clash Display', 'Syne', sans-serif; margin: .6rem 0 .4rem; color: var(--text-main); }
 .sh-rules { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 1.2rem 0 1.4rem; text-align: left; }
 .sh-rules div { padding: .9rem; border-radius: 14px; background: rgba(148,163,184,.08); font: 600 .9rem/1.45 'DM Sans', sans-serif; color: var(--text-muted); }
 .sh-rules b { display: block; font-size: 1.4rem; margin-bottom: 4px; }
 .sh-stats { display: flex; justify-content: center; gap: 1.4rem; margin-top: 1.2rem; font: 600 .85rem 'DM Sans', sans-serif; color: var(--text-muted); }
-.sh-stats b { color: var(--text-main); font-family: 'Syne', sans-serif; font-size: 1.1rem; display: block; }
+.sh-stats b { color: var(--text-main); font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.1rem; display: block; }
 .sh-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; font: 700 .9rem 'DM Sans', sans-serif; color: var(--text-muted); }
 .sh-prog { height: 6px; border-radius: 6px; background: rgba(148,163,184,.18); overflow: hidden; margin-bottom: 1rem; }
 .sh-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3)); transition: width .3s; }
@@ -137,7 +137,7 @@
 .sh-card.back { transform: scale(.94) translateY(16px); opacity: .55; pointer-events: none; }
 .sh-card .q { font: 600 .75rem 'DM Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--c2); margin-bottom: .9rem; }
 .sh-card p { font: 700 clamp(1.2rem, 4.6vw, 1.55rem)/1.4 'DM Sans', sans-serif; color: var(--text-main); margin: 0; }
-.sh-stamp { position: absolute; top: 22px; padding: 6px 14px; border-radius: 10px; font: 800 1.1rem 'Syne', sans-serif; letter-spacing: .06em; border: 3px solid; opacity: 0; }
+.sh-stamp { position: absolute; top: 22px; padding: 6px 14px; border-radius: 10px; font: 800 1.1rem 'Clash Display', 'Syne', sans-serif; letter-spacing: .06em; border: 3px solid; opacity: 0; }
 .sh-stamp.yes { left: 20px; color: #10B981; transform: rotate(-12deg); }
 .sh-stamp.no { right: 20px; color: #EF4444; transform: rotate(12deg); }
 .sh-btns { display: flex; justify-content: center; gap: 1.6rem; margin-top: 1.4rem; }
@@ -151,8 +151,8 @@
 .sh-load .sp { width: 42px; height: 42px; margin: 0 auto 1rem; border-radius: 50%; border: 4px solid rgba(124,58,237,.2); border-top-color: var(--c2); animation: shSpin .8s linear infinite; }
 @keyframes shSpin { to { transform: rotate(360deg); } }
 .sh-res-top { text-align: center; padding: 1.8rem 1.2rem 1.2rem; }
-.sh-big { font: 800 4rem/1 'Syne', sans-serif; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.sh-rank { font: 800 1.25rem 'Syne', sans-serif; color: var(--text-main); margin: .4rem 0; }
+.sh-big { font: 800 4rem/1 'Clash Display', 'Syne', sans-serif; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sh-rank { font: 800 1.25rem 'Clash Display', 'Syne', sans-serif; color: var(--text-main); margin: .4rem 0; }
 .sh-fifi { display: flex; gap: .7rem; align-items: flex-start; text-align: left; margin: 1rem auto 0; max-width: 440px; }
 .sh-fifi img { width: 42px; height: 42px; border-radius: 50%; flex: none; }
 .sh-fifi div { padding: .75rem 1rem; border-radius: 4px 16px 16px 16px; background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.25); font: 600 .95rem/1.5 'DM Sans', sans-serif; color: var(--text-main); }
@@ -164,7 +164,7 @@
 .sh-item small { font: 500 .85rem/1.45 'DM Sans', sans-serif; color: var(--text-muted); display: block; }
 .sh-item small b { color: var(--text-main); }
 .sh-item.wrong { border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.06); }
-.sh-h3 { font: 800 1.1rem 'Syne', sans-serif; color: var(--text-main); margin: 1.6rem 0 .2rem; }
+.sh-h3 { font: 800 1.1rem 'Clash Display', 'Syne', sans-serif; color: var(--text-main); margin: 1.6rem 0 .2rem; }
 @media (max-width: 600px) { .sh-deck { height: 330px; } .sh-rules { grid-template-columns: 1fr; } }
 </style>
 <main class="hl-main">
@@ -227,7 +227,7 @@
 
 <footer class="site-footer reveal"></footer>
 <button class="scroll-to-top" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
-<script src="/main.js?v=20261207a"></script>
+<script src="/main.js?v=20261223a"></script>
 <script src="/techtext.js?v=20261207a"></script>
 <script>
 (() => { createTechText(document.getElementById('ttWrap'), document.getElementById('tt1'), 'Swipe the Hook', () => 'center', 0.15); })();

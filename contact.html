@@ -99,10 +99,10 @@
 
     <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css?v=1">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/style.css?v=20261207a">
+    <link rel="stylesheet" href="/style.css?v=20261223a">
 
     <style>
 /* =========================================================
@@ -144,7 +144,7 @@ body:not(.dark-mode) .cursor-glow { background: radial-gradient(circle, rgba(124
 .tt-wrap.tt-on .tt-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 .tt-wrap.tt-on .tech-text {
     display: block; position: relative;
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.2rem);
     height: 1.8em; width: calc(100% + 48px); margin: -0.35em -24px 0.4em;
     touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
@@ -188,7 +188,7 @@ body.dark-mode .copy-btn { color: #93C5FD; }
 .copy-btn.done { background: #10B981; border-color: #10B981; color: #fff; }
 
 /* FAQ */
-.faq-section h3, .faq-section .faq-h { font-family: 'Syne', sans-serif; font-size: 1.5rem; color: var(--text-main); margin-bottom: 1.2rem; }
+.faq-section h3, .faq-section .faq-h { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.5rem; color: var(--text-main); margin-bottom: 1.2rem; }
 .faq-item { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 14px; margin-bottom: 0.8rem; overflow: hidden; transition: all 0.3s ease; }
 body.dark-mode .faq-item { background: rgba(30, 41, 59, 0.4); border-color: rgba(255, 255, 255, 0.08); }
 .faq-item.active { background: rgba(255, 255, 255, 0.9); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.08); border-color: var(--c1); }
@@ -258,7 +258,7 @@ body.dark-mode .aurora-glow { opacity: 0.5; }
 }
 @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes spinBorder { to { --ang: 360deg; } }
-.form-glass h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; margin-bottom: 0.4rem; color: var(--text-main); }
+.form-glass h2 { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1.8rem; margin-bottom: 0.4rem; color: var(--text-main); }
 .form-glass > p { color: var(--text-muted); margin-bottom: 1.6rem; font-size: 0.95rem; }
 
 /* Topic buttons */
@@ -318,7 +318,7 @@ body:not(.dark-mode) .book-step { background: rgba(255, 255, 255, 0.75); border-
 .social-head .section-title { justify-content: center; }
 .social-head .section-title::before { content: ''; flex: 1; max-width: 100px; height: 1px; background: linear-gradient(270deg, rgba(124, 58, 237, 0.5), transparent); }
 .social-head .section-title::after { flex: 1; max-width: 100px; }
-.social-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
+.social-head h2 { font-family: 'Clash Display', 'Syne', sans-serif; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
 .soc-extra { text-align: center; margin: 1.4rem 0 0; font-size: .8rem; }
 .soc-extra a { color: var(--text-light, #94A3B8); text-decoration: none; opacity: .75; border-bottom: 1px dashed currentColor; transition: opacity .2s, color .2s; }
 .soc-extra a:hover { opacity: 1; color: var(--c2); }
@@ -368,7 +368,7 @@ body.dark-mode .soc { background: rgba(30, 41, 59, 0.45); border-color: rgba(255
 @keyframes fxShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
 
 .soc-txt { position: relative; z-index: 1; flex: 1; min-width: 0; }
-.soc-name { display: block; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; line-height: 1.2; margin-bottom: 2px; }
+.soc-name { display: block; font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 800; font-size: 1rem; line-height: 1.2; margin-bottom: 2px; }
 .soc-handle { display: block; font-size: 0.8rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .soc-go {
     position: relative; z-index: 1; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center;
@@ -491,7 +491,7 @@ textarea ~ .tick { top: 22px; }
 /* What happens next */
 .next-steps { position: relative; padding: 1.6rem 1.6rem 1.4rem; border-radius: 22px; background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(124, 58, 237, 0.12); backdrop-filter: blur(14px); }
 body.dark-mode .next-steps { background: rgba(30, 41, 59, 0.45); border-color: rgba(255, 255, 255, 0.07); }
-.next-steps h4, .next-steps .ns-h { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--text-main); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+.next-steps h4, .next-steps .ns-h { font-family: 'Clash Display', 'Syne', sans-serif; font-size: 1rem; color: var(--text-main); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
 .ns-list { position: relative; display: grid; gap: 1.1rem; }
 .ns-list::before { content: ''; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: rgba(124, 58, 237, 0.15); }
 .ns-list::after { content: ''; position: absolute; left: 17px; top: 18px; width: 2px; height: calc(100% - 36px); background: linear-gradient(var(--c1), var(--c2), #10B981); transform: scaleY(0); transform-origin: top; transition: transform 1.6s ease 0.2s; box-shadow: 0 0 10px rgba(124, 58, 237, 0.6); }
@@ -505,14 +505,14 @@ body.dark-mode .next-steps { background: rgba(30, 41, 59, 0.45); border-color: r
 
 /* "Let's talk about" marquee */
 .talk-band { position: relative; z-index: 2; padding: 2.5rem 0 1rem; overflow: hidden; }
-.talk-label { text-align: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c2); margin-bottom: 1rem; }
+.talk-label { text-align: center; font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c2); margin-bottom: 1rem; }
 body.dark-mode .talk-label { color: #C4B5FD; }
 .talk-row { overflow: hidden; padding: 6px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .talk-track { display: flex; gap: 12px; width: max-content; animation: talkScroll 40s linear infinite; }
 .talk-row.rev .talk-track { animation-direction: reverse; animation-duration: 46s; }
 @keyframes talkScroll { to { transform: translateX(-50%); } }
 .talk-chip {
-    white-space: nowrap; padding: 12px 22px; border-radius: 100px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text-main);
+    white-space: nowrap; padding: 12px 22px; border-radius: 100px; font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text-main);
     background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(124, 58, 237, 0.14); transition: all 0.3s;
 }
 body.dark-mode .talk-chip { background: rgba(30, 41, 59, 0.5); border-color: rgba(255, 255, 255, 0.07); }
@@ -537,7 +537,7 @@ body.dark-mode .talk-chip.ghost { -webkit-text-stroke-color: rgba(196, 181, 253,
 }
 body:not(.dark-mode) .mini-cal { background: rgba(255, 255, 255, 0.85); border-color: rgba(15, 23, 42, 0.08); box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12); }
 @keyframes calFloat { 50% { transform: rotate(-1deg) translateY(-8px); } }
-.mc-head { display: flex; justify-content: space-between; align-items: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem; color: var(--text-main); margin-bottom: 10px; }
+.mc-head { display: flex; justify-content: space-between; align-items: center; font-family: 'Clash Display', 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem; color: var(--text-main); margin-bottom: 10px; }
 .mc-head span { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; color: #10B981; display: flex; align-items: center; gap: 5px; }
 .mc-head span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10B981; box-shadow: 0 0 6px #10B981; }
 .mc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
@@ -608,7 +608,7 @@ body.dark-mode .sky-card { background: rgba(15, 23, 42, 0.6); border-color: rgba
 @keyframes winBlink { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0.15; } }
 .sky-phase { position: absolute; top: 12px; left: 12px; z-index: 4; padding: 4px 10px; border-radius: 100px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px); }
 .sky-info { padding: 1.2rem 1.4rem 1.3rem; }
-.sky-time { font-family: 'Bricolage Grotesque', 'Syne', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--text-main); display: flex; align-items: baseline; gap: 6px; }
+.sky-time { font-family: 'Bricolage Grotesque', 'Clash Display', 'Syne', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--text-main); display: flex; align-items: baseline; gap: 6px; }
 .sky-time small { font-size: 1rem; color: var(--c2); }
 body.dark-mode .sky-time small { color: #C4B5FD; }
 .sky-line { margin: 0.6rem 0 0.4rem; font-weight: 600; color: var(--text-main); }
@@ -639,7 +639,7 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
 @keyframes gRipple { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(4.2); opacity: 0; } }
 .globe-everywhere {
     position: absolute; right: 0; bottom: -44px; text-align: right; z-index: 7; pointer-events: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
-    color: var(--text-muted); font-family: 'Syne', sans-serif;
+    color: var(--text-muted); font-family: 'Clash Display', 'Syne', sans-serif;
 }
 .globe-everywhere span { display: block; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.64rem; opacity: 0.7; letter-spacing: 0; }
 @media (max-width: 900px) {
@@ -947,7 +947,7 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
 <div class="toast" id="toast" role="status" aria-live="polite">✓ <span id="toastText">Email copied</span></div>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-<script src="/main.js?v=20261207a"></script>
+<script src="/main.js?v=20261223a"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -1067,7 +1067,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const LABEL_FONT = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
     const SPRING = 320, INTRO_DELAY = 0.15;
     const S = {
-        text: "Let's Connect", fontFamily: "'Syne', sans-serif", fontWeight: 800, letterSpacing: -0.03,
+        text: "Let's Connect", fontFamily: "'Clash Display', 'Syne', sans-serif", fontWeight: 800, letterSpacing: -0.03,
         sideMargin: 24, dashLength: 4, dashGap: 2, strokeWidth: 1.5, specks: 15,
         bounce: 0.4, speed: 1, introDuration: 1.6, gradientSeconds: 5
     };
