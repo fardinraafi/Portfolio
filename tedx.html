@@ -40,6 +40,8 @@
 ]}
 </script>
 <link rel="preload" as="image" href="/misc_img/tedx/intro.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="/style.css?v=20261207a">
 <style>
@@ -123,7 +125,7 @@ ul.ticks li::before{content:"";flex:0 0 12px;height:12px;margin-top:.5rem;backgr
 .quote{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;line-height:1.2;border-left:4px solid var(--red);padding-left:1.2rem;margin:1.6rem 0}
 /* AWARD */
 .award{text-align:center}
-.trophy{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.4rem,11vw,10rem);line-height:.9;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 30%,#7a7a7a);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;display:inline-block}
+.trophy{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(4.2rem,15vw,13rem);line-height:.88;letter-spacing:.01em;max-width:100%;background:linear-gradient(180deg,#fff 30%,#7a7a7a);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;display:inline-block}
 .trophy::after{content:"";position:absolute;inset:-20% -10%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:sweep 4s infinite;pointer-events:none}
 @keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;text-align:left}
@@ -225,6 +227,46 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
 .frame img,.wide img{filter:saturate(.6) brightness(.7);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter 1.2s}
 .frame.shown img,.wide.shown img{filter:none}
 .frame:hover img{filter:saturate(1.15) brightness(1.05)}
+
+/* living background */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aur{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 30%,rgba(230,43,30,.16),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(140,10,40,.18),transparent 70%),radial-gradient(30% 25% at 60% 20%,rgba(255,90,60,.08),transparent 70%);animation:aur 22s ease-in-out infinite alternate;filter:blur(20px)}
+@keyframes aur{to{transform:translate(6%,-5%) rotate(8deg) scale(1.1)}}
+/* reflections */
+.hero-card img{-webkit-box-reflect:below 10px linear-gradient(transparent 72%,rgba(255,255,255,.22))}
+.txs{-webkit-box-reflect:below 6px linear-gradient(transparent 80%,rgba(255,255,255,.12))}
+.frame img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.frame:hover img{transform:scale(1.07)}
+.frame:hover{filter:drop-shadow(-3px 0 0 rgba(0,200,255,.35)) drop-shadow(3px 0 0 rgba(230,43,30,.5))}
+.tile .im img{filter:grayscale(.25)}.tile:hover .im img{filter:none}
+/* X banner */
+.xban{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 3rem;overflow:hidden;margin:4rem 0}
+.xb-img{position:absolute;inset:-4%;will-change:transform;transition:transform .25s ease-out}
+.xb-img img{width:100%;height:100%;object-fit:cover;object-position:70% center}
+.xb-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.7) 38%,transparent 70%),linear-gradient(0deg,#050505 0%,transparent 35%),linear-gradient(180deg,#050505 0%,transparent 18%)}
+.xb-spot{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(260px circle at var(--sx,70%) var(--sy,45%),rgba(255,80,60,.35),transparent 70%);mix-blend-mode:screen}
+.xb-txt{position:relative;z-index:2;padding-bottom:0;max-width:1280px;width:100%}
+.xb-txt .lead{max-width:620px}
+.xb-txt h2.big{max-width:900px;font-size:clamp(2.4rem,5.2vw,4.8rem)}
+.xb-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.xb-chips span{padding:.5rem 1rem;border-radius:999px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);font-size:.92rem;transition:.3s}
+.xb-chips span:hover{border-color:var(--red);box-shadow:0 0 20px rgba(230,43,30,.6)}
+.xb-hint{position:absolute;right:2rem;bottom:2rem;z-index:2;font-size:.8rem;letter-spacing:.2em;color:#aaa;text-transform:uppercase;animation:kglow 2.5s infinite}
+/* data readout */
+.dat{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2rem;align-items:center}
+.bar{cursor:pointer;padding:.4rem;border-radius:14px;transition:background .3s}
+.bar:hover,.bar.on,.bar:focus-visible{background:rgba(230,43,30,.08);outline:none}
+.bar.on .k{color:#fff}.bar.on .f{filter:brightness(1.3)}
+.readout{position:relative;padding:1.8rem;border-radius:24px;background:linear-gradient(160deg,#170707,#0a0a0a);border:1px solid rgba(230,43,30,.35);box-shadow:0 30px 70px -30px rgba(230,43,30,.6);text-align:center;overflow:hidden}
+.readout::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);background-size:250% 100%;animation:sweep 5s infinite}
+.ro-k{font-size:.75rem;letter-spacing:.2em;color:var(--red2);text-transform:uppercase}
+.ro-n{font-family:'Anton',Impact,sans-serif;font-size:4.6rem;line-height:1;margin:.6rem 0 .2rem;text-shadow:0 0 40px rgba(230,43,30,.6)}
+.ro-t{font-weight:700;letter-spacing:.06em}
+.ro-ring{position:relative;width:120px;height:120px;margin:1.2rem auto}
+.ro-ring svg{transform:rotate(-90deg)}.ro-ring circle{fill:none;stroke-width:10}.ro-ring .bg{stroke:#222}.ro-ring .fg{stroke:var(--red);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px var(--red))}
+.ro-ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem}
+.readout p{color:#bdbdbd;font-size:.95rem;margin:0}
+@media (max-width:900px){.dat{grid-template-columns:1fr}.xb-shade{background:linear-gradient(0deg,#050505 10%,rgba(5,5,5,.75) 55%,rgba(5,5,5,.3))}.xb-txt{padding-bottom:2rem}.xban{align-items:flex-end}.xb-hint{display:none}}
 @media (max-width:900px){.zoom{height:200vh}.zoom-txt{bottom:5vh}.zoom-txt .quote{font-size:1.3rem}}
 @media (prefers-reduced-motion:reduce){.frame,.wide,.tile .im{clip-path:none}.wf{opacity:1;filter:none;transform:none}}
 @media (max-width:900px){
@@ -236,6 +278,8 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
 </style>
 </head>
 <body class="tx dark-mode">
+<div class="aur" aria-hidden="true"></div>
+<canvas class="bgfx" id="bgfx" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog"></div>
 <div class="lamp" id="lamp" aria-hidden="true"></div>
@@ -298,6 +342,21 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
     </div>
     <div class="frame rv d1" data-tilt data-lb><img src="/misc_img/tedx/profile.webp" alt="TEDxUttara social media profile campaign image of Fardin Raafi" loading="lazy"><div class="shine"></div><div class="cap">Team spotlight campaign</div></div>
   </div>
+</section>
+
+<!-- THE X: full-screen banner -->
+<section class="xban" id="xban">
+  <div class="xb-img" id="xbImg"><img src="/misc_img/tedx/x-monument.webp" alt="Uttara, are you ready? A giant red TEDx X rising beside the Uttara metro, designed by Fardin Rahman Khan Raafi"></div>
+  <div class="xb-spot" id="xbSpot"></div>
+  <div class="xb-shade"></div>
+  <div class="wrap xb-txt">
+    <div class="kick">The big idea</div>
+    <h2 class="big">Uttara had no landmark.<br>So I <em>built one.</em></h2>
+    <p class="lead">Other parts of Dhaka have icons everyone recognises. Uttara didn't. So I gave it one: a giant red TEDx <b>X</b> rising beside the Uttara metro, turning the "x" in TEDx into the area's own monument.</p>
+    <p class="lead">"Uttara, are you ready?" became the line that announced the event, and the X became the symbol people started to link with their own neighbourhood.</p>
+    <div class="xb-chips"><span>Concept &amp; art direction</span><span>Photo compositing</span><span>Campaign key visual</span></div>
+  </div>
+  <div class="xb-hint">Move your mouse ✦</div>
 </section>
 
 <!-- TRIUMPH: full-screen scroll zoom -->
@@ -426,7 +485,7 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
         <p class="lead rv">The red X as a skyline-altering monument, physically planting the global franchise in local geography.</p>
       </div>
     </div>
-    <div class="wide rv" data-lb id="wideX"><img src="/misc_img/tedx/x-monument.webp" alt="Uttara, are you ready? Giant red X beside the Uttara metro" loading="lazy"></div>
+    
   </div>
 </section>
 
@@ -436,11 +495,20 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
     <div class="kick rv">11 · Campaign engagement data</div>
     <h2 class="big rv">Design that <em>performed.</em></h2>
     <p class="lead rv">A unified strategy paid off. The speaker portraits led organic engagement and fuelled the ticket sales engine.</p>
+    <div class="dat">
     <div class="bars" id="bars">
-      <div class="bar"><div class="k">SPEAKER REVEALS</div><div class="t"><div class="f" data-w="100"></div></div><div class="v"><span data-count="95">0</span>K</div></div>
-      <div class="bar"><div class="k">EARLY BIRD DROP</div><div class="t"><div class="f" data-w="86"></div></div><div class="v"><span data-count="82">0</span>K</div></div>
-      <div class="bar"><div class="k">PARTNERSHIPS</div><div class="t"><div class="f" data-w="74"></div></div><div class="v"><span data-count="70">0</span>K</div></div>
-      <div class="bar"><div class="k">VENDOR CALL</div><div class="t"><div class="f" data-w="68"></div></div><div class="v"><span data-count="65">0</span>K</div></div>
+      <div class="bar" tabindex="0" data-d="The capsule speaker portraits drove the highest organic engagement of the whole campaign."><div class="k">SPEAKER REVEALS</div><div class="t"><div class="f" data-w="100"></div></div><div class="v"><span data-count="95">0</span>K</div></div>
+      <div class="bar" tabindex="0" data-d="Shattered type and the phoenix motif created urgency for the first 150 tickets."><div class="k">EARLY BIRD DROP</div><div class="t"><div class="f" data-w="86"></div></div><div class="v"><span data-count="82">0</span>K</div></div>
+      <div class="bar" tabindex="0" data-d="Neon split-screens and the puzzle story gave every partner real visibility."><div class="k">PARTNERSHIPS</div><div class="t"><div class="f" data-w="74"></div></div><div class="v"><span data-count="70">0</span>K</div></div>
+      <div class="bar" tabindex="0" data-d="The neon booth poster pulled 200+ vendor applications in 48 hours."><div class="k">VENDOR CALL</div><div class="t"><div class="f" data-w="68"></div></div><div class="v"><span data-count="65">0</span>K</div></div>
+    </div>
+    <aside class="readout" id="readout" aria-live="polite">
+      <div class="ro-k">Hover or tap a bar</div>
+      <div class="ro-n" id="roN">95K</div>
+      <div class="ro-t" id="roT">Speaker reveals</div>
+      <div class="ro-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="roRing"/></svg><span id="roP">30%</span></div>
+      <p id="roD">The capsule speaker portraits drove the highest organic engagement of the whole campaign.</p>
+    </aside>
     </div>
     <div class="total rv"><div class="n"><span data-count="312">0</span>K+</div><div class="lead" style="margin:0">organic reach across the four campaign pillars</div></div>
   </div>
@@ -477,7 +545,7 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
     io.unobserve(el); }), { threshold: .18 });
   document.querySelectorAll('.rv, #bars, .txs, h2 [data-count]').forEach(el => io.observe(el));
   // progress + parallax
-  const prog = document.getElementById('prog'), heroBg = document.getElementById('heroBg'), wides = [...document.querySelectorAll('#wide47 img, #wideX img')];
+  const prog = document.getElementById('prog'), heroBg = document.getElementById('heroBg'), wides = [...document.querySelectorAll('#wide47 img')];
   const onScroll = () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - innerHeight) * 100) + '%';
     if (reduce) return; heroBg.style.transform = `scale(1.15) translateY(${scrollY * .25}px)`;
     wides.forEach(img => { const r = img.parentElement.getBoundingClientRect(); const p = (innerHeight - r.top) / (innerHeight + r.height); img.style.transform = `scale(${1.08 - Math.max(0, Math.min(1, p)) * .08})`; }); };
@@ -518,7 +586,7 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
   // typewriter for labels, quotes and small headings
   const typeIt = el => { if (el.dataset.typed) return; el.dataset.typed = 1; const full = el.textContent; el.textContent = ''; el.classList.add('tw-c'); let i = 0;
     const sp = full.length > 60 ? 18 : 38; const step = () => { el.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(step, sp); else el.classList.add('tw-done'); }; step(); };
-  const typeTargets = [...document.querySelectorAll('.kick, .quote, .tile h3, .card h3, .split h3, .drag-hint, .hero h1 small')];
+  const typeTargets = [...document.querySelectorAll('.kick, .quote, .tile h3, .card h3, .split h3, .drag-hint, .hero h1 small, .xb-chips span, .ro-k')];
   const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { typeIt(e.target); io3.unobserve(e.target); } }), { threshold: .6 });
   typeTargets.forEach(el => { if (reduce) return; el.style.minHeight = el.offsetHeight + 'px'; io3.observe(el); });
   // word-by-word fade for paragraphs
@@ -526,6 +594,33 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
     const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const s = document.createElement('span'); s.className = 'wf'; s.textContent = t; f.append(s); } }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.dataset.count) walk(c); }); walk(p);
     p.querySelectorAll('.wf').forEach((w, i) => w.style.transitionDelay = Math.min(i * 22, 1400) + 'ms');
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { p.querySelectorAll('.wf').forEach(w => w.classList.add('in')); o.disconnect(); } }), { threshold: .2 }); o.observe(p); });
+
+  // living background: drifting X glyphs + embers that react to the mouse
+  (() => { const c = document.getElementById('bgfx'), x = c.getContext('2d'); let W, H, mx = -999, my = -999; const items = [];
+    const rs = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; rs(); addEventListener('resize', rs);
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    const n = innerWidth < 700 ? 18 : 38;
+    for (let i = 0; i < n; i++) items.push({ x: Math.random() * W, y: Math.random() * H, s: Math.random() * 26 + 8, r: Math.random() * 6, vr: (Math.random() - .5) * .01, vx: (Math.random() - .5) * .25, vy: -Math.random() * .35 - .05, a: Math.random() * .18 + .04, glyph: Math.random() < .55 });
+    const draw = () => { requestAnimationFrame(draw); if (document.hidden) return; x.clearRect(0, 0, W, H);
+      for (const p of items) { const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy); if (d < 160) { p.x += dx / d * 2.2; p.y += dy / d * 2.2; }
+        p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y < -40) { p.y = H + 40; p.x = Math.random() * W; } if (p.x < -40) p.x = W + 40; if (p.x > W + 40) p.x = -40;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = p.a * (d < 200 ? 2.2 : 1);
+        if (p.glyph) { x.strokeStyle = '#E62B1E'; x.lineWidth = p.s / 5; x.shadowBlur = 18; x.shadowColor = '#E62B1E'; x.beginPath(); x.moveTo(-p.s / 2, -p.s / 2); x.lineTo(p.s / 2, p.s / 2); x.moveTo(p.s / 2, -p.s / 2); x.lineTo(-p.s / 2, p.s / 2); x.stroke(); }
+        else { x.fillStyle = '#ff6a50'; x.shadowBlur = 12; x.shadowColor = '#ff3b2a'; x.beginPath(); x.arc(0, 0, p.s / 9, 0, 7); x.fill(); }
+        x.restore(); } };
+    if (!reduce) draw(); })();
+  // X banner: mouse parallax + spotlight
+  const xban = document.getElementById('xban'), xbImg = document.getElementById('xbImg'), xbSpot = document.getElementById('xbSpot');
+  xban.addEventListener('pointermove', e => { const r = xban.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    xbImg.style.transform = `translate(${(px - .5) * -30}px,${(py - .5) * -20}px) scale(1.06)`; xbSpot.style.setProperty('--sx', px * 100 + '%'); xbSpot.style.setProperty('--sy', py * 100 + '%'); });
+  xban.addEventListener('pointerleave', () => xbImg.style.transform = '');
+  addEventListener('scroll', () => { const r = xban.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; xbImg.querySelector('img').style.transform = `translateY(${r.top * -.12}px) scale(1.08)`; }, { passive: true });
+  // interactive data readout
+  const bars = [...document.querySelectorAll('#bars .bar')], tot = 312, roN = document.getElementById('roN'), roT = document.getElementById('roT'), roP = document.getElementById('roP'), roD = document.getElementById('roD'), ring = document.getElementById('roRing');
+  const pick = b => { bars.forEach(x => x.classList.toggle('on', x === b)); const v = +b.querySelector('[data-count]').dataset.count, pct = Math.round(v / tot * 100);
+    roN.textContent = v + 'K'; roT.textContent = b.querySelector('.k').textContent.toLowerCase().replace(/^./, c => c.toUpperCase()); roP.textContent = pct + '%'; roD.textContent = b.dataset.d; ring.style.strokeDashoffset = 314 - 314 * pct / 100; };
+  bars.forEach(b => { b.addEventListener('pointerenter', () => pick(b)); b.addEventListener('click', () => pick(b)); b.addEventListener('focus', () => pick(b)); });
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => pick(bars[0]), 900); o.disconnect(); } }), { threshold: .3 }).observe(document.getElementById('readout'));
   // marquee duplicate
   const mq = document.getElementById('mq'); mq.innerHTML += mq.innerHTML;
   // drag rail
