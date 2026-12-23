@@ -311,6 +311,34 @@ body.mat:not(.dark-mode) .langb,body.mat:not(.dark-mode) .subr input[type=email]
 body.mat:not(.dark-mode) .bb button{color:#0f172a}
 @media (max-width:860px){.ck{grid-template-columns:1fr}.ck-stage{border-right:none;border-bottom:1px solid #e2e8f0;min-height:300px;border-radius:6px 6px 0 0}.hd{grid-template-columns:1fr}.hd .stamp{justify-self:start}.sfz{grid-template-columns:1fr}.phone{max-width:260px}.tips{columns:1}.news article{grid-template-columns:1fr;gap:4px}.card{grid-template-columns:1fr}.tools{top:62px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:600px){
+main.sz{padding:92px 14px 60px}
+.hd{gap:12px;margin-bottom:18px}.hd h1{font-size:2.1rem;line-height:.98}.hd p{font-size:.95rem;margin-top:10px}
+.hd-r{gap:8px}.hd .stamp{font-size:.75rem;padding:6px 10px}.langb{padding:6px 12px;font-size:.85rem}
+.howto{display:flex;overflow-x:auto;gap:10px;margin-bottom:22px;scrollbar-width:none}.howto::-webkit-scrollbar{display:none}
+.hw{flex:0 0 78%;padding:10px;gap:10px}.hw-a{flex-basis:48px;height:48px}.hw-a .pic{left:10px;top:8px;width:28px;height:32px}.hw p{font-size:.85rem}
+.ck::before,.ck::after{display:none}
+.ck-stage{padding:14px;min-height:0}.drop{aspect-ratio:auto;padding:28px 14px}.drop b{font-size:1.15rem}.drop span{font-size:.85rem}
+.ck-side{padding:16px;gap:12px}.fld select{padding:10px;font-size:.92rem}
+.verdict{padding:12px 14px}.verdict h3{font-size:1.15rem}.verdict p,.fixes,.danger,.matches{font-size:.86rem}
+.meter{padding:9px}.meter strong{font-size:1.1rem}
+.zbar{gap:6px}.zbar input{width:110px}.zt{padding:5px 9px;font-size:.78rem}.hint{font-size:.78rem}
+.btn{padding:9px 14px;font-size:.85rem}
+.sec{margin-top:56px}.sec-h{margin-bottom:14px}.sec-h h2{font-size:1.65rem;line-height:1}.sec-h p{font-size:.9rem}
+.seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:0 0 auto;padding:8px 11px;font-size:.82rem}
+.mk-stage{padding:14px;min-height:0}.mk{font-size:12px}
+.sheet svg{min-width:640px}
+.tools{position:static;gap:8px;padding:8px 0}.spec .frame b::after{font-size:.6rem}.pfr button{height:36px;min-width:36px;padding:0 7px}.pfr button .lg{width:20px;height:20px}.tools input{padding:9px 12px;font-size:.92rem}.cnt{font-size:.8rem}
+.grp h3{font-size:1.1rem;gap:8px;flex-wrap:wrap}.grp h3 small{font-size:.78rem}.chk{flex-basis:100%;margin-left:0}
+.specs{grid-template-columns:repeat(3,1fr);gap:14px 10px}.spec .frame{height:72px}.spec .nm{font-size:.8rem}.spec .px{font-size:.85rem}
+.phone{max-width:240px;border-width:6px!important;border-radius:30px!important}.ui{font-size:9px}.ub svg{width:18px;height:18px}.u-right{gap:7px}.num.big{font-size:12px;padding:4px 7px}.lbl{font-size:10px}
+.sfz table td,.sfz table th{padding:7px 4px;font-size:.82rem}
+.ratios{grid-template-columns:repeat(3,1fr);gap:12px}.ratio strong{font-size:1.05rem}.ratio span{font-size:.75rem}
+.tips{font-size:.9rem}.news article{padding:12px 0}.news h3{font-size:1rem}.news p{font-size:.88rem}
+.card{padding:18px;gap:14px;max-height:90vh;overflow:auto}.card .pv{min-height:140px}.card h3{font-size:1.2rem}.card .big{font-size:1.8rem}.card .row .btn{flex:1 1 calc(50% - 8px)}
+.subr .btn{width:100%}
+}
 </style>
 </head>
 <body class="mat dark-mode">
@@ -328,7 +356,7 @@ body.mat:not(.dark-mode) .bb button{color:#0f172a}
     <h2 class="vh">How it works</h2>
     <div class="hw"><div class="hw-a a1"><span class="f"></span><span class="pic"></span></div><p><b>Drop an image</b> or paste it</p></div>
     <div class="hw"><div class="hw-a a2"><span class="fr"></span><span class="pic"></span></div><p><b>Drag and zoom</b> to pick the crop</p></div>
-    <div class="hw"><div class="hw-a a3"><span class="dl">↓</span><span class="pic"></span></div><p><b>Download</b> at the exact size, or all sizes at once</p></div>
+    <div class="hw"><div class="hw-a a3"><span class="dl">↓</span><span class="pic"></span></div><p><b>Download</b> at the exact size</p></div>
   </section>
 
 
@@ -365,15 +393,6 @@ body.mat:not(.dark-mode) .bb button{color:#0f172a}
     <div class="sec-h"><div><h2>See it inside the app</h2><p>Your image in a real-looking feed, grid, Reel, YouTube row and post, so you know how it lands before you post.</p></div></div>
     <div class="seg mkt" id="mkTabs" role="group" aria-label="Mockup"></div>
     <div class="mk-stage" id="mkStage"></div>
-  </section>
-
-  <section class="sec" id="batch">
-    <div class="sec-h"><div><h2>One design, every size</h2><p>Pick the sizes you need and download them all in one ZIP. Each one is centre-cropped from your image.</p></div></div>
-    <div class="bt">
-      <div class="bt-top"><div class="bb" id="bBundles"></div><button class="btn lt" id="bClear" style="color:var(--paper);border-color:rgba(255,255,255,.3)">Clear</button></div>
-      <div class="bl" id="bList"></div>
-      <div class="bt-foot"><span id="bCount"></span><span id="bNote" class="bn"></span><button class="btn" id="bGo" disabled>Download all as ZIP</button></div>
-    </div>
   </section>
 
   <section class="sec" id="cheat-sheet">
@@ -766,7 +785,7 @@ function scanZones() { const out = $('danger'); if (!img) { out.hidden = true; r
 let scanT; const scanSoon = () => { clearTimeout(scanT); scanT = setTimeout(scanZones, 250); };
 ['pointerup', 'wheel'].forEach(ev => cv.addEventListener(ev, scanSoon)); $('zoom').addEventListener('change', scanSoon); ['zIn', 'zOut', 'zFill', 'zFit'].forEach(i => $(i).addEventListener('click', scanSoon));
 tSel.addEventListener('change', () => setTimeout(scanZones, 50));
-const _check = check; check = function () { _check(); setTimeout(scanZones, 30); refreshMock(); refreshBatch(); };
+const _check = check; check = function () { _check(); setTimeout(scanZones, 30); refreshMock(); };
 tSel.removeEventListener('change', check); tSel.addEventListener('change', check);
 
 /* ---------- 2 mockups ---------- */
@@ -785,31 +804,6 @@ function refreshMock() { const box = $('mkStage'); if (!img) { box.innerHTML = '
   const u = (w, h) => coverCanvas(img, w, h, 700).toDataURL('image/jpeg', .85); box.innerHTML = MK[mkK]({ p45: u(1080, 1350), p34: u(1080, 1440), p916: u(1080, 1920), p169: u(1280, 720) }); }
 refreshMock();
 
-/* ---------- 1 batch resize (zip) ---------- */
-const BUNDLES = { 'Instagram set': ['instagram-post-square', 'instagram-post-portrait', 'instagram-post-tall-3-4', 'instagram-stories-reels'], 'Every feed post': ['instagram-post-portrait', 'facebook-post-portrait', 'linkedin-post-portrait', 'x-twitter-post-landscape', 'threads-post-portrait'], 'All vertical video covers': ['instagram-stories-reels', 'youtube-shorts', 'tiktok-video', 'facebook-stories-reels', 'snapchat-stories-spotlight'], 'Link previews': ['facebook-link-preview', 'linkedin-link-preview', 'whatsapp-link-preview'] };
-const pick = new Set(BUNDLES['Instagram set']);
-$('bBundles').innerHTML = Object.keys(BUNDLES).map(k => `<button data-b="${k}">${k}</button>`).join('');
-$('bList').innerHTML = P.map(p => `<fieldset><legend><span class="lg" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">${LOGO[p.id] || ''}</span>${p.n}</legend>${items.filter(i => i.p === p && !i.round).map(i => `<label><input type="checkbox" value="${slug(i)}"> ${i.name} <small>${i.w}×${i.h}</small></label>`).join('')}</fieldset>`).join('');
-const syncPick = () => { $('bList').querySelectorAll('input').forEach(c => c.checked = pick.has(c.value)); $('bCount').textContent = `${pick.size} size${pick.size === 1 ? '' : 's'} selected`; $('bGo').disabled = !img || !pick.size; };
-$('bBundles').onclick = e => { const b = e.target.closest('button'); if (!b) return; BUNDLES[b.dataset.b].forEach(s => pick.add(s)); syncPick(); };
-$('bClear').onclick = () => { pick.clear(); syncPick(); };
-$('bList').onchange = e => { const c = e.target; if (c.checked) pick.add(c.value); else pick.delete(c.value); syncPick(); };
-function refreshBatch() { $('bNote').textContent = img ? `Using your ${img.naturalWidth} × ${img.naturalHeight} image. Each size is centre-cropped.` : 'Add an image in the checker above first.'; syncPick(); }
-const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-function zip(files) { const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
-  for (const f of files) { const nm = enc.encode(f.name), d = f.data, c = crc32(d), h = new DataView(new ArrayBuffer(30));
-    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true);
-    parts.push(new Uint8Array(h.buffer), nm, d); const ce = new DataView(new ArrayBuffer(46)); ce.setUint32(0, 0x02014b50, true); ce.setUint16(4, 20, true); ce.setUint16(6, 20, true); ce.setUint32(16, c, true); ce.setUint32(20, d.length, true); ce.setUint32(24, d.length, true); ce.setUint16(28, nm.length, true); ce.setUint32(42, off, true);
-    cen.push(new Uint8Array(ce.buffer), nm); off += 30 + nm.length + d.length; }
-  const cs = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
-  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/zip' }); }
-$('bGo').onclick = async () => { if (!img || !pick.size) return; $('bGo').disabled = true; const files = []; let n = 0;
-  for (const s of pick) { const it = items.find(i => slug(i) === s); if (!it) continue; $('bGo').textContent = `Making ${++n} of ${pick.size}…`;
-    const c = coverCanvas(img, it.w, it.h); const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); files.push({ name: `${slug(it)}-${it.w}x${it.h}.jpg`, data: new Uint8Array(await b.arrayBuffer()) }); }
-  saveBlob(zip(files), 'resized-for-social-fardinraafi.zip'); $('bGo').textContent = 'Download all as ZIP'; $('bGo').disabled = false; say(`Downloaded ${files.length} images`); };
-refreshBatch();
-
 /* ---------- 8 email updates ---------- */
 $('subForm').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, m = $('subMsg'); m.textContent = 'Sending…';
   try { const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.email.value, website: f.website.value }) }); const j = await r.json().catch(() => ({}));
@@ -821,10 +815,10 @@ const BN = {
   '.hd p': 'আপনার ছবি দিন, দেখুন পোস্টের জন্য ঠিক আছে কিনা আর কতটা বাইরে। নিচে ১৫টি প্ল্যাটফর্মের ২০২৬ সালের সব সাইজ। যেকোনো সাইজে ট্যাপ করে কপি করুন।',
   '.drop b': 'এখানে ছবি ছাড়ুন', '.drop span:not(.btn)': 'বা পেস্ট করুন, বা ফাইল বেছে নিন। কিছুই আপলোড হয় না, ছবি আপনার ডিভাইসেই থাকে।', '.drop .btn': 'ছবি বেছে নিন',
   '.fld label': 'কোথায় পোস্ট করবেন?', '#dl': 'ঠিক সাইজে ডাউনলোড', '#reset': 'অন্য ছবি দিন',
-  '#mockups h2': 'অ্যাপে দেখতে কেমন লাগবে', '#batch h2': 'এক ডিজাইন, সব সাইজ', '#bGo': 'সব ZIP হিসেবে ডাউনলোড',
+  '#mockups h2': 'অ্যাপে দেখতে কেমন লাগবে', 
   '#cheat-sheet h2': 'পুরো চিট শিট, এক ছবিতে', '#sizes h2': 'সব সাইজ, আসল মাপে', '#safe-zones h2': 'ভিডিওর কোথায় বাটন ঢেকে দেয়',
   '#ratios h2': 'এক নজরে অ্যাসপেক্ট রেশিও', '#news h2': 'সম্প্রতি কী বদলেছে', '#q@placeholder': 'সাইজ খুঁজুন: reel, banner, thumbnail, 1080',
-  '#subForm button': 'আপডেট পান', '.hw:nth-child(2) p': '<b>ছবি দিন</b> বা পেস্ট করুন', '.hw:nth-child(3) p': '<b>টেনে ও জুম করে</b> ক্রপ ঠিক করুন', '.hw:nth-child(4) p': '<b>ডাউনলোড করুন</b> ঠিক সাইজে, বা সব সাইজ একসাথে', '#zFill': 'ফ্রেম ভরাট', '#zFit': 'পুরো ছবি দেখুন', '#tips h2': 'যে টিপস রিডিজাইন বাঁচায়', '#howto h2': 'যেভাবে কাজ করে'
+  '#subForm button': 'আপডেট পান', '.hw:nth-child(2) p': '<b>ছবি দিন</b> বা পেস্ট করুন', '.hw:nth-child(3) p': '<b>টেনে ও জুম করে</b> ক্রপ ঠিক করুন', '.hw:nth-child(4) p': '<b>ডাউনলোড করুন</b> ঠিক সাইজে', '#zFill': 'ফ্রেম ভরাট', '#zFit': 'পুরো ছবি দেখুন', '#tips h2': 'যে টিপস রিডিজাইন বাঁচায়', '#howto h2': 'যেভাবে কাজ করে'
 };
 const orig = {}; let lang = 'en'; try { lang = localStorage.getItem('ss-lang') || 'en'; } catch (e) {}
 const applyLang = () => { for (const [k, v] of Object.entries(BN)) { const [sel, attr] = k.split('@'); document.querySelectorAll(sel).forEach((el, i) => { const key = k + i;
