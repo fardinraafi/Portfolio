@@ -326,6 +326,13 @@ body.mat:not(.dark-mode) .bb button{color:#0f172a}
 .tw th,.tw td{text-align:left;padding:9px 14px;border-top:1px solid var(--line2)}.tw thead th{color:#c4b5fd}
 .upd{margin:20px 0 0;color:#94a3b8;font-size:.9rem}
 body.mat:not(.dark-mode) .fqx{background:#fff}body.mat:not(.dark-mode) .fqx p,body.mat:not(.dark-mode) .upd,body.mat:not(.dark-mode) .tbl summary span{color:#475569}
+
+.rate{text-align:center}.rate h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:850}
+.stars{display:inline-flex;gap:6px;margin-top:14px}
+.stars button{background:none;border:none;font-size:2.6rem;line-height:1;color:#475569;cursor:pointer;transition:transform .15s,color .15s}
+.stars button.on{color:#fbbf24;text-shadow:0 0 18px rgba(251,191,36,.5)}.stars button:hover{transform:scale(1.15)}
+.rmsg{color:#94a3b8;margin:10px 0 0}
+body.mat:not(.dark-mode) .stars button{color:#cbd5e1}body.mat:not(.dark-mode) .stars button.on{color:#f59e0b}
 @media (max-width:860px){.ck{grid-template-columns:1fr}.ck-stage{border-right:none;border-bottom:1px solid #e2e8f0;min-height:300px;border-radius:6px 6px 0 0}.hd{grid-template-columns:1fr}.hd .stamp{justify-self:start}.sfz{grid-template-columns:1fr}.phone{max-width:260px}.tips{columns:1}.news article{grid-template-columns:1fr;gap:4px}.card{grid-template-columns:1fr}.tools{top:62px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -465,6 +472,13 @@ main.sz{padding:92px 14px 60px}
     </div>
   </section>
 
+
+
+  <section class="sec rate" id="rate" aria-labelledby="rateH">
+    <h2 id="rateH">Was this tool useful?</h2>
+    <div class="stars" id="stars" role="radiogroup" aria-label="Rate this tool from 1 to 5 stars"><button role="radio" aria-checked="false" data-s="1" aria-label="1 star">★</button><button role="radio" aria-checked="false" data-s="2" aria-label="2 stars">★</button><button role="radio" aria-checked="false" data-s="3" aria-label="3 stars">★</button><button role="radio" aria-checked="false" data-s="4" aria-label="4 stars">★</button><button role="radio" aria-checked="false" data-s="5" aria-label="5 stars">★</button></div>
+    <p class="rmsg" id="rateMsg" aria-live="polite"></p>
+  </section>
 
   <section class="sec" id="faq">
     <div class="sec-h"><div><h2>Questions people ask</h2><p>Quick answers on the sizes people search for most.</p></div></div>
@@ -855,6 +869,20 @@ const applyLang = () => { for (const [k, v] of Object.entries(BN)) { const [sel,
   document.documentElement.lang = lang === 'bn' ? 'bn' : 'en'; $('langBtn').textContent = lang === 'bn' ? 'English' : 'বাংলা'; };
 $('langBtn').onclick = () => { lang = lang === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('ss-lang', lang); } catch (e) {} applyLang(); };
 applyLang();
+
+
+/* ---------- ratings ---------- */
+(() => { const box = $('stars'), msg = $('rateMsg'), bs = [...box.children]; let mine = 0; try { mine = +localStorage.getItem('ss-rated') || 0; } catch (e) {}
+  const paint = n => bs.forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-checked', String(i + 1 === n)); });
+  const show = d => { if (!d || !d.count) { msg.textContent = mine ? `You rated it ${mine} out of 5. Thanks!` : 'Be the first to rate it.'; return; }
+    msg.textContent = `${d.avg} out of 5 from ${d.count} rating${d.count > 1 ? 's' : ''}${mine ? ` · you gave ${mine}` : ''}`;
+    let el = document.getElementById('ldRating'); if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'ldRating'; document.head.append(el); }
+    el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', '@id': location.origin + location.pathname + '#app', name: 'Social Media Image Size Checker', applicationCategory: 'DesignApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: d.avg, ratingCount: d.count, bestRating: 5, worstRating: 1 } }); };
+  paint(mine); fetch('/api/rate?t=social-sizes').then(r => r.ok ? r.json() : null).then(show).catch(() => show(null));
+  bs.forEach((b, i) => { b.onmouseenter = () => paint(i + 1); b.onfocus = () => paint(i + 1);
+    b.onclick = async () => { const n = i + 1; mine = n; paint(n); try { localStorage.setItem('ss-rated', n); } catch (e) {} msg.textContent = 'Saving…';
+      try { const r = await fetch('/api/rate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: 'social-sizes', stars: n }) }); const d = await r.json(); if (!r.ok) { msg.textContent = d.error || 'That didn\'t save. Try again.'; return; } show(d); say('Thanks for rating!'); } catch (e) { msg.textContent = 'No connection. Try again.'; } }; });
+  box.onmouseleave = () => paint(mine); })();
 
 /* ---------- ratios ---------- */
 const RT = [['1:1', 'Posts, profiles'], ['4:5', 'Feed posts'], ['3:4', 'IG grid, photo posts'], ['9:16', 'Stories, Reels, Shorts'], ['16:9', 'YouTube, covers'], ['2:3', 'Pinterest'], ['3:1', 'X header'], ['4:1', 'LinkedIn banner'], ['1.91:1', 'Link previews']];
