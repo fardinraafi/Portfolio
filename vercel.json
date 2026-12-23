@@ -161,6 +161,21 @@
       "source": "/image-size-checker",
       "destination": "/social-media-image-sizes",
       "permanent": true
+    },
+    {
+      "source": "/content-calendar",
+      "destination": "/content-calendar-generator",
+      "permanent": true
+    },
+    {
+      "source": "/projects/content-calendar",
+      "destination": "/content-calendar-generator",
+      "permanent": true
+    },
+    {
+      "source": "/calendar",
+      "destination": "/content-calendar-generator",
+      "permanent": true
     }
   ],
   "headers": [

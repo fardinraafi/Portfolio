@@ -93,6 +93,13 @@
     <image:image><image:loc>https://fardinraafi.com/misc_img/og/social-sizes.jpg</image:loc><image:title>Social media image sizes 2026 cheat sheet</image:title></image:image>
   </url>
   <url>
+    <loc>https://fardinraafi.com/content-calendar-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://fardinraafi.com/misc_img/og/content-calendar.jpg</image:loc><image:title>Free content calendar generator</image:title></image:image>
+  </url>
+  <url>
     <loc>https://fardinraafi.com/projects/swipe-the-hook</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>

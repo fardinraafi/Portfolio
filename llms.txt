@@ -57,3 +57,4 @@
 - [Anika Akter Toni](https://anikatonni.vercel.app/): personal brand site for a Marketing Executive at ICL, designed and coded by Fardin with AI.
 - [TEDxUttara 2025 brand journey](https://fardinraafi.com/tedx): case study of the visual identity Fardin led; his team won Best Department.
 - [Social Media Size Cheat Sheet 2026](https://fardinraafi.com/social-media-image-sizes): free interactive tool with image and video sizes for 14 platforms, tap to copy, plus Reels, Shorts and TikTok safe zones.
+- [Content Calendar Generator](https://fardinraafi.com/content-calendar-generator): free AI tool that builds a 30-day social media content calendar with ideas, hooks, captions, hashtags, image sizes and posting times, with Bangla and Banglish support.
