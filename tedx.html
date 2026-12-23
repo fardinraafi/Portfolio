@@ -260,6 +260,7 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
 /* ===== Inter: TEDx's official typeface ===== */
 body.tx,body.tx p,body.tx li,body.tx .lead,body.tx .pill,body.tx .kick,body.tx .tile p,body.tx .card p{font-family:'Inter',system-ui,sans-serif!important;font-optical-sizing:auto}
 body.tx h1,body.tx h2,body.tx h3,body.tx .logo-big,body.tx h2.big,body.tx .trophy,body.tx .finale h2,body.tx .ro-n,body.tx .txst .n,body.tx .total .n,body.tx .bar .v,body.tx .card .big,body.tx .quote,body.tx .tile h3,body.tx .fq summary,body.tx .marq .trk{font-family:'Inter',system-ui,sans-serif!important;font-optical-sizing:auto}
+body.tx .trophy{font-size:clamp(2.6rem,10.5vw,9rem)!important;white-space:nowrap}
 body.tx h2.big,body.tx .finale h2,body.tx .trophy{font-weight:900!important;letter-spacing:-.045em!important;line-height:.9!important}
 body.tx .logo-big{font-weight:800;letter-spacing:-.06em}
 body.tx .hero h1{font-weight:800;letter-spacing:-.035em}
@@ -274,7 +275,7 @@ body.tx .marq .trk{font-weight:900;letter-spacing:-.04em;font-style:italic}
 h2.big em{font-style:italic;font-weight:900;background:linear-gradient(100deg,#ff2a1a 0%,#ff7a68 35%,#E62B1E 55%,#ff2a1a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:emShine 4.5s ease-in-out infinite;padding-right:.08em;filter:drop-shadow(0 0 22px rgba(230,43,30,.45))}
 @keyframes emShine{50%{background-position:100% 0}}
 h2.big .w{transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),filter .8s,color .25s,-webkit-text-stroke .25s}
-h2.big .w:hover{color:transparent;-webkit-text-stroke:1.5px #fff;transform:translateY(-4px) skewX(-6deg)}
+h2.big .w:hover{color:#ffb4ab;transform:translateY(-3px)}
 .trophy{-webkit-text-stroke:0}
 .finale h2{background:linear-gradient(180deg,#ff4d3d,#8f1309);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .logo-big .u{background:linear-gradient(180deg,#fff 40%,#9ca3af);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -319,6 +320,39 @@ h2.big{font-size:clamp(3rem,8vw,7rem)}.split h2.big{font-size:clamp(2.8rem,5.6vw
  .hero-card .tag{left:12px} .bar{grid-template-columns:1fr 80px}.bar .k{grid-column:1/-1}.lamp{display:none}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}.marq .trk,.grain,.fx-x,.trophy::after{animation:none}}
+
+@media (max-width:640px){
+ .wrap{padding:0 1.1rem}
+ section.blk{padding:3.6rem 0}
+ .hero{min-height:auto;padding:96px 0 3rem}.hero .wrap{gap:1.6rem}
+ .logo-big{font-size:clamp(3.2rem,19vw,5rem)!important;margin:.8rem 0 .4rem}
+ .hero h1{font-size:1.6rem!important}.hero p.sub{font-size:1rem}
+ .meta-row{gap:.45rem}.pill{font-size:.8rem;padding:.45rem .75rem}
+ .hero-card{max-width:300px;margin:0 auto}.hero-card img{-webkit-box-reflect:unset}
+ .scroll-cue{display:none}.fx-x{display:none}
+ .kick{font-size:.72rem;letter-spacing:.16em}.kick::before{width:22px}
+ body.tx h2.big{font-size:clamp(2.2rem,10.5vw,3rem)!important}
+ .split h2.big,.xb-head h2.big{font-size:clamp(2.1rem,10vw,2.8rem)!important}
+ .lead{font-size:1rem!important;line-height:1.6}
+ ul.ticks li{font-size:1rem}
+ .quote{font-size:1.3rem!important;padding-left:.9rem}
+ .txs{grid-template-columns:1fr 1fr!important;-webkit-box-reflect:unset;border-radius:18px}
+ .txst{padding:1.3rem 1rem}.txst .n{font-size:2.3rem!important}.txst .l{font-size:.85rem}
+ .marq{padding:1rem 0;margin:1rem -1rem}.marq .trk{font-size:2rem!important;gap:1.6rem}
+ .why{gap:.8rem}.card{padding:1.4rem}.card .big{font-size:2.4rem}
+ .rail{padding:1.6rem 1.1rem 1.2rem;margin:0 -1.1rem;gap:.9rem}.tile{flex-basis:80vw}.tile h3{font-size:1.3rem}.tile .tx-b{padding:1.1rem}
+ .phase{font-size:.7rem;padding:.25rem .55rem}
+ .zoom{height:180vh}.zoom-top{top:11vh}.zoom-txt{bottom:4vh;padding:0 1.1rem}.zoom-txt .lead{font-size:.95rem!important}.zoom-txt .quote{font-size:1.1rem!important}
+ .xban{padding:3rem 0}.xb-frame{border-radius:16px}.xb-tag{font-size:.72rem;left:10px;bottom:10px}.xb-chips span{font-size:.8rem}
+ .bar{grid-template-columns:1fr 64px;gap:.5rem}.bar .t{height:30px}.bar .v{font-size:1.2rem}.bar .k{font-size:.75rem}
+ .readout{padding:1.3rem}.ro-n{font-size:3.2rem!important}
+ .total .n{font-size:3.2rem!important}
+ .fq summary{font-size:1.05rem}.fq{padding:1rem 1.1rem}
+ .finale{min-height:70vh}.finale h2{font-size:clamp(2.6rem,13vw,3.6rem)!important}
+ .cta{padding:.95rem 1.4rem;font-size:1rem}
+ .lamp,.trail{display:none}
+ .wide{margin-top:1.6rem;border-radius:16px}.frame{border-radius:16px}
+}
 </style>
 </head>
 <body class="tx dark-mode">
