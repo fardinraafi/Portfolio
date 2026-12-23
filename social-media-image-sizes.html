@@ -333,6 +333,17 @@ body.mat:not(.dark-mode) .fqx{background:#fff}body.mat:not(.dark-mode) .fqx p,bo
 .stars button.on{color:#fbbf24;text-shadow:0 0 18px rgba(251,191,36,.5)}.stars button:hover{transform:scale(1.15)}
 .rmsg{color:#94a3b8;margin:10px 0 0}
 body.mat:not(.dark-mode) .stars button{color:#cbd5e1}body.mat:not(.dark-mode) .stars button.on{color:#f59e0b}
+
+.fcheck{border-radius:6px;padding:10px 14px;font-size:.9rem;line-height:1.5}.fcheck p{margin:2px 0}.fcheck .fh{font-size:.95rem}
+.fcheck.good{background:#eef2ff;color:#312e81}.fcheck.warn{background:#fef3c7;color:#78350f}.fcheck.bad{background:#fce7f3;color:#831843}
+.ucount{font-size:.88rem;color:#94a3b8;text-align:right}.ucount b{color:var(--paper);font-family:'Archivo',sans-serif;font-stretch:112%;font-size:1.05rem}
+.mk.fb .mk-h span{margin-left:auto}.fb-s{display:flex;justify-content:space-between;padding:8px 12px;font-size:12px;color:#65676b}
+.mk.fb .mk-a{border-top:1px solid #e4e6eb;justify-content:space-around;font-size:13px;color:#65676b}
+.emb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.emb iframe{width:100%;height:440px;border:1.5px solid var(--line2);border-radius:10px;background:#fff}
+.emb textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1.5px solid var(--line2);background:var(--mat2);color:var(--paper);font:13px/1.5 ui-monospace,monospace;resize:vertical;margin-bottom:10px}
+@media (max-width:860px){.emb{grid-template-columns:1fr}.emb iframe{height:380px}.ucount{text-align:left}}
+body.mat:not(.dark-mode) .emb textarea{background:#fff;color:#0f172a}
 @media (max-width:860px){.ck{grid-template-columns:1fr}.ck-stage{border-right:none;border-bottom:1px solid #e2e8f0;min-height:300px;border-radius:6px 6px 0 0}.hd{grid-template-columns:1fr}.hd .stamp{justify-self:start}.sfz{grid-template-columns:1fr}.phone{max-width:260px}.tips{columns:1}.news article{grid-template-columns:1fr;gap:4px}.card{grid-template-columns:1fr}.tools{top:62px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -374,7 +385,7 @@ main.sz{padding:92px 14px 60px}
       <h1>Social media sizes,<br><span>measured properly.</span></h1>
       <p>Drop in your image to see if it fits the post you're making, and how far off it is. Below that, every 2026 size for 15 platforms. Tap any size to copy it.</p>
     </div>
-    <div class="hd-r"><button class="langb" id="langBtn">বাংলা</button><div class="stamp">Updated for 2026</div></div>
+    <div class="hd-r"><button class="langb" id="langBtn">বাংলা</button><div class="stamp">Updated for 2026</div><div class="ucount" id="useCount"></div></div>
   </header>
   <section class="howto" id="howto" aria-label="How it works">
     <h2 class="vh">How it works</h2>
@@ -406,7 +417,7 @@ main.sz{padding:92px 14px 60px}
         <div class="meter"><span>Ratio match</span><strong id="mR">0%</strong><div class="barx"><i id="mRb"></i></div></div>
         <div class="meter"><span>Resolution</span><strong id="mP">0%</strong><div class="barx"><i id="mPb"></i></div></div>
       </div>
-      <div class="danger" id="danger" hidden></div><ul class="fixes" id="fixes" hidden></ul>
+      <div class="danger" id="danger" hidden></div><div class="fcheck" id="fcheck" hidden></div><ul class="fixes" id="fixes" hidden></ul>
       <div class="matches" id="matches" hidden></div>
       <label class="toggle" id="szToggle" hidden><input type="checkbox" id="szOn" checked> Show the Reels safe zone</label>
       <div class="row" id="acts" hidden><button class="btn" id="dl">Download at exact size</button><button class="btn lt" id="reset">Try another image</button></div>
@@ -488,6 +499,15 @@ main.sz{padding:92px 14px 60px}
   <section class="sec" id="all-sizes">
     <details class="tbl"><summary><h2>All 66 sizes as a table</h2><span>Every platform and format in one list, updated December 2026.</span></summary>
     <div class="tw"><table><caption>Social media image and video sizes 2026</caption><thead><tr><th scope="col">Platform</th><th scope="col">Format</th><th scope="col">Size</th><th scope="col">Ratio</th></tr></thead><tbody><tr><th scope="row">Instagram</th><td>Post (Square)</td><td>1080 × 1080 px</td><td>1:1</td></tr><tr><th scope="row">Instagram</th><td>Post (Portrait)</td><td>1080 × 1350 px</td><td>4:5</td></tr><tr><th scope="row">Instagram</th><td>Post (Tall 3:4)</td><td>1080 × 1440 px</td><td>3:4</td></tr><tr><th scope="row">Instagram</th><td>Post (Landscape)</td><td>1080 × 566 px</td><td>1.91:1</td></tr><tr><th scope="row">Instagram</th><td>Stories / Reels</td><td>1080 × 1920 px</td><td>9:16</td></tr><tr><th scope="row">Instagram</th><td>Profile Photo</td><td>320 × 320 px</td><td>1:1</td></tr><tr><th scope="row">YouTube</th><td>Channel Banner</td><td>2560 × 1440 px</td><td>16:9</td></tr><tr><th scope="row">YouTube</th><td>Thumbnail</td><td>1280 × 720 px</td><td>16:9</td></tr><tr><th scope="row">YouTube</th><td>Shorts</td><td>1080 × 1920 px</td><td>9:16</td></tr><tr><th scope="row">YouTube</th><td>Profile Photo</td><td>800 × 800 px</td><td>1:1</td></tr><tr><th scope="row">Facebook</th><td>Post (Square)</td><td>1080 × 1080 px</td><td>1:1</td></tr><tr><th scope="row">Facebook</th><td>Post (Portrait)</td><td>1080 × 1350 px</td><td>4:5</td></tr><tr><th scope="row">Facebook</th><td>Cover Photo</td><td>851 × 315 px</td><td>851:315</td></tr><tr><th scope="row">Facebook</th><td>Stories / Reels</td><td>1080 × 1920 px</td><td>9:16</td></tr><tr><th scope="row">Facebook</th><td>Link Preview</td><td>1200 × 630 px</td><td>1.91:1</td></tr><tr><th scope="row">Facebook</th><td>Profile Photo</td><td>320 × 320 px</td><td>1:1</td></tr><tr><th scope="row">X (Twitter)</th><td>Post (Landscape)</td><td>1600 × 900 px</td><td>16:9</td></tr><tr><th scope="row">X (Twitter)</th><td>Post (Square)</td><td>1080 × 1080 px</td><td>1:1</td></tr><tr><th scope="row">X (Twitter)</th><td>Post (Portrait)</td><td>1080 × 1350 px</td><td>4:5</td></tr><tr><th scope="row">X (Twitter)</th><td>Header</td><td>1500 × 500 px</td><td>3:1</td></tr><tr><th scope="row">X (Twitter)</th><td>Profile Photo</td><td>400 × 400 px</td><td>1:1</td></tr><tr><th scope="row">TikTok</th><td>Video</td><td>1080 × 1920 px</td><td>9:16</td></tr><tr><th scope="row">TikTok</th><td>Cover</td><td>1080 × 1920 px</td><td>9:16</td></tr><tr><th scope="row">TikTok</th><td>Photo Post</td><td>1080 × 1440 px</td><td>3:4</td></tr><tr><th scope="row">TikTok</th><td>Profile Photo</td><td>200 × 200 px</td><td>1:1</td></tr><tr><th scope="row">LinkedIn</th><td>Post (Square)</td><td>1200 × 1200 px</td><td>1:1</td></tr><tr><th scope="row">LinkedIn</th><td>Post (Portrait)</td><td>1200 × 1500 px</td><td>4:5</td></tr><tr><th scope="row">LinkedIn</th><td>Personal Banner</td><td>1584 × 396 px</td><td>4:1</td></tr><tr><th scope="row">LinkedIn</th><td>Company Cover</td><td>1128 × 191 px</td><td>1128:191</td></tr><tr><th scope="row">LinkedIn</th><td>Link Preview</td><td>1200 × 627 px</td><td>1.91:1</td></tr><tr><th scope="row">LinkedIn</th><td>Profile Photo</td><td>400 × 400 px</td><td>1:1</td></tr><tr><th scope="row">Pinterest</th><td>Pin (Vertical)</td><td>1000 × 1500 px</td><td>2:3</td></tr><tr><th scope="row">Pinterest</th><td>Pin (Square)</td><td>1000 × 1000 px</td><td>1:1</td></tr><tr><th scope="row">Pinterest</th><td>Board Cover</td><td>800 × 450 px</td><td>16:9</td></tr><tr><th scope="row">Pinterest</th><td>Profile Photo</td><td>280 × 280 px</td><td>1:1</td></tr><tr><th scope="row">Threads</th><td>Post (Portrait)</td><td>1080 × 1350 px</td><td>4:5</td></tr><tr><th scope="row">Threads</th><td>Post (Square)</td><td>1080 × 1080 px</td><td>1:1</td></tr><tr><th scope="row">Threads</th><td>Profile Photo</td><td>320 × 320 px</td><td>1:1</td></tr><tr><th scope="row">Snapchat</th><td>Stories / Spotlight</td><td>1080 × 1920 px</td><td>9:16</td></tr><tr><th scope="row">Snapchat</th><td>Snap (Square)</td><td>1080 × 1080 px</td><td>1:1</td></tr><tr><th scope="row">Snapchat</th><td>Profile Photo</td><td>320 × 320 px</td><td>1:1</td></tr><tr><th scope="row">Reddit</th><td>Post (Square)</td><td>1080 × 1080 px</td><td>1:1</td></tr><tr><th scope="row">Reddit</th><td>Post (Portrait)</td><td>1080 × 1350 px</td><td>4:5</td></tr><tr><th scope="row">Reddit</th><td>Community Banner</td><td>1920 × 384 px</td><td>5:1</td></tr><tr><th scope="row">Reddit</th><td>Profile Photo</td><td>256 × 256 px</td><td>1:1</td></tr><tr><th scope="row">Twitch</th><td>Profile Banner</td><td>1200 × 480 px</td><td>5:2</td></tr><tr><th scope="row">Twitch</th><td>Panels</td><td>320 × 160 px</td><td>2:1</td></tr><tr><th scope="row">Twitch</th><td>Offline Screen</td><td>1920 × 1080 px</td><td>16:9</td></tr><tr><th scope="row">Twitch</th><td>Profile Photo</td><td>256 × 256 px</td><td>1:1</td></tr><tr><th scope="row">Discord</th><td>Server Banner</td><td>960 × 540 px</td><td>16:9</td></tr><tr><th scope="row">Discord</th><td>Server Icon</td><td>512 × 512 px</td><td>1:1</td></tr><tr><th scope="row">Discord</th><td>Avatar</td><td>128 × 128 px</td><td>1:1</td></tr><tr><th scope="row">Spotify</th><td>Playlist Cover</td><td>3000 × 3000 px</td><td>1:1</td></tr><tr><th scope="row">Spotify</th><td>Artist Header</td><td>2660 × 1140 px</td><td>21:9</td></tr><tr><th scope="row">Spotify</th><td>Profile Photo</td><td>750 × 750 px</td><td>1:1</td></tr><tr><th scope="row">Behance</th><td>Project Cover</td><td>1616 × 1264 px</td><td>1.28:1</td></tr><tr><th scope="row">Behance</th><td>Project Image (4:3)</td><td>1400 × 1050 px</td><td>4:3</td></tr><tr><th scope="row">Behance</th><td>Project Image (16:9)</td><td>1400 × 788 px</td><td>16:9</td></tr><tr><th scope="row">Behance</th><td>Project Image (Square)</td><td>1400 × 1400 px</td><td>1:1</td></tr><tr><th scope="row">Behance</th><td>Project Image (Tall 4:5)</td><td>1400 × 1750 px</td><td>4:5</td></tr><tr><th scope="row">Behance</th><td>Profile Banner</td><td>3200 × 410 px</td><td>7.8:1</td></tr><tr><th scope="row">Behance</th><td>Moodboard Cover</td><td>1616 × 1264 px</td><td>1.28:1</td></tr><tr><th scope="row">Behance</th><td>Profile Photo</td><td>276 × 276 px</td><td>1:1</td></tr><tr><th scope="row">WhatsApp</th><td>Status</td><td>1080 × 1920 px</td><td>9:16</td></tr><tr><th scope="row">WhatsApp</th><td>Profile Photo</td><td>500 × 500 px</td><td>1:1</td></tr><tr><th scope="row">WhatsApp</th><td>Link Preview</td><td>1200 × 630 px</td><td>1.91:1</td></tr></tbody></table></div></details>
+  </section>
+
+
+  <section class="sec" id="embed">
+    <div class="sec-h"><div><h2>Put this size guide on your site</h2><p>Free to embed on blogs, agency sites and class pages. Copy the code and paste it where you want the table.</p></div></div>
+    <div class="emb">
+      <iframe src="/embed/social-sizes" title="Social media image sizes 2026" loading="lazy"></iframe>
+      <div><textarea id="embCode" readonly rows="5"></textarea><div class="row"><button class="btn" id="embCopy">Copy embed code</button></div><p class="note" style="font-size:.88rem">Shows all 66 sizes with platform filters. It updates automatically when I update the sizes.</p></div>
+    </div>
   </section>
 
   <section class="sec" id="news">
@@ -601,13 +621,13 @@ $('useIt').onclick = () => { $('target').value = items.indexOf(cur); close(); ch
 const tSel = $('target');
 tSel.innerHTML = P.map(p => `<optgroup label="${p.n}">${p.f.map(([n, w, h]) => { const i = items.findIndex(x => x.p === p && x.name === n); return `<option value="${i}">${n} · ${w} × ${h}</option>`; }).join('')}</optgroup>`).join('');
 tSel.value = items.findIndex(x => x.p.id === 'instagram' && x.name === 'Post (Portrait)');
-let img = null; const cv = $('cv'), cx = cv.getContext('2d');
+let img = null, fileInfo = null; const cv = $('cv'), cx = cv.getContext('2d');
 const SZ = { 'Instagram Reels': { t: 269, r: 65, b: 672, l: 65 }, 'YouTube Shorts': { t: 288, r: 192, b: 672, l: 48 }, 'TikTok': { t: 108, r: 120, b: 320, l: 60 }, 'Universal': { t: 260, r: 90, b: 420, l: 90 } };
 const zoneFor = it => it.p.id === 'youtube' ? 'YouTube Shorts' : it.p.id === 'tiktok' ? 'TikTok' : it.p.id === 'instagram' || it.p.id === 'facebook' ? 'Instagram Reels' : 'Universal';
 const st = { s: 1, x: 0, y: 0, min: .05, fx: 0, fy: 0, fw: 0, fh: 0, CW: 0, CH: 0 };
 const verdict = (cls, h, p) => { const v = $('verdict'); v.className = 'verdict ' + (cls || ''); v.innerHTML = `<h3>${h}</h3><p>${p}</p>`; };
 function load(file) { if (!file || !file.type.startsWith('image/')) { verdict('bad', 'That file isn\'t an image', 'Use a JPG, PNG, WebP or GIF.'); return; }
-  const im = new Image(); im.onload = () => { img = im; $('drop').style.display = 'none'; $('crop').hidden = false; layout(true); check(); }; im.src = URL.createObjectURL(file); }
+  fileInfo = { size: file.size, type: file.type, name: file.name || 'pasted image' }; const im = new Image(); im.onload = () => { img = im; countUse(); $('drop').style.display = 'none'; $('crop').hidden = false; layout(true); check(); }; im.src = URL.createObjectURL(file); }
 function layout(reset) { if (!img) return; const t = items[+tSel.value], rt = t.w / t.h;
   st.CW = Math.min($('stage').clientWidth - 40, 620); st.CH = Math.min(Math.max(320, st.CW * .8), 520); cv.width = st.CW * devicePixelRatio; cv.height = st.CH * devicePixelRatio; cv.style.width = st.CW + 'px'; cv.style.height = st.CH + 'px';
   const pad = 36, aw = st.CW - pad * 2, ah = st.CH - pad * 2; if (aw / ah > rt) { st.fh = ah; st.fw = ah * rt; } else { st.fw = aw; st.fh = aw / rt; } st.fx = (st.CW - st.fw) / 2; st.fy = (st.CH - st.fh) / 2;
@@ -828,7 +848,7 @@ function scanZones() { const out = $('danger'); if (!img) { out.hidden = true; r
 let scanT; const scanSoon = () => { clearTimeout(scanT); scanT = setTimeout(scanZones, 250); };
 ['pointerup', 'wheel'].forEach(ev => cv.addEventListener(ev, scanSoon)); $('zoom').addEventListener('change', scanSoon); ['zIn', 'zOut', 'zFill', 'zFit'].forEach(i => $(i).addEventListener('click', scanSoon));
 tSel.addEventListener('change', () => setTimeout(scanZones, 50));
-const _check = check; check = function () { _check(); setTimeout(scanZones, 30); refreshMock(); };
+const _check = check; check = function () { _check(); setTimeout(scanZones, 30); fileCheck(); refreshMock(); };
 tSel.removeEventListener('change', check); tSel.addEventListener('change', check);
 
 /* ---------- 2 mockups ---------- */
@@ -838,6 +858,7 @@ const MK = {
   'Reels': (src) => `<div class="mk reel"><img src="${src.p916}" alt=""><div class="mk-r">♡<small>12K</small>💬<small>318</small>➤</div><div class="mk-b"><b>yourbrand</b> · Follow<br><small>Caption over the bottom of your video…</small></div></div>`,
   'YouTube': (src) => `<div class="mk yt">${[0, 1, 2].map(i => `<div class="yt-c">${i === 0 ? `<img src="${src.p169}" alt="">` : '<span></span>'}<div><b>${i === 0 ? 'Your video title that might wrap onto two lines' : ''}</b><small>${i === 0 ? 'Your Channel · 12K views · 2 days ago' : ''}</small></div></div>`).join('')}</div>`,
   'LinkedIn post': (src) => `<div class="mk li"><div class="mk-h"><i class="av"></i><div><b>Your Name</b><small>Marketing Executive · 1h</small></div></div><p>Your post text appears here above the image…</p><div class="mk-img"><img src="${src.p45}" alt=""></div><div class="mk-a">👍 Like &nbsp; 💬 Comment &nbsp; 🔁 Repost &nbsp; ➤ Send</div></div>`,
+  'Facebook': (src) => `<div class="mk fb"><div class="mk-h"><i class="av"></i><div><b>Your Page</b><small>2h · 🌐</small></div><span>•••</span></div><p>Your post text appears here above the image…</p><div class="mk-img"><img src="${src.p45}" alt=""></div><div class="fb-s">👍❤️ 248 <span>32 comments · 12 shares</span></div><div class="mk-a">👍 Like &nbsp; 💬 Comment &nbsp; ↪ Share</div></div>`,
   'X post': (src) => `<div class="mk xp"><div class="mk-h"><i class="av"></i><div><b>Your Name</b> <small>@you · 1h</small></div></div><p>Your post text…</p><div class="mk-img"><img src="${src.p169}" alt=""></div></div>`
 };
 let mkK = 'Instagram post';
@@ -870,6 +891,33 @@ const applyLang = () => { for (const [k, v] of Object.entries(BN)) { const [sel,
 $('langBtn').onclick = () => { lang = lang === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('ss-lang', lang); } catch (e) {} applyLang(); };
 applyLang();
 
+
+
+/* ---------- file size & format check ---------- */
+const LIM = { instagram: 8, facebook: 30, x: 5, linkedin: 5, pinterest: 20, threads: 8, tiktok: 20, youtube: 2, snapchat: 5, reddit: 20, twitch: 10, discord: 8, spotify: 4, whatsapp: 5, behance: 50 };
+const LIMNOTE = { youtube: 'YouTube thumbnails must be under 2 MB.', x: 'X compresses images over about 5 MB.', instagram: 'Instagram recompresses big files, so smaller often looks sharper.' };
+function fileCheck() { const out = $('fcheck'); if (!fileInfo || !img) { out.hidden = true; return; } const t = items[+tSel.value], mb = fileInfo.size / 1048576, lim = LIM[t.p.id] || 8;
+  const fmt = (fileInfo.type.split('/')[1] || '?').toUpperCase().replace('JPEG', 'JPG'); const rows = [], cls = [];
+  rows.push(`<b>${mb < 1 ? Math.round(fileInfo.size / 1024) + ' KB' : mb.toFixed(1) + ' MB'}</b> ${fmt}`);
+  if (mb > lim) { cls.push('bad'); rows.push(`Over the ${lim} MB limit for ${t.p.n}. ${LIMNOTE[t.p.id] || ''} Use the download button, which exports a lighter JPG.`); }
+  else if (mb > lim * .7) { cls.push('warn'); rows.push(`Close to the ${lim} MB limit for ${t.p.n}. ${LIMNOTE[t.p.id] || ''}`); }
+  else rows.push(`Within the ${lim} MB limit for ${t.p.n}.`);
+  if (fmt === 'PNG' && mb > 1.5) rows.push('This looks like a large PNG. If it\'s a photo, JPG will be much smaller with no visible loss.');
+  if (['HEIC', 'HEIF', 'TIFF', 'BMP'].includes(fmt)) rows.push(`${fmt} isn't supported everywhere. Download it here to get a JPG.`);
+  if (fmt === 'GIF') rows.push('GIFs only animate on some platforms. Elsewhere only the first frame shows.');
+  if (fmt === 'WEBP') rows.push('Some apps don\'t accept WebP uploads. Download it here as a JPG to be safe.');
+  out.className = 'fcheck ' + (cls[0] || 'good'); out.innerHTML = rows.map((r, i) => i ? `<p>${r}</p>` : `<p class="fh">${r}</p>`).join(''); out.hidden = false; }
+tSel.addEventListener('change', fileCheck);
+
+/* ---------- embed ---------- */
+$('embCode').value = `<iframe src="https://fardinraafi.com/embed/social-sizes" title="Social media image sizes 2026" width="100%" height="640" style="border:0;border-radius:12px" loading="lazy"></iframe>\n<p style="font:13px sans-serif">Social media image sizes by <a href="https://fardinraafi.com/social-media-image-sizes">Fardin Raafi</a></p>`;
+$('embCopy').onclick = () => copy($('embCode').value, 'embed code');
+
+/* ---------- usage counter ---------- */
+let counted = false;
+const showCount = n => { if (n > 0) $('useCount').innerHTML = `<b>${n.toLocaleString()}</b> image${n > 1 ? 's' : ''} checked so far`; };
+function countUse() { if (counted) return; counted = true; fetch('/api/count', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: 'social-sizes' }) }).then(r => r.json()).then(d => showCount(d.n)).catch(() => {}); }
+fetch('/api/count?t=social-sizes').then(r => r.json()).then(d => showCount(d.n)).catch(() => {});
 
 /* ---------- ratings ---------- */
 (() => { const box = $('stars'), msg = $('rateMsg'), bs = [...box.children]; let mine = 0; try { mine = +localStorage.getItem('ss-rated') || 0; } catch (e) {}
