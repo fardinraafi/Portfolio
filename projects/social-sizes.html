@@ -242,6 +242,73 @@ body.mat:not(.dark-mode) .num.cell{color:#6d28d9}
 body.mat:not(.dark-mode) .tools{background:linear-gradient(#eef2f9 80%,transparent)}
 body.mat:not(.dark-mode) .hd .stamp{border-color:#6d28d9;color:#6d28d9}
 body.mat:not(.dark-mode) .sheet{border-color:#e2e8f0}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hd-r{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.langb{border:1.5px solid var(--line2);background:var(--mat2);color:var(--paper);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 34px}
+.hw{display:flex;align-items:center;gap:14px;padding:14px;border:1.5px solid var(--line2);border-radius:14px;background:color-mix(in srgb,var(--mat2) 70%,transparent)}
+.hw p{margin:0;font-size:.95rem;line-height:1.4}
+.hw-a{position:relative;flex:0 0 64px;height:64px;border-radius:10px;background:#1e293b;overflow:hidden}
+.hw-a .pic{position:absolute;left:14px;top:12px;width:36px;height:40px;border-radius:4px;background:var(--g)}
+.a1 .pic{animation:hwDrop 2.6s infinite}
+@keyframes hwDrop{0%{transform:translateY(-60px)}35%,100%{transform:none}}
+.a1 .f{position:absolute;inset:8px;border:2px dashed #a5b4fc;border-radius:6px}
+.a2 .pic{width:56px;height:40px;left:4px;animation:hwPan 2.6s ease-in-out infinite}
+.a2 .fr{position:absolute;left:18px;top:8px;width:28px;height:48px;border:2px solid #fff;z-index:2;box-shadow:0 0 0 40px rgba(15,23,42,.55)}
+@keyframes hwPan{50%{transform:translateX(12px) scale(1.15)}}
+.a3 .dl{position:absolute;right:6px;bottom:4px;z-index:2;color:#4ade80;font-weight:900;font-size:22px;animation:hwDl 1.3s infinite}
+@keyframes hwDl{50%{transform:translateY(5px)}}
+.danger{border-radius:6px;padding:12px 14px;font-size:.93rem;line-height:1.5}
+.danger.bad{background:#fce7f3;color:#831843}.danger.good{background:#dcfce7;color:#14532d}
+.btn.fv.on{background:#fef3c7;border-color:#f59e0b}
+.spec.fav .nm::before{content:"★ ";color:#f59e0b}
+.lg.star{color:#f59e0b;font-size:26px;line-height:30px;justify-content:center}
+.chk{margin-left:auto;font-style:normal;font-size:.78rem;font-weight:600;color:#94a3b8;font-family:'DM Sans',sans-serif;font-stretch:100%}
+.mkt{display:inline-flex;flex-wrap:wrap;margin-bottom:18px}
+.mk-stage{display:flex;justify-content:center;padding:28px;border-radius:10px;background:color-mix(in srgb,var(--mat2) 80%,transparent);border:1.5px solid var(--line2);min-height:260px}
+.mk-empty{color:#94a3b8;align-self:center}
+.mk{width:min(380px,100%);background:#fff;color:#0f172a;border-radius:12px;overflow:hidden;font-size:13px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.mk p{margin:8px 12px 12px}
+.mk-h{display:flex;align-items:center;gap:8px;padding:10px 12px}.mk-h span{margin-left:auto}.mk-h small{display:block;color:#64748b}
+.mk-img img{display:block;width:100%}
+.mk-a{padding:10px 12px;font-size:16px;display:flex;gap:4px}.mk-a span{margin-left:auto}
+.mk.li .mk-a{font-size:12px;color:#475569;border-top:1px solid #e2e8f0}
+.mk.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff;padding:0;width:min(360px,100%)}
+.mk.grid img,.mk.grid span{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e2e8f0}
+.mk-cap{color:#94a3b8;margin:10px 0 0;text-align:center}
+.mk-stage:has(.grid){flex-direction:column;align-items:center}
+.mk.reel{position:relative;width:min(260px,100%);aspect-ratio:9/16;background:#000;color:#fff}
+.mk.reel img{width:100%;height:100%;object-fit:cover;display:block}
+.mk-r{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px}.mk-r small{font-size:10px;margin-bottom:8px}
+.mk-b{position:absolute;left:10px;right:50px;bottom:12px;font-size:12px;text-shadow:0 1px 3px #000}
+.mk.yt{width:min(720px,100%);background:#0f0f0f;color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px}
+.yt-c img,.yt-c span{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#272727}
+.yt-c b{display:block;font-size:12px;margin-top:8px;line-height:1.3}.yt-c small{color:#aaa;font-size:11px}
+.mk.xp{background:#000;color:#e7e9ea}.mk.xp .mk-img{margin:0 12px 12px;border-radius:14px;overflow:hidden}
+.bt{border:1.5px solid var(--line2);border-radius:10px;padding:18px;background:color-mix(in srgb,var(--mat2) 80%,transparent)}
+.bt-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bb{display:flex;gap:8px;flex-wrap:wrap}
+.bb button{border:1.5px solid var(--line2);background:transparent;color:var(--paper);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.bb button:hover{border-color:#a78bfa}
+.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-height:340px;overflow:auto;padding-right:6px}
+.bl fieldset{border:1px solid var(--line2);border-radius:8px;padding:8px 12px;margin:0}
+.bl legend{font-weight:700;padding:0 4px}
+.bl label{display:block;font-size:.88rem;padding:3px 0;cursor:pointer}.bl small{color:#94a3b8}
+.bl input{accent-color:#7c3aed}
+.bt-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.bn{color:#94a3b8;font-size:.88rem;flex:1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.subf{margin:24px 0 0;padding:18px;border:1.5px solid var(--line2);border-radius:10px}
+.subf label{display:block;margin-bottom:10px;line-height:1.5}
+.subr{display:flex;gap:8px;flex-wrap:wrap}
+.subr input[type=email]{flex:1 1 220px;padding:11px 14px;border-radius:999px;border:1.5px solid var(--line2);background:var(--mat2);color:var(--paper);font:inherit}
+.hp{position:absolute;left:-9999px}
+.subm{margin:8px 0 0;font-size:.9rem;color:#94a3b8}
+@media (max-width:860px){.howto{grid-template-columns:1fr}.hd-r{flex-direction:row;align-items:center}.mk.yt{grid-template-columns:1fr}}
+body.mat:not(.dark-mode) .hw,body.mat:not(.dark-mode) .mk-stage,body.mat:not(.dark-mode) .bt{background:#fff}
+body.mat:not(.dark-mode) .langb,body.mat:not(.dark-mode) .subr input[type=email]{background:#fff;color:#0f172a}
+body.mat:not(.dark-mode) .bb button{color:#0f172a}
 @media (max-width:860px){.ck{grid-template-columns:1fr}.ck-stage{border-right:none;border-bottom:1px solid #e2e8f0;min-height:300px;border-radius:6px 6px 0 0}.hd{grid-template-columns:1fr}.hd .stamp{justify-self:start}.sfz{grid-template-columns:1fr}.phone{max-width:260px}.tips{columns:1}.news article{grid-template-columns:1fr;gap:4px}.card{grid-template-columns:1fr}.tools{top:62px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -255,8 +322,15 @@ body.mat:not(.dark-mode) .sheet{border-color:#e2e8f0}
       <h1>Social media sizes,<br><span>measured properly.</span></h1>
       <p>Drop in your image to see if it fits the post you're making, and how far off it is. Below that, every 2026 size for 15 platforms. Tap any size to copy it.</p>
     </div>
-    <div class="stamp">Updated for 2026</div>
+    <div class="hd-r"><button class="langb" id="langBtn">বাংলা</button><div class="stamp">Updated for 2026</div></div>
   </header>
+  <section class="howto" id="howto" aria-label="How it works">
+    <h2 class="vh">How it works</h2>
+    <div class="hw"><div class="hw-a a1"><span class="f"></span><span class="pic"></span></div><p><b>Drop an image</b> or paste it</p></div>
+    <div class="hw"><div class="hw-a a2"><span class="fr"></span><span class="pic"></span></div><p><b>Drag and zoom</b> to pick the crop</p></div>
+    <div class="hw"><div class="hw-a a3"><span class="dl">↓</span><span class="pic"></span></div><p><b>Download</b> at the exact size, or all sizes at once</p></div>
+  </section>
+
 
   <section class="ck" id="checker" aria-label="Image size checker">
     <div class="ck-stage" id="stage">
@@ -280,10 +354,25 @@ body.mat:not(.dark-mode) .sheet{border-color:#e2e8f0}
         <div class="meter"><span>Ratio match</span><strong id="mR">0%</strong><div class="barx"><i id="mRb"></i></div></div>
         <div class="meter"><span>Resolution</span><strong id="mP">0%</strong><div class="barx"><i id="mPb"></i></div></div>
       </div>
-      <ul class="fixes" id="fixes" hidden></ul>
+      <div class="danger" id="danger" hidden></div><ul class="fixes" id="fixes" hidden></ul>
       <div class="matches" id="matches" hidden></div>
       <label class="toggle" id="szToggle" hidden><input type="checkbox" id="szOn" checked> Show the Reels safe zone</label>
       <div class="row" id="acts" hidden><button class="btn" id="dl">Download at exact size</button><button class="btn lt" id="reset">Try another image</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="mockups">
+    <div class="sec-h"><div><h2>See it inside the app</h2><p>Your image in a real-looking feed, grid, Reel, YouTube row and post, so you know how it lands before you post.</p></div></div>
+    <div class="seg mkt" id="mkTabs" role="group" aria-label="Mockup"></div>
+    <div class="mk-stage" id="mkStage"></div>
+  </section>
+
+  <section class="sec" id="batch">
+    <div class="sec-h"><div><h2>One design, every size</h2><p>Pick the sizes you need and download them all in one ZIP. Each one is centre-cropped from your image.</p></div></div>
+    <div class="bt">
+      <div class="bt-top"><div class="bb" id="bBundles"></div><button class="btn lt" id="bClear" style="color:var(--paper);border-color:rgba(255,255,255,.3)">Clear</button></div>
+      <div class="bl" id="bList"></div>
+      <div class="bt-foot"><span id="bCount"></span><span id="bNote" class="bn"></span><button class="btn" id="bGo" disabled>Download all as ZIP</button></div>
     </div>
   </section>
 
@@ -350,6 +439,7 @@ body.mat:not(.dark-mode) .sheet{border-color:#e2e8f0}
       <article><div class="who">Pinterest</div><div><h3>Pins taller than 2:3 can be cut off</h3><p>1000 × 1500 is still the standard Pin.</p></div></article>
       <article><div class="who">Short video</div><div><h3>Safe zones keep moving</h3><p>New buttons, longer captions and phone notches change what's covered. Check the safe zone tool before you post.</p></div></article>
     </div>
+    <form class="subf" id="subForm"><label for="subE"><b>Get an email when sizes change.</b> You'll join my newsletter, and I'll send size updates there.</label><div class="subr"><input id="subE" name="email" type="email" required placeholder="you@email.com" autocomplete="email"><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn" type="submit">Get updates</button></div><p id="subMsg" class="subm" aria-live="polite"></p></form>
     <p class="src">Sizes compiled from platform help pages, Google's vertical video safe zone diagram, and 2026 guides by Hootsuite, Buffer and Sked Social. Made by <a href="/">Fardin Raafi</a>.</p>
   </section>
 </main>
@@ -362,7 +452,7 @@ body.mat:not(.dark-mode) .sheet{border-color:#e2e8f0}
       <div class="pl"><span class="lg" id="cL" style="width:22px;height:22px;vertical-align:-5px;margin-right:6px;color:#0f172a"></span><span id="cP"></span></div><h3 id="cT"></h3>
       <div class="big" id="cD"></div><div class="cnh">Tap a number to copy just that value</div><div class="rt" id="cR"></div>
       <p id="cN"></p>
-      <div class="row"><button class="btn" data-cp="size">Copy size</button><button class="btn lt" data-cp="w">Copy width</button><button class="btn lt" data-cp="h">Copy height</button><button class="btn lt" data-cp="ratio">Copy ratio</button><button class="btn lt" data-cp="css">Copy CSS</button><button class="btn lt" id="useIt">Check an image for this</button></div>
+      <div class="row"><button class="btn" data-cp="size">Copy size</button><button class="btn lt" data-cp="w">Copy width</button><button class="btn lt" data-cp="h">Copy height</button><button class="btn lt" data-cp="ratio">Copy ratio</button><button class="btn lt" data-cp="css">Copy CSS</button><button class="btn lt" id="useIt">Check an image for this</button><button class="btn lt" id="tplBtn">Download blank template</button><button class="btn lt" id="linkBtn">Copy link</button><button class="btn lt fv" id="favBtn">☆ Save to favourites</button></div>
     </div>
   </div>
 </div>
@@ -420,7 +510,7 @@ const copy = (t, m) => { (navigator.clipboard ? navigator.clipboard.writeText(t)
 let fP = 'all', fS = 'all', fR = '', q = '';
 $('pfr').innerHTML = `<button class="on" data-p="all">All</button>` + P.map(p => `<button data-p="${p.id}" title="${p.n}" aria-label="${p.n}"><span class="lg">${LOGO[p.id] || ''}</span></button>`).join('');
 $('pfr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fP = b.dataset.p; [...$('pfr').children].forEach(x => x.classList.toggle('on', x === b)); render(); });
-function render() {
+let render = function () {
   const qq = q.toLowerCase().replace(/\s*[x×]\s*/g, 'x').trim();
   const list = items.filter(it => (fP === 'all' || it.p.id === fP) && (fS === 'all' || it.shape === fS) && (!fR || it.ratio === fR) && (!qq || `${it.p.n} ${it.name} ${it.w}x${it.h} ${it.ratio} ${it.shape} ${it.note}`.toLowerCase().includes(qq)));
   $('cnt').innerHTML = `${list.length} sizes${fR ? ` in ${fR} · <button style="background:none;border:none;color:var(--rule);font:inherit;text-decoration:underline;cursor:pointer" id="clrR">show all</button>` : ''}`;
@@ -428,19 +518,19 @@ function render() {
   const gs = P.map(p => ({ p, f: list.filter(i => i.p === p) })).filter(g => g.f.length);
   $('lib').innerHTML = gs.length ? gs.map(({ p, f }) => `<div class="grp" style="--pc:${p.c}"><h3><span class="lg">${LOGO[p.id]||""}</span>${p.n} <small>${p.s}</small></h3><div class="specs">${f.map(it => { const [bw, bh] = box(it.w, it.h, 100);
     return `<button class="spec" data-i="${items.indexOf(it)}" aria-label="${p.n} ${it.name}, ${it.w} by ${it.h}"><div class="frame"><b class="${it.round ? 'round' : ''}" data-r="${it.ratio}" style="width:${bw}px;height:${bh}px"></b></div><div class="nm">${it.name}${it.isNew ? '<span class="nw">new</span>' : ''}</div><div class="px">${it.w} × ${it.h}</div></button>`; }).join('')}</div></div>`).join('') : '<p class="empty">No sizes match that. Try "story", "cover" or a number like 1080.</p>';
-}
+};
 $('q').addEventListener('input', e => { q = e.target.value; render(); });
 
 $('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fS = b.dataset.s; [...$('seg').children].forEach(x => x.classList.toggle('on', x === b)); render(); });
 render();
 /* popup */
 let cur = null;
-const open = it => { cur = it; $('card').style.setProperty('--pc', it.p.c); $('cP').textContent = it.p.n; $('cL').innerHTML = LOGO[it.p.id] || ''; $('cT').textContent = it.name; $('cD').innerHTML = `<button class="cn" data-v="${it.w}" title="Copy width">${it.w}</button> × <button class="cn" data-v="${it.h}" title="Copy height">${it.h}</button>`;
+let open = it => { cur = it; $('card').style.setProperty('--pc', it.p.c); $('cP').textContent = it.p.n; $('cL').innerHTML = LOGO[it.p.id] || ''; $('cT').textContent = it.name; $('cD').innerHTML = `<button class="cn" data-v="${it.w}" title="Copy width">${it.w}</button> × <button class="cn" data-v="${it.h}" title="Copy height">${it.h}</button>`;
   $('cR').textContent = `${it.ratio}${it.round ? ', shown as a circle' : ''} · ${it.shape}`; $('cN').textContent = it.note || 'Upload at this size for the sharpest result.';
   const [bw, bh] = box(it.w, it.h, 170); Object.assign($('cB').style, { width: bw + 'px', height: bh + 'px' }); $('cB').className = it.round ? 'round' : ''; $('pop').classList.add('on'); $('cX').focus(); };
 $('lib').addEventListener('click', e => { const b = e.target.closest('.spec'); if (b) open(items[+b.dataset.i]); });
 document.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { if (!cur) return; const k = b.dataset.cp; copy(k === 'size' ? `${cur.w}x${cur.h}` : k === 'w' ? String(cur.w) : k === 'h' ? String(cur.h) : k === 'ratio' ? cur.ratio : `width: ${cur.w}px; height: ${cur.h}px; aspect-ratio: ${cur.ratio.replace(':', ' / ')};`, k === 'css' ? 'CSS' : undefined); });
-const close = () => $('pop').classList.remove('on');
+let close = () => $('pop').classList.remove('on');
 $('cD').addEventListener('click', e => { const b = e.target.closest('.cn'); if (!b) return; copy(b.dataset.v); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 450); });
 $('cX').onclick = close; $('pop').onclick = e => { if (e.target === $('pop')) close(); }; addEventListener('keydown', e => e.key === 'Escape' && close());
 $('useIt').onclick = () => { $('target').value = items.indexOf(cur); close(); check(); $('checker').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -480,7 +570,7 @@ function draw() { if (!img) return; const t = items[+tSel.value], d = devicePixe
   const srcW = st.fw / st.s, res = Math.round(srcW / t.w * 100); $('mP').textContent = Math.min(res, 999) + '%'; $('mPb').style.width = Math.min(100, res) + '%'; $('mPb').style.background = res >= 100 ? '' : '#db2777';
   const gaps = st.x > st.fx + .5 || st.y > st.fy + .5 || st.x + img.naturalWidth * st.s < st.fx + st.fw - .5 || st.y + img.naturalHeight * st.s < st.fy + st.fh - .5;
   $('gapNote').hidden = !gaps; }
-function check() {
+let check = function () {
   if (!img) return; layout(false); const t = items[+tSel.value], W = img.naturalWidth, H = img.naturalHeight, ri = W / H, rt = t.w / t.h;
   let cw = W, ch = H; if (ri > rt) cw = Math.round(H * rt); else ch = Math.round(W / rt);
   const ratioMatch = Math.min(ri, rt) / Math.max(ri, rt) * 100, lost = 100 - (cw * ch) / (W * H) * 100, resPct = Math.round(cw / t.w * 100), iR = ratioOf(W, H), exact = W === t.w && H === t.h;
@@ -499,7 +589,7 @@ function check() {
   const best = items.filter(i => !i.round).map(i => ({ i, d: Math.abs(i.w / i.h - ri) / (i.w / i.h) })).sort((a, b) => a.d - b.d).slice(0, 3).filter(b => b.d < .04);
   $('matches').hidden = !best.length || exact || ratioMatch >= 99.5; $('matches').innerHTML = best.length ? `Fits better as: ${best.map(b => `<button data-t="${items.indexOf(b.i)}">${b.i.p.n} ${b.i.name}</button>`).join(', ')}` : '';
   $('acts').hidden = false; fill();
-}
+};
 // drag / wheel / pinch
 const pts = new Map(); let pinch0 = 0, s0 = 1;
 cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); s0 = st.s; } cv.classList.add('grab'); });
@@ -620,6 +710,128 @@ lb.addEventListener('pointermove', e => { if (!lp.has(e.pointerId)) return; cons
 const dlBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); };
 $('sheetSvg').onclick = () => dlBlob(new Blob([svgStr], { type: 'image/svg+xml' }), 'social-media-size-cheat-sheet-2026-fardinraafi.svg');
 $('sheetPng').onclick = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(b => dlBlob(b, 'social-media-size-cheat-sheet-2026-fardinraafi.png')); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr); };
+
+/* ---------- shared helpers ---------- */
+const slug = it => `${it.p.id}-${it.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+const coverCanvas = (im, w, h, maxSide) => { const k = maxSide ? Math.min(1, maxSide / Math.max(w, h)) : 1, c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const x = c.getContext('2d'), s = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight); x.imageSmoothingQuality = 'high'; x.drawImage(im, (c.width - im.naturalWidth * s) / 2, (c.height - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); return c; };
+const saveBlob = (b, n) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
+
+/* ---------- 5 favourites + 7 checked dates (wrap render) ---------- */
+let favs = []; try { favs = JSON.parse(localStorage.getItem('ss-favs') || '[]'); } catch (e) {}
+const saveFavs = () => { try { localStorage.setItem('ss-favs', JSON.stringify(favs)); } catch (e) {} };
+const CHECKED = 'Dec 2026';
+const _render = render;
+render = function () { _render(); document.querySelectorAll('#lib .grp h3').forEach(h => { if (!h.querySelector('.chk')) h.insertAdjacentHTML('beforeend', `<em class="chk">Checked ${CHECKED}</em>`); });
+  document.querySelectorAll('#lib .spec').forEach(b => { if (favs.includes(slug(items[+b.dataset.i]))) b.classList.add('fav'); });
+  const fl = favs.map(f => items.find(i => slug(i) === f)).filter(Boolean);
+  if (fl.length && fP === 'all' && fS === 'all' && !fR && !q) $('lib').insertAdjacentHTML('afterbegin', `<div class="grp" style="--pc:#7c3aed"><h3><span class="lg star">★</span>Your favourites <small>Saved on this device</small></h3><div class="specs">${fl.map(it => { const [bw, bh] = box(it.w, it.h, 100);
+    return `<button class="spec fav" data-i="${items.indexOf(it)}" style="--pc:${it.p.c}"><div class="frame"><b class="${it.round ? 'round' : ''}" data-r="${it.ratio}" style="width:${bw}px;height:${bh}px"></b></div><div class="nm"><span class="lg" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px">${LOGO[it.p.id] || ''}</span>${it.name}</div><div class="px">${it.w} × ${it.h}</div></button>`; }).join('')}</div></div>`); };
+render();
+
+/* ---------- popup extras: 5 star, 6 link, 4 template ---------- */
+const favBtn = $('favBtn');
+const syncFav = () => { const on = cur && favs.includes(slug(cur)); favBtn.textContent = on ? '★ Saved to favourites' : '☆ Save to favourites'; favBtn.classList.toggle('on', on); };
+favBtn.onclick = () => { const s = slug(cur), i = favs.indexOf(s); if (i < 0) { favs.unshift(s); say('Saved to favourites'); } else { favs.splice(i, 1); say('Removed from favourites'); } saveFavs(); syncFav(); render(); };
+$('linkBtn').onclick = () => copy(`${location.origin}${location.pathname}#${slug(cur)}`, 'link to this size');
+$('tplBtn').onclick = () => { const t = cur, k = Math.min(1, 2400 / Math.max(t.w, t.h)), c = document.createElement('canvas'); c.width = t.w; c.height = t.h; const x = c.getContext('2d');
+  x.fillStyle = '#f8fafc'; x.fillRect(0, 0, t.w, t.h); const lw = Math.max(2, t.w / 400);
+  x.strokeStyle = 'rgba(124,58,237,.35)'; x.lineWidth = lw; for (let i = 1; i < 3; i++) { x.beginPath(); x.moveTo(t.w * i / 3, 0); x.lineTo(t.w * i / 3, t.h); x.moveTo(0, t.h * i / 3); x.lineTo(t.w, t.h * i / 3); x.stroke(); }
+  x.setLineDash([lw * 6, lw * 4]); x.strokeStyle = '#7c3aed'; const m = Math.round(Math.min(t.w, t.h) * .06);
+  if (t.round) { x.beginPath(); x.arc(t.w / 2, t.h / 2, t.w / 2 - lw, 0, 7); x.stroke(); } else x.strokeRect(m, m, t.w - 2 * m, t.h - 2 * m);
+  if (Math.abs(t.w / t.h - 9 / 16) < .02) { const z = SZ[zoneFor(t)], s = t.w / 1080; x.setLineDash([]); x.fillStyle = 'rgba(244,114,182,.28)'; x.fillRect(0, 0, t.w, z.t * s); x.fillRect(0, t.h - z.b * s, t.w, z.b * s); x.fillRect(0, z.t * s, z.l * s, t.h - (z.t + z.b) * s); x.fillRect(t.w - z.r * s, z.t * s, z.r * s, t.h - (z.t + z.b) * s); x.strokeStyle = '#16a34a'; x.setLineDash([lw * 6, lw * 4]); x.strokeRect(z.l * s, z.t * s, t.w - (z.l + z.r) * s, t.h - (z.t + z.b) * s); }
+  if (t.p.id === 'youtube' && t.name === 'Channel Banner') { x.setLineDash([]); x.strokeStyle = '#16a34a'; x.strokeRect((t.w - 1546) / 2, (t.h - 423) / 2, 1546, 423); }
+  x.setLineDash([]); x.fillStyle = 'rgba(15,23,42,.55)'; x.font = `700 ${Math.max(14, Math.round(t.w / 30))}px Arial`; x.textAlign = 'center'; x.fillText(`${t.p.n} ${t.name} · ${t.w} × ${t.h}`, t.w / 2, t.h / 2);
+  x.font = `${Math.max(11, Math.round(t.w / 60))}px Arial`; x.fillText('Template by fardinraafi.com', t.w / 2, t.h / 2 + Math.max(22, t.w / 22));
+  c.toBlob(b => { saveBlob(b, `template-${slug(t)}-${t.w}x${t.h}.png`); say('Template downloaded'); }); };
+const _open = open;
+open = it => { _open(it); syncFav(); history.replaceState(null, '', '#' + slug(it)); };
+const _close = close; close = () => { _close(); if (location.hash && items.some(i => '#' + slug(i) === location.hash)) history.replaceState(null, '', location.pathname); };
+$('cX').onclick = close; $('pop').onclick = e => { if (e.target === $('pop')) close(); };
+$('lib').addEventListener('click', e => { const b = e.target.closest('.spec'); if (b) { e.stopImmediatePropagation(); open(items[+b.dataset.i]); } }, true);
+const fromHash = () => { const it = items.find(i => '#' + slug(i) === location.hash); if (it) { open(it); } };
+addEventListener('hashchange', fromHash); setTimeout(fromHash, 300);
+
+/* ---------- 3 detail in no-go zones ---------- */
+function scanZones() { const out = $('danger'); if (!img) { out.hidden = true; return; } const t = items[+tSel.value]; if (Math.abs(t.w / t.h - 9 / 16) > .02) { out.hidden = true; return; }
+  const W = 270, H = 480, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), k = W / st.fw; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(img, (st.x - st.fx) * k, (st.y - st.fy) * k, img.naturalWidth * st.s * k, img.naturalHeight * st.s * k);
+  const d = x.getImageData(0, 0, W, H).data, g = new Float32Array(W * H); for (let i = 0; i < W * H; i++) g[i] = .3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2];
+  const z = SZ[zoneFor(t)], s = W / 1080, T = z.t * s, B = H - z.b * s, L = z.l * s, R = W - z.r * s;
+  const zones = { top: [0, 0, W, T], bottom: [0, B, W, H], right: [R, T, W, B], left: [0, T, L, B] }, dens = {};
+  for (const [n, [x0, y0, x1, y1]] of Object.entries(zones)) { let e = 0, cnt = 0; for (let y = Math.max(1, y0 | 0); y < Math.min(H - 1, y1); y++) for (let xx = Math.max(1, x0 | 0); xx < Math.min(W - 1, x1); xx++) { const i = y * W + xx, gx = g[i + 1] - g[i - 1], gy = g[i + W] - g[i - W]; if (gx * gx + gy * gy > 3600) e++; cnt++; } dens[n] = cnt ? e / cnt : 0; }
+  const hot = Object.entries(dens).filter(([, v]) => v > .06).sort((a, b) => b[1] - a[1]).map(([n]) => n);
+  out.hidden = false; out.className = 'danger ' + (hot.length ? 'bad' : 'good');
+  out.innerHTML = hot.length ? `<b>Possible text or detail under the app's buttons</b> in the ${hot.join(' and ')} zone${hot.length > 1 ? 's' : ''}. Move it up into the green box, or check it still reads with buttons on top.` : `<b>Danger zones look clear.</b> No sharp detail found under the buttons.`; }
+let scanT; const scanSoon = () => { clearTimeout(scanT); scanT = setTimeout(scanZones, 250); };
+['pointerup', 'wheel'].forEach(ev => cv.addEventListener(ev, scanSoon)); $('zoom').addEventListener('change', scanSoon); ['zIn', 'zOut', 'zFill', 'zFit'].forEach(i => $(i).addEventListener('click', scanSoon));
+tSel.addEventListener('change', () => setTimeout(scanZones, 50));
+const _check = check; check = function () { _check(); setTimeout(scanZones, 30); refreshMock(); refreshBatch(); };
+tSel.removeEventListener('change', check); tSel.addEventListener('change', check);
+
+/* ---------- 2 mockups ---------- */
+const MK = {
+  'Instagram post': (src) => `<div class="mk ig"><div class="mk-h"><i class="av"></i><b>yourbrand</b><span>•••</span></div><div class="mk-img"><img src="${src.p45}" alt=""></div><div class="mk-a">♡ &nbsp;💬 &nbsp;➤<span>🔖</span></div><p><b>yourbrand</b> Your caption goes here…</p></div>`,
+  'Instagram grid': (src) => `<div class="mk grid">${Array.from({ length: 9 }, (_, i) => i === 0 ? `<img src="${src.p34}" alt="">` : `<span></span>`).join('')}</div><p class="mk-cap">The profile grid shows a 3:4 crop.</p>`,
+  'Reels': (src) => `<div class="mk reel"><img src="${src.p916}" alt=""><div class="mk-r">♡<small>12K</small>💬<small>318</small>➤</div><div class="mk-b"><b>yourbrand</b> · Follow<br><small>Caption over the bottom of your video…</small></div></div>`,
+  'YouTube': (src) => `<div class="mk yt">${[0, 1, 2].map(i => `<div class="yt-c">${i === 0 ? `<img src="${src.p169}" alt="">` : '<span></span>'}<div><b>${i === 0 ? 'Your video title that might wrap onto two lines' : ''}</b><small>${i === 0 ? 'Your Channel · 12K views · 2 days ago' : ''}</small></div></div>`).join('')}</div>`,
+  'LinkedIn post': (src) => `<div class="mk li"><div class="mk-h"><i class="av"></i><div><b>Your Name</b><small>Marketing Executive · 1h</small></div></div><p>Your post text appears here above the image…</p><div class="mk-img"><img src="${src.p45}" alt=""></div><div class="mk-a">👍 Like &nbsp; 💬 Comment &nbsp; 🔁 Repost &nbsp; ➤ Send</div></div>`,
+  'X post': (src) => `<div class="mk xp"><div class="mk-h"><i class="av"></i><div><b>Your Name</b> <small>@you · 1h</small></div></div><p>Your post text…</p><div class="mk-img"><img src="${src.p169}" alt=""></div></div>`
+};
+let mkK = 'Instagram post';
+$('mkTabs').innerHTML = Object.keys(MK).map((k, i) => `<button class="${i ? '' : 'on'}" data-k="${k}">${k}</button>`).join('');
+$('mkTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; mkK = b.dataset.k; [...$('mkTabs').children].forEach(x => x.classList.toggle('on', x === b)); refreshMock(); };
+function refreshMock() { const box = $('mkStage'); if (!img) { box.innerHTML = '<p class="mk-empty">Add an image in the checker above to see it inside each app.</p>'; return; }
+  const u = (w, h) => coverCanvas(img, w, h, 700).toDataURL('image/jpeg', .85); box.innerHTML = MK[mkK]({ p45: u(1080, 1350), p34: u(1080, 1440), p916: u(1080, 1920), p169: u(1280, 720) }); }
+refreshMock();
+
+/* ---------- 1 batch resize (zip) ---------- */
+const BUNDLES = { 'Instagram set': ['instagram-post-square', 'instagram-post-portrait', 'instagram-post-tall-3-4', 'instagram-stories-reels'], 'Every feed post': ['instagram-post-portrait', 'facebook-post-portrait', 'linkedin-post-portrait', 'x-twitter-post-landscape', 'threads-post-portrait'], 'All vertical video covers': ['instagram-stories-reels', 'youtube-shorts', 'tiktok-video', 'facebook-stories-reels', 'snapchat-stories-spotlight'], 'Link previews': ['facebook-link-preview', 'linkedin-link-preview', 'whatsapp-link-preview'] };
+const pick = new Set(BUNDLES['Instagram set']);
+$('bBundles').innerHTML = Object.keys(BUNDLES).map(k => `<button data-b="${k}">${k}</button>`).join('');
+$('bList').innerHTML = P.map(p => `<fieldset><legend><span class="lg" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">${LOGO[p.id] || ''}</span>${p.n}</legend>${items.filter(i => i.p === p && !i.round).map(i => `<label><input type="checkbox" value="${slug(i)}"> ${i.name} <small>${i.w}×${i.h}</small></label>`).join('')}</fieldset>`).join('');
+const syncPick = () => { $('bList').querySelectorAll('input').forEach(c => c.checked = pick.has(c.value)); $('bCount').textContent = `${pick.size} size${pick.size === 1 ? '' : 's'} selected`; $('bGo').disabled = !img || !pick.size; };
+$('bBundles').onclick = e => { const b = e.target.closest('button'); if (!b) return; BUNDLES[b.dataset.b].forEach(s => pick.add(s)); syncPick(); };
+$('bClear').onclick = () => { pick.clear(); syncPick(); };
+$('bList').onchange = e => { const c = e.target; if (c.checked) pick.add(c.value); else pick.delete(c.value); syncPick(); };
+function refreshBatch() { $('bNote').textContent = img ? `Using your ${img.naturalWidth} × ${img.naturalHeight} image. Each size is centre-cropped.` : 'Add an image in the checker above first.'; syncPick(); }
+const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files) { const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for (const f of files) { const nm = enc.encode(f.name), d = f.data, c = crc32(d), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(h.buffer), nm, d); const ce = new DataView(new ArrayBuffer(46)); ce.setUint32(0, 0x02014b50, true); ce.setUint16(4, 20, true); ce.setUint16(6, 20, true); ce.setUint32(16, c, true); ce.setUint32(20, d.length, true); ce.setUint32(24, d.length, true); ce.setUint16(28, nm.length, true); ce.setUint32(42, off, true);
+    cen.push(new Uint8Array(ce.buffer), nm); off += 30 + nm.length + d.length; }
+  const cs = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/zip' }); }
+$('bGo').onclick = async () => { if (!img || !pick.size) return; $('bGo').disabled = true; const files = []; let n = 0;
+  for (const s of pick) { const it = items.find(i => slug(i) === s); if (!it) continue; $('bGo').textContent = `Making ${++n} of ${pick.size}…`;
+    const c = coverCanvas(img, it.w, it.h); const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); files.push({ name: `${slug(it)}-${it.w}x${it.h}.jpg`, data: new Uint8Array(await b.arrayBuffer()) }); }
+  saveBlob(zip(files), 'resized-for-social-fardinraafi.zip'); $('bGo').textContent = 'Download all as ZIP'; $('bGo').disabled = false; say(`Downloaded ${files.length} images`); };
+refreshBatch();
+
+/* ---------- 8 email updates ---------- */
+$('subForm').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, m = $('subMsg'); m.textContent = 'Sending…';
+  try { const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.email.value, website: f.website.value }) }); const j = await r.json().catch(() => ({}));
+    m.textContent = r.ok ? 'Check your inbox to confirm. You\'ll hear from me when sizes change.' : (j.error || 'That didn\'t go through. Try again in a minute.'); if (r.ok) f.reset(); } catch (err) { m.textContent = 'No connection. Try again in a minute.'; } });
+
+/* ---------- 9 Bangla ---------- */
+const BN = {
+  '.hd h1': 'সোশ্যাল মিডিয়া সাইজ,<br><span>একদম মাপমতো।</span>',
+  '.hd p': 'আপনার ছবি দিন, দেখুন পোস্টের জন্য ঠিক আছে কিনা আর কতটা বাইরে। নিচে ১৫টি প্ল্যাটফর্মের ২০২৬ সালের সব সাইজ। যেকোনো সাইজে ট্যাপ করে কপি করুন।',
+  '.drop b': 'এখানে ছবি ছাড়ুন', '.drop span:not(.btn)': 'বা পেস্ট করুন, বা ফাইল বেছে নিন। কিছুই আপলোড হয় না, ছবি আপনার ডিভাইসেই থাকে।', '.drop .btn': 'ছবি বেছে নিন',
+  '.fld label': 'কোথায় পোস্ট করবেন?', '#dl': 'ঠিক সাইজে ডাউনলোড', '#reset': 'অন্য ছবি দিন',
+  '#mockups h2': 'অ্যাপে দেখতে কেমন লাগবে', '#batch h2': 'এক ডিজাইন, সব সাইজ', '#bGo': 'সব ZIP হিসেবে ডাউনলোড',
+  '#cheat-sheet h2': 'পুরো চিট শিট, এক ছবিতে', '#sizes h2': 'সব সাইজ, আসল মাপে', '#safe-zones h2': 'ভিডিওর কোথায় বাটন ঢেকে দেয়',
+  '#ratios h2': 'এক নজরে অ্যাসপেক্ট রেশিও', '#news h2': 'সম্প্রতি কী বদলেছে', '#q@placeholder': 'সাইজ খুঁজুন: reel, banner, thumbnail, 1080',
+  '#subForm button': 'আপডেট পান', '.hw:nth-child(2) p': '<b>ছবি দিন</b> বা পেস্ট করুন', '.hw:nth-child(3) p': '<b>টেনে ও জুম করে</b> ক্রপ ঠিক করুন', '.hw:nth-child(4) p': '<b>ডাউনলোড করুন</b> ঠিক সাইজে, বা সব সাইজ একসাথে', '#zFill': 'ফ্রেম ভরাট', '#zFit': 'পুরো ছবি দেখুন', '#tips h2': 'যে টিপস রিডিজাইন বাঁচায়', '#howto h2': 'যেভাবে কাজ করে'
+};
+const orig = {}; let lang = 'en'; try { lang = localStorage.getItem('ss-lang') || 'en'; } catch (e) {}
+const applyLang = () => { for (const [k, v] of Object.entries(BN)) { const [sel, attr] = k.split('@'); document.querySelectorAll(sel).forEach((el, i) => { const key = k + i;
+    if (!(key in orig)) orig[key] = attr ? el.getAttribute(attr) : el.innerHTML; const val = lang === 'bn' ? v : orig[key]; if (attr) el.setAttribute(attr, val); else el.innerHTML = val; }); }
+  document.documentElement.lang = lang === 'bn' ? 'bn' : 'en'; $('langBtn').textContent = lang === 'bn' ? 'English' : 'বাংলা'; };
+$('langBtn').onclick = () => { lang = lang === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('ss-lang', lang); } catch (e) {} applyLang(); };
+applyLang();
 
 /* ---------- ratios ---------- */
 const RT = [['1:1', 'Posts, profiles'], ['4:5', 'Feed posts'], ['3:4', 'IG grid, photo posts'], ['9:16', 'Stories, Reels, Shorts'], ['16:9', 'YouTube, covers'], ['2:3', 'Pinterest'], ['3:1', 'X header'], ['4:1', 'LinkedIn banner'], ['1.91:1', 'Link previews']];
