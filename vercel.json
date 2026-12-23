@@ -141,6 +141,26 @@
       "source": "/test2(.html)?",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/projects/social-sizes",
+      "destination": "/social-media-image-sizes",
+      "permanent": true
+    },
+    {
+      "source": "/social-sizes",
+      "destination": "/social-media-image-sizes",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-sizes",
+      "destination": "/social-media-image-sizes",
+      "permanent": true
+    },
+    {
+      "source": "/image-size-checker",
+      "destination": "/social-media-image-sizes",
+      "permanent": true
     }
   ],
   "headers": [
