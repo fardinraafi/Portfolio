@@ -578,7 +578,7 @@ $('szCopyM').onclick = () => { const z = UI[szK].z; copy(`${szK} on 1080x1920: t
 /* ---------- vector cheat sheet ---------- */
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function sheetSVG() {
-  const W = 2560, cols = 7, cw = 340, ch = 470, gx = 18, top = 230, x0 = (W - (cols * cw + (cols - 1) * gx)) / 2, H = top + 2 * ch + gx + 200;
+  const W = 2560, cols = 5, cw = 470, ch = 470, gx = 22, rows = Math.ceil(P.length / cols), top = 230, x0 = (W - (cols * cw + (cols - 1) * gx)) / 2, H = top + rows * ch + (rows - 1) * gx + 200;
   const lg = (id, x, y, s) => (LOGO[id] || '').replace('<svg ', `<svg x="${x}" y="${y}" width="${s}" height="${s}" `).replace('aria-hidden="true"', '').replace('currentColor', '#0f172a');
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Archivo, Inter, Arial, sans-serif">
   <defs><linearGradient id="csg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
@@ -591,12 +591,12 @@ function sheetSVG() {
   P.forEach((p, i) => { const c = i % cols, r = Math.floor(i / cols), x = x0 + c * (cw + gx), y = top + r * (ch + gx);
     o += `<g><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="2"/><rect x="${x}" y="${y}" width="${cw}" height="8" rx="4" fill="${p.c}"/>
     ${lg(p.id, x + 22, y + 30, 46)}<text x="${x + 80}" y="${y + 58}" font-size="26" font-weight="800" fill="#0f172a">${esc(p.n)}</text><text x="${x + 80}" y="${y + 84}" font-size="15" fill="#64748b">${esc(p.s)}</text>`;
-    p.f.slice(0, 6).forEach(([n, w, h, , , round], j) => { const cc = j % 3, rr = Math.floor(j / 3), bx = x + 16 + cc * 104, by = y + 112 + rr * 176, max = 66, rt = w / h;
+    p.f.slice(0, 8).forEach(([n, w, h, , , round], j) => { const cc = j % 4, rr = Math.floor(j / 4), bx = x + 18 + cc * 110, by = y + 112 + rr * 176, max = 66, rt = w / h;
       const sw = rt >= 1 ? max : Math.max(16, max * rt), sh = rt >= 1 ? Math.max(12, max / rt) : max, sx = bx + (96 - sw) / 2, sy = by + 6 + (max - sh);
       o += round ? `<circle cx="${bx + 48}" cy="${by + 6 + max / 2}" r="${max / 2 - 2}" fill="${p.c}"/>` : `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="6" fill="${p.c}"/>`;
       o += `<text x="${bx + 48}" y="${by + 102}" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">${round ? '1:1' : ratioOf(w, h)}</text><text x="${bx + 48}" y="${by + 124}" font-size="13" fill="#475569" text-anchor="middle">${esc(n.length > 17 ? n.slice(0, 16) + '…' : n)}</text><text x="${bx + 48}" y="${by + 145}" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">${w} × ${h}</text>`; });
     o += '</g>'; });
-  const fy = top + 2 * ch + gx + 40; o += `<rect x="${x0}" y="${fy}" width="${W - 2 * x0}" height="120" rx="18" fill="#0f172a"/><text x="${x0 + 30}" y="${fy + 50}" font-size="24" font-weight="800" fill="#fff">Quick tips</text>
+  const fy = top + rows * ch + (rows - 1) * gx + 40; o += `<rect x="${x0}" y="${fy}" width="${W - 2 * x0}" height="120" rx="18" fill="#0f172a"/><text x="${x0 + 30}" y="${fy + 50}" font-size="24" font-weight="800" fill="#fff">Quick tips</text>
   <text x="${x0 + 30}" y="${fy + 88}" font-size="18" fill="#cbd5e1">Design at 1080px wide · keep key content centred · 4:5 and 9:16 take the most screen · preview on your phone before posting</text>
   <text x="${W - x0 - 30}" y="${fy + 50}" font-size="20" font-weight="700" fill="#c4b5fd" text-anchor="end">1:1 · 4:5 · 3:4 · 9:16 · 16:9 · 2:3 · 3:1 · 4:1</text><text x="${W - x0 - 30}" y="${fy + 88}" font-size="16" fill="#94a3b8" text-anchor="end">Common aspect ratios</text></svg>`;
   return o; }
