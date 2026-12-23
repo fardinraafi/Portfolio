@@ -53,6 +53,7 @@ body:not(.dark-mode) .ss-search{background:#fff}
 .chip:hover{border-color:var(--c2);transform:translateY(-2px)}
 .chip.on{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px rgba(124,58,237,.7)}
 .chip i{display:inline-block;background:currentColor;border-radius:2px;opacity:.85}
+#pfChips,#shChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#pfChips::-webkit-scrollbar,#shChips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}
 .ss-count{font-size:.85rem;color:var(--text-muted);margin-left:auto}
 .ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
 .pf{border-radius:22px;padding:1.2rem;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.16);transition:border-color .3s,box-shadow .3s}
@@ -150,6 +151,7 @@ body:not(.dark-mode) .nw{background:#fff}
     <div class="by">Made by <a href="/" style="color:inherit;font-weight:700">Fardin Raafi</a> · @fardinraafi</div>
   </header>
 
+  <div class="ss-tool">
   <div class="ss-bar" role="search">
     <div class="ss-row">
       <input class="ss-search" id="q" type="search" placeholder="Search: reel, banner, thumbnail, 1080…" aria-label="Search sizes">
@@ -160,6 +162,7 @@ body:not(.dark-mode) .nw{background:#fff}
   </div>
 
   <div class="ss-grid" id="grid"></div>
+  </div>
 
   <section class="sec" id="safe-zones">
     <div class="ss-kick">Reels · Shorts · TikTok</div>
