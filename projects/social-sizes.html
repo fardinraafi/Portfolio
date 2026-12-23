@@ -40,11 +40,11 @@
 <link rel="stylesheet" href="/fonts/fonts.css?v=2">
 <link rel="stylesheet" href="/style.css?v=20261223a">
 <style>
-:root{--mat:#2E5B4E;--mat2:#264D42;--line:rgba(214,236,226,.13);--line2:rgba(214,236,226,.28);--rule:#F2D16B;--paper:#F6F4EC;--ink:#0F231C;--off:#FF7A9C;--ok:#A6EB8A;--warn:#F2D16B}
+:root{--mat:#060a1a;--mat2:#0f172a;--line:rgba(148,163,184,.07);--line2:rgba(167,139,250,.2);--rule:#c4b5fd;--paper:#F8FAFC;--ink:#0F172A;--off:#f472b6;--ok:#4ade80;--warn:#fbbf24;--g:linear-gradient(135deg,#2563eb,#7c3aed,#db2777)}
 body.mat{background:var(--mat)!important;color:var(--paper);font-family:'Archivo',sans-serif}
 body.mat .bg-mesh,body.mat #neural-canvas{display:none!important}
 .mat-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px}
-.mat-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,.06),transparent 60%),radial-gradient(ellipse at 100% 100%,rgba(0,0,0,.25),transparent 60%)}
+.mat-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 15% 0%,rgba(37,99,235,.22),transparent 70%),radial-gradient(600px 420px at 100% 40%,rgba(124,58,237,.2),transparent 70%),radial-gradient(500px 380px at 40% 100%,rgba(219,39,119,.14),transparent 70%)}
 main.sz{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:112px 24px 80px}
 .sz h1,.sz h2,.sz h3{font-family:'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.01em;margin:0}
 .sz a{color:var(--rule)}
@@ -53,95 +53,108 @@ main.sz{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:112px
 /* hero */
 .hd{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:28px}
 .hd h1{font-size:clamp(2.4rem,6.4vw,5rem);font-weight:850;line-height:.92}
-.hd p{max-width:52ch;font-size:1.08rem;line-height:1.55;color:#d7e6df;margin:16px 0 0}
+.hd h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd p{max-width:52ch;font-size:1.08rem;line-height:1.55;color:#cbd5e1;margin:16px 0 0}
 .hd .stamp{border:1.5px solid var(--rule);color:var(--rule);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem;transform:rotate(-4deg);white-space:nowrap}
 /* checker */
 .ck{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.25),0 30px 60px -30px rgba(0,0,0,.6);position:relative}
 .ck::before,.ck::after{content:"";position:absolute;background-repeat:repeat;pointer-events:none}
 .ck::before{left:0;right:0;top:-14px;height:14px;background-image:linear-gradient(90deg,var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:10px 6px,50px 14px;background-position:0 8px,0 0;opacity:.9}
 .ck::after{top:0;bottom:0;left:-14px;width:14px;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(var(--rule) 1px,transparent 1px);background-size:6px 10px,14px 50px;background-position:8px 0,0 0;opacity:.9}
-.ck-stage{position:relative;min-height:460px;border-right:1px solid #ddd8c8;display:flex;align-items:center;justify-content:center;padding:28px;background:repeating-conic-gradient(#ece9df 0 25%,#f6f4ec 0 50%) 0/22px 22px;border-radius:6px 0 0 6px}
-.drop{width:100%;max-width:520px;aspect-ratio:4/3;border:2px dashed #b9b39f;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;color:#4b5a52;background:rgba(255,255,255,.55);transition:border-color .2s,background .2s}
-.drop:hover,.drop.over{border-color:var(--mat);background:#fff}
+.ck-stage{position:relative;min-height:460px;border-right:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;padding:28px;background:repeating-conic-gradient(#eef1f7 0 25%,#f8fafc 0 50%) 0/22px 22px;border-radius:6px 0 0 6px}
+.drop{width:100%;max-width:520px;aspect-ratio:4/3;border:2px dashed #a5b4fc;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;color:#475569;background:rgba(255,255,255,.55);transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:#7c3aed;background:#fff}
 .drop b{font-family:'Archivo';font-stretch:125%;font-size:1.4rem;color:var(--ink)}
 .drop .btn{margin-top:4px}
-canvas#cv{max-width:100%;max-height:520px;display:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+
+.crop{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#cv{display:block;touch-action:none;cursor:grab;border-radius:4px;background:#0f172a}
+#cv.grab{cursor:grabbing}
+.zbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;color:#334155;font-size:.88rem}
+.zbar input{width:160px;accent-color:#7c3aed}
+.zb{width:34px;height:34px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;font-size:1.1rem;cursor:pointer}
+.zt{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.zb:hover,.zt:hover{border-color:#7c3aed}
+.hint{margin:0;font-size:.85rem;color:#475569}.hint.gap{color:#b45309}
 .ck-side{padding:26px;display:flex;flex-direction:column;gap:18px}
 .fld label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
-.fld select{width:100%;padding:12px;border-radius:4px;border:1.5px solid #cfc9b6;background:#fff;font:inherit;font-size:1rem;color:var(--ink)}
-.verdict{border-radius:4px;padding:16px 18px;background:#ece9df}
+.fld select{width:100%;padding:12px;border-radius:4px;border:1.5px solid #cbd5e1;background:#fff;font:inherit;font-size:1rem;color:var(--ink)}
+.verdict{border-radius:4px;padding:16px 18px;background:#eef1f7}
 .verdict h3{font-size:1.5rem;font-weight:800;margin-bottom:6px}
-.verdict p{margin:0;line-height:1.5;font-size:.98rem;color:#2f3f37}
-.verdict.good{background:#dff5d3}.verdict.warn{background:#fbf0c4}.verdict.bad{background:#ffe0e8}
+.verdict p{margin:0;line-height:1.5;font-size:.98rem;color:#334155}
+.verdict.good{background:#dcfce7}.verdict.warn{background:#fef3c7}.verdict.bad{background:#fce7f3}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.meter{border:1.5px solid #ddd8c8;border-radius:4px;padding:12px}
-.meter span{display:block;font-size:.8rem;color:#5b6a62}
+.meter{border:1.5px solid #e2e8f0;border-radius:4px;padding:12px}
+.meter span{display:block;font-size:.8rem;color:#64748b}
 .meter strong{font-family:'Archivo';font-stretch:112%;font-size:1.35rem}
-.meter .barx{height:6px;background:#e5e1d4;border-radius:3px;margin-top:8px;overflow:hidden}
-.meter .barx i{display:block;height:100%;background:var(--mat);border-radius:3px;transition:width .5s}
+.meter .barx{height:6px;background:#e2e8f0;border-radius:3px;margin-top:8px;overflow:hidden}
+.meter .barx i{display:block;height:100%;background:var(--g);border-radius:3px;transition:width .5s}
 .fixes{margin:0;padding-left:18px;line-height:1.6;font-size:.95rem}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.btn{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:999px;cursor:pointer;transition:transform .15s}
+.btn{appearance:none;border:1.5px solid transparent;background:var(--g);color:var(--paper);font:inherit;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:999px;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn.lt{background:transparent;color:var(--ink)}
+.btn.lt{background:transparent;color:var(--ink);border-color:#cbd5e1}
 .toggle{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
 .matches{font-size:.92rem;line-height:1.5}
-.matches button{background:none;border:none;padding:0;font:inherit;color:var(--mat);font-weight:700;text-decoration:underline;cursor:pointer}
+.matches button{background:none;border:none;padding:0;font:inherit;color:#7c3aed;font-weight:700;text-decoration:underline;cursor:pointer}
 /* library */
 .sec{margin-top:88px}
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
 .sec-h h2{font-size:clamp(1.9rem,4.2vw,3.2rem);font-weight:850;line-height:.95}
-.sec-h p{max-width:46ch;color:#cfe0d8;margin:10px 0 0;line-height:1.5}
+.sec-h p{max-width:46ch;color:#94a3b8;margin:10px 0 0;line-height:1.5}
 .tools{position:sticky;top:72px;z-index:15;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;background:linear-gradient(var(--mat) 80%,transparent)}
+.pfr{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.pfr::-webkit-scrollbar{display:none}
+.pfr button{flex:0 0 auto;height:42px;min-width:42px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line2);background:var(--mat2);color:#cbd5e1;font:inherit;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s}
+.pfr button .lg{width:24px;height:24px}.pfr button:hover{transform:translateY(-2px)}.pfr button.on{border-color:transparent;background:var(--g);color:#fff;box-shadow:0 8px 20px -8px rgba(124,58,237,.8)}
 .tools input{flex:1 1 240px;padding:11px 14px;border-radius:4px;border:1.5px solid var(--line2);background:var(--mat2);color:var(--paper);font:inherit;font-size:1rem}
-.tools input::placeholder{color:#9fbcb0}
+.tools input::placeholder{color:#64748b}
 .tools select{padding:11px 12px;border-radius:4px;border:1.5px solid var(--line2);background:var(--mat2);color:var(--paper);font:inherit}
 .seg{display:flex;border:1.5px solid var(--line2);border-radius:999px;overflow:hidden}
-.seg button{background:none;border:none;color:#d7e6df;font:inherit;font-size:.88rem;padding:9px 13px;cursor:pointer}
-.seg button.on{background:var(--rule);color:var(--ink);font-weight:700}
-.cnt{color:#cfe0d8;font-size:.9rem}
+.seg button{background:none;border:none;color:#cbd5e1;font:inherit;font-size:.88rem;padding:9px 13px;cursor:pointer}
+.seg button.on{background:var(--g);color:#fff;font-weight:700}
+.cnt{color:#94a3b8;font-size:.9rem}
 .lib{display:grid;gap:34px}
 .grp h3{display:flex;align-items:center;gap:12px;font-size:1.35rem;font-weight:800;padding-bottom:10px;border-bottom:1.5px solid var(--line2);margin-bottom:14px}
-.grp h3 i{width:14px;height:14px;border-radius:3px;background:var(--pc)}
-.grp h3 small{font-family:'DM Sans',sans-serif;font-stretch:100%;font-weight:400;font-size:.9rem;color:#bcd3c9}
+.lg{display:inline-flex;width:30px;height:30px;color:#fff;flex:0 0 auto}.lg svg{width:100%;height:100%}
+.grp h3 small{font-family:'DM Sans',sans-serif;font-stretch:100%;font-weight:400;font-size:.9rem;color:#94a3b8}
 .specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
 .spec{background:none;border:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
 .spec .frame{height:110px;display:flex;align-items:flex-end;justify-content:flex-start;margin-bottom:10px}
 .spec .frame b{display:block;border:2px solid var(--paper);background:rgba(246,244,236,.06);position:relative;transition:background .2s,border-color .2s}
 .spec .frame b.round{border-radius:50%}
 .spec .frame b.round::after{display:none}
-.spec .frame b::after{content:attr(data-r);position:absolute;left:4px;top:3px;font-size:.68rem;color:#d7e6df}
+.spec .frame b::after{content:attr(data-r);position:absolute;left:4px;top:3px;font-size:.68rem;color:#cbd5e1}
 .spec:hover .frame b,.spec:focus-visible .frame b{background:var(--pc);border-color:var(--pc)}
 .spec .nm{font-weight:700;font-size:.95rem}
 .spec .px{font-family:'Archivo';font-stretch:112%;font-size:1.05rem;color:var(--rule)}
 .spec .nw{display:inline-block;margin-left:6px;font-size:.7rem;background:var(--ok);color:var(--ink);padding:1px 6px;border-radius:999px;font-weight:700;vertical-align:2px}
-.empty{color:#cfe0d8}
+.empty{color:#94a3b8}
 /* sheet popup */
-.pop{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,25,20,.6)}
+.pop{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.7)}
 .pop.on{display:flex}
 .card{width:min(640px,100%);background:var(--paper);color:var(--ink);border-radius:6px;padding:26px;display:grid;grid-template-columns:200px 1fr;gap:24px;position:relative;animation:pin .28s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes pin{from{transform:translateY(16px) rotate(-1.5deg);opacity:0}}
 .card .x{position:absolute;right:12px;top:10px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink)}
-.card .pv{display:flex;align-items:center;justify-content:center;min-height:200px;background:repeating-conic-gradient(#ece9df 0 25%,#f6f4ec 0 50%) 0/18px 18px;border-radius:4px}
+.card .pv{display:flex;align-items:center;justify-content:center;min-height:200px;background:repeating-conic-gradient(#eef1f7 0 25%,#f8fafc 0 50%) 0/18px 18px;border-radius:4px}
 .card .pv b{display:block;background:var(--pc);position:relative}
 .card .pv b.round{border-radius:50%}
-.card .pl{font-weight:700;color:#4b5a52}
+.card .pl{font-weight:700;color:#475569}
 .card h3{font-size:1.5rem;font-weight:800;margin:2px 0 10px}
 .card .big{font-family:'Archivo';font-stretch:125%;font-weight:850;font-size:2.3rem;line-height:1}
-.card .rt{color:#4b5a52;margin:6px 0 12px}
+.card .rt{color:#475569;margin:6px 0 12px}
 .card p{margin:0 0 16px;line-height:1.5}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,100px);z-index:4000;background:var(--rule);color:var(--ink);font-weight:800;padding:12px 18px;border-radius:999px;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,100px);z-index:4000;background:var(--g);color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
 .toast.on{transform:translate(-50%,0)}
 /* safe zones */
 .sfz{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:start}
-.phone{position:relative;width:100%;aspect-ratio:9/16;border-radius:26px;border:3px solid var(--paper);overflow:hidden;background:#3b6b5d}
+.phone{position:relative;width:100%;aspect-ratio:9/16;border-radius:26px;border:3px solid var(--paper);overflow:hidden;background:#1e293b}
 .phone .z{position:absolute;background:repeating-linear-gradient(45deg,rgba(255,122,156,.5) 0 7px,rgba(255,122,156,.22) 7px 14px);transition:all .45s cubic-bezier(.2,.8,.2,1)}
 .phone .s{position:absolute;border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;color:var(--ok);font-weight:800;text-align:center;transition:all .45s cubic-bezier(.2,.8,.2,1)}
 .sfz table{width:100%;border-collapse:collapse;margin:16px 0}
 .sfz td,.sfz th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line2);font-size:.95rem}
-.sfz th{color:#bcd3c9;font-weight:600}
-.sfz td strong{font-family:'Archivo';font-stretch:112%;color:var(--rule)}
-.note{color:#cfe0d8;line-height:1.6;max-width:60ch}
+.sfz th{color:#94a3b8;font-weight:600}
+.sfz td{vertical-align:middle}.sfz td strong{font-family:'Archivo';font-stretch:112%;color:var(--rule)}
+.note{color:#94a3b8;line-height:1.6;max-width:60ch}
 /* ratios + news */
 .ratios{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px}
 .ratio{background:none;border:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
@@ -149,17 +162,62 @@ canvas#cv{max-width:100%;max-height:520px;display:none;box-shadow:0 10px 30px -1
 .ratio .frame b{display:block;border:2px solid var(--rule)}
 .ratio:hover .frame b{background:var(--rule)}
 .ratio strong{font-family:'Archivo';font-stretch:125%;font-size:1.3rem}
-.ratio span{display:block;color:#cfe0d8;font-size:.85rem}
-.tips{columns:2;column-gap:40px;line-height:1.6;color:#e2eee8}
+.ratio span{display:block;color:#94a3b8;font-size:.85rem}
+.tips{columns:2;column-gap:40px;line-height:1.6;color:#cbd5e1}
 .tips p{break-inside:avoid;margin:0 0 14px}
 .tips b{color:var(--paper)}
 .news{border-top:1.5px solid var(--line2)}
 .news article{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:18px 0;border-bottom:1.5px solid var(--line2)}
 .news .who{font-weight:800;color:var(--rule)}
 .news h3{font-family:'DM Sans',sans-serif;font-stretch:100%;font-size:1.1rem;font-weight:700;margin:0 0 4px}
-.news p{margin:0;color:#cfe0d8;line-height:1.5}
-.src{margin-top:16px;font-size:.88rem;color:#a9c4b8}
-@media (max-width:860px){.ck{grid-template-columns:1fr}.ck-stage{border-right:none;border-bottom:1px solid #ddd8c8;min-height:300px;border-radius:6px 6px 0 0}.hd{grid-template-columns:1fr}.hd .stamp{justify-self:start}.sfz{grid-template-columns:1fr}.phone{max-width:260px}.tips{columns:1}.news article{grid-template-columns:1fr;gap:4px}.card{grid-template-columns:1fr}.tools{top:62px}}
+.news p{margin:0;color:#94a3b8;line-height:1.5}
+.src{margin-top:16px;font-size:.88rem;color:#94a3b8}
+
+.sztabs{display:inline-flex;margin-bottom:22px;flex-wrap:wrap}
+.sfz{grid-template-columns:340px 1fr!important}
+.phone{max-width:340px;background:linear-gradient(170deg,#3b2a6b,#1e1b4b 45%,#0f172a)!important;border:8px solid #1e293b!important;border-radius:38px!important;box-shadow:0 30px 70px -25px rgba(124,58,237,.6)}
+.phone .z{z-index:1}
+.phone .s{z-index:2;border:2px dashed var(--ok)!important;background:rgba(74,222,128,.06)}
+.ui{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff;font-size:11px}
+.u-top{position:absolute;left:5%;right:5%;top:4%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.u-top.tt{justify-content:center;gap:14px;font-size:12px;color:#cbd5e1}.u-top.tt b{color:#fff;border-bottom:2px solid #fff}
+.u-top .i{width:20px;height:20px;display:inline-flex}.u-top .i svg{width:100%;height:100%}
+.u-right{position:absolute;right:2.5%;bottom:13%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ub{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;font-weight:600}
+.ub svg{width:24px;height:24px}
+.ub.sq{width:24px;height:24px;border-radius:6px;border:2px solid #fff;background:#475569}
+.ub.disc{width:26px;height:26px;border-radius:50%;background:conic-gradient(#111,#555,#111);border:5px solid #222}
+.av{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--g);border:1.5px solid #fff;vertical-align:middle}
+.av.big{width:34px;height:34px}
+.u-bot{position:absolute;left:4%;right:22%;bottom:4%;display:flex;flex-direction:column;gap:5px}
+.u-bot .who{display:flex;align-items:center;gap:6px;font-size:11.5px}
+.u-bot .fl{border:1px solid #fff;border-radius:6px;padding:1px 7px;font-size:10px}
+.u-bot .fl.yt{background:#fff;color:#000;border-radius:999px;font-weight:700}
+.u-bot p{margin:0;font-size:10.5px;line-height:1.3;opacity:.92}
+.u-bot .au{display:flex;align-items:center;gap:4px}.u-bot .au svg{width:11px;height:11px}
+.num{font:inherit;cursor:pointer;border:none;transition:transform .15s,background .2s}
+.num.hit{transform:scale(1.12);background:#4ade80!important;color:#052e16!important}
+.num.big{background:rgba(2,6,23,.78);color:#86efac;border:1.5px solid #4ade80;border-radius:10px;padding:6px 10px;font-weight:800;font-size:15px;line-height:1.1;font-family:'Archivo',sans-serif;font-stretch:112%;position:relative;z-index:5}
+.num small,.lbl small{display:block;font-size:9px;font-weight:700;letter-spacing:.04em;opacity:.85;font-family:'DM Sans',sans-serif}
+.lbl{position:absolute;z-index:6;transform:translate(-50%,-50%);background:#fff;color:#be185d;border-radius:8px;padding:4px 8px;font-weight:800;font-size:12px;line-height:1.1;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.lbl.t,.lbl.b{left:34%}.lbl.b{transform:translate(-50%,50%)}
+.lbl.l{left:0;transform:translate(-20%,-50%) rotate(-90deg);font-size:10px;padding:3px 6px}
+.lbl.r{left:auto;right:0;z-index:7;transform:translate(20%,-50%) rotate(90deg);font-size:10px;padding:3px 6px}
+.lbl:hover,.num.big:hover{transform-origin:center}
+.num.cell{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.35);padding:4px 10px;border-radius:8px;font-weight:800;font-family:'Archivo',sans-serif;font-stretch:112%;font-size:1rem}
+.num.cell:hover{background:rgba(167,139,250,.3)}
+@media (max-width:860px){.sfz{grid-template-columns:1fr!important}.phone{margin:0 auto}}
+
+.sheet{border-radius:10px;overflow:auto;cursor:zoom-in;box-shadow:0 30px 70px -30px rgba(124,58,237,.6);border:1px solid var(--line2);scrollbar-width:thin}
+.sheet svg{display:block;width:100%;min-width:900px;height:auto}
+.lb{position:fixed;inset:0;z-index:3500;display:none;background:rgba(2,6,23,.94);overflow:hidden;touch-action:none;cursor:grab}
+.lb.on{display:block}
+.lb-in{position:absolute;left:0;top:0;transform-origin:0 0}
+.lb-in svg{display:block;width:2560px;height:auto}
+.lb-bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(15,23,42,.9);border:1px solid var(--line2);padding:6px;border-radius:999px}
+.lb-bar button{background:none;border:none;color:#fff;font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+.lb-bar button:hover{background:rgba(167,139,250,.2)}
+@media (max-width:860px){.ck{grid-template-columns:1fr}.ck-stage{border-right:none;border-bottom:1px solid #e2e8f0;min-height:300px;border-radius:6px 6px 0 0}.hd{grid-template-columns:1fr}.hd .stamp{justify-self:start}.sfz{grid-template-columns:1fr}.phone{max-width:260px}.tips{columns:1}.news article{grid-template-columns:1fr;gap:4px}.card{grid-template-columns:1fr}.tools{top:62px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -169,7 +227,7 @@ canvas#cv{max-width:100%;max-height:520px;display:none;box-shadow:0 10px 30px -1
 <main class="sz">
   <header class="hd">
     <div>
-      <h1>Social media sizes,<br>measured properly.</h1>
+      <h1>Social media sizes,<br><span>measured properly.</span></h1>
       <p>Drop in your image to see if it fits the post you're making, and how far off it is. Below that, every 2026 size for 14 platforms. Tap any size to copy it.</p>
     </div>
     <div class="stamp">Updated for 2026</div>
@@ -183,7 +241,12 @@ canvas#cv{max-width:100%;max-height:520px;display:none;box-shadow:0 10px 30px -1
         <span class="btn">Choose image</span>
         <input type="file" id="file" accept="image/*" hidden>
       </label>
-      <canvas id="cv" aria-label="Preview of how your image fits"></canvas>
+      <div class="crop" id="crop" hidden>
+        <canvas id="cv" tabindex="0" aria-label="Crop preview. Drag to move the image, scroll or pinch to zoom, arrow keys to nudge."></canvas>
+        <div class="zbar"><button class="zb" id="zOut" aria-label="Zoom out">−</button><input type="range" id="zoom" min="20" max="600" value="100" aria-label="Zoom"><button class="zb" id="zIn" aria-label="Zoom in">+</button><span id="zv">100%</span><button class="zt" id="zFill">Fill frame</button><button class="zt" id="zFit">Show whole image</button></div>
+        <p class="hint">Drag to move · scroll or pinch to zoom</p>
+        <p class="hint gap" id="gapNote" hidden>White areas will be filled with white in the download.</p>
+      </div>
     </div>
     <div class="ck-side">
       <div class="fld"><label for="target">Where are you posting it?</label><select id="target"></select></div>
@@ -195,15 +258,21 @@ canvas#cv{max-width:100%;max-height:520px;display:none;box-shadow:0 10px 30px -1
       <ul class="fixes" id="fixes" hidden></ul>
       <div class="matches" id="matches" hidden></div>
       <label class="toggle" id="szToggle" hidden><input type="checkbox" id="szOn" checked> Show the Reels safe zone</label>
-      <div class="row" id="acts" hidden><button class="btn" id="dl">Download cropped to size</button><button class="btn lt" id="reset">Try another image</button></div>
+      <div class="row" id="acts" hidden><button class="btn" id="dl">Download at exact size</button><button class="btn lt" id="reset">Try another image</button></div>
     </div>
+  </section>
+
+  <section class="sec" id="cheat-sheet">
+    <div class="sec-h"><div><h2>The whole cheat sheet, in one image</h2><p>Tap it to open full screen, then zoom and drag around. Save it as a sharp SVG or PNG.</p></div>
+      <div class="row"><button class="btn" id="sheetOpen">Open and zoom</button><button class="btn lt" id="sheetSvg" style="color:var(--paper);border-color:rgba(255,255,255,.3)">Download SVG</button><button class="btn lt" id="sheetPng" style="color:var(--paper);border-color:rgba(255,255,255,.3)">Download PNG</button></div></div>
+    <div class="sheet" id="sheetPrev" role="button" tabindex="0" aria-label="Open the cheat sheet full screen"></div>
   </section>
 
   <section class="sec" id="sizes">
     <div class="sec-h"><div><h2>Every size, drawn to scale</h2><p>Each outline is the real shape of the format. Tap one to see details and copy it.</p></div></div>
-    <div class="tools">
+    <div class="tools"><div class="pfr" id="pfr" role="group" aria-label="Platform"></div>
       <input id="q" type="search" placeholder="Search a size: reel, banner, thumbnail, 1080" aria-label="Search sizes">
-      <select id="pf" aria-label="Platform"><option value="all">All platforms</option></select>
+      
       <div class="seg" id="seg" role="group" aria-label="Shape"><button class="on" data-s="all">All</button><button data-s="square">Square</button><button data-s="portrait">Portrait</button><button data-s="vertical">Vertical</button><button data-s="landscape">Landscape</button><button data-s="banner">Banner</button></div>
       <span class="cnt" id="cnt"></span>
     </div>
@@ -211,14 +280,20 @@ canvas#cv{max-width:100%;max-height:520px;display:none;box-shadow:0 10px 30px -1
   </section>
 
   <section class="sec" id="safe-zones">
-    <div class="sec-h"><div><h2>Where the buttons cover your video</h2><p>On a 1080 × 1920 video, the pink areas sit under usernames, captions and buttons. Keep text and faces inside the green box.</p></div></div>
+    <div class="sec-h"><div><h2>Where the buttons cover your video</h2><p>A real 1080 × 1920 screen with the app's buttons on top. Keep text and faces inside the green box. Tap any number to copy it.</p></div></div>
+    <div class="seg sztabs" id="szTabs" role="group" aria-label="Platform"></div>
     <div class="sfz">
-      <div class="phone" id="phone"><div class="z" id="zT"></div><div class="z" id="zB"></div><div class="z" id="zL"></div><div class="z" id="zR"></div><div class="s" id="sBox"></div></div>
+      <div class="phone" id="phone">
+        <div class="z" id="zT"></div><div class="z" id="zB"></div><div class="z" id="zL"></div><div class="z" id="zR"></div>
+        <div class="s" id="sBox"><button class="num big" data-k="safe" id="sDim"></button></div>
+        <div class="ui" id="ui"></div>
+        <button class="num lbl t" data-k="t" id="lT"></button><button class="num lbl b" data-k="b" id="lB"></button>
+        <button class="num lbl l" data-k="l" id="lL"></button><button class="num lbl r" data-k="r" id="lR"></button>
+      </div>
       <div>
-        <div class="seg" id="szTabs" role="group" aria-label="Platform"></div>
-        <table><thead><tr><th>Keep clear</th><th>Pixels</th></tr></thead><tbody id="szRows"></tbody></table>
+        <table><thead><tr><th>Keep clear</th><th>Pixels</th><th>Covered by</th></tr></thead><tbody id="szRows"></tbody></table>
         <p class="note" id="szNote"></p>
-        <div class="row"><button class="btn" id="szCopy" style="background:var(--rule);border-color:var(--rule);color:var(--ink)">Copy safe area</button><button class="btn lt" id="szCopyM" style="color:var(--paper);border-color:var(--paper)">Copy margins</button></div>
+        <div class="row"><button class="btn" id="szCopy">Copy safe area</button><button class="btn lt" id="szCopyM" style="color:var(--paper);border-color:rgba(255,255,255,.3)">Copy all margins</button></div>
       </div>
     </div>
   </section>
@@ -259,18 +334,21 @@ canvas#cv{max-width:100%;max-height:520px;display:none;box-shadow:0 10px 30px -1
     <button class="x" id="cX" aria-label="Close">×</button>
     <div class="pv"><b id="cB"></b></div>
     <div>
-      <div class="pl" id="cP"></div><h3 id="cT"></h3>
+      <div class="pl"><span class="lg" id="cL" style="width:22px;height:22px;vertical-align:-5px;margin-right:6px;color:#0f172a"></span><span id="cP"></span></div><h3 id="cT"></h3>
       <div class="big" id="cD"></div><div class="rt" id="cR"></div>
       <p id="cN"></p>
       <div class="row"><button class="btn" data-cp="size">Copy size</button><button class="btn lt" data-cp="ratio">Copy ratio</button><button class="btn lt" data-cp="css">Copy CSS</button><button class="btn lt" id="useIt">Check an image for this</button></div>
     </div>
   </div>
 </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Cheat sheet viewer"><div class="lb-in" id="lbIn"></div>
+  <div class="lb-bar"><button id="lbOut" aria-label="Zoom out">−</button><button id="lbFit">Fit</button><button id="lbIn2" aria-label="Zoom in">+</button><button id="lbX" aria-label="Close">Close</button></div></div>
 <div class="toast" id="toast">Copied</div>
 
 <script src="/main.js?v=20261223a"></script>
 <script>
 (() => {
+const LOGO={"instagram": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><defs><radialGradient id=\"igg\" cx=\"30%\" cy=\"107%\" r=\"150%\"><stop offset=\"0\" stop-color=\"#fdf497\"/><stop offset=\".05\" stop-color=\"#fdf497\"/><stop offset=\".45\" stop-color=\"#fd5949\"/><stop offset=\".6\" stop-color=\"#d6249f\"/><stop offset=\".9\" stop-color=\"#285AEB\"/></radialGradient></defs><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"url(#igg)\"/><g transform=\"translate(4 4) scale(.6667)\"><path fill=\"#fff\" d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></g></svg>", "youtube": "<svg viewBox=\"0 0 256 180\" aria-hidden=\"true\"><path fill=\"red\" d=\"M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134\"/><path fill=\"#fff\" d=\"m102.421 128.06l66.328-38.418l-66.328-38.418z\"/></svg>", "facebook": "<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"#1877f2\" d=\"M256 128C256 57.308 198.692 0 128 0S0 57.308 0 128c0 63.888 46.808 116.843 108 126.445V165H75.5v-37H108V99.8c0-32.08 19.11-49.8 48.348-49.8C170.352 50 185 52.5 185 52.5V84h-16.14C152.959 84 148 93.867 148 103.99V128h35.5l-5.675 37H148v89.445c61.192-9.602 108-62.556 108-126.445\"/><path fill=\"#fff\" d=\"m177.825 165l5.675-37H148v-24.01C148 93.866 152.959 84 168.86 84H185V52.5S170.352 50 156.347 50C127.11 50 108 67.72 108 99.8V128H75.5v37H108v89.445A129 129 0 0 0 128 256a129 129 0 0 0 20-1.555V165z\"/></svg>", "x": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg>", "tiktok": "<svg viewBox=\"0 0 256 290\" aria-hidden=\"true\"><path fill=\"#ff004f\" d=\"M189.72 104.421c18.678 13.345 41.56 21.197 66.273 21.197v-47.53a67 67 0 0 1-13.918-1.456v37.413c-24.711 0-47.59-7.851-66.272-21.195v96.996c0 48.523-39.356 87.855-87.9 87.855c-18.113 0-34.949-5.473-48.934-14.86c15.962 16.313 38.222 26.432 62.848 26.432c48.548 0 87.905-39.332 87.905-87.857v-96.995zm17.17-47.952c-9.546-10.423-15.814-23.893-17.17-38.785v-6.113h-13.189c3.32 18.927 14.644 35.097 30.358 44.898M69.673 225.607a40 40 0 0 1-8.203-24.33c0-22.192 18.001-40.186 40.21-40.186a40.3 40.3 0 0 1 12.197 1.883v-48.593c-4.61-.631-9.262-.9-13.912-.801v37.822a40.3 40.3 0 0 0-12.203-1.882c-22.208 0-40.208 17.992-40.208 40.187c0 15.694 8.997 29.281 22.119 35.9\"/><path d=\"M175.803 92.849c18.683 13.344 41.56 21.195 66.272 21.195V76.631c-13.794-2.937-26.005-10.141-35.186-20.162c-15.715-9.802-27.038-25.972-30.358-44.898h-34.643v189.843c-.079 22.132-18.049 40.052-40.21 40.052c-13.058 0-24.66-6.221-32.007-15.86c-13.12-6.618-22.118-20.206-22.118-35.898c0-22.193 18-40.187 40.208-40.187c4.255 0 8.356.662 12.203 1.882v-37.822c-47.692.985-86.047 39.933-86.047 87.834c0 23.912 9.551 45.589 25.053 61.428c13.985 9.385 30.82 14.86 48.934 14.86c48.545 0 87.9-39.335 87.9-87.857z\"/><path fill=\"#00f2ea\" d=\"M242.075 76.63V66.516a66.3 66.3 0 0 1-35.186-10.047a66.47 66.47 0 0 0 35.186 20.163M176.53 11.57a68 68 0 0 1-.728-5.457V0h-47.834v189.845c-.076 22.13-18.046 40.05-40.208 40.05a40.06 40.06 0 0 1-18.09-4.287c7.347 9.637 18.949 15.857 32.007 15.857c22.16 0 40.132-17.918 40.21-40.05V11.571zM99.966 113.58v-10.769a89 89 0 0 0-12.061-.818C39.355 101.993 0 141.327 0 189.845c0 30.419 15.467 57.227 38.971 72.996c-15.502-15.838-25.053-37.516-25.053-61.427c0-47.9 38.354-86.848 86.048-87.833\"/></svg>", "linkedin": "<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"#0a66c2\" d=\"M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4c-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.91 39.91 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186zM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009s9.851-22.014 22.008-22.016c12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97zM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453\"/></svg>", "pinterest": "<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"#cb1f27\" d=\"M0 128.002c0 52.414 31.518 97.442 76.619 117.239c-.36-8.938-.064-19.668 2.228-29.393c2.461-10.391 16.47-69.748 16.47-69.748s-4.089-8.173-4.089-20.252c0-18.969 10.994-33.136 24.686-33.136c11.643 0 17.268 8.745 17.268 19.217c0 11.704-7.465 29.211-11.304 45.426c-3.207 13.578 6.808 24.653 20.203 24.653c24.252 0 40.586-31.149 40.586-68.055c0-28.054-18.895-49.052-53.262-49.052c-38.828 0-63.017 28.956-63.017 61.3c0 11.152 3.288 19.016 8.438 25.106c2.368 2.797 2.697 3.922 1.84 7.134c-.614 2.355-2.024 8.025-2.608 10.272c-.852 3.242-3.479 4.401-6.409 3.204c-17.884-7.301-26.213-26.886-26.213-48.902c0-36.361 30.666-79.961 91.482-79.961c48.87 0 81.035 35.364 81.035 73.325c0 50.213-27.916 87.726-69.066 87.726c-13.819 0-26.818-7.47-31.271-15.955c0 0-7.431 29.492-9.005 35.187c-2.714 9.869-8.026 19.733-12.883 27.421a127.9 127.9 0 0 0 36.277 5.249c70.684 0 127.996-57.309 127.996-128.005C256.001 57.309 198.689 0 128.005 0C57.314 0 0 57.309 0 128.002\"/></svg>", "threads": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z\"/></svg>", "reddit": "<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><circle cx=\"128\" cy=\"128\" r=\"128\" fill=\"#ff4500\"/><path fill=\"#fff\" d=\"M213.15 129.22c0-10.376-8.391-18.617-18.617-18.617a18.74 18.74 0 0 0-12.97 5.189c-12.818-9.157-30.368-15.107-49.9-15.87l8.544-39.981l27.773 5.95c.307 7.02 6.104 12.667 13.278 12.667c7.324 0 13.275-5.95 13.275-13.278c0-7.324-5.95-13.275-13.275-13.275c-5.188 0-9.768 3.052-11.904 7.478l-30.976-6.562c-.916-.154-1.832 0-2.443.458c-.763.458-1.22 1.22-1.371 2.136l-9.464 44.558c-19.837.612-37.692 6.562-50.662 15.872a18.74 18.74 0 0 0-12.971-5.188c-10.377 0-18.617 8.391-18.617 18.617c0 7.629 4.577 14.037 10.988 16.939a33.6 33.6 0 0 0-.458 5.646c0 28.686 33.42 52.036 74.621 52.036c41.202 0 74.622-23.196 74.622-52.036a35 35 0 0 0-.458-5.646c6.408-2.902 10.985-9.464 10.985-17.093M85.272 142.495c0-7.324 5.95-13.275 13.278-13.275c7.324 0 13.275 5.95 13.275 13.275s-5.95 13.278-13.275 13.278c-7.327.15-13.278-5.953-13.278-13.278m74.317 35.251c-9.156 9.157-26.553 9.768-31.588 9.768c-5.188 0-22.584-.765-31.59-9.768c-1.371-1.373-1.371-3.51 0-4.883c1.374-1.371 3.51-1.371 4.884 0c5.8 5.8 18.008 7.782 26.706 7.782s21.058-1.983 26.704-7.782c1.374-1.371 3.51-1.371 4.884 0c1.22 1.373 1.22 3.51 0 4.883m-2.443-21.822c-7.325 0-13.275-5.95-13.275-13.275s5.95-13.275 13.275-13.275c7.327 0 13.277 5.95 13.277 13.275c0 7.17-5.95 13.275-13.277 13.275\"/></svg>", "twitch": "<svg viewBox=\"0 0 256 268\" aria-hidden=\"true\"><path fill=\"#5a3e85\" d=\"M17.458 0L0 46.556v186.201h63.983v34.934h34.931l34.898-34.934h52.36L256 162.954V0zm23.259 23.263H232.73v128.029l-40.739 40.741H128L93.113 226.92v-34.886H40.717zm64.008 116.405H128V69.844h-23.275zm63.997 0h23.27V69.844h-23.27z\"/></svg>", "discord": "<svg viewBox=\"0 0 256 199\" aria-hidden=\"true\"><path fill=\"#5865f2\" d=\"M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18\"/></svg>", "spotify": "<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"#1ed760\" d=\"M128 0C57.308 0 0 57.309 0 128c0 70.696 57.309 128 128 128c70.697 0 128-57.304 128-128C256 57.314 198.697.007 127.998.007zm58.699 184.614c-2.293 3.76-7.215 4.952-10.975 2.644c-30.053-18.357-67.885-22.515-112.44-12.335a7.98 7.98 0 0 1-9.552-6.007a7.97 7.97 0 0 1 6-9.553c48.76-11.14 90.583-6.344 124.323 14.276c3.76 2.308 4.952 7.215 2.644 10.975m15.667-34.853c-2.89 4.695-9.034 6.178-13.726 3.289c-34.406-21.148-86.853-27.273-127.548-14.92c-5.278 1.594-10.852-1.38-12.454-6.649c-1.59-5.278 1.386-10.842 6.655-12.446c46.485-14.106 104.275-7.273 143.787 17.007c4.692 2.89 6.175 9.034 3.286 13.72zm1.345-36.293C162.457 88.964 94.394 86.71 55.007 98.666c-6.325 1.918-13.014-1.653-14.93-7.978c-1.917-6.328 1.65-13.012 7.98-14.935C93.27 62.027 168.434 64.68 215.929 92.876c5.702 3.376 7.566 10.724 4.188 16.405c-3.362 5.69-10.73 7.565-16.4 4.187z\"/></svg>", "whatsapp": "<svg viewBox=\"0 0 256 258\" aria-hidden=\"true\"><defs><linearGradient id=\"whatsapp-SVGK3KZq49U\" x1=\"50%\" x2=\"50%\" y1=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#1faf38\"/><stop offset=\"100%\" stop-color=\"#60d669\"/></linearGradient><linearGradient id=\"whatsapp-SVGefMkoEOd\" x1=\"50%\" x2=\"50%\" y1=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#f9f9f9\"/><stop offset=\"100%\" stop-color=\"#fff\"/></linearGradient></defs><path fill=\"url(#whatsapp-SVGK3KZq49U)\" d=\"M5.463 127.456c-.006 21.677 5.658 42.843 16.428 61.499L4.433 252.697l65.232-17.104a123 123 0 0 0 58.8 14.97h.054c67.815 0 123.018-55.183 123.047-123.01c.013-32.867-12.775-63.773-36.009-87.025c-23.23-23.25-54.125-36.061-87.043-36.076c-67.823 0-123.022 55.18-123.05 123.004\"/><path fill=\"url(#whatsapp-SVGefMkoEOd)\" d=\"M1.07 127.416c-.007 22.457 5.86 44.38 17.014 63.704L0 257.147l67.571-17.717c18.618 10.151 39.58 15.503 60.91 15.511h.055c70.248 0 127.434-57.168 127.464-127.423c.012-34.048-13.236-66.065-37.3-90.15C194.633 13.286 162.633.014 128.536 0C58.276 0 1.099 57.16 1.071 127.416m40.24 60.376l-2.523-4.005c-10.606-16.864-16.204-36.352-16.196-56.363C22.614 69.029 70.138 21.52 128.576 21.52c28.3.012 54.896 11.044 74.9 31.06c20.003 20.018 31.01 46.628 31.003 74.93c-.026 58.395-47.551 105.91-105.943 105.91h-.042c-19.013-.01-37.66-5.116-53.922-14.765l-3.87-2.295l-40.098 10.513z\"/><path fill=\"#fff\" d=\"M96.678 74.148c-2.386-5.303-4.897-5.41-7.166-5.503c-1.858-.08-3.982-.074-6.104-.074c-2.124 0-5.575.799-8.492 3.984c-2.92 3.188-11.148 10.892-11.148 26.561s11.413 30.813 13.004 32.94c1.593 2.123 22.033 35.307 54.405 48.073c26.904 10.609 32.379 8.499 38.218 7.967c5.84-.53 18.844-7.702 21.497-15.139c2.655-7.436 2.655-13.81 1.859-15.142c-.796-1.327-2.92-2.124-6.105-3.716s-18.844-9.298-21.763-10.361c-2.92-1.062-5.043-1.592-7.167 1.597c-2.124 3.184-8.223 10.356-10.082 12.48c-1.857 2.129-3.716 2.394-6.9.801c-3.187-1.598-13.444-4.957-25.613-15.806c-9.468-8.442-15.86-18.867-17.718-22.056c-1.858-3.184-.199-4.91 1.398-6.497c1.431-1.427 3.186-3.719 4.78-5.578c1.588-1.86 2.118-3.187 3.18-5.311c1.063-2.126.531-3.986-.264-5.579c-.798-1.593-6.987-17.343-9.819-23.64\"/></svg>", "snapchat": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#FFFC00\"/><g transform=\"translate(3 3) scale(.75)\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1\"><path d=\"M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z\"/></g></svg>"};
 const P = [
  {id:'instagram',n:'Instagram',s:'Posts, Stories, Reels, Profile',c:'#E1306C',i:'IG',f:[
   ['Post (Square)',1080,1080],['Post (Portrait)',1080,1350,'The best all-round feed size.'],['Post (Tall 3:4)',1080,1440,'Matches the new 3:4 profile grid preview.',1],['Post (Landscape)',1080,566],['Stories / Reels',1080,1920,'Keep text inside the Reels safe zone.'],['Profile Photo',320,320,'Shown as a circle.',0,1]]},
@@ -313,23 +391,24 @@ const copy = (t, m) => { (navigator.clipboard ? navigator.clipboard.writeText(t)
 
 /* ---------- library ---------- */
 let fP = 'all', fS = 'all', fR = '', q = '';
-$('pf').innerHTML += P.map(p => `<option value="${p.id}">${p.n}</option>`).join('');
+$('pfr').innerHTML = `<button class="on" data-p="all">All</button>` + P.map(p => `<button data-p="${p.id}" title="${p.n}" aria-label="${p.n}"><span class="lg">${LOGO[p.id] || ''}</span></button>`).join('');
+$('pfr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fP = b.dataset.p; [...$('pfr').children].forEach(x => x.classList.toggle('on', x === b)); render(); });
 function render() {
   const qq = q.toLowerCase().replace(/\s*[x×]\s*/g, 'x').trim();
   const list = items.filter(it => (fP === 'all' || it.p.id === fP) && (fS === 'all' || it.shape === fS) && (!fR || it.ratio === fR) && (!qq || `${it.p.n} ${it.name} ${it.w}x${it.h} ${it.ratio} ${it.shape} ${it.note}`.toLowerCase().includes(qq)));
   $('cnt').innerHTML = `${list.length} sizes${fR ? ` in ${fR} · <button style="background:none;border:none;color:var(--rule);font:inherit;text-decoration:underline;cursor:pointer" id="clrR">show all</button>` : ''}`;
   const c = $('clrR'); if (c) c.onclick = () => { fR = ''; render(); };
   const gs = P.map(p => ({ p, f: list.filter(i => i.p === p) })).filter(g => g.f.length);
-  $('lib').innerHTML = gs.length ? gs.map(({ p, f }) => `<div class="grp" style="--pc:${p.c}"><h3><i></i>${p.n} <small>${p.s}</small></h3><div class="specs">${f.map(it => { const [bw, bh] = box(it.w, it.h, 100);
+  $('lib').innerHTML = gs.length ? gs.map(({ p, f }) => `<div class="grp" style="--pc:${p.c}"><h3><span class="lg">${LOGO[p.id]||""}</span>${p.n} <small>${p.s}</small></h3><div class="specs">${f.map(it => { const [bw, bh] = box(it.w, it.h, 100);
     return `<button class="spec" data-i="${items.indexOf(it)}" aria-label="${p.n} ${it.name}, ${it.w} by ${it.h}"><div class="frame"><b class="${it.round ? 'round' : ''}" data-r="${it.ratio}" style="width:${bw}px;height:${bh}px"></b></div><div class="nm">${it.name}${it.isNew ? '<span class="nw">new</span>' : ''}</div><div class="px">${it.w} × ${it.h}</div></button>`; }).join('')}</div></div>`).join('') : '<p class="empty">No sizes match that. Try "story", "cover" or a number like 1080.</p>';
 }
 $('q').addEventListener('input', e => { q = e.target.value; render(); });
-$('pf').addEventListener('change', e => { fP = e.target.value; render(); });
+
 $('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fS = b.dataset.s; [...$('seg').children].forEach(x => x.classList.toggle('on', x === b)); render(); });
 render();
 /* popup */
 let cur = null;
-const open = it => { cur = it; $('card').style.setProperty('--pc', it.p.c); $('cP').textContent = it.p.n; $('cT').textContent = it.name; $('cD').textContent = `${it.w} × ${it.h}`;
+const open = it => { cur = it; $('card').style.setProperty('--pc', it.p.c); $('cP').textContent = it.p.n; $('cL').innerHTML = LOGO[it.p.id] || ''; $('cT').textContent = it.name; $('cD').textContent = `${it.w} × ${it.h}`;
   $('cR').textContent = `${it.ratio}${it.round ? ', shown as a circle' : ''} · ${it.shape}`; $('cN').textContent = it.note || 'Upload at this size for the sharpest result.';
   const [bw, bh] = box(it.w, it.h, 170); Object.assign($('cB').style, { width: bw + 'px', height: bh + 'px' }); $('cB').className = it.round ? 'round' : ''; $('pop').classList.add('on'); $('cX').focus(); };
 $('lib').addEventListener('click', e => { const b = e.target.closest('.spec'); if (b) open(items[+b.dataset.i]); });
@@ -338,53 +417,74 @@ const close = () => $('pop').classList.remove('on');
 $('cX').onclick = close; $('pop').onclick = e => { if (e.target === $('pop')) close(); }; addEventListener('keydown', e => e.key === 'Escape' && close());
 $('useIt').onclick = () => { $('target').value = items.indexOf(cur); close(); check(); $('checker').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
-/* ---------- checker ---------- */
+/* ---------- checker (drag + zoom cropper) ---------- */
 const tSel = $('target');
 tSel.innerHTML = P.map(p => `<optgroup label="${p.n}">${p.f.map(([n, w, h]) => { const i = items.findIndex(x => x.p === p && x.name === n); return `<option value="${i}">${n} · ${w} × ${h}</option>`; }).join('')}</optgroup>`).join('');
 tSel.value = items.findIndex(x => x.p.id === 'instagram' && x.name === 'Post (Portrait)');
 let img = null; const cv = $('cv'), cx = cv.getContext('2d');
 const SZ = { 'Instagram Reels': { t: 269, r: 65, b: 672, l: 65 }, 'YouTube Shorts': { t: 288, r: 192, b: 672, l: 48 }, 'TikTok': { t: 108, r: 120, b: 320, l: 60 }, 'Universal': { t: 260, r: 90, b: 420, l: 90 } };
 const zoneFor = it => it.p.id === 'youtube' ? 'YouTube Shorts' : it.p.id === 'tiktok' ? 'TikTok' : it.p.id === 'instagram' || it.p.id === 'facebook' ? 'Instagram Reels' : 'Universal';
-function load(file) { if (!file || !file.type.startsWith('image/')) { verdict('bad', 'That file isn\'t an image', 'Use a JPG, PNG, WebP or GIF.'); return; }
-  const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { img = im; $('drop').style.display = 'none'; cv.style.display = 'block'; check(); }; im.src = u; }
+const st = { s: 1, x: 0, y: 0, min: .05, fx: 0, fy: 0, fw: 0, fh: 0, CW: 0, CH: 0 };
 const verdict = (cls, h, p) => { const v = $('verdict'); v.className = 'verdict ' + (cls || ''); v.innerHTML = `<h3>${h}</h3><p>${p}</p>`; };
+function load(file) { if (!file || !file.type.startsWith('image/')) { verdict('bad', 'That file isn\'t an image', 'Use a JPG, PNG, WebP or GIF.'); return; }
+  const im = new Image(); im.onload = () => { img = im; $('drop').style.display = 'none'; $('crop').hidden = false; layout(true); check(); }; im.src = URL.createObjectURL(file); }
+function layout(reset) { if (!img) return; const t = items[+tSel.value], rt = t.w / t.h;
+  st.CW = Math.min($('stage').clientWidth - 40, 620); st.CH = Math.min(Math.max(320, st.CW * .8), 520); cv.width = st.CW * devicePixelRatio; cv.height = st.CH * devicePixelRatio; cv.style.width = st.CW + 'px'; cv.style.height = st.CH + 'px';
+  const pad = 36, aw = st.CW - pad * 2, ah = st.CH - pad * 2; if (aw / ah > rt) { st.fh = ah; st.fw = ah * rt; } else { st.fw = aw; st.fh = aw / rt; } st.fx = (st.CW - st.fw) / 2; st.fy = (st.CH - st.fh) / 2;
+  if (reset) fill(); draw(); }
+const coverS = () => Math.max(st.fw / img.naturalWidth, st.fh / img.naturalHeight), fitS = () => Math.min(st.fw / img.naturalWidth, st.fh / img.naturalHeight);
+function setS(ns, ax = st.fx + st.fw / 2, ay = st.fy + st.fh / 2) { ns = Math.max(fitS() * .5, Math.min(coverS() * 6, ns)); st.x = ax - (ax - st.x) * ns / st.s; st.y = ay - (ay - st.y) * ns / st.s; st.s = ns; syncZoom(); draw(); }
+function fill() { st.s = coverS(); st.x = st.fx + (st.fw - img.naturalWidth * st.s) / 2; st.y = st.fy + (st.fh - img.naturalHeight * st.s) / 2; syncZoom(); draw(); }
+function fit() { st.s = fitS(); st.x = st.fx + (st.fw - img.naturalWidth * st.s) / 2; st.y = st.fy + (st.fh - img.naturalHeight * st.s) / 2; syncZoom(); draw(); }
+function syncZoom() { $('zoom').value = Math.round(st.s / coverS() * 100); $('zv').textContent = $('zoom').value + '%'; }
+function draw() { if (!img) return; const t = items[+tSel.value], d = devicePixelRatio; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, st.CW, st.CH);
+  cx.fillStyle = '#fff'; cx.fillRect(st.fx, st.fy, st.fw, st.fh);
+  cx.drawImage(img, st.x, st.y, img.naturalWidth * st.s, img.naturalHeight * st.s);
+  cx.fillStyle = 'rgba(15,23,42,.66)'; cx.beginPath(); cx.rect(0, 0, st.CW, st.CH); cx.rect(st.fx, st.fy, st.fw, st.fh); cx.fill('evenodd');
+  cx.strokeStyle = '#7c3aed'; cx.lineWidth = 2; cx.strokeRect(st.fx, st.fy, st.fw, st.fh);
+  cx.strokeStyle = 'rgba(255,255,255,.35)'; cx.lineWidth = 1; for (let i = 1; i < 3; i++) { cx.beginPath(); cx.moveTo(st.fx + st.fw * i / 3, st.fy); cx.lineTo(st.fx + st.fw * i / 3, st.fy + st.fh); cx.moveTo(st.fx, st.fy + st.fh * i / 3); cx.lineTo(st.fx + st.fw, st.fy + st.fh * i / 3); cx.stroke(); }
+  const vertical = Math.abs(t.w / t.h - 9 / 16) < .02; $('szToggle').hidden = !vertical;
+  if (vertical && $('szOn').checked) { const z = SZ[zoneFor(t)], k = st.fw / 1080, x = st.fx, y = st.fy, w = st.fw, h = st.fh; cx.fillStyle = 'rgba(244,114,182,.35)';
+    cx.fillRect(x, y, w, z.t * k); cx.fillRect(x, y + h - z.b * k, w, z.b * k); cx.fillRect(x, y + z.t * k, z.l * k, h - (z.t + z.b) * k); cx.fillRect(x + w - z.r * k, y + z.t * k, z.r * k, h - (z.t + z.b) * k);
+    cx.setLineDash([6, 4]); cx.strokeStyle = '#4ade80'; cx.lineWidth = 2; cx.strokeRect(x + z.l * k, y + z.t * k, w - (z.l + z.r) * k, h - (z.t + z.b) * k); cx.setLineDash([]); $('szToggle').lastChild.textContent = ` Show the ${zoneFor(t)} safe zone`; }
+  cx.font = '600 12px Archivo, sans-serif'; cx.fillStyle = '#c4b5fd'; cx.fillText(`${t.name} · ${t.w} × ${t.h}`, st.fx, st.fy - 10);
+  // live crop resolution
+  const srcW = st.fw / st.s, res = Math.round(srcW / t.w * 100); $('mP').textContent = Math.min(res, 999) + '%'; $('mPb').style.width = Math.min(100, res) + '%'; $('mPb').style.background = res >= 100 ? '' : '#db2777';
+  const gaps = st.x > st.fx + .5 || st.y > st.fy + .5 || st.x + img.naturalWidth * st.s < st.fx + st.fw - .5 || st.y + img.naturalHeight * st.s < st.fy + st.fh - .5;
+  $('gapNote').hidden = !gaps; }
 function check() {
-  if (!img) return; const t = items[+tSel.value], W = img.naturalWidth, H = img.naturalHeight, ri = W / H, rt = t.w / t.h;
-  // crop rect (centre) of target ratio inside image
-  let cw = W, ch = H; if (ri > rt) cw = Math.round(H * rt); else ch = Math.round(W / rt); const ox = Math.round((W - cw) / 2), oy = Math.round((H - ch) / 2);
-  const ratioMatch = Math.min(ri, rt) / Math.max(ri, rt) * 100, lost = 100 - (cw * ch) / (W * H) * 100, resPct = Math.round(cw / t.w * 100);
-  // draw
-  const maxW = Math.min(cv.parentElement.clientWidth - 56, 560), sc = Math.min(maxW / W, 500 / H); cv.width = Math.round(W * sc); cv.height = Math.round(H * sc);
-  cx.drawImage(img, 0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(15,35,28,.62)';
-  const x = ox * sc, y = oy * sc, w = cw * sc, h = ch * sc; cx.fillRect(0, 0, cv.width, y); cx.fillRect(0, y + h, cv.width, cv.height - y - h); cx.fillRect(0, y, x, h); cx.fillRect(x + w, y, cv.width - x - w, h);
-  cx.strokeStyle = '#F2D16B'; cx.lineWidth = 2; cx.setLineDash([]); cx.strokeRect(x + 1, y + 1, w - 2, h - 2);
-  const vertical = Math.abs(rt - 9 / 16) < .02; $('szToggle').hidden = !vertical;
-  if (vertical && $('szOn').checked) { const z = SZ[zoneFor(t)], k = w / 1080; cx.fillStyle = 'rgba(255,122,156,.35)'; cx.fillRect(x, y, w, z.t * k); cx.fillRect(x, y + h - z.b * k, w, z.b * k); cx.fillRect(x, y + z.t * k, z.l * k, h - (z.t + z.b) * k); cx.fillRect(x + w - z.r * k, y + z.t * k, z.r * k, h - (z.t + z.b) * k);
-    cx.setLineDash([6, 4]); cx.strokeStyle = '#A6EB8A'; cx.strokeRect(x + z.l * k, y + z.t * k, w - (z.l + z.r) * k, h - (z.t + z.b) * k); cx.setLineDash([]); $('szToggle').lastChild.textContent = ` Show the ${zoneFor(t)} safe zone`; }
-  cx.font = '600 13px Archivo, sans-serif'; cx.fillStyle = '#F2D16B'; cx.fillText(`${t.name} crop`, x + 8, y + 18);
-  // verdict
-  const iR = ratioOf(W, H), exact = W === t.w && H === t.h;
+  if (!img) return; layout(false); const t = items[+tSel.value], W = img.naturalWidth, H = img.naturalHeight, ri = W / H, rt = t.w / t.h;
+  let cw = W, ch = H; if (ri > rt) cw = Math.round(H * rt); else ch = Math.round(W / rt);
+  const ratioMatch = Math.min(ri, rt) / Math.max(ri, rt) * 100, lost = 100 - (cw * ch) / (W * H) * 100, resPct = Math.round(cw / t.w * 100), iR = ratioOf(W, H), exact = W === t.w && H === t.h;
   let cls, head, txt;
   if (exact) { cls = 'good'; head = 'Perfect fit'; txt = `Your image is exactly ${t.w} × ${t.h}. Post it as it is.`; }
-  else if (ratioMatch >= 99.5 && resPct >= 100) { cls = 'good'; head = 'Fits, just resize'; txt = `Same shape as ${t.p.n} ${t.name} (${t.ratio}). It's bigger than needed, which is fine; the platform will scale it down.`; }
-  else if (ratioMatch >= 99.5) { cls = 'warn'; head = 'Right shape, a bit small'; txt = `Same shape as ${t.p.n} ${t.name} (${t.ratio}), but it's ${W}px wide instead of ${t.w}px, so it may look slightly soft.`; }
-  else if (ratioMatch >= 97) { cls = 'warn'; head = 'Almost there'; txt = `Your image is ${W} × ${H} (${iR}). ${t.p.n} ${t.name} is ${t.ratio}, so a thin strip (${lost.toFixed(1)}%) will be trimmed.`; }
-  else { cls = 'bad'; head = `Off by ${(100 - ratioMatch).toFixed(0)}%`; txt = `Your image is ${W} × ${H} (${iR}) but ${t.p.n} ${t.name} needs ${t.ratio}. About ${lost.toFixed(0)}% of it will be cropped, shown dark in the preview.`; }
-  if (resPct < 100 && cls !== 'bad') { cls = 'warn'; head = head === 'Perfect fit' ? head : head; }
+  else if (ratioMatch >= 99.5 && resPct >= 100) { cls = 'good'; head = 'Fits, just resize'; txt = `Same shape as ${t.p.n} ${t.name} (${t.ratio}). Download it below at the exact size.`; }
+  else if (ratioMatch >= 99.5) { cls = 'warn'; head = 'Right shape, a bit small'; txt = `Same shape as ${t.p.n} ${t.name} (${t.ratio}), but ${W}px wide instead of ${t.w}px, so it may look slightly soft.`; }
+  else if (ratioMatch >= 97) { cls = 'warn'; head = 'Almost there'; txt = `Your image is ${W} × ${H} (${iR}). ${t.p.n} ${t.name} is ${t.ratio}, so a thin strip (${lost.toFixed(1)}%) gets trimmed. Drag to choose which part.`; }
+  else { cls = 'bad'; head = `Off by ${(100 - ratioMatch).toFixed(0)}%`; txt = `Your image is ${W} × ${H} (${iR}) but ${t.p.n} ${t.name} needs ${t.ratio}. Drag the image and zoom to pick the part you want, then download it at the right size.`; }
   verdict(cls, head, txt);
-  $('meters').hidden = false; $('mR').textContent = ratioMatch.toFixed(0) + '%'; $('mRb').style.width = ratioMatch + '%'; $('mP').textContent = resPct + '%'; $('mPb').style.width = Math.min(100, resPct) + '%';
-  $('mPb').style.background = resPct >= 100 ? '#2E5B4E' : '#d9486e';
-  const fx = [];
-  if (!exact) { if (ratioMatch < 99) fx.push(`Crop to ${cw} × ${ch} (the yellow box), ${ri > rt ? `cutting ${W - cw}px from the sides` : `cutting ${H - ch}px from the top and bottom`}.`); fx.push(`Then resize to ${t.w} × ${t.h}.`); }
-  if (resPct < 100) fx.push(`It's ${100 - resPct}% smaller than ${t.w}px wide, so it may look soft. Use a larger original if you have one.`);
-  if (vertical) fx.push('Keep text and faces inside the green dashed box.');
+  $('meters').hidden = false; $('mR').textContent = ratioMatch.toFixed(0) + '%'; $('mRb').style.width = ratioMatch + '%';
+  const fx = []; if (ratioMatch < 99.5) fx.push(`About ${lost.toFixed(0)}% of the image sits outside the frame. Drag it to choose what stays.`);
+  if (resPct < 100) fx.push(`At full width it's ${100 - resPct}% smaller than ${t.w}px, so zooming in will soften it further.`);
+  if (Math.abs(rt - 9 / 16) < .02) fx.push('Keep text and faces inside the green dashed box.');
   $('fixes').hidden = !fx.length; $('fixes').innerHTML = fx.map(f => `<li>${f}</li>`).join('');
   const best = items.filter(i => !i.round).map(i => ({ i, d: Math.abs(i.w / i.h - ri) / (i.w / i.h) })).sort((a, b) => a.d - b.d).slice(0, 3).filter(b => b.d < .04);
   $('matches').hidden = !best.length || exact || ratioMatch >= 99.5; $('matches').innerHTML = best.length ? `Fits better as: ${best.map(b => `<button data-t="${items.indexOf(b.i)}">${b.i.p.n} ${b.i.name}</button>`).join(', ')}` : '';
-  $('acts').hidden = false;
+  $('acts').hidden = false; fill();
 }
+// drag / wheel / pinch
+const pts = new Map(); let pinch0 = 0, s0 = 1;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); s0 = st.s; } cv.classList.add('grab'); });
+cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+  if (pts.size === 1) { st.x += e.offsetX - prev[0]; st.y += e.offsetY - prev[1]; draw(); }
+  else if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); setS(s0 * d / pinch0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } });
+['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, e => { pts.delete(e.pointerId); cv.classList.remove('grab'); }));
+cv.addEventListener('wheel', e => { e.preventDefault(); setS(st.s * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.offsetX, e.offsetY); }, { passive: false });
+cv.addEventListener('keydown', e => { const m = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (m) { e.preventDefault(); st.x += m[0]; st.y += m[1]; draw(); } if (e.key === '+' || e.key === '=') setS(st.s * 1.1); if (e.key === '-') setS(st.s / 1.1); });
+$('zoom').addEventListener('input', e => setS(coverS() * e.target.value / 100));
+$('zIn').onclick = () => setS(st.s * 1.15); $('zOut').onclick = () => setS(st.s / 1.15); $('zFill').onclick = fill; $('zFit').onclick = fit;
 $('matches').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tSel.value = b.dataset.t; check(); } });
-tSel.addEventListener('change', check); $('szOn').addEventListener('change', check); addEventListener('resize', () => img && check());
+tSel.addEventListener('change', check); $('szOn').addEventListener('change', draw); addEventListener('resize', () => img && (layout(false), fill()));
 $('file').addEventListener('change', e => load(e.target.files[0]));
 const drop = $('drop');
 drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
@@ -392,29 +492,111 @@ drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') 
 ['dragleave', 'drop'].forEach(ev => $('stage').addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
 $('stage').addEventListener('drop', e => load(e.dataTransfer.files[0]));
 addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) load(f); });
-$('reset').onclick = () => { img = null; cv.style.display = 'none'; drop.style.display = 'flex'; ['meters', 'fixes', 'matches', 'acts', 'szToggle'].forEach(i => $(i).hidden = true); verdict('', 'Waiting for an image', 'Pick where it\'s going, then add an image.'); $('file').value = ''; };
-$('dl').onclick = () => { if (!img) return; const t = items[+tSel.value], W = img.naturalWidth, H = img.naturalHeight, rt = t.w / t.h; let cw = W, ch = H; if (W / H > rt) cw = Math.round(H * rt); else ch = Math.round(W / rt);
-  const o = document.createElement('canvas'); o.width = t.w; o.height = t.h; const c = o.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(img, (W - cw) / 2, (H - ch) / 2, cw, ch, 0, 0, t.w, t.h);
-  o.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${t.p.id}-${t.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${t.w}x${t.h}.jpg`; a.click(); toast.textContent = 'Downloaded'; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1500); }, 'image/jpeg', .92); };
+$('reset').onclick = () => { img = null; $('crop').hidden = true; drop.style.display = 'flex'; ['meters', 'fixes', 'matches', 'acts', 'szToggle', 'gapNote'].forEach(i => $(i).hidden = true); verdict('', 'Waiting for an image', 'Pick where it\'s going, then add an image.'); $('file').value = ''; };
+$('dl').onclick = () => { if (!img) return; const t = items[+tSel.value], k = t.w / st.fw, o = document.createElement('canvas'); o.width = t.w; o.height = t.h; const c = o.getContext('2d');
+  c.fillStyle = '#fff'; c.fillRect(0, 0, t.w, t.h); c.imageSmoothingQuality = 'high'; c.drawImage(img, (st.x - st.fx) * k, (st.y - st.fy) * k, img.naturalWidth * st.s * k, img.naturalHeight * st.s * k);
+  o.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${t.p.id}-${t.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${t.w}x${t.h}.jpg`; a.click(); toast.textContent = `Downloaded at ${t.w} × ${t.h}`; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600); }, 'image/jpeg', .92); };
 
-/* ---------- safe zones ---------- */
-const NOTES = { 'Instagram Reels': 'Top: username and audio. Right: like, comment and share. Bottom: caption.', 'YouTube Shorts': 'From Google\'s vertical video safe zone diagram. Right: buttons. Bottom: channel and title.', 'TikTok': 'Right: the like, comment and share stack. Bottom: caption and sound. Long captions cover more.', 'Universal': 'A 900 × 1240 area that stays clear on Reels, Shorts and TikTok.' };
+/* ---------- safe zones (mock app UI) ---------- */
+const ic = {
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-4.7A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6V3a1.5 1.5 0 0 0-.4-1L13 1 6.6 7.4A2 2 0 0 0 6 8.8V19a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7.1A2 2 0 0 0 22 12z"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(180deg)"><path d="M2 21h4V9H2zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6V3a1.5 1.5 0 0 0-.4-1L13 1 6.6 7.4A2 2 0 0 0 6 8.8V19a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7.1A2 2 0 0 0 22 12z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4v4C7 9 4 14 3 20c2.5-3.5 6-5 11-5v4l7-7.5z"/></svg>',
+  remix: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 2v5h-5M6 22v-5h5"/></svg>',
+  mark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v20l-6-4-6 4z"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+};
+const btn = (i, n) => `<div class="ub">${ic[i]}${n ? `<span>${n}</span>` : ''}</div>`;
+const UI = {
+  'Instagram Reels': { z: SZ['Instagram Reels'], logo: 'instagram', cov: { t: 'Reels title, camera', b: 'Username, caption, audio', l: 'Edge margin', r: 'Like, comment, share' },
+    html: `<div class="u-top"><b>Reels</b><span class="i">${ic.cam}</span></div><div class="u-right">${btn('heart', '12.4K')}${btn('chat', '318')}${btn('send', '')}${btn('dots', '')}<div class="ub sq"></div></div>
+      <div class="u-bot"><div class="who"><i class="av"></i><b>fardinraafi</b><span class="fl">Follow</span></div><p>Your caption sits right here, over the video…</p><p class="au">${ic.music} Original audio</p></div>` },
+  'YouTube Shorts': { z: SZ['YouTube Shorts'], logo: 'youtube', cov: { t: 'Search, menu', b: 'Channel, title, sound', l: 'Edge margin', r: 'Like, dislike, comment, share, remix' },
+    html: `<div class="u-top"><span></span><span class="i">${ic.search}</span><span class="i">${ic.dots}</span></div><div class="u-right">${btn('up', '24K')}${btn('down', 'Dislike')}${btn('chat', '512')}${btn('share', 'Share')}${btn('remix', 'Remix')}<div class="ub sq"></div></div>
+      <div class="u-bot"><div class="who"><i class="av"></i><b>@fardinraafi</b><span class="fl yt">Subscribe</span></div><p>Your Short's title shows here #shorts</p><p class="au">${ic.music} Original sound</p></div>` },
+  'TikTok': { z: SZ['TikTok'], logo: 'tiktok', cov: { t: 'Following, For You', b: 'Username, caption, sound', l: 'Edge margin', r: 'Profile, like, comment, save, share' },
+    html: `<div class="u-top tt"><span>Following</span><b>For You</b><span class="i">${ic.search}</span></div><div class="u-right"><div class="ub"><i class="av big"></i></div>${btn('heart', '98K')}${btn('chat', '1.2K')}${btn('mark', '4K')}${btn('share', '880')}<div class="ub disc"></div></div>
+      <div class="u-bot"><div class="who"><b>@fardinraafi</b></div><p>Caption and hashtags #fyp</p><p class="au">${ic.music} original sound</p></div>` },
+  'Universal': { z: SZ['Universal'], logo: '', cov: { t: 'Top bars on every app', b: 'Captions and names', l: 'Edge margin', r: 'Button stack' },
+    html: `<div class="u-top"><b>Any app</b></div><div class="u-right">${btn('heart', '')}${btn('chat', '')}${btn('send', '')}</div><div class="u-bot"><div class="who"><i class="av"></i><b>you</b></div><p>Captions land here on every platform</p></div>` }
+};
 let szK = 'Instagram Reels';
-$('szTabs').innerHTML = Object.keys(SZ).map((k, i) => `<button class="${i ? '' : 'on'}" data-k="${k}">${k}</button>`).join('');
-const setSZ = k => { szK = k; const z = SZ[k], pc = (v, t) => v / t * 100 + '%';
+$('szTabs').innerHTML = Object.keys(UI).map((k, i) => `<button class="${i ? '' : 'on'}" data-k="${k}">${UI[k].logo ? `<span class="lg" style="width:18px;height:18px;vertical-align:-4px;margin-right:6px">${LOGO[UI[k].logo]}</span>` : ''}${k}</button>`).join('');
+const valOf = (k, z) => k === 'safe' ? `${1080 - z.l - z.r}x${1920 - z.t - z.b}` : `${z[k]}px`;
+const nameOf = { t: 'top', b: 'bottom', l: 'left', r: 'right', safe: 'safe area' };
+const setSZ = k => { szK = k; const { z, html, cov } = UI[k], pc = (v, t) => v / t * 100 + '%';
   Object.assign($('zT').style, { left: 0, right: 0, top: 0, height: pc(z.t, 1920) }); Object.assign($('zB').style, { left: 0, right: 0, bottom: 0, height: pc(z.b, 1920) });
   Object.assign($('zL').style, { left: 0, top: pc(z.t, 1920), bottom: pc(z.b, 1920), width: pc(z.l, 1080) }); Object.assign($('zR').style, { right: 0, top: pc(z.t, 1920), bottom: pc(z.b, 1920), width: pc(z.r, 1080) });
-  const sw = 1080 - z.l - z.r, sh = 1920 - z.t - z.b; Object.assign($('sBox').style, { left: pc(z.l, 1080), right: pc(z.r, 1080), top: pc(z.t, 1920), bottom: pc(z.b, 1920) }); $('sBox').textContent = `${sw} × ${sh}`;
-  $('szRows').innerHTML = `<tr><td>Top</td><td><strong>${z.t}</strong></td></tr><tr><td>Bottom</td><td><strong>${z.b}</strong></td></tr><tr><td>Left</td><td><strong>${z.l}</strong></td></tr><tr><td>Right</td><td><strong>${z.r}</strong></td></tr><tr><td>Safe area</td><td><strong>${sw} × ${sh}</strong></td></tr>`;
+  const sw = 1080 - z.l - z.r, sh = 1920 - z.t - z.b; Object.assign($('sBox').style, { left: pc(z.l, 1080), right: pc(z.r, 1080), top: pc(z.t, 1920), bottom: pc(z.b, 1920) });
+  $('sDim').innerHTML = `<small>Safe area</small>${sw} × ${sh}`; $('ui').innerHTML = html;
+  $('lT').innerHTML = `<small>No-go</small>${z.t} px`; $('lT').style.top = `calc(${pc(z.t, 1920)} / 2)`;
+  $('lB').innerHTML = `<small>No-go</small>${z.b} px`; $('lB').style.bottom = `calc(${pc(z.b, 1920)} / 2)`;
+  $('lL').textContent = `${z.l} px`; $('lR').textContent = `${z.r} px`; $('lL').style.top = $('lR').style.top = `calc(${pc(z.t, 1920)} + 34px)`;
+  $('szRows').innerHTML = ['t', 'b', 'l', 'r'].map(s => `<tr><td>${nameOf[s][0].toUpperCase() + nameOf[s].slice(1)}</td><td><button class="num cell" data-k="${s}">${z[s]} px</button></td><td>${cov[s]}</td></tr>`).join('') + `<tr><td>Safe area</td><td><button class="num cell" data-k="safe">${sw} × ${sh}</button></td><td>Start at x ${z.l}, y ${z.t}</td></tr>`;
   $('szNote').textContent = NOTES[k]; [...$('szTabs').children].forEach(b => b.classList.toggle('on', b.dataset.k === k)); };
-$('szTabs').onclick = e => { const b = e.target.closest('button'); if (b) setSZ(b.dataset.k); }; setSZ(szK);
-$('szCopy').onclick = () => { const z = SZ[szK]; copy(`${szK}: safe area ${1080 - z.l - z.r}x${1920 - z.t - z.b} at x ${z.l}, y ${z.t} on 1080x1920`, `${szK} safe area`); };
-$('szCopyM').onclick = () => { const z = SZ[szK]; copy(`${szK} on 1080x1920: top ${z.t}px, right ${z.r}px, bottom ${z.b}px, left ${z.l}px`, `${szK} margins`); };
+const NOTES = { 'Instagram Reels': 'From Meta\'s placement guidance, shown on a 1080 × 1920 frame. Long captions expand upward, so stay conservative near the bottom.', 'YouTube Shorts': 'From Google\'s official vertical video safe zone diagram.', 'TikTok': 'Common TikTok guidance. Long captions and hashtags can cover more of the bottom.', 'Universal': 'One area that stays clear on Reels, Shorts and TikTok. Design here if you post the same video everywhere.' };
+$('szTabs').onclick = e => { const b = e.target.closest('button'); if (b) setSZ(b.dataset.k); };
+document.getElementById('safe-zones').addEventListener('click', e => { const b = e.target.closest('.num'); if (!b) return; const z = UI[szK].z, k = b.dataset.k; copy(valOf(k, z).replace('px', ''), `${szK} ${nameOf[k]}: ${valOf(k, z)}`); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 500); });
+setSZ(szK);
+$('szCopy').onclick = () => { const z = UI[szK].z; copy(`${szK}: safe area ${1080 - z.l - z.r}x${1920 - z.t - z.b} at x ${z.l}, y ${z.t} on 1080x1920`, `${szK} safe area`); };
+$('szCopyM').onclick = () => { const z = UI[szK].z; copy(`${szK} on 1080x1920: top ${z.t}px, right ${z.r}px, bottom ${z.b}px, left ${z.l}px`, `${szK} margins`); };
+
+/* ---------- vector cheat sheet ---------- */
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function sheetSVG() {
+  const W = 2560, cols = 7, cw = 340, ch = 470, gx = 18, top = 230, x0 = (W - (cols * cw + (cols - 1) * gx)) / 2, H = top + 2 * ch + gx + 200;
+  const lg = (id, x, y, s) => (LOGO[id] || '').replace('<svg ', `<svg x="${x}" y="${y}" width="${s}" height="${s}" `).replace('aria-hidden="true"', '').replace('currentColor', '#0f172a');
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Archivo, Inter, Arial, sans-serif">
+  <defs><linearGradient id="csg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+  <pattern id="csgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs>
+  <rect width="${W}" height="${H}" fill="#f8fafc"/><rect width="${W}" height="${H}" fill="url(#csgrid)" opacity=".6"/><rect width="${W}" height="10" fill="url(#csgrid)"/><rect width="${W}" height="10" fill="url(#csg)"/>
+  <text x="${x0}" y="104" font-size="28" font-weight="700" fill="#7c3aed" letter-spacing="4">SOCIAL MEDIA</text>
+  <text x="${x0}" y="182" font-size="84" font-weight="900" fill="#0f172a">Size Cheat Sheet 2026</text>
+  <text x="${W - x0}" y="104" font-size="30" font-weight="800" fill="#0f172a" text-anchor="end">@fardinraafi</text>
+  <text x="${W - x0}" y="150" font-size="24" fill="#475569" text-anchor="end">fardinraafi.com/projects/social-sizes</text>`;
+  P.forEach((p, i) => { const c = i % cols, r = Math.floor(i / cols), x = x0 + c * (cw + gx), y = top + r * (ch + gx);
+    o += `<g><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="2"/><rect x="${x}" y="${y}" width="${cw}" height="8" rx="4" fill="${p.c}"/>
+    ${lg(p.id, x + 22, y + 30, 46)}<text x="${x + 80}" y="${y + 58}" font-size="26" font-weight="800" fill="#0f172a">${esc(p.n)}</text><text x="${x + 80}" y="${y + 84}" font-size="15" fill="#64748b">${esc(p.s)}</text>`;
+    p.f.slice(0, 6).forEach(([n, w, h, , , round], j) => { const cc = j % 3, rr = Math.floor(j / 3), bx = x + 16 + cc * 104, by = y + 112 + rr * 176, max = 66, rt = w / h;
+      const sw = rt >= 1 ? max : Math.max(16, max * rt), sh = rt >= 1 ? Math.max(12, max / rt) : max, sx = bx + (96 - sw) / 2, sy = by + 6 + (max - sh);
+      o += round ? `<circle cx="${bx + 48}" cy="${by + 6 + max / 2}" r="${max / 2 - 2}" fill="${p.c}"/>` : `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="6" fill="${p.c}"/>`;
+      o += `<text x="${bx + 48}" y="${by + 102}" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">${round ? '1:1' : ratioOf(w, h)}</text><text x="${bx + 48}" y="${by + 124}" font-size="13" fill="#475569" text-anchor="middle">${esc(n.length > 17 ? n.slice(0, 16) + '…' : n)}</text><text x="${bx + 48}" y="${by + 145}" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">${w} × ${h}</text>`; });
+    o += '</g>'; });
+  const fy = top + 2 * ch + gx + 40; o += `<rect x="${x0}" y="${fy}" width="${W - 2 * x0}" height="120" rx="18" fill="#0f172a"/><text x="${x0 + 30}" y="${fy + 50}" font-size="24" font-weight="800" fill="#fff">Quick tips</text>
+  <text x="${x0 + 30}" y="${fy + 88}" font-size="18" fill="#cbd5e1">Design at 1080px wide · keep key content centred · 4:5 and 9:16 take the most screen · preview on your phone before posting</text>
+  <text x="${W - x0 - 30}" y="${fy + 50}" font-size="20" font-weight="700" fill="#c4b5fd" text-anchor="end">1:1 · 4:5 · 3:4 · 9:16 · 16:9 · 2:3 · 3:1 · 4:1</text><text x="${W - x0 - 30}" y="${fy + 88}" font-size="16" fill="#94a3b8" text-anchor="end">Common aspect ratios</text></svg>`;
+  return o; }
+const svgStr = sheetSVG(); $('sheetPrev').innerHTML = svgStr;
+const lb = $('lb'), lbIn = $('lbIn'); lbIn.innerHTML = svgStr; const v = { s: 1, x: 0, y: 0 };
+const apply = () => lbIn.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.s})`;
+const resetV = () => { const r = lb.getBoundingClientRect(), sv = lbIn.firstElementChild; const k = Math.min(r.width / 2560, (r.height - 70) / sv.viewBox.baseVal.height) * .96; v.s = k; v.x = (r.width - 2560 * k) / 2; v.y = (r.height - sv.viewBox.baseVal.height * k) / 2 + 20; apply(); };
+const zoomAt = (ns, ax, ay) => { ns = Math.max(.15, Math.min(4, ns)); v.x = ax - (ax - v.x) * ns / v.s; v.y = ay - (ay - v.y) * ns / v.s; v.s = ns; apply(); };
+$('sheetPrev').addEventListener('keydown', e => { if (e.key === 'Enter') $('sheetPrev').click(); });
+$('sheetOpen').onclick = $('sheetPrev').onclick = () => { lb.classList.add('on'); document.body.style.overflow = 'hidden'; requestAnimationFrame(resetV); };
+const closeLb = () => { lb.classList.remove('on'); document.body.style.overflow = ''; };
+$('lbX').onclick = closeLb; addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+$('lbIn2').onclick = () => { const r = lb.getBoundingClientRect(); zoomAt(v.s * 1.3, r.width / 2, r.height / 2); };
+$('lbOut').onclick = () => { const r = lb.getBoundingClientRect(); zoomAt(v.s / 1.3, r.width / 2, r.height / 2); }; $('lbFit').onclick = resetV;
+lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(v.s * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX, e.clientY); }, { passive: false });
+const lp = new Map(); let d0 = 0, ls0 = 1;
+lb.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; lb.setPointerCapture(e.pointerId); lp.set(e.pointerId, [e.clientX, e.clientY]); if (lp.size === 2) { const [a, b] = [...lp.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); ls0 = v.s; } });
+lb.addEventListener('pointermove', e => { if (!lp.has(e.pointerId)) return; const pr = lp.get(e.pointerId); lp.set(e.pointerId, [e.clientX, e.clientY]);
+  if (lp.size === 1) { v.x += e.clientX - pr[0]; v.y += e.clientY - pr[1]; apply(); } else { const [a, b] = [...lp.values()]; zoomAt(ls0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / d0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } });
+['pointerup', 'pointercancel'].forEach(ev => lb.addEventListener(ev, e => lp.delete(e.pointerId)));
+const dlBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); };
+$('sheetSvg').onclick = () => dlBlob(new Blob([svgStr], { type: 'image/svg+xml' }), 'social-media-size-cheat-sheet-2026-fardinraafi.svg');
+$('sheetPng').onclick = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(b => dlBlob(b, 'social-media-size-cheat-sheet-2026-fardinraafi.png')); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr); };
 
 /* ---------- ratios ---------- */
 const RT = [['1:1', 'Posts, profiles'], ['4:5', 'Feed posts'], ['3:4', 'IG grid, photo posts'], ['9:16', 'Stories, Reels, Shorts'], ['16:9', 'YouTube, covers'], ['2:3', 'Pinterest'], ['3:1', 'X header'], ['4:1', 'LinkedIn banner'], ['1.91:1', 'Link previews']];
 $('ratioGrid').innerHTML = RT.map(([r, u]) => { const [a, b] = r.split(':').map(Number); const [w, h] = box(a, b, 64); return `<button class="ratio" data-r="${r}"><div class="frame"><b style="width:${w}px;height:${h}px"></b></div><strong>${r}</strong><span>${u}</span></button>`; }).join('');
-$('ratioGrid').onclick = e => { const b = e.target.closest('.ratio'); if (!b) return; fR = b.dataset.r; fP = 'all'; fS = 'all'; $('pf').value = 'all'; [...$('seg').children].forEach((x, i) => x.classList.toggle('on', !i)); render(); $('sizes').scrollIntoView({ behavior: 'smooth' }); };
+$('ratioGrid').onclick = e => { const b = e.target.closest('.ratio'); if (!b) return; fR = b.dataset.r; fP = 'all'; fS = 'all'; [...$('pfr').children].forEach((x, i) => x.classList.toggle('on', !i)); [...$('seg').children].forEach((x, i) => x.classList.toggle('on', !i)); render(); $('sizes').scrollIntoView({ behavior: 'smooth' }); };
 })();
 </script>
 <script src="/fifi.js?v=20261207a" defer></script>
