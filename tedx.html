@@ -211,8 +211,8 @@ ul.ticks li{transition:transform .3s,color .3s}ul.ticks li:hover{transform:trans
 /* full-screen zoom */
 .zoom{height:260vh;position:relative}
 .zoom-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.zoom-img{position:absolute;left:50%;top:55%;width:100vw;height:100vh;transform:translate(-50%,-50%) scale(.42);border-radius:40px;overflow:hidden;box-shadow:0 60px 160px -40px rgba(230,43,30,.8);will-change:transform,border-radius;cursor:zoom-in}
-.zoom-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);will-change:transform}
+.zoom-img{position:absolute;left:50%;top:55%;width:min(100vw,calc((100vh - 40px) * 1.5));height:auto;aspect-ratio:3/2;background:#000;transform:translate(-50%,-50%) scale(.42);border-radius:40px;overflow:hidden;box-shadow:0 60px 160px -40px rgba(230,43,30,.8);will-change:transform,border-radius;cursor:zoom-in}
+.zoom-img img{width:100%;height:100%;object-fit:contain;object-position:center top;will-change:transform}
 .zoom-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 50%,rgba(0,0,0,.85));opacity:var(--o,0)}
 .zoom-top{position:absolute;top:13vh;left:0;right:0;text-align:center;z-index:2;padding:0 2rem}
 .zoom-top .kick{justify-content:center}
@@ -667,8 +667,8 @@ h2.big{font-size:clamp(3rem,8vw,7rem)}.split h2.big{font-size:clamp(2.8rem,5.6vw
   const zoom = document.getElementById('zoom'), zImg = document.getElementById('zoomImg'), zIn = zImg.querySelector('img'), zTop = document.getElementById('zoomTop'), zTxt = document.getElementById('zoomTxt');
   const zoomTick = () => { const r = zoom.getBoundingClientRect(), total = r.height - innerHeight; let p = Math.min(1, Math.max(0, -r.top / total)); if (reduce) p = 1;
     const e = p < .7 ? p / .7 : 1, ease = 1 - Math.pow(1 - e, 3);
-    zImg.style.transform = `translate(-50%,-50%) scale(${.42 + .58 * ease})`; zImg.style.top = (64 - 14 * ease) + '%'; zImg.style.borderRadius = (40 * (1 - ease)) + 'px';
-    zIn.style.transform = `scale(${1.25 - .25 * ease})`; zImg.style.setProperty('--o', ease);
+    zImg.style.transform = `translate(-50%,-50%) scale(${.42 + .58 * ease})`; zImg.style.top = (64 - 11 * ease) + '%'; zImg.style.borderRadius = (40 * (1 - ease)) + 'px';
+    zIn.style.transform = 'none'; zImg.style.setProperty('--o', ease);
     zTop.style.opacity = Math.max(0, 1 - Math.max(0, (p - .08) / .18)); zTop.style.transform = `translateY(${-160 * Math.max(0, p - .08)}px)`;
     const t = Math.max(0, (p - .62) / .3); zTxt.style.opacity = Math.min(1, t); zTxt.style.transform = `translateY(${40 * (1 - Math.min(1, t))}px)`; };
   addEventListener('scroll', zoomTick, { passive: true }); addEventListener('resize', zoomTick); zoomTick();
