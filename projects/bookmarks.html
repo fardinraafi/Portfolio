@@ -327,6 +327,7 @@
         .bm-most { display: flex; gap: .6rem; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
         .bm-most .bm { flex: 0 0 auto; padding-right: 2rem; min-height: 54px; }
         .bm-rank { font: 800 .75rem 'Clash Display', 'Syne', sans-serif; color: var(--c2); width: 22px; }
+        body.dark-mode .bm-rank { color: #A78BFA; }
         .bm-empty { text-align: center; color: var(--text-muted); padding: 2rem 0; display: none; }
         .bm-meta { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
         .bm-meta span { font: 700 .78rem 'DM Sans', sans-serif; padding: 6px 12px; border-radius: 100px; color: var(--text-main); background: rgba(148,163,184,.1); border: 1px solid rgba(148,163,184,.2); }
@@ -349,7 +350,7 @@
 </head>
 <body class="dark-mode">
 <script>try{if(localStorage.getItem("theme")==="light")document.body.classList.remove("dark-mode");else document.body.classList.add("dark-mode")}catch(e){}</script>
-<canvas id="neural-canvas"></canvas>
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
 <div class="bg-mesh"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
 <nav class="top-nav"></nav>
 
@@ -583,11 +584,12 @@
             }
         }
 
+        window.__nnStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // reduced motion: draw one still frame
         function animate() {
-            requestAnimationFrame(animate); if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
+            requestAnimationFrame(animate); if (window.__nnStill && window.__nnDrawn) return; if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
             ctx.clearRect(0, 0, width, height);
             for (let i = 0; i < particles.length; i++) particles[i].update();
-            connect();
+            connect(); window.__nnDrawn = true;
         }
 
         init();

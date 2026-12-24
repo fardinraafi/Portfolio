@@ -162,9 +162,10 @@
 <style>html.dm-phone .error-content { justify-content: flex-start !important; padding-top: 220px !important; }</style>
 </head>
 <body class="error-page dark-mode">
-    <canvas id="neural-canvas"></canvas>
+<a class="skip-link" href="#main-content">Skip to content</a>
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
 
-    <main class="error-content">
+    <main class="error-content" id="main-content" tabindex="-1">
         <div class="fifi-row">
             <div class="fifi-404" id="fifiFace" title="Poke Fifi"><img src="/misc_img/avatar.jpg" alt="Fifi, Fardin's AI sidekick" width="54" height="54"></div>
             <div class="fifi-say" id="fifiSay" aria-live="polite"></div>
@@ -623,14 +624,15 @@
             }
         }
 
+        window.__nnStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // reduced motion: draw one still frame
         function animate() {
-            requestAnimationFrame(animate); if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
+            requestAnimationFrame(animate); if (window.__nnStill && window.__nnDrawn) return; if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
             ctx.clearRect(0, 0, width, height);
             
             for (let i = 0; i < particles.length; i++) {
                 particles[i].update();
             }
-            connect();
+            connect(); window.__nnDrawn = true;
         }
 
         init();

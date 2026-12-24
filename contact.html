@@ -325,7 +325,8 @@ body:not(.dark-mode) .book-step { background: rgba(255, 255, 255, 0.75); border-
 .social-head .section-title::after { flex: 1; max-width: 100px; }
 .social-head h2 { font-family: 'Clash Display', 'Syne', sans-serif; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
 .soc-extra { text-align: center; margin: 1.4rem 0 0; font-size: .8rem; }
-.soc-extra a { color: var(--text-light, #94A3B8); text-decoration: none; opacity: .75; border-bottom: 1px dashed currentColor; transition: opacity .2s, color .2s; }
+.soc-extra a { color: var(--text-light, #94A3B8); text-decoration: none; opacity: 1; border-bottom: 1px dashed currentColor; transition: opacity .2s, color .2s; }
+body.dark-mode .soc-extra a { color: #94A3B8; }
 .soc-extra a:hover { opacity: 1; color: var(--c2); }
 .social-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 1280px) { .social-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -522,8 +523,10 @@ body.dark-mode .talk-label { color: #C4B5FD; }
 }
 body.dark-mode .talk-chip { background: rgba(30, 41, 59, 0.5); border-color: rgba(255, 255, 255, 0.07); }
 .talk-chip:hover { color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); border-color: transparent; box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35); }
-.talk-chip.ghost { background: transparent; color: transparent; -webkit-text-stroke: 1px rgba(124, 58, 237, 0.55); }
-body.dark-mode .talk-chip.ghost { -webkit-text-stroke-color: rgba(196, 181, 253, 0.5); }
+.talk-chip.ghost { background: transparent; color: transparent; -webkit-text-stroke: 1px rgba(124, 58, 237, 0.85); }
+body.dark-mode .talk-chip.ghost { -webkit-text-stroke-color: rgba(196, 181, 253, 0.85); }
+.talk-row:hover .talk-track, .talk-row:focus-within .talk-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .talk-track { animation: none; } }
 
 /* "or book a call" under the form */
 .or-book { display: flex; flex-direction: column; align-items: center; gap: .55rem; margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px dashed rgba(124,58,237,.3); }
@@ -681,6 +684,8 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
 
 <!-- Nav content is injected by main.js -->
 <nav class="top-nav"></nav>
+
+<main id="main-content" tabindex="-1">
 
 <div class="epic-contact-wrapper">
     <!-- LEFT: intro, contact cards, FAQ -->
@@ -945,10 +950,12 @@ body.dark-mode .sky-time small { color: #C4B5FD; }
 </section>
 
 <!-- Footer content is injected by main.js -->
+</main>
+
 <footer class="site-footer"></footer>
-<div class="contact-banner-wrapper">
+<aside class="contact-banner-wrapper" aria-label="Brand banner">
     <picture><source media="(max-width: 900px)" srcset="/misc_img/banner-mobile.webp" width="1200" height="630"><img src="/misc_img/opt/behance-banner.webp" width="1600" height="205" decoding="async" alt="Fardin Rahman Khan Raafi - Where Growth Meets Marketing" loading="lazy" onerror="this.style.display='none'"></picture>
-</div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite">✓ <span id="toastText">Email copied</span></div>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
@@ -1492,11 +1499,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const topics2 = ['CRM & Outreach', 'Motion Design', 'AI in Marketing', 'Campaign Ideas', 'Personal Branding', 'Product Launches', 'Career Chats'];
     const fill = (id, list) => {
         const el = document.getElementById(id); if (!el) return;
-        const half = [...list, ...list].map((t, i) => `<span class="talk-chip${i % 3 === 1 ? ' ghost' : ''}">${t}</span>`).join('');
-        el.innerHTML = half + half;
+        const chip = (t, i, live) => `<span class="talk-chip${i % 3 === 1 ? ' ghost' : ''}"${live ? ` role="button" tabindex="0" aria-label="Let's talk about ${t}"` : ' aria-hidden="true"'}>${t}</span>`;
+        const doubled = [...list, ...list];
+        // only the first copy of each topic is exposed to keyboard and screen readers; the loop copies are visual only
+        el.innerHTML = doubled.map((t, i) => chip(t, i, i < list.length)).join('') + doubled.map((t, i) => chip(t, i, false)).join('');
     };
     fill('talkRow1', topics1); fill('talkRow2', topics2);
     // clicking a topic chip pre-fills the subject and jumps to the form
+    document.querySelectorAll('.talk-chip[role="button"]').forEach(c => c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } }));
     document.querySelectorAll('.talk-chip').forEach(c => c.addEventListener('click', () => {
         const subj = document.getElementById('f-subject');
         subj.value = `Let's talk about ${c.textContent}`;

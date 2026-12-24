@@ -1176,7 +1176,7 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
 </div>
 
 <!-- The Interactive Physics Canvas Engine -->
-<canvas id="neural-canvas"></canvas>
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
     <div class="cursor-glow" aria-hidden="true"></div>
 
 <div class="bg-mesh">
@@ -1193,6 +1193,8 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
 
 <!-- Nav content is injected by main.js -->
 <nav class="top-nav"></nav>
+
+<main id="main-content" tabindex="-1">
 
 <!-- =========================================
      HERO
@@ -1219,14 +1221,14 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
         </div>
 
         <div class="status-row">
-            <div class="live-status-widget" id="liveStatusBtn">
+            <div class="live-status-widget" id="liveStatusBtn" role="button" tabindex="0" aria-describedby="liveStatusTip">
                 <div class="status-dot"></div>
                 <div class="status-text-container">
                     <span id="live-status-text">Open to marketing &amp; website projects</span>
                 </div>
-                <div class="status-tooltip">Click to copy email</div>
+                <div class="status-tooltip" id="liveStatusTip">Click to copy email</div>
             </div>
-            <button type="button" class="fifi-live" id="fifiLive" aria-label="Chat with Fifi, Fardin's AI assistant"><img src="/misc_img/avatar.jpg" alt="" width="26" height="26"><span class="dot"></span><span id="fifiLiveTxt">Fifi is online · ask me anything</span></button>
+            <button type="button" class="fifi-live" id="fifiLive"><img src="/misc_img/avatar.jpg" alt="" width="26" height="26"><span class="dot" aria-hidden="true"></span><span id="fifiLiveTxt">Fifi is online · ask me anything</span><span class="sr-only">, chat with Fardin's AI assistant</span></button>
         </div>
         <script>
         (() => {
@@ -1335,7 +1337,7 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
         <div class="txf-btns"><a class="txf-btn" href="/tedx">Explore the brand journey ➔</a><a class="txf-btn gh" href="/tedx#faq">Quick FAQ</a></div>
     </div>
     <div class="txf-media">
-        <a class="txf-main" href="/tedx" aria-label="Open the TEDxUttara 2025 case study"><img loading="lazy" decoding="async" src="/misc_img/tedx/x-monument.webp" alt="TEDxUttara 2025 key visual: a giant red X beside the Uttara metro, designed by Fardin Raafi" loading="lazy" decoding="async"><span class="txf-badge">🏆 Best Department</span></a>
+        <a class="txf-main" href="/tedx"><img src="/misc_img/tedx/x-monument.webp" alt="Open the TEDxUttara 2025 case study: key visual of a giant red X beside the Uttara metro, designed by Fardin Raafi" loading="lazy" decoding="async"><span class="txf-badge">🏆 Best Department</span></a>
         <div class="txf-row"><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/earlybird-type.webp" alt="Early Bird typography" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/intro.webp" alt="Organizer card" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/vendors.webp" alt="Call for vendors" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/partner-puzzle.webp" alt="Partnership puzzle" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/story-phone.webp" alt="Story countdown" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/metro.webp" alt="Metro billboard" loading="lazy" decoding="async"></a></div>
     </div>
 </div>
@@ -1399,7 +1401,7 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
         </div>
     </aside>
 
-    <main class="content-feed">
+    <div class="content-feed">
 
         <!-- AT A GLANCE -->
         <section class="glass-card glance fx-reveal" aria-label="At a glance">
@@ -1697,7 +1699,7 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
             </form>
             <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 1.5rem;">100% free. Unsubscribe anytime. Instant access.</p>
         </section>
-    </main>
+    </div>
 </div>
 
 <!-- =========================================
@@ -2094,10 +2096,12 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Fardin Rahman Khan Raafi (Fardin Raafi) is a B2B Marketing Executive at Augmex Technologies in Dhaka, Bangladesh, specialising in lead generation, content marketing and design. In 2026 he drove 340K+ organic views and grew the sneaker brand FYGO from 0 to 17K+ followers."}}, {"@type": "Question", "name": "What does Fardin Raafi do at Augmex Technologies?", "acceptedAnswer": {"@type": "Answer", "text": "As Marketing Executive at Augmex Technologies Ltd., he runs B2B lead generation for European and Australian markets, manages and enriches CRM data (40,000+ records), and handles content marketing and graphic and motion design for Augmex and its sneaker brand FYGO."}}, {"@type": "Question", "name": "What are Fardin Raafi's biggest marketing results?", "acceptedAnswer": {"@type": "Answer", "text": "In 2026 his content drove 340K+ organic views: about 180K organic reach for Augmex, and FYGO grew from 0 to 17K+ followers with over 20 lakh taka in sales and 300+ customers in five months."}}, {"@type": "Question", "name": "What awards has Fardin Raafi won?", "acceptedAnswer": {"@type": "Answer", "text": "He is BASIS Leader of the Year 2024, was selected for the Aspire Leaders Program 2026 (Aspire Institute, founded at Harvard Business School), and won a 70% CSCA scholarship at the ISCEA Global Case Competition 2025. He holds 58 professional certificates."}}, {"@type": "Question", "name": "Where did Fardin Raafi study?", "acceptedAnswer": {"@type": "Answer", "text": "He has a BBA in Marketing from Bangladesh University of Business and Technology (BUBT), graduating with a CGPA of 3.81, and is Head of Corporate & Alumni Relations at the BUBT Career Guidance Office."}}, {"@type": "Question", "name": "What did Fardin Raafi do at TEDxUttara?", "acceptedAnswer": {"@type": "Answer", "text": "He was Executive, Branding & Graphics for TEDxUttara 2025. He led 150+ assets, a 47-partner sponsor cover, ticket funnels and the giant red X key visual, and his team won Best Department. Case study: fardinraafi.com/tedx"}}, {"@type": "Question", "name": "What free tools has Fardin Raafi built?", "acceptedAnswer": {"@type": "Answer", "text": "He built Hook Lab (a hook analyzer with a scroll-stop score), Swipe the Hook (a Tinder-style hook game), Caption Maker (AI captions in 7 styles) and My Bookmarks (120 free tools), all free at fardinraafi.com/projects."}}, {"@type": "Question", "name": "How can I contact or hire Fardin Raafi?", "acceptedAnswer": {"@type": "Answer", "text": "Use the contact form at fardinraafi.com/contact, email fardinraafi@gmail.com, or book a 30-minute call at calendly.com/fardinraafi/30min."}}]}</script>
 </section>
 
+</main>
+
 <footer class="site-footer"></footer>
-<div class="contact-banner-wrapper">
+<aside class="contact-banner-wrapper" aria-label="Brand banner">
     <picture><source media="(max-width: 900px)" srcset="/misc_img/banner-mobile.webp" width="1200" height="630"><img src="/misc_img/opt/behance-banner.webp" width="1600" height="205" decoding="async" alt="Fardin Rahman Khan Raafi - Where Growth Meets Marketing" loading="lazy" onerror="this.style.display='none'"></picture>
-</div>
+</aside>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
 <!-- Blog cards are duplicated BEFORE main.js runs, so page transitions work on the copies too -->
@@ -2513,12 +2517,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        window.__nnStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // reduced motion: draw one still frame
         function animate() {
-            requestAnimationFrame(animate); if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
+            requestAnimationFrame(animate); if (window.__nnStill && window.__nnDrawn) return; if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
             if (document.hidden) return;
             ctx.clearRect(0, 0, width, height);
             for (let i = 0; i < particles.length; i++) particles[i].update();
-            connect();
+            connect(); window.__nnDrawn = true;
         }
         init();
         animate();

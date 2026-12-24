@@ -286,7 +286,7 @@
 </div>
 
 <!-- The Interactive Physics Canvas Engine -->
-<canvas id="neural-canvas"></canvas>
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
 
 <div class="bg-mesh">
     <div class="blob blob-1"></div>
@@ -297,7 +297,9 @@
 <!-- Nav injected by main.js -->
 <nav class="top-nav"></nav>
 
-<main class="layout-wrapper single-column">
+<main id="main-content" tabindex="-1">
+
+<div class="layout-wrapper single-column">
     
     <!-- HEADER SECTION -->
     <div class="resources-header reveal">
@@ -312,6 +314,7 @@
     </div>
 
     <!-- RESOURCES GRID -->
+    <h2 class="sr-only">All resources</h2>
     <div class="resources-grid">
         
         <!-- CARD 1: Self-Training Guidebook -->
@@ -342,7 +345,7 @@
         </a>
 
     </div>
-</main>
+</div>
 
 <!-- EPIC SAAS-STYLE FULL-WIDTH CTA SECTION (Centered, No Image) -->
 <section class="final-cta-section">
@@ -372,6 +375,8 @@
 
 
 <!-- Footer injected by main.js -->
+</main>
+
 <footer class="site-footer"></footer>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
@@ -514,11 +519,12 @@
             }
         }
 
+        window.__nnStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // reduced motion: draw one still frame
         function animate() {
-            requestAnimationFrame(animate); if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
+            requestAnimationFrame(animate); if (window.__nnStill && window.__nnDrawn) return; if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
             ctx.clearRect(0, 0, width, height);
             for (let i = 0; i < particles.length; i++) particles[i].update();
-            connect();
+            connect(); window.__nnDrawn = true;
         }
 
         init();

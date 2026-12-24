@@ -587,14 +587,16 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
 <script>try{if(localStorage.getItem("theme")==="light")document.body.classList.remove("dark-mode");else document.body.classList.add("dark-mode")}catch(e){}</script>
 
 <div class="cursor-glow" aria-hidden="true"></div>
-<canvas id="neural-canvas"></canvas>
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
 <div class="bg-mesh"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
 <div class="year-bg" id="yearBg" aria-hidden="true"><span>2026</span></div>
 <div class="side-progress" id="sideProgress" aria-hidden="true"><i></i><b id="sideLabel"></b></div>
 
 <nav class="top-nav"></nav>
 
-<main class="page">
+<main id="main-content" tabindex="-1">
+
+<div class="page">
 
     <!-- 1. HERO -->
     <section class="hero">
@@ -714,7 +716,7 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
         </div>
         <svg class="radar" id="radar" viewBox="-180 -170 360 340"></svg>
     </section>
-</main>
+</div>
 
 <!-- 10. CTA -->
 <section class="final-cta-section fx">
@@ -730,6 +732,8 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
     </div>
     <div class="glowing-line-container bottom-line"><div class="glowing-orb orb-left-right"><div class="orb-head"></div></div></div>
 </section>
+
+</main>
 
 <footer class="site-footer"></footer>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>

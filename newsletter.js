@@ -19,7 +19,7 @@ body.light-mode .nl-form input[type=email]{background:#fff;color:#0f172a}
     document.querySelectorAll('[data-newsletter]').forEach(el => {
         const small = el.dataset.newsletter === 'small';
         el.className = 'nl-box' + (small ? ' nl-small' : '');
-        el.innerHTML = `<h3>${small ? 'Liked this? Get the next one first 📬' : 'Get new posts in your inbox 📬'}</h3>
+        el.innerHTML = `<h3 role="heading" aria-level="2">${small ? 'Liked this? Get the next one first 📬' : 'Get new posts in your inbox 📬'}</h3>
 <p>B2B growth, marketing and AI, written from real work. One email per new post. No spam, unsubscribe anytime.</p>
 <form class="nl-form" novalidate>
 <label class="nl-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
