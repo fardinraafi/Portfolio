@@ -24,6 +24,7 @@ module.exports = async (req, res) => {
     if (req.query.__r === 'track') return require('./_track.js')(req, res);
     if (req.query.__r === 'ins') return require('./_insights2.js')(req, res);
     if (req.query.__r === 'content') return require('./_content.js')(req, res);
+    if (req.query.__r === 'studio') return require('./_studio.js')(req, res);
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex');
     if (!R.enabled) return res.status(503).json({ error: 'Redis not connected' });
