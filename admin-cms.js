@@ -30,7 +30,6 @@ const marked = () => need(CDN + 'marked/12.0.2/marked.min.js').then(() => window
 /* ---------- styles for the new views ---------- */
 const st = document.createElement('style');
 st.textContent = `
-.side .sec{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#64748b;padding:.9rem .8rem .3rem;font-weight:700}
 .grid2{display:grid;grid-template-columns:2fr 1fr;gap:1rem}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:1100px){.grid2,.grid3{grid-template-columns:1fr}}
 .chart{width:100%;height:220px;display:block}
@@ -38,39 +37,38 @@ st.textContent = `
 .bars .row i{position:absolute;left:0;top:3px;bottom:3px;background:linear-gradient(90deg,rgba(37,99,235,.28),rgba(124,58,237,.18));border-radius:6px;z-index:0}
 .bars .row span,.bars .row b{position:relative;z-index:1;padding:0 .5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--line)}
-.pill.ok{color:#86efac;border-color:rgba(74,222,128,.4)}.pill.bad{color:#fca5a5;border-color:rgba(248,113,113,.4)}.pill.wait{color:#fde68a;border-color:rgba(251,191,36,.4)}
+.pill.ok{color:var(--ok);border-color:rgba(74,222,128,.45)}.pill.bad{color:var(--bad);border-color:rgba(248,113,113,.45)}.pill.wait{color:var(--warn);border-color:rgba(251,191,36,.5)}
 .flist{max-height:calc(100vh - 230px);overflow:auto;display:grid;gap:2px}
-.flist button{display:flex;justify-content:space-between;gap:.5rem;text-align:left;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--txt);font-size:.86rem}
+.flist button{display:flex;justify-content:space-between;gap:.5rem;text-align:left;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--txt);font-size:.86rem}.flist .sec{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);font-weight:700}
 .flist button:hover,.flist button.on{background:rgba(124,58,237,.2)}
 .flist small{color:var(--mut)}
 .edwrap{display:grid;grid-template-columns:260px 1fr;gap:1rem}@media(max-width:900px){.edwrap{grid-template-columns:1fr}.flist{max-height:240px}}
 .tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.8rem}.tabs button{padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:600;font-size:.86rem}
-.tabs button.on{background:linear-gradient(90deg,rgba(37,99,235,.3),rgba(124,58,237,.25));color:#fff;border-color:transparent}
+.tabs button.on{background:var(--active);color:var(--head);border-color:rgba(124,58,237,.45)}
 .CodeMirror{height:calc(100vh - 290px);min-height:380px;border-radius:12px;font-size:13px;border:1px solid var(--line)}
 iframe.pv{width:100%;height:calc(100vh - 290px);min-height:380px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .qt{display:grid;gap:.55rem;max-height:calc(100vh - 290px);overflow:auto;padding-right:.3rem}
-.qt label{display:grid;gap:.2rem;font-size:.75rem;color:var(--mut)}.qt label em{font-style:normal;color:#a78bfa;font-weight:700}
+.qt label{display:grid;gap:.2rem;font-size:.75rem;color:var(--mut)}.qt label em{font-style:normal;color:var(--accent);font-weight:700}
 .qt textarea{min-height:42px;font-size:.92rem}.qt textarea.ch{border-color:#fbbf24}
 .seo-row{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line);font-size:.88rem}
-.len{font-size:.74rem;font-weight:700}.len.ok{color:#86efac}.len.bad{color:#fca5a5}
+.len{font-size:.74rem;font-weight:700}.len.ok{color:var(--ok)}.len.bad{color:var(--bad)}
 .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
 .media .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;font-size:.74rem;color:var(--mut);cursor:pointer;overflow:hidden}
-.media .it img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#020617;border-radius:8px;display:block;margin-bottom:4px}
+.media .it img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--bg);border-radius:8px;display:block;margin-bottom:4px}
 .media .it span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.drop{border:2px dashed rgba(167,139,250,.45);border-radius:16px;padding:1.4rem;text-align:center;color:var(--mut);transition:.2s}.drop.on{border-color:#4ade80;background:rgba(74,222,128,.06)}
+.drop{border:2px dashed rgba(167,139,250,.6);border-radius:16px;padding:1.4rem;text-align:center;color:var(--mut);transition:.2s}.drop.on{border-color:#4ade80;background:rgba(74,222,128,.06)}
 .blogrow{display:grid;grid-template-columns:96px 1fr auto;gap:.9rem;align-items:center;padding:.6rem;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:.5rem}
 .blogrow img{width:96px;height:60px;object-fit:cover;border-radius:8px;background:#1e293b}
 .md-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:1000px){.md-wrap{grid-template-columns:1fr}}
 .md-prev{background:#fff;color:#0f172a;border-radius:12px;padding:1.2rem 1.4rem;max-height:640px;overflow:auto;font:16px/1.7 Georgia,serif}.md-prev img{max-width:100%}
 .md-prev h2,.md-prev h3{font-family:system-ui}
 .pal{position:fixed;inset:0;z-index:200;background:rgba(2,6,23,.7);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
-.pal.on{display:flex}.pal div{width:min(560px,92vw);background:#0f172a;border:1px solid rgba(167,139,250,.4);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pal.on{display:flex}.pal div{width:min(560px,92vw);background:var(--pop);border:1px solid rgba(167,139,250,.4);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 .pal input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:1.05rem;background:transparent}
 .pal ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}.pal li{padding:10px 12px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between}
-.pal li.on,.pal li:hover{background:rgba(124,58,237,.25)}.pal li small{color:var(--mut)}
-.setup{border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.06)}
+.pal li.on,.pal li:hover{background:rgba(124,58,237,.2)}.pal li{gap:1rem}.pal .pfoot{display:flex;gap:1rem;padding:8px 14px;border-top:1px solid var(--line);font-size:.75rem;color:var(--mut)}.pal li small{color:var(--mut)}
+.setup{border:1px solid rgba(251,191,36,.5);background:color-mix(in srgb,#f59e0b 7%,var(--card))}
 .setup ol{margin:.5rem 0 0;padding-left:1.2rem}.setup li{margin:.3rem 0}
-.kbd{font:600 .72rem system-ui;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mut)}
 `;
 document.head.appendChild(st);
 
@@ -98,8 +96,8 @@ async function watchDeploy(sha, el) {
         await new Promise(r => setTimeout(r, 6000));
         try {
             const d = await gh('op=deploy&sha=' + sha);
-            if (d.state === 'success') { el.innerHTML = '<span class="pill ok">✓ Live on fardinraafi.com</span>'; toast('Live! ✓'); return; }
-            if (d.state === 'failure' || d.state === 'error') { el.innerHTML = '<span class="pill bad">✕ Deploy failed</span>' + (d.url ? ` <a href="${esc(d.url)}" target="_blank">logs</a>` : ''); return; }
+            if (d.state === 'success') { el.innerHTML = '<span class="pill ok">✓ Live on fardinraafi.com</span>'; toast('Live on fardinraafi.com', { type: 'ok' }); UI.notify('Deploy is live', 'Your change is live on fardinraafi.com.', 'ok'); if (UI.refreshStatus) UI.refreshStatus(); return; }
+            if (d.state === 'failure' || d.state === 'error') { el.innerHTML = '<span class="pill bad">✕ Deploy failed</span>' + (d.url ? ` <a href="${esc(d.url)}" target="_blank">logs</a>` : ''); UI.notify('Deploy failed', 'Open Vercel to see the logs.', 'err'); toast('Deploy failed', { type: 'err' }); return; }
         } catch (e) {}
     }
     el.innerHTML = '<span class="pill">Check Vercel for status</span>';
@@ -108,15 +106,16 @@ function lineChart(series) {
     const W = 800, H = 220, P = 28, max = Math.max(1, ...series.map(s => s[1]));
     const x = i => P + i * (W - P * 2) / Math.max(1, series.length - 1), y = v => H - P - v * (H - P * 2) / max;
     const pts = series.map((s, i) => `${x(i).toFixed(1)},${y(s[1]).toFixed(1)}`).join(' ');
-    const lab = series.filter((_, i) => i % Math.ceil(series.length / 6) === 0).map(s => `<text x="${x(series.indexOf(s))}" y="${H - 6}" fill="#64748b" font-size="11" text-anchor="middle">${s[0].slice(5)}</text>`).join('');
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(124,58,237,.35)"/><stop offset="1" stop-color="rgba(124,58,237,0)"/></linearGradient></defs>
-    <text x="${P}" y="16" fill="#64748b" font-size="11">${nf(max)}</text><polygon fill="url(#fg)" points="${x(0)},${H - P} ${pts} ${x(series.length - 1)},${H - P}"/><polyline fill="none" stroke="url(#lg)" stroke-width="3" points="${pts}"/>${lab}</svg>`;
+    const lab = series.filter((_, i) => i % Math.ceil(series.length / 6) === 0).map(s => `<text x="${x(series.indexOf(s))}" y="${H - 6}" style="fill:var(--mut)" font-size="11" text-anchor="middle">${s[0].slice(5)}</text>`).join('');
+    return `<svg class="chart" role="img" aria-label="Line chart, ${series.length} days, peak ${nf(max)}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(124,58,237,.35)"/><stop offset="1" stop-color="rgba(124,58,237,0)"/></linearGradient></defs>
+    <text x="${P}" y="16" style="fill:var(--mut)" font-size="11">${nf(max)}</text><polygon fill="url(#fg)" points="${x(0)},${H - P} ${pts} ${x(series.length - 1)},${H - P}"/><polyline fill="none" stroke="url(#lg)" stroke-width="3" points="${pts}"/>${lab}</svg>`;
 }
-const bars = (rows, fmtK = k => k) => { const max = Math.max(1, ...rows.map(r => r[1])); return `<div class="bars">${rows.length ? rows.map(r => `<div class="row"><i style="width:${(r[1] / max * 100).toFixed(1)}%"></i><span>${esc(fmtK(r[0]))}</span><b>${nf(r[1])}</b></div>`).join('') : '<p class="mut">No data yet. It fills up as people visit.</p>'}</div>`; };
+const bars = (rows, fmtK = k => k) => { const max = Math.max(1, ...rows.map(r => r[1])); return `<div class="bars">${rows.length ? rows.map(r => `<div class="row"><i style="width:${(r[1] / max * 100).toFixed(1)}%"></i><span>${esc(fmtK(r[0]))}</span><b>${nf(r[1])}</b></div>`).join('') : UI.empty('📊', 'No data yet', 'It fills up as people visit.')}</div>`; };
 const flag = cc => cc.replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) + ' ' + cc;
 
 /* ---------- sidebar: add new sections ---------- */
 const side = $('side');
+side.querySelector('a.tab[href="#overview"]').insertAdjacentHTML('beforebegin', '<div class="sec">Home</div>');
 const tabsHtml = `<div class="sec">Site</div>
 <a class="tab" href="#analytics">📈 Analytics</a>
 <a class="tab" href="#pages">📝 Pages &amp; content</a>
@@ -130,20 +129,20 @@ const tabsHtml = `<div class="sec">Site</div>
 const first = side.querySelector('a.tab[href="#fifi"]');
 first.insertAdjacentHTML('beforebegin', tabsHtml);
 side.querySelector('a.tab[href="#overview"]').innerHTML = '🏠 Dashboard';
-side.querySelector('.grow').insertAdjacentHTML('beforebegin', '<div class="mut" style="font-size:.75rem;padding:.6rem .8rem">Press <span class="kbd">Ctrl</span> <span class="kbd">K</span> to jump anywhere</div>');
+side.querySelector('.grow').insertAdjacentHTML('beforebegin', '<div class="tip">Press <kbd class="kbd">?</kbd> for shortcuts</div>');
 
 /* ---------- dashboard (replaces overview) ---------- */
 const oldOverview = VIEWS.overview;
 VIEWS.overview = async (m) => {
     await oldOverview(m);
     m.querySelector('.head h2').textContent = 'Dashboard';
-    const box = document.createElement('div'); box.innerHTML = '<p class="mut">Loading traffic…</p>'; m.appendChild(box);
+    const box = document.createElement('div'); box.innerHTML = '<div style="margin-top:1rem">' + UI.skeleton(2) + '</div>'; m.appendChild(box);
     try {
         const a = await api('/api/track?days=14');
         const tot = a.series.reduce((s, x) => s + x[1], 0), today = a.series[a.series.length - 1][1];
         box.innerHTML = `<div class="grid2" style="margin-top:1rem"><div class="card"><div class="head" style="margin:0"><b>Page views, last 14 days</b><span class="mut">${nf(tot)} views · ${nf(today)} today</span></div>${lineChart(a.series)}</div>
         <div class="card"><b>Top pages</b>${bars(a.pages.slice(0, 7))}<a href="#analytics" class="mut">All analytics →</a></div></div><div id="dashDeploy"></div>`;
-    } catch (e) { box.innerHTML = '<p class="mut">Traffic stats start counting after this update goes live.</p>'; }
+    } catch (e) { box.innerHTML = '<div class="card" style="margin-top:1rem">' + UI.empty('📈', 'No traffic data yet', 'Traffic stats start counting after this update goes live.') + '</div>'; }
     try {
         const h = await gh('op=history&n=6'); const d = m.querySelector('#dashDeploy') || box;
         d.innerHTML = `<div class="card"><div class="head" style="margin:0 0 .4rem"><b>Latest changes</b><a href="#deploys" class="mut">History →</a></div><table><tbody>${h.commits.map(c => `<tr><td>${esc(c.msg)}</td><td class="mut r">${fmt(c.t)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -152,7 +151,7 @@ VIEWS.overview = async (m) => {
 
 /* ---------- analytics ---------- */
 VIEWS.analytics = async (m) => {
-    const days = +(sessionStorage.getItem('adm-days') || 30);
+    const days = +(sessionStorage.getItem('adm-days') || UI.pref('days-default', '30') || 30);
     const a = await api('/api/track?days=' + days);
     const tot = a.series.reduce((s, x) => s + x[1], 0);
     const dv = a.devices || {}; const dvT = (dv.mobile || 0) + (dv.desktop || 0) || 1;
@@ -164,6 +163,7 @@ VIEWS.analytics = async (m) => {
     <div class="grid3"><div class="card"><b>Top pages</b>${bars(a.pages)}</div><div class="card"><b>Where visitors come from</b>${bars(a.refs)}</div><div class="card"><b>Countries</b>${bars(a.countries, flag)}</div></div>
     <div class="card"><b>Free tool usage (all time)</b>${bars(a.tools)}</div>
     <p class="mut">Counts only: no cookies, IPs or personal data are stored. Bots and your admin visits are ignored.</p>`;
+    m.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === days));
     m.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { sessionStorage.setItem('adm-days', b.dataset.d); route(); });
     $('anCsv').onclick = () => { const csv = 'date,views\n' + a.series.map(s => s.join(',')).join('\n') + '\n\npage,views\n' + a.pages.map(s => s.join(',')).join('\n'); const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); l.download = 'analytics.csv'; l.click(); };
 };
@@ -245,7 +245,7 @@ async function openEditor(m, path, opts = {}) {
                 if (el.dataset.k === 'title') body.querySelector('#gT').textContent = el.value; if (el.dataset.k === 'desc') body.querySelector('#gD').textContent = el.value;
             });
         } else if (mm === 'code') {
-            body.innerHTML = '<p class="mut">Loading editor…</p>';
+            body.innerHTML = UI.skeleton(3);
             codemirror().then(() => {
                 if (mode !== 'code') return; body.innerHTML = '';
                 cm = CodeMirror(body, { value: src, mode: isHtml ? 'htmlmixed' : isJs ? 'javascript' : isJson ? { name: 'javascript', json: true } : /\.css$/.test(path) ? 'css' : /\.md$/.test(path) ? 'markdown' : 'text/plain', theme: 'dracula', lineNumbers: true, lineWrapping: true, tabSize: 4 });
@@ -256,35 +256,35 @@ async function openEditor(m, path, opts = {}) {
             body.innerHTML = '<iframe class="pv" sandbox="allow-same-origin allow-scripts" title="Preview"></iframe>';
             body.querySelector('iframe').srcdoc = src.replace(/<head>/i, '<head><base href="/">');
         } else if (mm === 'history') {
-            body.innerHTML = '<p class="mut">Loading history…</p>';
+            body.innerHTML = UI.skeleton(3);
             gh('op=history&n=30&path=' + encodeURIComponent(path)).then(h => {
                 body.innerHTML = `<div class="card"><table><tbody>${h.commits.map((c, i) => `<tr><td>${esc(c.msg)}<div class="mut" style="font-size:.78rem">${fmt(c.t)} · ${esc(c.by)}</div></td><td class="r">${i ? `<button class="btn ghost sm" data-rv="${c.sha}">↩ Restore this version</button>` : '<span class="pill ok">current</span>'}</td></tr>`).join('')}</tbody></table></div>`;
                 body.querySelectorAll('[data-rv]').forEach(b => b.onclick = async () => {
-                    if (!confirm('Restore ' + path + ' to this version? It will go live in about a minute.')) return;
+                    if (!(await UI.confirm('Restore ' + path + ' to this version? It will go live in about a minute.', { title: 'Restore this version?', ok: 'Restore' }))) return;
                     b.disabled = true; const r = await api('/api/gh', { method: 'POST', body: JSON.stringify({ op: 'revert', path, sha: b.dataset.rv }) });
-                    toast('Restored'); leaveGuard = null; await openEditor(m, path, opts); watchDeploy(r.sha, pane.querySelector('#edSt'));
+                    toast('Restored. Deploying…', { type: 'ok' }); leaveGuard = null; await openEditor(m, path, opts); watchDeploy(r.sha, pane.querySelector('#edSt'));
                 });
-            }).catch(e => body.innerHTML = `<div class="card err">${esc(e.message)}</div>`);
+            }).catch(e => body.innerHTML = UI.error(e, "this.closest('#edPane').querySelector('[data-m=history]').click()"));
         }
     }
     pane.querySelectorAll('.tabs button').forEach(b => b.onclick = () => show(b.dataset.m));
-    pane.querySelector('#edReset').onclick = () => { if (!dirty() || confirm('Throw away your changes?')) { src = orig; cm = null; show(mode); mark(); } };
+    pane.querySelector('#edReset').onclick = async () => { if (!dirty() || await UI.confirm('Throw away your unsaved changes to this file?', { title: 'Discard changes?', ok: 'Discard', danger: true })) { src = orig; cm = null; show(mode); mark(); } };
     pane.querySelector('#edSave').onclick = async () => {
         if (cm) src = cm.getValue(); const raw = pane.querySelector('#rawEd'); if (raw) src = raw.value;
         if (!dirty()) return toast('Nothing changed');
-        if (isJs) { try { new Function(src.replace(/^\s*module\.exports\s*=/m, 'var __x=')); } catch (e) { if (!/require|module/.test(e.message)) return alert('This JavaScript has a syntax error, so it was not saved:\n\n' + e.message); } }
-        if (isJson) { try { JSON.parse(src); } catch (e) { return alert('This JSON is invalid, so it was not saved:\n\n' + e.message); } }
-        if (/[\u2013\u2014]/.test(src) && !/[\u2013\u2014]/.test(orig) && !confirm('Heads up: your edit contains an em or en dash. Publish anyway?')) return;
+        if (isJs) { try { new Function(src.replace(/^\s*module\.exports\s*=/m, 'var __x=')); } catch (e) { if (!/require|module/.test(e.message)) return UI.alert('This JavaScript has a syntax error, so it was not saved:\n\n' + e.message, 'Not saved'); } }
+        if (isJson) { try { JSON.parse(src); } catch (e) { return UI.alert('This JSON is invalid, so it was not saved:\n\n' + e.message, 'Not saved'); } }
+        if (/[\u2013\u2014]/.test(src) && !/[\u2013\u2014]/.test(orig) && !(await UI.confirm('Your edit contains an em or en dash. Publish anyway?', { title: 'Dash check', ok: 'Publish anyway' }))) return;
         const btn = pane.querySelector('#edSave'); btn.disabled = true; btn.textContent = 'Publishing…';
         try {
             const latest = await gh('op=file&path=' + encodeURIComponent(path));
-            if (latest.sha !== sha0 && !confirm('This file changed on GitHub since you opened it. Overwrite those changes?')) { btn.disabled = false; btn.textContent = '🚀 Save & publish'; return; }
+            if (latest.sha !== sha0 && !(await UI.confirm('This file changed on GitHub since you opened it. Overwrite those changes?', { title: 'File changed', ok: 'Overwrite', danger: true }))) { btn.disabled = false; btn.textContent = '🚀 Save & publish'; return; }
             const msg = pane.querySelector('#edMsg').value.trim() || 'Edit ' + pageName(path);
             const r = await commit([{ path, content: src }], msg);
-            orig = src; mark(); toast('Saved! Deploying…'); btn.disabled = false; btn.textContent = '🚀 Save & publish';
+            orig = src; mark(); toast('Saved. Deploying…', { type: 'ok' }); btn.disabled = false; btn.textContent = '🚀 Save & publish';
             const nf2 = await gh('op=file&path=' + encodeURIComponent(path)); sha0 = nf2.sha;
             watchDeploy(r.sha, pane.querySelector('#edSt'));
-        } catch (e) { alert(e.message); btn.disabled = false; btn.textContent = '🚀 Save & publish'; }
+        } catch (e) { UI.alert(e.message, 'Could not publish'); btn.disabled = false; btn.textContent = '🚀 Save & publish'; }
     };
     show(mode);
 }
@@ -303,10 +303,10 @@ VIEWS.pages = async (m) => {
     $('pgRef').onclick = async () => { await tree(true); route(); };
     $('pgL').onclick = async e => {
         const b = e.target.closest('button[data-p]'); if (!b) return;
-        if (leaveGuard && leaveGuard() && !confirm('Leave without saving?')) return;
+        if (leaveGuard && leaveGuard() && !(await UI.confirm('You have unsaved changes. Open another file and lose them?', { title: 'Leave without saving?', ok: 'Leave', danger: true }))) return;
         $('pgL').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-        $('edPane').innerHTML = '<p class="mut">Opening…</p>';
-        try { await openEditor(m, b.dataset.p); } catch (er) { $('edPane').innerHTML = `<div class="err">${esc(er.message)}</div>`; }
+        $('edPane').innerHTML = UI.skeleton(4);
+        try { await openEditor(m, b.dataset.p); } catch (er) { $('edPane').innerHTML = UI.error(er, "document.querySelector('#pgL button.on').click()"); }
     };
     const want = sessionStorage.getItem('adm-open'); if (want) { sessionStorage.removeItem('adm-open'); const b = $('pgL').querySelector(`[data-p="${CSS.escape(want)}"]`); if (b) b.click(); }
 };
@@ -363,14 +363,14 @@ VIEWS.blognew = async (m) => {
     const prev = () => { $('bP').innerHTML = `<h1 style="font-family:system-ui">${esc($('bT').value)}</h1>` + mk.parse($('bB').value || '*Start writing…*'); $('bEl').innerHTML = lenTag($('bE').value.length, 120, 160); };
     ['bT', 'bS', 'bC', 'bL', 'bD', 'bE', 'bB'].forEach(id => $(id).addEventListener('input', () => { if (id === 'bT' && !$('bS').dataset.touched) $('bS').value = slugify($('bT').value); if (id === 'bS') $('bS').dataset.touched = 1; prev(); save(); }));
     $('bI').onchange = async () => { const fl = $('bI').files[0]; if (!fl) return; $('bIs').textContent = 'Converting…'; cover = await toWebp(fl, 1600); $('bIs').textContent = `✓ ${cover.w}×${cover.h}, ${cover.kb} KB WebP`; save(); };
-    $('bClr').onclick = () => { if (confirm('Clear this draft?')) { localStorage.removeItem(draftKey); route(); } };
+    $('bClr').onclick = async () => { if (await UI.confirm('Clear this draft? It only lives in this browser, so it cannot be recovered.', { title: 'Clear draft?', ok: 'Clear', danger: true })) { localStorage.removeItem(draftKey); route(); } };
     prev();
     $('bPub').onclick = async () => {
         const t = $('bT').value.trim(), slug = slugify($('bS').value || t), cat = $('bC').value, label = $('bL').value.trim() || cat, date = $('bD').value, ex = $('bE').value.trim(), md = $('bB').value.trim();
-        if (!t || !slug || !ex || md.length < 200) return alert('Add a title, an excerpt and at least a few paragraphs first.');
-        if (!cover) return alert('Add a cover image first.');
-        if (/[\u2013\u2014]/.test(t + ex + md) && !confirm('Your post contains an em or en dash. Publish anyway?')) return;
-        const t0 = await tree(true); if (t0.files.some(f => f.path === 'blog/' + slug + '.html')) return alert('A post with this slug already exists. Change the slug.');
+        if (!t || !slug || !ex || md.length < 200) return UI.alert('Add a title, an excerpt and at least a few paragraphs first.', 'Almost there');
+        if (!cover) return UI.alert('Add a cover image first.', 'Almost there');
+        if (/[\u2013\u2014]/.test(t + ex + md) && !(await UI.confirm('Your post contains an em or en dash. Publish anyway?', { title: 'Dash check', ok: 'Publish anyway' }))) return;
+        const t0 = await tree(true); if (t0.files.some(f => f.path === 'blog/' + slug + '.html')) return UI.alert('A post with this slug already exists. Change the slug.', 'Slug taken');
         const btn = $('bPub'); btn.disabled = true; btn.textContent = 'Publishing…';
         try {
             const listing = await gh('op=file&path=blog.html'); const { posts, s, e } = parsePosts(listing.content);
@@ -399,10 +399,10 @@ VIEWS.blognew = async (m) => {
             const sm = (await gh('op=file&path=sitemap.xml')).content.replace('</urlset>', `  <url>\n    <loc>https://fardinraafi.com/blog/${slug}</loc>\n    <lastmod>${date}</lastmod>\n  </url>\n</urlset>`);
             const mdFile = `# ${t}\n\nBy [Fardin Rahman Khan Raafi](https://fardinraafi.com/) · Published ${date}\nOriginal: https://fardinraafi.com/blog/${slug}\n\n**TL;DR:** ${ex}\n\n![${t}](https://fardinraafi.com${imgUrl})\n\n${md}\n`;
             const r = await commit([{ path: imgPath, b64: cover.b64 }, { path: 'blog/' + slug + '.html', content: page }, { path: 'blog/' + slug + '.md', content: mdFile }, { path: 'blog.html', content: newListing }, { path: 'sitemap.xml', content: sm }], 'New blog post: ' + t);
-            localStorage.removeItem(draftKey); leaveGuard = null;
+            localStorage.removeItem(draftKey); leaveGuard = null; UI.notify('Blog post published', t, 'ok');
             m.innerHTML = head('Published 🎉', '<a class="btn ghost sm" href="#blog">← All posts</a>') + `<div class="card"><p><b>${esc(t)}</b> is on its way.</p><p><a href="/blog/${slug}" target="_blank">fardinraafi.com/blog/${slug}</a></p><div id="pubSt"></div><p class="mut">Newsletter subscribers get it when you press Send in the Newsletter tab.</p></div>`;
             watchDeploy(r.sha, $('pubSt'));
-        } catch (er) { alert(er.message); btn.disabled = false; btn.textContent = '🚀 Publish post'; }
+        } catch (er) { UI.alert(er.message, 'Could not publish'); btn.disabled = false; btn.textContent = '🚀 Publish post'; }
     };
 };
 
@@ -419,21 +419,22 @@ VIEWS.media = async (m) => {
     const draw = () => {
         const q = $('mdQ').value.toLowerCase(), fo = $('mdFo').value;
         const list = imgs.filter(f => f.path.toLowerCase().includes(q) && (fo === 'all' || (f.path.split('/').slice(0, -1).join('/') || '(root)') === fo));
-        $('mdG').innerHTML = list.slice(0, limit).map(f => `<div class="it" data-u="/${esc(f.path)}" title="${esc(f.path)}"><img src="/${esc(f.path)}" loading="lazy" alt=""><span>${esc(f.path.split('/').pop())}</span><span>${Math.round(f.size / 1024)} KB</span></div>`).join('');
+        $('mdG').innerHTML = list.slice(0, limit).map(f => `<div class="it" role="button" tabindex="0" aria-label="Copy link to ${esc(f.path)}" data-u="/${esc(f.path)}" title="${esc(f.path)}"><img src="/${esc(f.path)}" loading="lazy" alt=""><span>${esc(f.path.split('/').pop())}</span><span>${Math.round(f.size / 1024)} KB</span></div>`).join('');
         $('mdMore').innerHTML = list.length > limit ? `<button class="btn ghost sm" id="mdM">Show more (${list.length - limit})</button>` : '';
         const mm = $('mdM'); if (mm) mm.onclick = () => { limit += 120; draw(); };
     };
     draw(); $('mdQ').oninput = draw; $('mdFo').onchange = draw;
-    $('mdG').onclick = e => { const it = e.target.closest('.it'); if (!it) return; navigator.clipboard.writeText('https://fardinraafi.com' + it.dataset.u); toast('Link copied'); };
+    $('mdG').onclick = e => { const it = e.target.closest('.it'); if (!it) return; UI.copy('https://fardinraafi.com' + it.dataset.u, 'Link copied'); };
+    $('mdG').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.it')) { e.preventDefault(); e.target.click(); } };
     $('mdRef').onclick = async () => { await tree(true); route(); };
     const up = async files => {
-        const out = []; $('mdUp').innerHTML = '<p>Converting…</p>';
+        const out = []; $('mdUp').innerHTML = '<p role="status">Converting…</p>';
         for (const fl of files) { if (!fl.type.startsWith('image/')) continue; const w = fl.type === 'image/svg+xml' ? null : await toWebp(fl, 2000); const name = slugify(fl.name.replace(/\.[^.]+$/, '')) + '-' + Date.now().toString(36) + (w ? '.webp' : '.svg'); out.push({ path: 'misc_img/uploads/' + name, b64: w ? w.b64 : btoa(unescape(encodeURIComponent(await fl.text()))), info: w ? `${w.w}×${w.h}, ${w.kb} KB` : 'svg' }); }
         if (!out.length) return;
-        $('mdUp').innerHTML = '<p>Uploading…</p>';
+        $('mdUp').innerHTML = '<p role="status">Uploading…</p>';
         const r = await commit(out.map(({ path, b64 }) => ({ path, b64 })), 'Upload ' + out.length + ' image(s)');
-        $('mdUp').innerHTML = out.map(o => `<div style="margin:.4rem 0"><code>https://fardinraafi.com/${o.path}</code> <span class="mut">${o.info}</span> <button class="btn ghost sm" onclick="navigator.clipboard.writeText('https://fardinraafi.com/${o.path}');toast('Copied')">Copy</button></div>`).join('') + '<div id="mdSt"></div>';
-        TREE = null; watchDeploy(r.sha, $('mdSt'));
+        $('mdUp').innerHTML = out.map(o => `<div style="margin:.4rem 0"><code>https://fardinraafi.com/${o.path}</code> <span class="mut">${o.info}</span> <button class="btn ghost sm" onclick="UI.copy('https://fardinraafi.com/${o.path}')">Copy</button></div>`).join('') + '<div id="mdSt"></div>';
+        TREE = null; UI.notify('Media uploaded', out.length + ' image(s) added to misc_img/uploads', 'ok'); watchDeploy(r.sha, $('mdSt'));
     };
     $('mdF').onchange = e => up([...e.target.files]);
     const dz = $('mdDrop'); dz.ondragover = e => { e.preventDefault(); dz.classList.add('on'); }; dz.ondragleave = () => dz.classList.remove('on');
@@ -455,19 +456,19 @@ VIEWS.announce = async (m) => {
     const pv = () => { $('anP').innerHTML = $('anOn').checked && $('anT').value ? `<div style="padding:9px 44px;border-radius:10px;background:${bgs[$('anS').value]};text-align:center;font-weight:600;font-size:14px">${esc($('anT').value)} ${$('anL').value ? `<u><b>${esc($('anLt').value || 'Learn more')} →</b></u>` : ''}</div>` : '<p class="mut">Hidden</p>'; };
     m.querySelectorAll('input,select').forEach(i => i.oninput = pv); pv();
     $('anSave').onclick = async () => {
-        const l = $('anL').value.trim(); if (l && !/^(https:\/\/|\/)/.test(l)) return alert('Links must start with / or https://');
+        const l = $('anL').value.trim(); if (l && !/^(https:\/\/|\/)/.test(l)) return UI.alert('Links must start with / or https://', 'Check the link');
         const changed = $('anT').value !== a.text;
         const n = { on: $('anOn').checked, text: $('anT').value.trim(), link: l, linkText: $('anLt').value.trim(), style: $('anS').value, id: changed ? 'a' + Date.now().toString(36) : a.id };
         const r = await commit([{ path: 'data/announce.json', content: JSON.stringify(n, null, 2) + '\n' }], n.on ? 'Announcement: ' + n.text : 'Hide announcement bar');
-        a = n; toast('Saved'); watchDeploy(r.sha, $('anSt'));
+        a = n; toast('Saved. Deploying…', { type: 'ok' }); watchDeploy(r.sha, $('anSt'));
     };
 };
 
 /* ---------- SEO health ---------- */
 VIEWS.seo = async (m) => {
-    m.innerHTML = head('SEO health', '<button class="btn sm" id="seoRun">▶ Run full check</button>') + '<div class="card mut">Checks every public page live: title and description length, one H1, share image, canonical link, images without alt text, structured data and word count. Takes about 20 seconds.</div><div id="seoOut"></div>';
+    m.innerHTML = head('SEO health', '<button class="btn sm" id="seoRun">▶ Run full check</button>') + '<div class="card">' + UI.empty('🔎', 'Run a health check', 'Checks every public page live: title and description length, one H1, share image, canonical link, images without alt text, structured data and word count. Takes about 20 seconds.', { label: '▶ Run full check', onclick: "document.getElementById('seoRun').click()" }) + '</div><div id="seoOut"></div>';
     $('seoRun').onclick = async () => {
-        const btn = $('seoRun'); btn.disabled = true;
+        const btn = $('seoRun'); btn.disabled = true; $('seoOut').innerHTML = UI.skeleton(4); const intro = m.querySelector('.card .empty'); if (intro) intro.closest('.card').remove();
         const sm = await (await fetch('/sitemap.xml', { cache: 'no-cache' })).text();
         const urls = [...sm.matchAll(/<loc>https:\/\/fardinraafi\.com([^<]*)<\/loc>/g)].map(x => x[1] || '/');
         const rows = []; let done = 0;
@@ -517,31 +518,38 @@ VIEWS.fifikb = async (m) => {
     m.insertAdjacentHTML('beforeend', `<div class="card mut" style="margin-bottom:1rem">This is what Fifi knows and says about you. Edit the facts, then save. Fifi uses the new version in about a minute. Fifi still never shares salary, availability, address or phone, whatever is written here.</div>
     <div class="tabs" id="kbT"><button data-f="api/_kb.js">🧠 Main knowledge</button><button data-f="api/_about.js">🙋 About me</button><button data-f="api/_friends.js">👥 Friends</button><button data-f="api/_site.json">🔎 Site search index</button></div><div id="edPane" class="card"></div>`);
     m.querySelectorAll('#kbT button').forEach(b => b.onclick = async () => {
-        if (leaveGuard && leaveGuard() && !confirm('Leave without saving?')) return;
+        if (leaveGuard && leaveGuard() && !(await UI.confirm('You have unsaved changes. Open another file and lose them?', { title: 'Leave without saving?', ok: 'Leave', danger: true }))) return;
         m.querySelectorAll('#kbT button').forEach(x => x.classList.toggle('on', x === b));
-        try { await openEditor(m, b.dataset.f, { mode: 'code', title: b.textContent }); } catch (e) { $('edPane').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+        try { await openEditor(m, b.dataset.f, { mode: 'code', title: b.textContent }); } catch (e) { $('edPane').innerHTML = UI.error(e, "document.querySelector('#kbT button.on').click()"); }
     });
     m.querySelector('#kbT button').click();
 };
 
 /* ---------- command palette (Ctrl/Cmd + K) ---------- */
-const pal = document.createElement('div'); pal.className = 'pal'; pal.innerHTML = '<div><input placeholder="Jump to a section or page…" aria-label="Search"><ul></ul></div>'; document.body.appendChild(pal);
-const pin = pal.querySelector('input'), pul = pal.querySelector('ul'); let items = [], sel = 0;
+const pal = document.createElement('div'); pal.className = 'pal'; pal.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Search and jump"><input placeholder="Jump to a section, page or action…" aria-label="Search sections, pages and actions" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list"><ul id="palList" role="listbox" aria-label="Results"></ul><div class="pfoot"><span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> move</span><span><kbd class="kbd">Enter</kbd> open</span><span><kbd class="kbd">Esc</kbd> close</span></div></div>'; document.body.appendChild(pal);
+const pin = pal.querySelector('input'), pul = pal.querySelector('ul'); let items = [], sel = 0, palRelease = null;
+function closePal(restore = true) { if (!pal.classList.contains('on')) return; pal.classList.remove('on'); if (palRelease) { palRelease(restore); palRelease = null; } }
 async function openPal() {
     if ($('shell').hidden) return;
     const base = [...side.querySelectorAll('a.tab[href^="#"]')].filter(a => a.getAttribute('href').length > 1).map(a => ({ label: a.textContent.trim(), sub: 'Section', go: () => location.hash = a.getAttribute('href') }));
     base.push({ label: '✍️ Write a new blog post', sub: 'Action', go: () => location.hash = '#blognew' });
+    base.push({ label: '🌓 Switch theme', sub: 'Action', go: () => UI.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') });
+    base.push({ label: '⌨️ Keyboard shortcuts', sub: 'Action', go: () => UI.showKeys() });
+    base.push({ label: '🔒 Lock admin', sub: 'Action', go: () => UI.lock('Locked by you. Enter your password to carry on.') });
+    (UI.commands || []).forEach(c => base.push(c));
     let pages = []; try { if (GHOK !== false) { const t = await tree(); pages = t.files.filter(f => /\.html$/.test(f.path) && !/^admin/.test(f.path)).map(f => ({ label: '📝 ' + pageName(f.path.split('/').pop() === 'index.html' ? f.path : f.path.split('/').pop()), sub: f.path, go: () => { sessionStorage.setItem('adm-open', f.path); if (location.hash === '#pages') route(); else location.hash = '#pages'; } })); } } catch (e) {}
-    items = base.concat(pages); pal.classList.add('on'); pin.value = ''; drawPal(); pin.focus();
+    items = base.concat(pages); if (!pal.classList.contains('on')) { pal.classList.add('on'); palRelease = UI.trap(pal.firstElementChild, { onEsc: () => closePal() }); } pin.value = ''; sel = 0; drawPal(); pin.focus();
 }
 function drawPal() {
     const q = pin.value.toLowerCase(); const l = items.filter(i => (i.label + ' ' + i.sub).toLowerCase().includes(q)).slice(0, 40); sel = Math.min(sel, Math.max(0, l.length - 1));
-    pul.innerHTML = l.map((i, k) => `<li class="${k === sel ? 'on' : ''}" data-k="${k}">${esc(i.label)}<small>${esc(i.sub)}</small></li>`).join(''); pul._l = l;
+    pul.innerHTML = l.length ? l.map((i, k) => `<li id="po${k}" role="option" aria-selected="${k === sel}" class="${k === sel ? 'on' : ''}" data-k="${k}">${esc(i.label)}<small>${esc(i.sub)}</small></li>`).join('') : '<li role="option" aria-disabled="true" class="mut">No matches</li>'; pul._l = l;
+    if (l.length) { pin.setAttribute('aria-activedescendant', 'po' + sel); const on = pul.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' }); } else pin.removeAttribute('aria-activedescendant');
 }
 pin.oninput = () => { sel = 0; drawPal(); };
-pin.onkeydown = e => { const l = pul._l || []; if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, l.length - 1); drawPal(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); drawPal(); e.preventDefault(); } else if (e.key === 'Enter' && l[sel]) { pal.classList.remove('on'); l[sel].go(); } else if (e.key === 'Escape') pal.classList.remove('on'); };
-pul.onclick = e => { const li = e.target.closest('li'); if (!li) return; pal.classList.remove('on'); pul._l[li.dataset.k].go(); };
-pal.onclick = e => { if (e.target === pal) pal.classList.remove('on'); };
+pin.onkeydown = e => { const l = pul._l || []; if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, l.length - 1); drawPal(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); drawPal(); e.preventDefault(); } else if (e.key === 'Enter' && l[sel]) { closePal(false); l[sel].go(); } };
+pul.onclick = e => { const li = e.target.closest('li[data-k]'); if (!li) return; closePal(false); pul._l[li.dataset.k].go(); };
+pal.onclick = e => { if (e.target === pal) closePal(); };
+window.openPal = openPal; window.closePal = closePal;
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal(); } });
 
 if (!$('shell').hidden) route();
