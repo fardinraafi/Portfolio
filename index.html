@@ -1281,75 +1281,7 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
 
 
 <!-- WEBSITES I BUILT -->
-<section class="wk fx-reveal" id="websites" aria-labelledby="wkTitle">
-    <div class="wk-head">
-        <div>
-            <div class="wk-kick">Client work · built with AI</div>
-            <h2 id="wkTitle">Websites I've <span class="gradient-text">built</span></h2>
-            <p>I don't just market brands, I build them a home. Personal brand sites designed, coded and launched by me, using AI to move fast without cutting corners.</p>
-        </div>
-    </div>
-    <div class="wk-grid">
-        <a class="wk-card" href="https://mobinshuvro.com/" target="_blank" rel="noopener">
-            <div class="wk-shot"><div class="wk-bar"><i></i><i></i><i></i><span>mobinshuvro.com</span></div><img src="/misc_img/work/mobinshuvro.webp" alt="Homepage of mobinshuvro.com, built by Fardin Raafi" loading="lazy" decoding="async"></div>
-            <div class="wk-body">
-                <h3>Mobin Shuvro</h3>
-                <div class="wk-who">Personal brand site · Rotaractor, Rotaract District 3281</div>
-                <ul>
-                    <li>Interactive hanging Rotaract ID card as the hero centrepiece</li>
-                    <li>Pages for Rotaract, volunteering, certificates, gallery, speaking and blog</li>
-                    <li>Light and dark mode, custom domain, fully responsive</li>
-                </ul>
-                <div class="wk-tags"><span>Design</span><span>Code</span><span>AI-assisted build</span><span>Custom domain</span></div>
-                <span class="wk-go">Visit live site ↗</span>
-            </div>
-        </a>
-        <a class="wk-card" href="https://anikatonni.vercel.app/" target="_blank" rel="noopener">
-            <div class="wk-shot"><div class="wk-bar"><i></i><i></i><i></i><span>anikatonni.vercel.app</span></div><img src="/misc_img/work/anikatoni.webp" alt="Homepage of Anika Akter Toni's website, built by Fardin Raafi" loading="lazy" decoding="async"></div>
-            <div class="wk-body">
-                <h3>Anika Akter Toni</h3>
-                <div class="wk-who">Personal brand site · Marketing Executive at ICL</div>
-                <ul>
-                    <li>"Little purple corner" theme built around her personality</li>
-                    <li>Polaroid hero, sticky notes, hand-drawn touches and a friendly mascot</li>
-                    <li>Experience, certificates, gallery, projects and blog sections</li>
-                </ul>
-                <div class="wk-tags"><span>Brand identity</span><span>Code</span><span>AI-assisted build</span><span>Vercel</span></div>
-                <span class="wk-go">Visit live site ↗</span>
-            </div>
-        </a>
-    </div>
-    <div class="wk-cta">
-        <p><b>Want a website like these?</b> I design, build and launch personal brand and business sites.</p>
-        <div class="btns"><a href="/contact" class="btn btn-primary">Let's build yours ➔</a><a href="/projects" class="btn btn-outline">See my free tools</a></div>
-    </div>
-</section>
 
-<!-- TEDx FEATURED -->
-<section style="position:relative;z-index:2;padding:0 clamp(1rem,3vw,2rem)">
-<div class="txf" id="txfHome">
-    <span class="txf-ring" aria-hidden="true"></span>
-    <div class="txf-body">
-        <div class="txf-k"><i></i>Featured case study · Event branding</div>
-        <h2 class="txf-t"><b>TED</b><sup>x</sup>Uttara<span>A Brand Journey</span></h2>
-        <p class="txf-p">Uttara had no landmark, so I built one. How I led the visual identity of TEDxUttara 2025, from a giant red X to ticket funnels, and our team won Best Department.</p>
-        <div class="txf-s"><div><b>150+</b>assets</div><div><b>47</b>partners</div><div><b>312K+</b>organic reach</div></div>
-        <div class="txf-btns"><a class="txf-btn" href="/tedx">Explore the brand journey ➔</a><a class="txf-btn gh" href="/tedx#faq">Quick FAQ</a></div>
-    </div>
-    <div class="txf-media">
-        <a class="txf-main" href="/tedx"><img src="/misc_img/tedx/x-monument.webp" alt="Open the TEDxUttara 2025 case study: key visual of a giant red X beside the Uttara metro, designed by Fardin Raafi" loading="lazy" decoding="async"><span class="txf-badge">🏆 Best Department</span></a>
-        <div class="txf-row"><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/earlybird-type.webp" alt="Early Bird typography" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/intro.webp" alt="Organizer card" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/vendors.webp" alt="Call for vendors" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/partner-puzzle.webp" alt="Partnership puzzle" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/story-phone.webp" alt="Story countdown" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/metro.webp" alt="Metro billboard" loading="lazy" decoding="async"></a></div>
-    </div>
-</div>
-<script>
-(() => { const el = document.getElementById('txfHome'); if (!el) return;
-  if (!matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
-    el.style.transform = `perspective(1400px) rotateY(${(x - .5) * 6}deg) rotateX(${(.5 - y) * 5}deg)`; });
-  el.addEventListener('pointerleave', () => { el.style.transform = ''; }); })();
-</script>
-</section>
 
 <!-- EPIC SAAS-STYLE FULL-WIDTH CTA SECTION -->
 <section class="final-cta-section">
@@ -1705,6 +1637,76 @@ body.dark-mode .wk-tags span{color:#c4b5fd}
 <!-- =========================================
      CONTENT MARKETING RESULTS
 ========================================= -->
+<section class="wk fx-reveal" id="websites" aria-labelledby="wkTitle">
+    <div class="wk-head">
+        <div>
+            <div class="wk-kick">Client work · built with AI</div>
+            <h2 id="wkTitle">Websites I've <span class="gradient-text">built</span></h2>
+            <p>I don't just market brands, I build them a home. Personal brand sites designed, coded and launched by me, using AI to move fast without cutting corners.</p>
+        </div>
+    </div>
+    <div class="wk-grid">
+        <a class="wk-card" href="https://mobinshuvro.com/" target="_blank" rel="noopener">
+            <div class="wk-shot"><div class="wk-bar"><i></i><i></i><i></i><span>mobinshuvro.com</span></div><img src="/misc_img/work/mobinshuvro.webp" alt="Homepage of mobinshuvro.com, built by Fardin Raafi" loading="lazy" decoding="async"></div>
+            <div class="wk-body">
+                <h3>Mobin Shuvro</h3>
+                <div class="wk-who">Personal brand site · Rotaractor, Rotaract District 3281</div>
+                <ul>
+                    <li>Interactive hanging Rotaract ID card as the hero centrepiece</li>
+                    <li>Pages for Rotaract, volunteering, certificates, gallery, speaking and blog</li>
+                    <li>Light and dark mode, custom domain, fully responsive</li>
+                </ul>
+                <div class="wk-tags"><span>Design</span><span>Code</span><span>AI-assisted build</span><span>Custom domain</span></div>
+                <span class="wk-go">Visit live site ↗</span>
+            </div>
+        </a>
+        <a class="wk-card" href="https://anikatonni.vercel.app/" target="_blank" rel="noopener">
+            <div class="wk-shot"><div class="wk-bar"><i></i><i></i><i></i><span>anikatonni.vercel.app</span></div><img src="/misc_img/work/anikatoni.webp" alt="Homepage of Anika Akter Toni's website, built by Fardin Raafi" loading="lazy" decoding="async"></div>
+            <div class="wk-body">
+                <h3>Anika Akter Toni</h3>
+                <div class="wk-who">Personal brand site · Marketing Executive at ICL</div>
+                <ul>
+                    <li>"Little purple corner" theme built around her personality</li>
+                    <li>Polaroid hero, sticky notes, hand-drawn touches and a friendly mascot</li>
+                    <li>Experience, certificates, gallery, projects and blog sections</li>
+                </ul>
+                <div class="wk-tags"><span>Brand identity</span><span>Code</span><span>AI-assisted build</span><span>Vercel</span></div>
+                <span class="wk-go">Visit live site ↗</span>
+            </div>
+        </a>
+    </div>
+    <div class="wk-cta">
+        <p><b>Want a website like these?</b> I design, build and launch personal brand and business sites.</p>
+        <div class="btns"><a href="/contact" class="btn btn-primary">Let's build yours ➔</a><a href="/projects" class="btn btn-outline">See my free tools</a></div>
+    </div>
+</section>
+
+<!-- TEDx FEATURED -->
+<section style="position:relative;z-index:2;padding:0 clamp(1rem,3vw,2rem)">
+<div class="txf" id="txfHome">
+    <span class="txf-ring" aria-hidden="true"></span>
+    <div class="txf-body">
+        <div class="txf-k"><i></i>Featured case study · Event branding</div>
+        <h2 class="txf-t"><b>TED</b><sup>x</sup>Uttara<span>A Brand Journey</span></h2>
+        <p class="txf-p">Uttara had no landmark, so I built one. How I led the visual identity of TEDxUttara 2025, from a giant red X to ticket funnels, and our team won Best Department.</p>
+        <div class="txf-s"><div><b>150+</b>assets</div><div><b>47</b>partners</div><div><b>312K+</b>organic reach</div></div>
+        <div class="txf-btns"><a class="txf-btn" href="/tedx">Explore the brand journey ➔</a><a class="txf-btn gh" href="/tedx#faq">Quick FAQ</a></div>
+    </div>
+    <div class="txf-media">
+        <a class="txf-main" href="/tedx"><img src="/misc_img/tedx/x-monument.webp" alt="Open the TEDxUttara 2025 case study: key visual of a giant red X beside the Uttara metro, designed by Fardin Raafi" loading="lazy" decoding="async"><span class="txf-badge">🏆 Best Department</span></a>
+        <div class="txf-row"><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/earlybird-type.webp" alt="Early Bird typography" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/intro.webp" alt="Organizer card" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/vendors.webp" alt="Call for vendors" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/partner-puzzle.webp" alt="Partnership puzzle" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/story-phone.webp" alt="Story countdown" loading="lazy" decoding="async"></a><a href="/tedx" tabindex="-1" aria-hidden="true"><img src="/misc_img/tedx/metro.webp" alt="Metro billboard" loading="lazy" decoding="async"></a></div>
+    </div>
+</div>
+<script>
+(() => { const el = document.getElementById('txfHome'); if (!el) return;
+  if (!matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+    el.style.transform = `perspective(1400px) rotateY(${(x - .5) * 6}deg) rotateX(${(.5 - y) * 5}deg)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; }); })();
+</script>
+</section>
+
 <section class="cr" id="content-results">
     <div class="cr-wrap">
         <div class="cr-head-block fx-reveal">
