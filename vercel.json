@@ -313,6 +313,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/studio",
+      "destination": "/api/admin?__r=studio"
+    },
+    {
       "source": "/api/gh",
       "destination": "/api/admin?__r=gh"
     },
