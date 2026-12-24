@@ -147,7 +147,7 @@ ul.ticks li::before{content:"";flex:0 0 12px;height:12px;margin-top:.5rem;backgr
 .tile .step{font-size:.78rem;letter-spacing:.2em;color:var(--red2);font-weight:700}
 .tile h3{font-family:'Clash Display','Syne',sans-serif;font-size:1.6rem;margin:.4rem 0 .5rem}
 .tile p{color:#bdbdbd;margin:0;font-size:1.02rem}
-.phase{display:inline-block;margin-right:.6rem;padding:.35rem .8rem;border-radius:8px;background:var(--red);color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.1em}
+.phase{display:inline-block;margin-right:.6rem;padding:.35rem .8rem;border-radius:8px;background:#DC2A1D;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.1em}
 .drag-hint{color:#8a8a8a;font-size:.95rem}
 /* WIDE */
 .wide{border-radius:28px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 40px 120px -40px rgba(230,43,30,.5);margin-top:2.6rem}
@@ -483,7 +483,7 @@ h2.big{font-size:clamp(3rem,8vw,7rem)}.split h2.big{font-size:clamp(2.8rem,5.6vw
       </div>
       <span class="drag-hint rv">Drag or swipe →</span>
     </div>
-    <div class="rail" id="rail">
+    <div class="rail" id="rail" tabindex="0" role="region" aria-label="The ticket funnel, scroll sideways">
       <article class="tile"><div class="im" data-lb><img src="/misc_img/tedx/earlybird-type.webp" alt="Early Bird Tickets shattered typography poster" loading="lazy"></div><div class="tx-b"><div class="step"><span class="phase">PHASE 1</span>EARLY BIRD</div><h3>Bold typography</h3><p>Aggressive, shattered type to create urgency and signal breaking limits.</p></div></article>
       <article class="tile"><div class="im" data-lb><img src="/misc_img/tedx/earlybird-phoenix.webp" alt="Early Bird Tickets phoenix poster over the Uttara metro" loading="lazy"></div><div class="tx-b"><div class="step"><span class="phase">PHASE 1</span>EARLY BIRD</div><h3>The phoenix motif</h3><p>Possibility, visualised as a phoenix rising above the iconic Uttara metro line.</p></div></article>
       <article class="tile"><div class="im" data-lb><img src="/misc_img/tedx/story-phone.webp" alt="Instagram story mockup with ticket countdown" loading="lazy" style="object-position:center 35%"></div><div class="tx-b"><div class="step"><span class="phase">PHASE 2</span>CONVERSIONS</div><h3>Social hype</h3><p>Native 9:16 story mockups with live countdowns to drive FOMO.</p></div></article>
@@ -724,8 +724,16 @@ h2.big{font-size:clamp(3rem,8vw,7rem)}.split h2.big{font-size:clamp(2.8rem,5.6vw
   rail.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true; rail.scrollLeft = sl - dx; });
   // lightbox
   const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
-  document.querySelectorAll('[data-lb]').forEach(el => el.addEventListener('click', () => { if (moved) return; const img = el.querySelector('img'); lbi.src = img.src; lbi.alt = img.alt; lb.classList.add('on'); }));
-  lb.addEventListener('click', () => lb.classList.remove('on')); addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('on'));
+  let lbFrom = null;
+  const lbClose = () => { if (!lb.classList.contains('on')) return; lb.classList.remove('on'); if (lbFrom) lbFrom.focus(); };
+  lb.setAttribute('tabindex', '-1');
+  document.querySelectorAll('[data-lb]').forEach(el => {
+    const img = el.querySelector('img');
+    el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); { const tag = el.querySelector('.xb-tag'); el.setAttribute('aria-label', (tag ? tag.textContent + ', ' : '') + 'enlarge image: ' + (img ? img.alt : '')); }
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moved = false; el.click(); } });
+    el.addEventListener('click', () => { if (moved) return; lbi.src = img.src; lbi.alt = img.alt; lbFrom = el; lb.classList.add('on'); lb.focus(); });
+  });
+  lb.addEventListener('click', lbClose); addEventListener('keydown', e => e.key === 'Escape' && lbClose());
 })();
 </script>
 <script src="/fifi.js?v=20261207a" defer></script>

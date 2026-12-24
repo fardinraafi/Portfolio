@@ -201,7 +201,7 @@
 <script>try{if(localStorage.getItem("theme")==="light")document.body.classList.remove("dark-mode");else document.body.classList.add("dark-mode")}catch(e){}</script>
     
 <!-- The Interactive Physics Canvas Engine -->
-<canvas id="neural-canvas"></canvas>
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
 
 <div class="bg-mesh"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
 
@@ -227,6 +227,8 @@
         </button>
     </div>
 </nav>
+
+<main id="main-content" tabindex="-1">
 
 <div class="layout-wrapper single-column">
     <header class="page-head">
@@ -324,6 +326,7 @@
     .cc-chip:hover { color: var(--text-main); }
     .cc-chip.on { color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); }
     .cc-chip b { opacity: .75; margin-left: 4px; font-weight: 700; }
+    body.dark-mode .cc-chip:not(.on) b { opacity: 1; }
     .cc-sec { margin-bottom: 2.6rem; }
     .cc-sec-h { display: flex; align-items: center; gap: .7rem; margin: 0 0 1rem; font: 800 1.25rem 'Clash Display', 'Syne', sans-serif; color: var(--text-main); }
     .cc-sec-h small { font: 700 .78rem 'DM Sans', sans-serif; color: var(--text-muted); background: rgba(148,163,184,.14); padding: 2px 10px; border-radius: 100px; }
@@ -364,7 +367,7 @@
         function render() {
             let n = 0;
             document.getElementById('ccChips').innerHTML = [['all', 'All']].concat(CATS).map(([k, l]) =>
-                `<button type="button" class="cc-chip${cur === k ? ' on' : ''}" data-c="${k}">${l}<b>${k === 'all' ? CERTS.length : CERTS.filter(c => c.cat === k).length}</b></button>`).join('');
+                `<button type="button" class="cc-chip${cur === k ? ' on' : ''}" data-c="${k}" aria-pressed="${cur === k}">${l}<b>${k === 'all' ? CERTS.length : CERTS.filter(c => c.cat === k).length}</b></button>`).join('');
             document.getElementById('ccWrap').innerHTML = CATS.filter(([k]) => cur === 'all' || cur === k).map(([k, l]) => {
                 const L = CERTS.filter(c => c.cat === k);
                 return `<section class="cc-sec"><h3 class="cc-sec-h">${l} <small>${L.length}</small></h3><div class="cc-grid">${L.map(c => card(c, n++)).join('')}</div></section>`;
@@ -378,14 +381,16 @@
     </script>
 </div>
 
-<div id="lightbox-overlay" class="lightbox-overlay">
+<div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Certificate viewer">
     <div class="lightbox-content">
-        <button class="lightbox-close" onclick="window.closeLightbox()">×</button>
-        <button class="lightbox-nav lightbox-prev" onclick="window.changeImage(-1, event)">❮</button>
-        <img id="lightbox-img" class="lightbox-img" src="" alt="Full Screen Preview">
-        <button class="lightbox-nav lightbox-next" onclick="window.changeImage(1, event)">❯</button>
+        <button class="lightbox-close" onclick="window.closeLightbox()" aria-label="Close viewer">×</button>
+        <button class="lightbox-nav lightbox-prev" onclick="window.changeImage(-1, event)" aria-label="Previous certificate">❮</button>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Certificate shown full screen">
+        <button class="lightbox-nav lightbox-next" onclick="window.changeImage(1, event)" aria-label="Next certificate">❯</button>
     </div>
 </div>
+</main>
+
 <footer class="site-footer reveal"></footer>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 <script src="/main.js?v=20261223a"></script>
@@ -507,11 +512,12 @@
             }
         }
 
+        window.__nnStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // reduced motion: draw one still frame
         function animate() {
-            requestAnimationFrame(animate); if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
+            requestAnimationFrame(animate); if (window.__nnStill && window.__nnDrawn) return; if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
             ctx.clearRect(0, 0, width, height);
             for (let i = 0; i < particles.length; i++) particles[i].update();
-            connect();
+            connect(); window.__nnDrawn = true;
         }
 
         init();

@@ -276,10 +276,10 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="footer-col ft-contact">
             <h2 class="ft-h">Get in touch</h2>
-            <button type="button" class="ft-mail" id="ftMail" aria-label="Copy email address">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <button type="button" class="ft-mail" id="ftMail" title="Copy email address">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <span class="ft-mail-text">fardinraafi@gmail.com</span>
-                <span class="ft-mail-hint">Copy</span>
+                <span class="ft-mail-hint" aria-live="polite">Copy</span>
             </button>
             <p class="ft-loc">📍 Dhaka, Bangladesh · GMT+6</p>
             <a href="/Fardin_Resume.pdf" download="Fardin_Rahman_Khan_Raafi_Resume.pdf" class="ft-resume">
@@ -355,6 +355,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (globalFooter) globalFooter.innerHTML = footerHTML;
+
+    /* ===== Accessibility helpers: skip link, decorative layers hidden from screen readers ===== */
+    ['neural-canvas', 'preloader'].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('aria-hidden', 'true'); });
+    document.querySelectorAll('.bg-mesh, .cursor-glow, .scroll-progress-container').forEach(el => el.setAttribute('aria-hidden', 'true'));
+    const mainEl = document.querySelector('main');
+    if (mainEl && !document.querySelector('.skip-link')) {
+        if (!mainEl.id) mainEl.id = 'main-content';
+        if (!mainEl.hasAttribute('tabindex')) mainEl.setAttribute('tabindex', '-1');
+        const skip = document.createElement('a');
+        skip.className = 'skip-link'; skip.href = '#' + mainEl.id; skip.textContent = 'Skip to content';
+        skip.addEventListener('click', (e) => { e.preventDefault(); mainEl.focus({ preventScroll: true }); mainEl.scrollIntoView(); });
+        document.body.prepend(skip);
+    }
     if (globalFooter) {
         const ftClock = document.getElementById('ftClock');
         const tickFt = () => { if (ftClock) ftClock.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' }); };
@@ -491,6 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightbox && lightboxImg && !isGalleryPage) {
         let currentImageIndex = 0;
         let imageArray = [];
+        let lastLbTrigger = null;
 
         const initializeLightbox = () => {
             // Target certificates and volunteer images specifically
@@ -500,12 +514,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 images.forEach((img, index) => {
                     img.style.cursor = 'zoom-in';
                     img.onclick = null; // Clear any old handlers
+                    if (img.dataset.lbBound) return; // re-init after filtering must not stack handlers
+                    img.dataset.lbBound = '1';
+                    if (!img.closest('a, button')) {
+                        img.setAttribute('tabindex', '0'); img.setAttribute('role', 'button');
+                        img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } });
+                    }
                     img.addEventListener('click', (e) => {
                         e.preventDefault();
-                        currentImageIndex = index;
+                        currentImageIndex = imageArray.indexOf(img.dataset.full || img.currentSrc || img.src);
+                        if (currentImageIndex < 0) currentImageIndex = index;
                         lightboxImg.src = imageArray[currentImageIndex];
+                        lastLbTrigger = img;
                         lightbox.classList.add('show');
                         document.body.style.overflow = 'hidden';
+                        const cb = lightbox.querySelector('.lightbox-close'); if (cb) cb.focus();
                     });
                 });
             }
@@ -520,6 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.closeLightbox = function() {
             lightbox.classList.remove('show');
             document.body.style.overflow = '';
+            if (lastLbTrigger && document.contains(lastLbTrigger)) lastLbTrigger.focus();
         };
 
         window.changeImage = function(step, event) {
@@ -645,9 +669,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         statusWidget.addEventListener('mouseenter', () => isHovered = true);
         statusWidget.addEventListener('mouseleave', () => isHovered = false);
+        statusWidget.addEventListener('focus', () => isHovered = true);
+        statusWidget.addEventListener('blur', () => isHovered = false);
+        statusWidget.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); statusWidget.click(); } });
+        const statusStill = window.matchMedia('(prefers-reduced-motion: reduce)');
 
         setInterval(() => {
-            if (!isHovered && !isClicked) {
+            if (!isHovered && !isClicked && !statusStill.matches) {
                 statusTextEl.style.opacity = '0'; statusTextEl.style.transform = 'translateY(-10px)';
                 setTimeout(() => {
                     statusIndex = (statusIndex + 1) % statusMessages.length;

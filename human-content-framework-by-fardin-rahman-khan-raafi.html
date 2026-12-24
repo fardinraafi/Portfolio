@@ -161,6 +161,7 @@
         }
         
         /* --- UPDATED STEP NUMBERS (Visible Pill Badge) --- */
+        body.dark-mode .step-number { color: #60A5FA !important; }
         .step-number {
             font-family: 'Clash Display', 'Syne', sans-serif;
             font-size: 1rem;
@@ -273,12 +274,14 @@
     <div class="preloader-text">FR<span class="gradient-text">KR</span></div>
 </div>
 
-<canvas id="neural-canvas"></canvas>
+<canvas id="neural-canvas" aria-hidden="true"></canvas>
 
 <!-- Nav injected by main.js -->
 <nav class="top-nav"></nav>
 
-<main class="layout-wrapper single-column">
+<main id="main-content" tabindex="-1">
+
+<div class="layout-wrapper single-column">
     
     <!-- HEADER -->
     <div class="framework-header reveal">
@@ -292,6 +295,7 @@
     </div>
 
     <!-- CONTENT BLOCKS -->
+    <h2 class="sr-only">The steps</h2>
     <div style="max-width: 800px; margin: 0 auto 4rem auto; padding: 0 1.5rem;">
         
         <div class="step-card reveal">
@@ -372,7 +376,7 @@
         
     </div>
 
-</main>
+</div>
 
 <!-- EPIC SAAS-STYLE FULL-WIDTH CTA SECTION -->
 <section class="final-cta-section">
@@ -400,6 +404,8 @@
 </section>
 
 <!-- Footer injected by main.js -->
+</main>
+
 <footer class="site-footer"></footer>
 <button id="scrollTopBtn" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
@@ -532,11 +538,12 @@
             }
         }
 
+        window.__nnStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // reduced motion: draw one still frame
         function animate() {
-            requestAnimationFrame(animate); if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
+            requestAnimationFrame(animate); if (window.__nnStill && window.__nnDrawn) return; if ((innerWidth < 768 || screen.width <= 600) && (window.__nnSkip = !window.__nnSkip)) return;
             ctx.clearRect(0, 0, width, height);
             for (let i = 0; i < particles.length; i++) particles[i].update();
-            connect();
+            connect(); window.__nnDrawn = true;
         }
 
         init();

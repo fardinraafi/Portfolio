@@ -433,7 +433,7 @@ main.sz{padding:92px 14px 60px}
   <section class="sec" id="cheat-sheet">
     <div class="sec-h"><div><h2>The whole cheat sheet, in one image</h2><p>Tap it to open full screen, then zoom and drag around. Save it as a sharp SVG or PNG.</p></div>
       <div class="row"><button class="btn" id="sheetOpen">Open and zoom</button><button class="btn lt" id="sheetSvg" style="color:var(--paper);border-color:rgba(255,255,255,.3)">Download SVG</button><button class="btn lt" id="sheetPng" style="color:var(--paper);border-color:rgba(255,255,255,.3)">Download PNG</button></div></div>
-    <div class="sheet" id="sheetPrev" role="button" tabindex="0" aria-label="Open the cheat sheet full screen"></div>
+    <div class="sheet" id="sheetPrev" role="img" aria-label="Cheat sheet preview of every social media image size. Use the Open and zoom button to view it full screen."></div>
   </section>
 
   <section class="sec" id="sizes">
@@ -506,7 +506,7 @@ main.sz{padding:92px 14px 60px}
     <div class="sec-h"><div><h2>Put this size guide on your site</h2><p>Free to embed on blogs, agency sites and class pages. Copy the code and paste it where you want the table.</p></div></div>
     <div class="emb">
       <iframe src="/embed/social-sizes" title="Social media image sizes 2026" loading="lazy"></iframe>
-      <div><textarea id="embCode" readonly rows="5"></textarea><div class="row"><button class="btn" id="embCopy">Copy embed code</button></div><p class="note" style="font-size:.88rem">Shows all 66 sizes with platform filters. It updates automatically when I update the sizes.</p></div>
+      <div><textarea id="embCode" readonly rows="5" aria-label="Embed code"></textarea><div class="row"><button class="btn" id="embCopy">Copy embed code</button></div><p class="note" style="font-size:.88rem">Shows all 66 sizes with platform filters. It updates automatically when I update the sizes.</p></div>
     </div>
   </section>
 
@@ -541,7 +541,7 @@ main.sz{padding:92px 14px 60px}
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Cheat sheet viewer"><div class="lb-in" id="lbIn"></div>
   <div class="lb-bar"><button id="lbOut" aria-label="Zoom out">−</button><button id="lbFit">Fit</button><button id="lbIn2" aria-label="Zoom in">+</button><button id="lbX" aria-label="Close">Close</button></div></div>
-<div class="toast" id="toast">Copied</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
 <script src="/main.js?v=20261223a"></script>
 <script>
@@ -600,7 +600,7 @@ let render = function () {
   const c = $('clrR'); if (c) c.onclick = () => { fR = ''; render(); };
   const gs = P.map(p => ({ p, f: list.filter(i => i.p === p) })).filter(g => g.f.length);
   $('lib').innerHTML = gs.length ? gs.map(({ p, f }) => `<div class="grp" style="--pc:${p.c}"><h3><span class="lg">${LOGO[p.id]||""}</span>${p.n} <small>${p.s}</small></h3><div class="specs">${f.map(it => { const [bw, bh] = box(it.w, it.h, 100);
-    return `<button class="spec" data-i="${items.indexOf(it)}" aria-label="${p.n} ${it.name}, ${it.w} by ${it.h}"><div class="frame"><b class="${it.round ? 'round' : ''}" data-r="${it.ratio}" style="width:${bw}px;height:${bh}px"></b></div><div class="nm">${it.name}${it.isNew ? '<span class="nw">new</span>' : ''}</div><div class="px">${it.w} × ${it.h}</div></button>`; }).join('')}</div></div>`).join('') : '<p class="empty">No sizes match that. Try "story", "cover" or a number like 1080.</p>';
+    return `<button class="spec" data-i="${items.indexOf(it)}"><span class="sr-only">${p.n} </span><div class="frame"><b class="${it.round ? 'round' : ''}" data-r="${it.ratio}" style="width:${bw}px;height:${bh}px"></b></div><div class="nm">${it.name}${it.isNew ? '<span class="nw">new</span>' : ''}</div><div class="px">${it.w} × ${it.h}</div></button>`; }).join('')}</div></div>`).join('') : '<p class="empty">No sizes match that. Try "story", "cover" or a number like 1080.</p>';
 };
 $('q').addEventListener('input', e => { q = e.target.value; render(); });
 
@@ -773,12 +773,12 @@ function sheetSVG() {
   <text x="${x0 + 30}" y="${fy + 88}" font-size="18" fill="#cbd5e1">Design at 1080px wide · keep key content centred · 4:5 and 9:16 take the most screen · preview on your phone before posting</text>
   <text x="${W - x0 - 30}" y="${fy + 50}" font-size="20" font-weight="700" fill="#c4b5fd" text-anchor="end">1:1 · 4:5 · 3:4 · 9:16 · 16:9 · 2:3 · 3:1 · 4:1</text><text x="${W - x0 - 30}" y="${fy + 88}" font-size="16" fill="#94a3b8" text-anchor="end">Common aspect ratios</text></svg>`;
   return o; }
-const svgStr = sheetSVG(); $('sheetPrev').innerHTML = svgStr;
+const svgStr = sheetSVG(); $('sheetPrev').innerHTML = svgStr; { const sv = $('sheetPrev').querySelector('svg'); if (sv) sv.setAttribute('aria-hidden', 'true'); }
 const lb = $('lb'), lbIn = $('lbIn'); lbIn.innerHTML = svgStr; const v = { s: 1, x: 0, y: 0 };
 const apply = () => lbIn.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.s})`;
 const resetV = () => { const r = lb.getBoundingClientRect(), sv = lbIn.firstElementChild; const k = Math.min(r.width / 2560, (r.height - 70) / sv.viewBox.baseVal.height) * .96; v.s = k; v.x = (r.width - 2560 * k) / 2; v.y = (r.height - sv.viewBox.baseVal.height * k) / 2 + 20; apply(); };
 const zoomAt = (ns, ax, ay) => { ns = Math.max(.15, Math.min(4, ns)); v.x = ax - (ax - v.x) * ns / v.s; v.y = ay - (ay - v.y) * ns / v.s; v.s = ns; apply(); };
-$('sheetPrev').addEventListener('keydown', e => { if (e.key === 'Enter') $('sheetPrev').click(); });
+$('sheetPrev').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('sheetPrev').click(); } });
 $('sheetOpen').onclick = $('sheetPrev').onclick = () => { lb.classList.add('on'); document.body.style.overflow = 'hidden'; requestAnimationFrame(resetV); };
 const closeLb = () => { lb.classList.remove('on'); document.body.style.overflow = ''; };
 $('lbX').onclick = closeLb; addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
