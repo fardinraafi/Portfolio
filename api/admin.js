@@ -22,6 +22,7 @@ module.exports = async (req, res) => {
     // /api/gh and /api/track are rewritten here (Hobby plan allows 12 functions)
     if (req.query.__r === 'gh') return require('./_gh.js')(req, res);
     if (req.query.__r === 'track') return require('./_track.js')(req, res);
+    if (req.query.__r === 'ins') return require('./_insights2.js')(req, res);
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex');
     if (!R.enabled) return res.status(503).json({ error: 'Redis not connected' });

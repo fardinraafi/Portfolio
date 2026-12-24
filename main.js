@@ -841,9 +841,45 @@ document.addEventListener('click', (e) => {
     try {
         if (!/fardinraafi\.com$/.test(location.hostname) || /^\/admin/.test(location.pathname)) return;
         var ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
-        var data = JSON.stringify({ p: location.pathname, r: ref, d: matchMedia('(max-width: 760px)').matches ? 'm' : 'd' });
-        if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([data], { type: 'application/json' }));
-        else fetch('/api/track', { method: 'POST', body: data, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+        var send = function (o) {
+            var data = JSON.stringify(o);
+            if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([data], { type: 'application/json' }));
+            else fetch('/api/track', { method: 'POST', body: data, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+        };
+        var q = new URLSearchParams(location.search), u = {};
+        ['source', 'medium', 'campaign'].forEach(function (k) { var v = q.get('utm_' + k); if (v) u[k[0]] = v.slice(0, 40); });
+        var pv = { p: location.pathname, r: ref, d: matchMedia('(max-width: 760px)').matches ? 'm' : 'd' };
+        if (ref !== location.hostname) pv.n = 1; // entry page: came from outside or typed the URL
+        if (u.s || u.m || u.c) pv.u = u;
+        send(pv);
+        /* goal events: counts only (event name), no personal data */
+        var ev = function (e) { send({ e: e }); };
+        var SOC = { 'linkedin.com': 'linkedin', 'behance.net': 'behance', 'github.com': 'github', 'calendly.com': 'calendly', 'wa.me': 'whatsapp', 'whatsapp.com': 'whatsapp', 'x.com': 'twitter', 'twitter.com': 'twitter', 'instagram.com': 'instagram', 'facebook.com': 'facebook', 'youtube.com': 'youtube' };
+        document.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('[data-calendly]')) return ev('out:calendly');
+            var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+            var h = a.getAttribute('href') || '';
+            if (/^mailto:/i.test(h)) return ev('out:email');
+            if (/fardin_resume\.pdf/i.test(h)) return ev('dl:resume');
+            if (/\.pdf(\?|#|$)/i.test(h)) return ev('dl:pdf');
+            var host = ''; try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) {}
+            if (!host || host === location.hostname || /fardinraafi\.com$/.test(host)) return;
+            for (var k in SOC) if (host === k || host.slice(-k.length - 1) === '.' + k) return ev('out:' + SOC[k]);
+            ev('out:other');
+        }, true);
+        document.addEventListener('submit', function (e) { if (e.target && e.target.id === 'contact-form') ev('form:contact'); }, true);
+        /* successful tool runs and newsletter signups, seen through same-site API calls */
+        if (window.fetch && !window.fetch.__trk) {
+            var of = window.fetch, TOOLS = { calendar: 'content-calendar', caption: 'caption-maker', hooks: 'swipe-the-hook', count: 'social-sizes' };
+            var wf = function (input, init) {
+                var url = typeof input === 'string' ? input : (input && input.url) || '', m = ((init && init.method) || 'GET').toUpperCase();
+                var mt = m === 'POST' && /^(\/|https:\/\/(www\.)?fardinraafi\.com\/)api\/(calendar|caption|hooks|count|subscribe)\b/.exec(url.replace(location.origin, ''));
+                var pr = of.apply(this, arguments);
+                if (mt) pr.then(function (r) { if (r && r.ok) ev(mt[3] === 'subscribe' ? 'nl:signup' : 'tool:' + TOOLS[mt[3]]); }, function () {});
+                return pr;
+            };
+            wf.__trk = 1; window.fetch = wf;
+        }
     } catch (e) {}
     fetch('/data/announce.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
         if (!a || !a.on || !a.text) return;
