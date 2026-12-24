@@ -310,5 +310,15 @@
       "path": "/api/newsletter-send",
       "schedule": "0 4 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/gh",
+      "destination": "/api/admin?__r=gh"
+    },
+    {
+      "source": "/api/track",
+      "destination": "/api/admin?__r=track"
+    }
   ]
 }
