@@ -835,3 +835,28 @@ document.addEventListener('click', (e) => {
         pill.classList.add('on');
     }).catch(function () {});
 })();
+
+/* ---------- Page view counter (counts only, no cookies) + announcement bar from /admin ---------- */
+(function () {
+    try {
+        if (!/fardinraafi\.com$/.test(location.hostname) || /^\/admin/.test(location.pathname)) return;
+        var ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+        var data = JSON.stringify({ p: location.pathname, r: ref, d: matchMedia('(max-width: 760px)').matches ? 'm' : 'd' });
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([data], { type: 'application/json' }));
+        else fetch('/api/track', { method: 'POST', body: data, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+    } catch (e) {}
+    fetch('/data/announce.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+        if (!a || !a.on || !a.text) return;
+        try { if (localStorage.getItem('frkr-ann-x') === a.id) return; } catch (e) {}
+        var bg = { gradient: 'linear-gradient(90deg,#2563eb,#7c3aed,#db2777)', dark: '#0f172a', red: '#e62b1e', green: '#15803d' }[a.style] || 'linear-gradient(90deg,#2563eb,#7c3aed,#db2777)';
+        var bar = document.createElement('div');
+        bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Announcement');
+        bar.style.cssText = 'position:relative;z-index:9999;display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 44px;background:' + bg + ';color:#fff;font:600 14px/1.4 "DM Sans",system-ui,sans-serif;text-align:center';
+        var t = document.createElement('span'); t.textContent = a.text; bar.appendChild(t);
+        if (a.link && /^(https:\/\/|\/)/.test(a.link)) { var l = document.createElement('a'); l.href = a.link; l.textContent = (a.linkText || 'Learn more') + ' →'; l.style.cssText = 'color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap'; bar.appendChild(l); }
+        var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close announcement'); x.textContent = '✕';
+        x.style.cssText = 'position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;cursor:pointer';
+        x.onclick = function () { bar.remove(); try { localStorage.setItem('frkr-ann-x', a.id); } catch (e) {} };
+        bar.appendChild(x); document.body.insertBefore(bar, document.body.firstChild);
+    }).catch(function () {});
+})();
