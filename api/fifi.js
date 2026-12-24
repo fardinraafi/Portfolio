@@ -153,9 +153,12 @@ async function stats() {
     if (!o) return { questions: 0, learned: 0 };
     return { questions: (o[0] || []).reduce((a, b) => a + (+b || 0), 0), learned: +o[1] || 0 };
 }
-async function board() {
+// Boards: Fifi Run (404 page) and Viral Rush (/projects/viral-rush)
+const GAMES = { run: { key: 'fifi:run', tk: 'fifi:runtk:', max: 3000, perSec: 8 }, viralrush: { key: 'vr:run', tk: 'vr:runtk:', max: 2000000, perSec: 900 } };
+const gameOf = g => GAMES[g === 'viralrush' ? 'viralrush' : 'run'];
+async function board(g) {
     if (!R.enabled) return [];
-    const o = await R.pipeline([['ZREVRANGE', 'fifi:run', '0', '9', 'WITHSCORES']]);
+    const o = await R.pipeline([['ZREVRANGE', gameOf(g).key, '0', '9', 'WITHSCORES']]);
     const a = (o && o[0]) || [], out = [];
     for (let i = 0; i < a.length; i += 2) out.push({ name: a[i], s: +a[i + 1] });
     return out;
@@ -172,7 +175,7 @@ module.exports = async (req, res) => {
             return res.status(200).json({ version: META.VERSION, changelog: META.CHANGELOG, questions: st.questions, learned: st.learned });
         }
         // Fifi Run leaderboard (404 page)
-        if (q.board != null) return res.status(200).json({ board: await board() });
+        if (q.board != null) return res.status(200).json({ board: await board(q.game) });
         return res.status(200).json({ fifi: 'online', keySet: !!process.env.GROQ_API_KEY, node: process.version });
     }
     if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
@@ -195,7 +198,7 @@ module.exports = async (req, res) => {
     if (body.runStart) {
         if (await R.limited('runs:' + ip, 60, 3600)) return res.status(429).json({ error: 'slow down' });
         const id = require('crypto').randomBytes(12).toString('hex');
-        if (R.enabled) await R.pipeline([['SET', 'fifi:runtk:' + id, String(Date.now()), 'EX', '3600']]);
+        if (R.enabled) await R.pipeline([['SET', gameOf(body.game).tk + id, String(Date.now()), 'EX', '3600']]);
         return res.status(200).json({ run: id });
     }
     // Fifi Run score from the 404 page
@@ -203,19 +206,20 @@ module.exports = async (req, res) => {
         if (await R.limited('run:' + ip, 15, 3600)) return res.status(429).json({ error: 'slow down' });
         const name = String(body.score.name || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
         const sc = Math.floor(+body.score.s);
-        if (name.length < 2 || !(sc >= 1 && sc <= 3000)) return res.status(400).json({ error: 'bad score' });
+        const G = gameOf(body.game);
+        if (name.length < 2 || !(sc >= 1 && sc <= G.max)) return res.status(400).json({ error: 'bad score' });
         const squashed = name.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/\$/g, 's');
         if (SLUR.test(name) || SLUR.test(squashed) || BADNAME.test(squashed)) return res.status(400).json({ error: 'pick another name' });
         // the run must be real: one ticket per run, and the score has to fit the time played (max ~8 points a second)
         const tk = String(body.score.run || '').replace(/[^a-f0-9]/g, '').slice(0, 24);
         if (R.enabled) {
-            const got = tk ? await R.pipeline([['GET', 'fifi:runtk:' + tk], ['DEL', 'fifi:runtk:' + tk]]) : null;
+            const got = tk ? await R.pipeline([['GET', G.tk + tk], ['DEL', G.tk + tk]]) : null;
             const started = got && got[0] ? +got[0] : 0;
             const secs = (Date.now() - started) / 1000;
-            if (!started || sc > secs * 8 + 10) return res.status(400).json({ error: 'run not verified' });
+            if (!started || sc > secs * G.perSec + 10) return res.status(400).json({ error: 'run not verified' });
         }
-        if (R.enabled) await R.pipeline([['ZADD', 'fifi:run', 'GT', String(sc), name]]);
-        return res.status(200).json({ board: await board() });
+        if (R.enabled) await R.pipeline([['ZADD', G.key, 'GT', String(sc), name]]);
+        return res.status(200).json({ board: await board(body.game) });
     }
     // a visitor chose to leave their details in the chat
     if (body.lead && typeof body.lead === 'object') {

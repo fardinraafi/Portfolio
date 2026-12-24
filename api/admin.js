@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
             });
         }
         if (s === 'run') {
-            const [a] = await R.pipeline([['ZREVRANGE', 'fifi:run', '0', '99', 'WITHSCORES']]);
+            const [a] = await R.pipeline([['ZREVRANGE', req.query.game === 'viralrush' ? 'vr:run' : 'fifi:run', '0', '99', 'WITHSCORES']]);
             const out = []; for (let i = 0; i < (a || []).length; i += 2) out.push({ name: a[i], s: +a[i + 1] });
             return res.status(200).json({ board: out });
         }
@@ -72,7 +72,7 @@ module.exports = async (req, res) => {
     if (req.method === 'POST') {
         const b = body(req);
         if (b.action === 'unsub' && b.email) { await R.pipeline([['SREM', 'nl:subs', str(b.email, 120)], ['HDEL', 'nl:joined', str(b.email, 120)]]); return res.status(200).json({ ok: true }); }
-        if (b.action === 'delrun' && b.name) { await R.pipeline([['ZREM', 'fifi:run', str(b.name, 20)]]); return res.status(200).json({ ok: true }); }
+        if (b.action === 'delrun' && b.name) { await R.pipeline([['ZREM', b.game === 'viralrush' ? 'vr:run' : 'fifi:run', str(b.name, 20)]]); return res.status(200).json({ ok: true }); }
         if (b.action === 'savetesti' && Array.isArray(b.items)) {
             const items = b.items.slice(0, 40).map(cleanTesti).filter(t => t.name && t.short);
             const json = JSON.stringify(items);

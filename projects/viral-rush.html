@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Viral Rush: a free 3D runner game with Fifi | Fardin Raafi</title>
+    <meta name="description" content="Viral Rush: a free 3D endless runner. Help Fifi dodge spam, break creative blocks, beat 4 marketing bosses and go viral. Plays great on phone and desktop.">
+    <meta name="author" content="Fardin Rahman Khan Raafi">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://fardinraafi.com/projects/viral-rush">
+    <link rel="alternate" hreflang="en" href="https://fardinraafi.com/projects/viral-rush">
+    <link rel="alternate" hreflang="x-default" href="https://fardinraafi.com/projects/viral-rush">
+    <meta name="theme-color" content="#060a1a">
+    <link rel="icon" type="image/png" href="/misc_img/site_favicon.png">
+    <link rel="apple-touch-icon" href="/misc_img/site_favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Fardin Rahman Khan Raafi">
+    <meta property="og:url" content="https://fardinraafi.com/projects/viral-rush">
+    <meta property="og:title" content="Viral Rush: run, dodge spam and go viral with Fifi">
+    <meta property="og:description" content="A free 3D endless runner. Dodge spam, break creative blocks, beat 4 marketing bosses and climb the leaderboard.">
+    <meta property="og:image" content="https://fardinraafi.com/misc_img/og/viral-rush-v1.jpg">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1260">
+    <meta property="og:image:alt" content="Viral Rush: a 3D runner game starring Fifi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@fardin_raafi">
+    <meta name="twitter:title" content="Viral Rush: run, dodge spam and go viral with Fifi">
+    <meta name="twitter:description" content="A free 3D endless runner. Dodge spam, break creative blocks, beat 4 marketing bosses and climb the leaderboard.">
+    <meta name="twitter:image" content="https://fardinraafi.com/misc_img/og/viral-rush-v1.jpg">
+    <meta name="twitter:image:alt" content="Viral Rush: a 3D runner game starring Fifi">
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@id":"https://fardinraafi.com/#website","@type":"WebSite","url":"https://fardinraafi.com/","name":"Fardin Rahman Khan Raafi"},
+ {"@id":"https://fardinraafi.com/#person","@type":"Person","name":"Fardin Rahman Khan Raafi","url":"https://fardinraafi.com/"},
+ {"@type":"VideoGame","@id":"https://fardinraafi.com/projects/viral-rush#game","name":"Viral Rush","url":"https://fardinraafi.com/projects/viral-rush","description":"A free 3D endless runner starring Fifi. Dodge spam, break creative blocks, beat 4 marketing bosses and go viral.","genre":["Endless runner","Arcade"],"gamePlatform":["Web browser","Mobile web"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","image":"https://fardinraafi.com/misc_img/og/viral-rush-v1.jpg","author":{"@id":"https://fardinraafi.com/#person"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fardinraafi.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://fardinraafi.com/projects"},{"@type":"ListItem","position":3,"name":"Viral Rush","item":"https://fardinraafi.com/projects/viral-rush"}]}
+]}
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2">
+    <link rel="stylesheet" href="/projects/viral-rush.css?v=1">
+</head>
+<body>
+<h1 class="sr-only">Viral Rush, a 3D endless runner starring Fifi</h1>
+<div id="game" aria-label="Viral Rush game">
+    <canvas id="cv" aria-hidden="true"></canvas>
+
+    <a class="back" href="/projects" aria-label="Back to projects">←</a>
+
+    <!-- HUD -->
+    <div id="hud" hidden>
+        <div class="hud-top">
+            <div class="sc"><b id="hScore">0</b><span>Best <i id="hBest">0</i></span></div>
+            <div class="hud-mid">
+                <div class="lvl" id="hLvl">Level 1 · Dhaka nights</div>
+                <div class="meter" aria-label="Go Viral meter"><i id="hMeter"></i><span id="hMeterT">GO VIRAL</span></div>
+            </div>
+            <div class="hud-r">
+                <div class="orbs"><span class="dot"></span><b id="hOrbs">0</b></div>
+                <button class="ib" id="bMute" aria-label="Sound">🔊</button>
+                <button class="ib" id="bPause" aria-label="Pause">⏸</button>
+            </div>
+        </div>
+        <div id="pills"></div>
+        <div id="combo"></div>
+        <div id="bossbar" hidden><span id="bossName"></span><div><i id="bossHp"></i></div></div>
+    </div>
+
+    <div id="banner" aria-live="polite"></div>
+    <div id="toast" aria-live="polite"></div>
+    <div id="pops"></div>
+    <div id="coach" hidden></div>
+
+    <!-- phone buttons -->
+    <div id="touch" hidden>
+        <button id="tViral" class="tb viral" aria-label="Go Viral">⚡<small>VIRAL</small></button>
+        <button id="tShoot" class="tb shoot" aria-label="Shoot">✦<small>SHOOT</small></button>
+    </div>
+
+    <!-- MENU -->
+    <section id="menu" class="screen">
+        <div class="card wide">
+            <div class="brand">FR<span class="g">KR</span> <em>presents</em></div>
+            <h2 class="title">Viral <span class="g">Rush</span></h2>
+            <p class="lead">Run with Fifi through Dhaka nights, office floors and the social feed. Dodge spam, break creative blocks, beat the bosses and go viral.</p>
+            <div class="row"><button class="btn" id="mStart">▶ Start run</button><button class="btn ghost" id="mBoard">🏆 Leaderboard</button></div>
+            <p class="best">Your best: <b id="mBest">0</b></p>
+            <div class="cols">
+                <div><h3>Keyboard</h3><ul class="keys">
+                    <li><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> switch lane</li>
+                    <li><kbd>Space</kbd> jump, twice to double jump</li>
+                    <li><kbd>↓</kbd> or <kbd>S</kbd> slide, or slam in the air</li>
+                    <li><kbd>F</kbd> or <kbd>J</kbd> shoot sparks</li>
+                    <li><kbd>E</kbd> Go Viral when the meter is full</li>
+                    <li><kbd>P</kbd> pause · <kbd>M</kbd> mute</li></ul></div>
+                <div><h3>Phone</h3><ul class="keys">
+                    <li>Swipe left or right to switch lane</li>
+                    <li>Tap or swipe up to jump</li>
+                    <li>Swipe down to slide or slam</li>
+                    <li>Thumb buttons: ✦ shoot, ⚡ Go Viral</li></ul></div>
+                <div><h3>Items</h3><ul class="legend">
+                    <li><span class="i orb"></span> Orb: chain for up to x5</li>
+                    <li><span class="i heart">♥</span> Like heart +100</li>
+                    <li><span class="i gold">★</span> Golden Viral badge +1000</li>
+                    <li><span class="i pu">🛡</span> Shield · 🧲 Magnet · 🚀 x2 · 🤖 Autopilot</li>
+                    <li><span class="i wall">▦</span> Shoot walls to break them</li></ul></div>
+            </div>
+            <label class="sw"><input type="checkbox" id="mMusic" checked> Music</label>
+            <label class="sw"><input type="checkbox" id="mSfx" checked> Sound effects</label>
+            <label class="sw"><input type="checkbox" id="mLow"> Battery saver graphics</label>
+        </div>
+    </section>
+
+    <section id="pause" class="screen" hidden>
+        <div class="card"><h2>Paused</h2><p class="mut" id="pauseNote">Take a breath. Fifi is waiting.</p>
+            <div class="row"><button class="btn" id="pResume">▶ Resume</button><button class="btn ghost" id="pQuit">Quit run</button></div></div>
+    </section>
+
+    <section id="over" class="screen" hidden>
+        <div class="card">
+            <h2 id="oTitle">Campaign ended.</h2>
+            <p class="rank" id="oRank"></p>
+            <div class="stats" id="oStats"></div>
+            <form id="oForm" class="save"><input id="oName" maxlength="14" placeholder="Your name" autocomplete="nickname" required><button class="btn">Save score</button></form>
+            <p class="mut" id="oMsg"></p>
+            <ol class="board" id="oBoard"></ol>
+            <div class="row"><button class="btn" id="oAgain">↻ Run again</button><button class="btn ghost" id="oMenu">Menu</button></div>
+        </div>
+    </section>
+
+    <section id="boardScr" class="screen" hidden>
+        <div class="card"><h2>🏆 Top 10</h2><ol class="board" id="bList"></ol><p class="mut" id="bNote"></p><button class="btn ghost" id="bBack">Back</button></div>
+    </section>
+
+    <div id="loading" class="screen"><div class="spin"></div><p>Loading Viral Rush…</p></div>
+    <noscript><p class="screen">Viral Rush needs JavaScript to play.</p></noscript>
+</div>
+<script type="module" src="/projects/viral-rush.js?v=1"></script>
+<script>
+/* site tracker (counts only, no cookies), same as the rest of the site */
+(function () { try { if (!/fardinraafi\.com$/.test(location.hostname)) return; var r = ''; try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+var b = JSON.stringify({ p: location.pathname, r: r, d: matchMedia('(max-width: 760px)').matches ? 'm' : 'd' }); navigator.sendBeacon && navigator.sendBeacon('/api/track', new Blob([b], { type: 'application/json' })); } catch (e) {} })();
+</script>
+</body>
+</html>

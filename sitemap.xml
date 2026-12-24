@@ -201,4 +201,8 @@
     <image:image><image:loc>https://fardinraafi.com/blogs/Fardin%20Rahman%20Khan%20Raafi%20Edu%20Mail%20Goldmine%20Article%20Cover.png</image:loc></image:image>
   </url>
   <url><loc>https://fardinraafi.com/visitors</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
+  <url>
+    <loc>https://fardinraafi.com/projects/viral-rush</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
 </urlset>

@@ -312,7 +312,7 @@ iframe.panel { width: 100%; height: calc(100vh - 150px); border: 0; border-radiu
         <a class="tab" href="#wall">🎨 Visitors wall <span class="n" id="nMarks"></span></a>
         <a class="tab" href="#collab">🗳️ Article votes &amp; comments</a>
         <a class="tab" href="#testimonials">💬 Testimonials</a>
-        <a class="tab" href="#run">🏃 Fifi Run</a>
+        <a class="tab" href="#run">🏃 Game leaderboards</a>
         <a class="tab" href="#links">🔗 Quick links</a>
         <div class="grow"></div>
         <div class="foot">
@@ -526,11 +526,14 @@ VIEWS.wall = async (m) => {
 
 /* ---------- fifi run ---------- */
 VIEWS.run = async (m) => {
-    const d = await api('/api/admin?s=run');
-    m.innerHTML = head('Fifi Run leaderboard', '<a class="btn ghost sm" href="/404" target="_blank">Play ↗</a>') + `<div class="card"><table><thead><tr><th>#</th><th>Name</th><th>Score</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${d.board.length ? d.board.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.s}</td><td class="r"><button class="btn ghost sm" data-del="${esc(r.name)}">Delete</button></td></tr>`).join('') : `<tr><td colspan="4">${window.UI ? UI.empty('🏃', 'No scores yet', 'Scores from the Fifi Run game on the 404 page land here.') : 'No scores yet.'}</td></tr>`}</tbody></table></div>`;
+    const game = sessionStorage.getItem('adm-game') === 'viralrush' ? 'viralrush' : 'run';
+    const d = await api('/api/admin?s=run' + (game === 'viralrush' ? '&game=viralrush' : ''));
+    const sw = `<button class="btn ${game === 'run' ? '' : 'ghost'} sm" data-g="run">🏃 Fifi Run</button><button class="btn ${game === 'viralrush' ? '' : 'ghost'} sm" data-g="viralrush">⚡ Viral Rush</button><a class="btn ghost sm" href="${game === 'run' ? '/404' : '/projects/viral-rush'}" target="_blank">Play ↗</a>`;
+    m.innerHTML = head('Game leaderboards', sw) + `<div class="card"><table><thead><tr><th>#</th><th>Name</th><th>Score</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${d.board.length ? d.board.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${Number(r.s).toLocaleString('en-US')}</td><td class="r"><button class="btn ghost sm" data-del="${esc(r.name)}">Delete</button></td></tr>`).join('') : `<tr><td colspan="4">${window.UI ? UI.empty('🏃', 'No scores yet', game === 'run' ? 'Scores from Fifi Run on the 404 page land here.' : 'Scores from Viral Rush land here.') : 'No scores yet.'}</td></tr>`}</tbody></table></div>`;
+    m.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { sessionStorage.setItem('adm-game', b.dataset.g); route(); });
     m.querySelector('tbody').onclick = async e => {
         const n = e.target.dataset.del; if (!n || !(await UIc('Delete ' + n + "'s score from the leaderboard?", { title: 'Delete score?', ok: 'Delete', danger: true }))) return;
-        await post({ action: 'delrun', name: n }); e.target.closest('tr').remove(); toast('Score deleted', { type: 'ok' });
+        await post({ action: 'delrun', name: n, game }); e.target.closest('tr').remove(); toast('Score deleted', { type: 'ok' });
     };
 };
 
