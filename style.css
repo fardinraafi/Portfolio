@@ -9,6 +9,8 @@
 }
 
 html { scroll-behavior: smooth; }
+/* Mobile: stop decorative layers (blobs, glows, tech-text canvas) from widening the layout viewport */
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
 body { 
     font-family: 'DM Sans', sans-serif; 
     background: var(--bg-page); 
@@ -1967,3 +1969,13 @@ body.dark-mode .caret { background: #93C5FD; }
 
 /* FRKR brand mark stays in Syne */
 .nav-brand,.pl-text,.preloader-text,.watermark-bg,.brand-mark{font-family:'Syne',sans-serif!important}
+
+/* Mobile pass: touch targets >= 44px and readable drawer meta text (touch widths only, desktop untouched) */
+@media (max-width: 900px) {
+    .theme-btn, .nav-burger { min-width: 44px; min-height: 44px; }
+    .ft-socials a { min-width: 44px; min-height: 44px; }
+    .ft-cta-btn, .chip, .cc-chip, .topic, .hl-chip, .resume-chip, .copy-btn { min-height: 44px; }
+    .nav-drawer-links a small, .nd-t em { font-size: 0.75rem; }
+    .ft-status .ft-pill, .ft-links a { font-size: 0.78rem; }
+    .ft-fifi-btn, .work-btn, .hl-btn, .li-more, .cr-story-btn, .m-more, .btn { min-height: 44px; }
+}

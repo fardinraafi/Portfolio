@@ -206,6 +206,11 @@
             margin-bottom: 1.5rem;
         }
         .step-card li { margin-bottom: 0.8rem; }
+        @media (max-width: 640px) {
+            .step-card { padding: 1.5rem; min-width: 0; overflow-wrap: anywhere; }
+            .step-card h3 { font-size: 1.45rem; }
+            .final-cta-title { max-width: 100%; overflow-wrap: anywhere; }
+        }
         
         .prompt-box {
             background: rgba(0,0,0,0.4);

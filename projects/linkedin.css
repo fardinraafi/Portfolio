@@ -190,3 +190,9 @@ body:not(.dark-mode) .li-cover::after { background: linear-gradient(180deg, rgba
 html { overflow-x: clip; }
 body.dark-mode .li-more { color: #C4B5FD; }
 body.dark-mode .li-chip.on, body.dark-mode .li-skill b { color: #C4B5FD; }
+@media (max-width: 700px) {
+    .li-sec-h { flex-wrap: wrap; }
+    .li-sec-h h2 { flex-wrap: wrap; min-width: 0; }
+    .li-sort { flex-wrap: wrap; }
+    .li-tab, .li-chip { min-height: 44px; }
+}
