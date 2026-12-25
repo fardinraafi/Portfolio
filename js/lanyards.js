@@ -6,6 +6,8 @@ const CARDS = [
   { id: 'gritquest', org: 'Grit Quest Season 1', role: 'Event Director, BUBT', front: 'gritquest-front.webp', back: 'gritquest-back.webp', strap: 'gritquest-strap.webp', flat: 'gritquest-flat.webp', color: '#5b4bd1', opts: { size: .72, strapWidth: 1, strapColor: '#ffffff', cardColor: '#f6f6fa' } },
   { id: 'spark', org: 'SPARK 2025, Annual Rotaract Conference', role: 'Participant', front: 'spark-front.webp', back: 'spark-back.webp', strap: 'spark-strap-v3.webp', flat: 'spark-flat.webp', color: '#e61e6e', opts: { size: .72, strapWidth: 1, strapColor: '#ffffff', cardColor: '#ffffff' } },
   { id: 'creative', org: 'Creative IT Institute', role: 'Campus Ambassador', front: 'creative-front.webp', back: 'creative-back.webp', strap: 'creative-strap-v3.webp', flat: 'creative-flat.webp', color: '#8e2ea0', opts: { size: .72, strapWidth: 1, strapColor: '#ad1734', cardColor: '#f6f6f6' } },
+  { id: 'swc', org: 'BUBT Social Welfare Club', role: 'Media and Publications Secretary, 2025 to 2026', front: 'swc-front.webp', back: 'swc-back.webp', strap: 'swc-strap.webp', flat: 'swc-flat.webp', color: '#1f5fd1', opts: { size: .72, strapWidth: 1, strapColor: '#1f5fd1', cardColor: '#f2f6fa' } },
+  { id: 'ncf', org: '10th National Career Fair 2026', role: 'Visitor', front: 'ncf-front.webp', back: 'ncf-back.webp', strap: 'ncf-strap.webp', flat: 'ncf-flat.webp', color: '#8cc63f', opts: { size: .72, strapWidth: 1, strapColor: '#9ad04a', cardColor: '#f4f8ec' } },
 ];
 const P = '/misc_img/lanyards/', row = document.getElementById('lyRow'); if (row) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches, MAX = coarse ? 3 : 6;
