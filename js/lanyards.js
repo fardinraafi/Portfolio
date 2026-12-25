@@ -8,6 +8,7 @@ const CARDS = [
   { id: 'creative', org: 'Creative IT Institute', role: 'Campus Ambassador', front: 'creative-front.webp', back: 'creative-back.webp', strap: 'creative-strap-v3.webp', flat: 'creative-flat.webp', color: '#8e2ea0', opts: { size: .72, strapWidth: 1, strapColor: '#ad1734', cardColor: '#f6f6f6' } },
   { id: 'swc', org: 'BUBT Social Welfare Club', role: 'Media and Publications Secretary, 2025 to 2026', front: 'swc-front.webp', back: 'swc-back.webp', strap: 'swc-strap.webp', flat: 'swc-flat.webp', color: '#1f5fd1', opts: { size: .72, strapWidth: 1, strapColor: '#1f5fd1', cardColor: '#f2f6fa' } },
   { id: 'ncf', org: '10th National Career Fair 2026', role: 'Visitor', front: 'ncf-front.webp', back: 'ncf-back.webp', strap: 'ncf-strap.webp', flat: 'ncf-flat.webp', color: '#8cc63f', opts: { size: .72, strapWidth: 1, strapColor: '#9ad04a', cardColor: '#f4f8ec' } },
+  { id: 'hult', org: 'Hult Prize at BUBT', role: 'Graphic Designer, OnCampus Program', front: 'hult-front.webp', back: 'hult-back.webp', strap: 'hult-strap.webp', flat: 'hult-flat.webp', color: '#d81b72', opts: { size: .72, strapWidth: 1, strapColor: '#dc1f62', cardColor: '#1f2030' } },
 ];
 const P = '/misc_img/lanyards/', row = document.getElementById('lyRow'); if (row) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches, MAX = coarse ? 3 : 6;
