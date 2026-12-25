@@ -282,7 +282,7 @@ body.dark-mode .glass { background: rgba(15, 23, 42, 0.6); border-color: rgba(25
 .ly-box { position: relative; height: 460px; }
 .ly-stage { position: absolute; inset: 0 -230px; pointer-events: none; } .ly.on .ly-stage canvas { pointer-events: auto; } .ly.on { z-index: 2; } .ly { position: relative; } .ly-stage canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; touch-action: pan-x; pointer-events: none; }
 .ly-flat { position: absolute; left: 50%; top: 16%; width: 58%; height: auto; transform: translateX(-50%) rotate(-2deg); border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.45); transition: opacity .6s; }
-.ly.ready .ly-flat { opacity: 0; }
+.ly.ready .ly-flat { opacity: 0; } .ly.land .ly-flat { width: 78%; top: 24%; }
 .ly figcaption { text-align: center; padding-top: 6px; } .ly figcaption b { display: block; font-family: 'Clash Display','Syne',sans-serif; font-size: 1.02rem; } .ly figcaption span { font-size: .85rem; color: var(--text-muted); }
 @media (max-width: 760px) { .ly-stage { inset: 0; } .ly-row { padding-left: 12vw; padding-right: 12vw; gap: 24px; } .ly { flex-basis: 76vw; } .ly-box { height: 420px; } }
 .highlights { margin-bottom: 4.5rem; }
@@ -652,7 +652,7 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
         <div class="sec-head">
             <div class="section-title">My lanyard collection</div>
             <h2>Every badge I've <span class="gradient-text">worn</span></h2>
-            <p>The ID cards from the clubs and events I've been part of. Drag a card to swing it, tap to flip it over. <span class="ly-n"><b id="lyCount">9</b> so far</span></p>
+            <p>The ID cards from the clubs and events I've been part of. Drag a card to swing it, tap to flip it over. <span class="ly-n"><b id="lyCount">10</b> so far</span></p>
         </div>
         <div class="ly-wrap"><div class="ly-row" id="lyRow" tabindex="0" aria-label="Lanyard collection, scroll sideways"></div></div>
     </section>
@@ -781,7 +781,7 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
 </div>
 
 <script src="/main.js?v=20261225b"></script>
-<script type="module" src="/js/lanyards.js?v=20261226n"></script>
+<script type="module" src="/js/lanyards.js?v=20261226o"></script>
 
 <script src="/techtext.js?v=20261207a"></script>
 <script>
