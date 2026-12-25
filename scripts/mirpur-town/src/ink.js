@@ -64,8 +64,10 @@ const FC = `
  if(vW.x<uRect.x||vW.x>uRect.z||vW.z<uRect.y||vW.z>uRect.w) discard;
 #endif
 #ifdef WIN
- if(uCut.w>.01){ vec3 vp=-vViewPosition; float tt=dot(vp,uCut.xyz)/dot(uCut.xyz,uCut.xyz); // open a hole in whatever hides the thing being followed
+ #ifdef CUT
+ { vec3 vp=-vViewPosition; float tt=dot(vp,uCut.xyz)/dot(uCut.xyz,uCut.xyz); // open a hole in whatever hides the thing being followed
   if(tt<.94&&length(vp-uCut.xyz*tt)<uCut.w*(.35+.65*tt)&&vW.y>.4) discard; }
+ #endif
  float kd=vWn.w;
  if(kd>.5){
   float sd=floor(vWn.z+.5); vec2 p=vWn.xy; vec2 fw=fwidth(p);
@@ -161,21 +163,21 @@ export const keepId = { blending: THREE.CustomBlending, blendEquation: THREE.Add
 export const addId = { ...keepId, blendDst: THREE.OneFactor };
 
 export class Composer {
-  constructor(r, mobile) {
-    this.r = r; this.samples = mobile ? 2 : 4;
+  constructor(r, samples) {
+    this.r = r; this.samples = samples;
     this.rt = new THREE.WebGLRenderTarget(4, 4, { samples: this.samples, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) });
     const n = 128, d = new Uint8Array(n * n * 4); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < d.length; i++) d[i] = rnd() * 256;
     const nt = this.nt = new THREE.DataTexture(d, n, n); nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.magFilter = nt.minFilter = THREE.LinearFilter; nt.needsUpdate = true;
     this.m = new THREE.ShaderMaterial({
-      uniforms: { tC: { value: this.rt.texture }, tD: { value: this.rt.depthTexture }, tN: { value: nt }, uR: { value: new THREE.Vector2(1, 1) }, uNF: { value: new THREE.Vector2(1, 100) }, uP: { value: 1 }, uN: U.uN, uZ: { value: 100 } },
+      uniforms: { tC: { value: this.rt.texture }, tD: { value: this.rt.depthTexture }, tN: { value: nt }, uR: { value: new THREE.Vector2(1, 1) }, uNF: { value: new THREE.Vector2(1, 100) }, uP: { value: 1 }, uN: U.uN, uZ: { value: 100 }, uSm: { value: 0 } },
       vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
       fragmentShader: `
-varying vec2 v; uniform sampler2D tC,tD,tN; uniform vec2 uR,uNF; uniform float uP,uN,uZ;
+varying vec2 v; uniform sampler2D tC,tD,tN; uniform vec2 uR,uNF; uniform float uP,uN,uZ,uSm;
 float lz(vec2 u){float d=texture2D(tD,u).x*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-d*(uNF.y-uNF.x));}
 void main(){
  vec2 px=1./uR; vec2 g=gl_FragCoord.xy/uP;
- vec2 wb=(texture2D(tN,g/900.).xy-.5)*2.6+(texture2D(tN,g/260.).zw-.5)*1.1;
+ vec4 n1=texture2D(tN,g/900.),n2=texture2D(tN,g/260.),n3=texture2D(tN,g/128.); vec2 wb=(n1.xy-.5)*2.6+(n2.zw-.5)*1.1;
  vec2 u=v+wb*px*uP*.75;
  vec4 c=texture2D(tC,u); float z=lz(u);
  float w=.62*uP; vec2 a=vec2(w,w)*px,b=vec2(w,-w)*px;
@@ -183,21 +185,21 @@ void main(){
  float ide=max(abs(c1.a-c2.a),abs(c3.a-c4.a));
  float z1=lz(u+a),z2=lz(u-a),z3=lz(u+b),z4=lz(u-b);
  float dz=max(abs(z1+z2-2.*z),abs(z3+z4-2.*z))/z;
- float far=smoothstep(.75,2.6,z/uZ)*smoothstep(120.,520.,uZ);
  float e1=smoothstep(.012,.07,ide)*mix(.80,.34,smoothstep(120.,900.,z));
  float e2=smoothstep(.012,.05,dz)*mix(.95,.55,smoothstep(150.,1000.,z));
  float e=clamp(max(e1,e2),0.,1.);
- float pen=.72+.5*texture2D(tN,g/340.+.3).x; e=clamp(e*pen,0.,1.);
- vec3 col=c.rgb;
+ float pen=.72+.5*n2.x; e=clamp(e*pen,0.,1.);
+ vec3 av=(c1.rgb+c2.rgb+c3.rgb+c4.rgb)*.25; vec3 col=mix(c.rgb,av,uSm*clamp(length(c.rgb-av)*5.+e*.5,0.,.62));
  vec3 ink=mix(vec3(.17,.16,.27),vec3(.66,.74,1.),uN);
  col=mix(col,ink,e*mix(.92,.42,uN));
- float gr=texture2D(tN,g/128.).x*.5+texture2D(tN,g/61.+.5).y*.3+texture2D(tN,g/300.).z*.2;
+ float gr=n3.x*.6+n3.y*n2.y*.45+n1.z*.18;
  col*=mix(.955+.09*gr,.93+.14*gr,uN);
  float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.25,1.1))); col*=mix(mix(.90,.72,uN),1.,vg);
  gl_FragColor=vec4(col,1.);
 }`, depthTest: false, depthWrite: false });
     this.s = new THREE.Scene(); this.s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.m)); this.c = new THREE.Camera();
   }
+  aa(n) { this.samples = this.rt.samples = n; this.rt.dispose(); this.m.uniforms.uSm.value = n ? 0 : 1; }
   size(w, h, p) { this.rt.setSize(w, h); this.m.uniforms.uR.value.set(w, h); this.m.uniforms.uP.value = p; }
   render(scene, cam, z) {
     this.m.uniforms.uNF.value.set(cam.near, cam.far); this.m.uniforms.uZ.value = z;
