@@ -12,19 +12,23 @@ const CARDS = [
   { id: 'citi', org: 'Creative IT Institute', role: 'Student, Professional Graphic Design', front: 'citi-front.webp', back: 'citi-back.webp', strap: 'citi-strap.webp', flat: 'citi-flat.webp', color: '#e3242b', land: 1, opts: { orientation: 'landscape', size: .6, strapWidth: 1, strapColor: '#151a26', cardColor: '#ffffff' } },
 ];
 const P = '/misc_img/lanyards/', row = document.getElementById('lyRow'); if (row) {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches, MAX = coarse ? 3 : 6;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
 const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
 row.innerHTML = CARDS.map((c, i) => `<figure class="ly${c.land ? ' land' : ''}" style="--lc:${c.color}" data-i="${i}"><div class="ly-box"><img class="ly-flat" src="${P + c.flat}" alt="${c.org} ID card" width="${c.land ? 675 : 480}" height="${c.land ? 480 : 700}" loading="lazy" decoding="async"><div class="ly-stage" role="img" aria-label="${c.org} ID card in 3D. Drag to swing it, tap to flip it."></div></div><figcaption><b>${c.org}</b><span>${c.role}</span></figcaption></figure>`).join('');
 document.getElementById('lyCount').textContent = CARDS.length;
 const items = [...row.children], live = new Map(); let mod = null;
 async function mount(el) { if (live.has(el) || !gl) return; live.set(el, null); mod = mod || await import('/js/lanyard.min.js'); if (!live.has(el)) return; const c = CARDS[+el.dataset.i];
-  // only a few WebGL cards at a time, the rest stay as flat pictures
-  if (live.size > MAX) { const far = [...live.keys()].filter(k => k !== el).sort((a, b) => Math.abs(b.getBoundingClientRect().left - innerWidth / 2) - Math.abs(a.getBoundingClientRect().left - innerWidth / 2))[0]; unmount(far); }
-  const off = mod.mountLanyard(el.querySelector('.ly-stage'), { frontImage: P + (coarse ? c.front.replace('.webp', '-m.webp') : c.front), backImage: P + (coarse ? c.back.replace('.webp', '-m.webp') : c.back), strapImage: P + c.strap, cardColor: '#F8F7FC', finish: 'glossy', cornerRadius: .22, size: .66, strapLength: .3, strapWidth: .75, strapColor: '#000000', metal: 'silver', breeze: reduce ? 0 : .16, damping: .8, intro: true, ...(c.opts || {}) });
+  // the 3D area is wider than the card's slot so it can swing freely; shrink the card back to the size it has in its slot
+  const st = el.querySelector('.ly-stage'), bx = el.querySelector('.ly-box'), fit = Math.min(bx.clientWidth, bx.clientHeight) / Math.min(st.clientWidth, st.clientHeight);
+  const off = mod.mountLanyard(st, { frontImage: P + (coarse ? c.front.replace('.webp', '-m.webp') : c.front), backImage: P + (coarse ? c.back.replace('.webp', '-m.webp') : c.back), strapImage: P + c.strap, cardColor: '#F8F7FC', finish: 'glossy', cornerRadius: .22, size: .66, strapLength: .3, strapWidth: .75, strapColor: '#000000', metal: 'silver', breeze: reduce ? 0 : .16, damping: .8, intro: true, ...(c.opts || {}), size: ((c.opts && c.opts.size) || .66) * fit });
   if (off) { live.set(el, off); el.classList.add('ready'); } else live.delete(el); }
 function unmount(el) { const off = live.get(el); if (off) off(); live.delete(el); el.classList.remove('ready'); }
-const tm = new Map(), io = new IntersectionObserver(es => es.forEach(e => { clearTimeout(tm.get(e.target)); if (e.isIntersecting) tm.set(e.target, setTimeout(() => mount(e.target), live.size ? 0 : Math.random() * 1100)); else unmount(e.target); }), { root: row, rootMargin: '0px 200px' });
-const vis = new IntersectionObserver(([e]) => { items.forEach(el => e.isIntersecting ? io.observe(el) : (io.unobserve(el), unmount(el))); }, { rootMargin: '300px 0px' }); vis.observe(row);
+// load the 3D engine early, then start every card once the section is near, in random order, and never stop them
+// (each card pauses its own drawing while off screen, so keeping them costs almost nothing)
+const warm = () => { if (!mod && gl) import('/js/lanyard.min.js').then(m => { mod = m; }); };
+if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 1500);
+let started = false; const vis = new IntersectionObserver(([e]) => { if (!e.isIntersecting || started) return; started = true; vis.disconnect(); warm();
+  items.map(el => [Math.random(), el]).sort((a, b) => a[0] - b[0]).forEach(([, el], k) => setTimeout(() => mount(el), k * 120)); }, { rootMargin: '900px 0px' }); vis.observe(row);
 // scrolling the row gives each card a small, slightly random tilt that grows with the scroll speed
 const hint = document.getElementById('lyHint'); if (hint) row.addEventListener('scroll', () => { if (row.scrollLeft > 40) hint.classList.add('gone'); }, { passive: true });
 let lx = row.scrollLeft, lt = performance.now(), acc = 0, raf = 0; const K = coarse ? .22 : .38;
@@ -32,7 +36,7 @@ row.addEventListener('scroll', () => { const t = performance.now(); acc += (row.
   // at most one push per frame, and never a hard fling, however fast the bar moves
   raf = requestAnimationFrame(() => { const v = Math.max(-.9, Math.min(.9, acc)); acc = 0; raf = 0; for (const off of live.values()) if (off) { const k = .6 + Math.random() * .8; off.nudge(-v * K * k, 0, -v * K * .7 * k * (Math.random() < .25 ? -1 : 1)); } }); }, { passive: true });
 const pick = x => { let best = null, bd = 1e9; for (const el of items) { const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - x); if (d < bd) { bd = d; best = el; } } items.forEach(el => el.classList.toggle('on', el === best)); };
-row.addEventListener('pointermove', e => { if (!e.buttons) pick(e.clientX); }); row.addEventListener('pointerdown', e => pick(e.clientX), true); pick(innerWidth / 2);
+row.addEventListener('pointermove', e => { if (!e.buttons) pick(e.clientX); }); row.addEventListener('pointerdown', e => pick(e.clientX), true); pick(innerWidth / 2); row.addEventListener('scroll', () => { if (coarse) pick(innerWidth / 2); }, { passive: true });
 // drag the row with the mouse on desktop, wheel scrolls it sideways
 let dn = null; row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('canvas')) return; dn = [e.clientX, row.scrollLeft]; row.classList.add('drag'); });
 addEventListener('pointermove', e => { if (dn) row.scrollLeft = dn[1] - (e.clientX - dn[0]); }); addEventListener('pointerup', () => { dn = null; row.classList.remove('drag'); });

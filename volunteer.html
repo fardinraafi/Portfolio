@@ -103,6 +103,7 @@
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=2">
     <link rel="stylesheet" href="/style.css?v=20261223a">
+    <link rel="modulepreload" href="/js/lanyards.js?v=20261226s">
 
     <style>
 /* =========================================================
@@ -284,7 +285,7 @@ body.dark-mode .glass { background: rgba(15, 23, 42, 0.6); border-color: rgba(25
 .ly-flat { position: absolute; left: 50%; top: 16%; width: 58%; height: auto; transform: translateX(-50%) rotate(-2deg); border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.45); transition: opacity .6s; }
 .ly.ready .ly-flat { opacity: 0; } .ly-hint { display: none; } @media (max-width: 760px) { .ly-hint { display: block; text-align: center; margin: 4px 0 0; font-size: .85rem; color: var(--text-muted); transition: opacity .5s; } .ly-hint span { display: inline-block; animation: lyNudge 1.4s ease-in-out infinite; } .ly-hint.gone { opacity: 0; } } @keyframes lyNudge { 50% { transform: translateX(6px); } } @media (prefers-reduced-motion: reduce) { .ly-hint span { animation: none; } } .ly.land .ly-flat { width: 78%; top: 24%; }
 .ly figcaption { text-align: center; padding-top: 6px; } .ly figcaption b { display: block; font-family: 'Clash Display','Syne',sans-serif; font-size: 1.02rem; } .ly figcaption span { font-size: .85rem; color: var(--text-muted); }
-@media (max-width: 760px) { .ly-stage { inset: 0; } .ly-row { padding-left: 12vw; padding-right: 12vw; gap: 24px; } .ly { flex-basis: 76vw; } .ly-box { height: 420px; } }
+@media (max-width: 760px) { .ly-stage { inset: 0 -26vw; } .ly-row { padding-left: 12vw; padding-right: 12vw; gap: 24px; } .ly { flex-basis: 76vw; } .ly-box { height: 420px; } }
 .highlights { margin-bottom: 4.5rem; }
 .hl-stage { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 21 / 9; min-height: 320px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); }
 .hl-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
@@ -781,7 +782,7 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
 </div>
 
 <script src="/main.js?v=20261225b"></script>
-<script type="module" src="/js/lanyards.js?v=20261226r"></script>
+<script type="module" src="/js/lanyards.js?v=20261226s"></script>
 
 <script src="/techtext.js?v=20261207a"></script>
 <script>
