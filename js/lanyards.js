@@ -1,17 +1,18 @@
 // My lanyard collection. To add a card: put front, back, strap and a small flat image in /misc_img/lanyards/ and add one line to CARDS.
 const CARDS = [
   { id: 'rotaract', org: 'Rotaract Club of Dhaka Dynamic', role: 'Secretary, 2023 to 2026', front: 'rotaract-front.webp', back: 'rotaract-back.webp', strap: 'rotaract-strap.webp', flat: 'rotaract-flat.webp', color: '#e5004d' },
+  { id: 'carnival', org: 'Marketing Carnival 2025', role: 'Volunteer, Department of Marketing, BUBT', front: 'carnival-front.webp', back: 'carnival-back.webp', strap: 'carnival-strap.webp', flat: 'carnival-flat.webp', color: '#e8762b', opts: { size: .72, strapWidth: .5, finish: 'matte', cardColor: '#F7F6F3' } },
 ];
 const P = '/misc_img/lanyards/', row = document.getElementById('lyRow'); if (row) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches, MAX = coarse ? 3 : 6;
 const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
-row.innerHTML = CARDS.map((c, i) => `<figure class="ly" style="--lc:${c.color}" data-i="${i}"><div class="ly-box"><img class="ly-flat" src="${P + c.flat}" alt="${c.org} ID card" width="480" height="720" loading="lazy" decoding="async"><div class="ly-stage" role="img" aria-label="${c.org} ID card in 3D. Drag to swing it, tap to flip it."></div></div><figcaption><b>${c.org}</b><span>${c.role}</span></figcaption></figure>`).join('');
+row.innerHTML = CARDS.map((c, i) => `<figure class="ly" style="--lc:${c.color}" data-i="${i}"><div class="ly-box"><img class="ly-flat" src="${P + c.flat}" alt="${c.org} ID card" width="480" height="700" loading="lazy" decoding="async"><div class="ly-stage" role="img" aria-label="${c.org} ID card in 3D. Drag to swing it, tap to flip it."></div></div><figcaption><b>${c.org}</b><span>${c.role}</span></figcaption></figure>`).join('');
 document.getElementById('lyCount').textContent = CARDS.length;
 const items = [...row.children], live = new Map(); let mod = null;
 async function mount(el) { if (live.has(el) || !gl) return; live.set(el, null); mod = mod || await import('/js/lanyard.min.js'); if (!live.has(el)) return; const c = CARDS[+el.dataset.i];
   // only a few WebGL cards at a time, the rest stay as flat pictures
   if (live.size > MAX) { const far = [...live.keys()].filter(k => k !== el).sort((a, b) => Math.abs(b.getBoundingClientRect().left - innerWidth / 2) - Math.abs(a.getBoundingClientRect().left - innerWidth / 2))[0]; unmount(far); }
-  const off = mod.mountLanyard(el.querySelector('.ly-stage'), { frontImage: P + c.front, backImage: P + c.back, strapImage: P + c.strap, cardColor: '#F8F7FC', finish: 'glossy', cornerRadius: .22, size: .66, strapLength: .3, strapWidth: .75, strapColor: '#000000', metal: 'silver', breeze: reduce ? 0 : .16, damping: .8, intro: true });
+  const off = mod.mountLanyard(el.querySelector('.ly-stage'), { frontImage: P + c.front, backImage: P + c.back, strapImage: P + c.strap, cardColor: '#F8F7FC', finish: 'glossy', cornerRadius: .22, size: .66, strapLength: .3, strapWidth: .75, strapColor: '#000000', metal: 'silver', breeze: reduce ? 0 : .16, damping: .8, intro: true, ...(c.opts || {}) });
   if (off) { live.set(el, off); el.classList.add('ready'); } else live.delete(el); }
 function unmount(el) { const off = live.get(el); if (off) off(); live.delete(el); el.classList.remove('ready'); }
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? mount(e.target) : unmount(e.target)), { root: row, rootMargin: '0px 200px' });
