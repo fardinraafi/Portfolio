@@ -1,7 +1,7 @@
 // My lanyard collection. To add a card: put front, back, strap and a small flat image in /misc_img/lanyards/ and add one line to CARDS.
 const CARDS = [
   { id: 'rotaract', org: 'Rotaract Club of Dhaka Dynamic', role: 'Secretary, 2023 to 2026', front: 'rotaract-front.webp', back: 'rotaract-back.webp', strap: 'rotaract-strap.webp', flat: 'rotaract-flat.webp', color: '#e5004d' },
-  { id: 'carnival', org: 'Marketing Carnival 2025', role: 'Volunteer, Department of Marketing, BUBT', front: 'carnival-front.webp', back: 'carnival-back.webp', strap: 'carnival-strap.webp', flat: 'carnival-flat.webp', color: '#e8762b', opts: { size: .72, strapWidth: .5, finish: 'matte', cardColor: '#F7F6F3' } },
+  { id: 'carnival', org: 'Marketing Carnival 2025', role: 'Organizer, Department of Marketing, BUBT', front: 'carnival-front-v2.webp', back: 'carnival-back-v2.webp', strap: 'carnival-strap.webp', flat: 'carnival-flat-v2.webp', color: '#e8762b', opts: { size: .69, strapWidth: .5, finish: 'matte', cardColor: '#F7F6F3' } },
 ];
 const P = '/misc_img/lanyards/', row = document.getElementById('lyRow'); if (row) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches, MAX = coarse ? 3 : 6;
@@ -17,12 +17,11 @@ async function mount(el) { if (live.has(el) || !gl) return; live.set(el, null); 
 function unmount(el) { const off = live.get(el); if (off) off(); live.delete(el); el.classList.remove('ready'); }
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? mount(e.target) : unmount(e.target)), { root: row, rootMargin: '0px 200px' });
 const vis = new IntersectionObserver(([e]) => { items.forEach(el => e.isIntersecting ? io.observe(el) : (io.unobserve(el), unmount(el))); }, { rootMargin: '300px 0px' }); vis.observe(row);
-// scrolling the row swings the cards
-let lx = row.scrollLeft, lt = performance.now(); row.addEventListener('scroll', () => { const t = performance.now(), v = (row.scrollLeft - lx) / Math.max(8, t - lt); lx = row.scrollLeft; lt = t; if (reduce) return; for (const off of live.values()) off && off.nudge(-v * 2.2, 0, -v * .9); }, { passive: true });
+// scrolling the row gives each card a small, slightly random tilt that grows with the scroll speed
+let lx = row.scrollLeft, lt = performance.now(); row.addEventListener('scroll', () => { const t = performance.now(), v = Math.max(-1.5, Math.min(1.5, (row.scrollLeft - lx) / Math.max(8, t - lt))); lx = row.scrollLeft; lt = t; if (reduce || !v) return; for (const off of live.values()) if (off) { const k = .6 + Math.random() * .8; off.nudge(-v * .5 * k, 0, -v * .35 * k * (Math.random() < .25 ? -1 : 1)); } }, { passive: true });
 // drag the row with the mouse on desktop, wheel scrolls it sideways
 let dn = null; row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('canvas')) return; dn = [e.clientX, row.scrollLeft]; row.classList.add('drag'); });
 addEventListener('pointermove', e => { if (dn) row.scrollLeft = dn[1] - (e.clientX - dn[0]); }); addEventListener('pointerup', () => { dn = null; row.classList.remove('drag'); });
-document.querySelectorAll('.ly-arrow').forEach(b => b.onclick = () => row.scrollBy({ left: (+b.dataset.d) * row.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
 // tilt the phone, the cards lean the same way
 if (coarse && !reduce && 'DeviceOrientationEvent' in window) { const on = () => addEventListener('deviceorientation', e => { const g = Math.max(-1, Math.min(1, (e.gamma || 0) / 45)); for (const off of live.values()) off && off.setGravity(g * .8, -1); }); if (typeof DeviceOrientationEvent.requestPermission === 'function') row.addEventListener('click', () => DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}), { once: true }); else on(); }
 }

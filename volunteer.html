@@ -275,18 +275,16 @@ body.dark-mode .glass { background: rgba(15, 23, 42, 0.6); border-color: rgba(25
 .lanyards { margin-bottom: 4.5rem; }
 .ly-n { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 100px; background: rgba(255,255,255,.08); font-size: .8rem; color: var(--text-muted); }
 .ly-wrap { position: relative; }
-.ly-row { display: flex; justify-content: safe center; gap: 40px; padding-left: 60px; padding-right: 60px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px 4px 18px; scrollbar-width: thin; scrollbar-color: rgba(124,58,237,.6) transparent; cursor: grab; }
+.ly-row { display: flex; justify-content: safe center; gap: 0; padding-left: 40px; padding-right: 40px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px 4px 18px; scrollbar-color: #7c3aed rgba(255,255,255,.07); cursor: grab; }
 .ly-row.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.ly-row::-webkit-scrollbar { height: 6px; } .ly-row::-webkit-scrollbar-thumb { background: linear-gradient(90deg,#2563eb,#7c3aed,#db2777); border-radius: 6px; }
-.ly { flex: 0 0 340px; margin: 0; scroll-snap-align: center; }
+.ly-row::-webkit-scrollbar { height: 10px; } .ly-row::-webkit-scrollbar-track { background: rgba(255,255,255,.07); border-radius: 10px; margin: 0 12%; } .ly-row::-webkit-scrollbar-thumb { background: linear-gradient(90deg,#2563eb,#7c3aed,#db2777); border-radius: 10px; }
+.ly { flex: 0 0 440px; margin: 0; scroll-snap-align: center; }
 .ly-box { position: relative; height: 460px; }
-.ly-stage { position: absolute; inset: -20px -80px 0; } .ly-stage canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; touch-action: pan-x; }
+.ly-stage { position: absolute; inset: 0; } .ly-stage canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; touch-action: pan-x; }
 .ly-flat { position: absolute; left: 50%; top: 16%; width: 58%; height: auto; transform: translateX(-50%) rotate(-2deg); border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.45); transition: opacity .6s; }
 .ly.ready .ly-flat { opacity: 0; }
 .ly figcaption { text-align: center; padding-top: 6px; } .ly figcaption b { display: block; font-family: 'Clash Display','Syne',sans-serif; font-size: 1.02rem; } .ly figcaption span { font-size: .85rem; color: var(--text-muted); }
-.ly-arrow { position: absolute; top: 210px; z-index: 2; left: -10px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(6,10,26,.7); color: #fff; font-size: 1.5rem; cursor: pointer; backdrop-filter: blur(8px); }
-.ly-arrow.r { left: auto; right: -10px; }
-@media (max-width: 760px) { .ly-row { padding-left: 12vw; padding-right: 12vw; gap: 24px; } .ly-stage { inset: -20px -30px 0; } .ly { flex-basis: 76vw; } .ly-box { height: 420px; } .ly-arrow { display: none; } }
+@media (max-width: 760px) { .ly-row { padding-left: 12vw; padding-right: 12vw; gap: 24px; } .ly { flex-basis: 76vw; } .ly-box { height: 420px; } }
 .highlights { margin-bottom: 4.5rem; }
 .hl-stage { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 21 / 9; min-height: 320px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); }
 .hl-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
@@ -674,7 +672,7 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
             <h2>Every badge I've <span class="gradient-text">worn</span></h2>
             <p>The ID cards from the clubs and events I've been part of. Drag a card to swing it, tap to flip it over. <span class="ly-n"><b id="lyCount">2</b> so far</span></p>
         </div>
-        <div class="ly-wrap"><button class="ly-arrow" data-d="-1" aria-label="Previous cards">&#8249;</button><div class="ly-row" id="lyRow" tabindex="0" aria-label="Lanyard collection"></div><button class="ly-arrow r" data-d="1" aria-label="More cards">&#8250;</button></div>
+        <div class="ly-wrap"><div class="ly-row" id="lyRow" tabindex="0" aria-label="Lanyard collection, scroll sideways"></div></div>
     </section>
 
     <!-- 9. HIGHLIGHT MOMENTS -->
@@ -783,7 +781,7 @@ body.dark-mode .radar .lbl.on, body.dark-mode .radar .lbl:hover { fill: #C4B5FD;
 </div>
 
 <script src="/main.js?v=20261225b"></script>
-<script type="module" src="/js/lanyards.js?v=20261226c"></script>
+<script type="module" src="/js/lanyards.js?v=20261226d"></script>
 
 <script src="/techtext.js?v=20261207a"></script>
 <script>
