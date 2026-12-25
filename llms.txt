@@ -43,6 +43,7 @@
 - [Caption Maker](https://fardinraafi.com/projects/caption-maker): free caption and hashtag generator with 7 styles
 - [Swipe the Hook](https://fardinraafi.com/projects/swipe-the-hook): Tinder-style game, swipe right on good hooks and left on bad ones
 - [Viral Rush](https://fardinraafi.com/projects/viral-rush): free 3D endless runner game starring Fifi, with bosses, rivals and a global leaderboard
+- [Mirpur 10 in miniature](https://fardinraafi.com/projects/map/mirpur-10): interactive 3D map of Mirpur 10, Dhaka (মিরপুর ১০) built from OpenStreetMap data, with 12 landmarks (metro station, Sher-e-Bangla stadium, Benarasi Palli, Shah Ali Plaza and more), sourced histories in Bangla and English, a running metro and traffic you can follow
 - [Bookmarks](https://fardinraafi.com/projects/bookmarks): Fardin's hand-picked list of free design, AI and marketing tools, sorted by category
 - [LinkedIn Archive](https://fardinraafi.com/projects/linkedin-clone): searchable archive of Fardin's LinkedIn profile, posts and certificates
 - [Visitors Wall](https://fardinraafi.com/visitors): draw something and leave a message on the site

@@ -1,0 +1,10 @@
+# Mirpur 10 in miniature: how it is built
+
+- `osm.txt.gz`: raw extract from OpenStreetMap (© OpenStreetMap contributors, ODbL), metres from 23.80695, 90.36865
+- `prep.py`: turns `osm.txt` into `projects/map/mirpur-10-data.json`
+- `src/`: the 3D town. Bundle with `npm i three@0.160.0 esbuild earcut` then
+  `npx esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=../../projects/map/mirpur-10.js`
+- `page.py`: stories, sources and SEO, writes `projects/map/mirpur-10.html`. Bump `ver.txt` whenever the JS, CSS or data changes
+- `projects/map/mirpur-10.css` is edited directly
+
+Another area gets its own extract, its own list in `src/landmarks.js` and its own page under `/projects/map/`.
