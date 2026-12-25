@@ -62,7 +62,7 @@ Vercel Hobby allows 12 functions and the site uses exactly 12. Every file in `ap
 - Admin panel at `/admin` (password, in Vercel env): content CMS, insights, studio, game leaderboards. Files: `admin*.js`, `api/_gh.js`, `_track.js`, `_insights2.js`, `_content.js`, `_studio.js`.
 - Fifi chatbot: `fifi.js`, `api/fifi.js`, knowledge in `api/_kb.js`. Also hosts the game leaderboards.
 - Tools and games in `/projects`: Hook Lab, Caption Maker, Swipe the Hook, Viral Rush (3D runner, Three.js r160 from jsdelivr), Bookmarks, LinkedIn Archive, Social Media Size Cheat Sheet, Content Calendar Generator. Fifi Run lives on the 404 page.
-- **Mirpur 10 in miniature** (`/projects/map/mirpur-10`): a hand-drawn 3D map built from OpenStreetMap data, with 12 bilingual landmark stories and sources. Source code and rebuild steps are in `scripts/mirpur-town/README.md`. More areas may go under `/projects/map/` later. The scope is Mirpur 10 only. Do not put his home on the map.
+- **Mirpur 10 in miniature** (`/projects/map/mirpur-10`): a hand-drawn 3D map built from OpenStreetMap data, with 13 bilingual landmark stories, sources and credited Wikimedia Commons photos (hotlinked, never copied into the repo). You can ride the metro, drive it, walk the station and the footpath, and follow aircraft with openly fictional crews. Street sound is synthesized in `src/sound.js`. Keep the look clean: straight thin lines, flat light colours, no wobble, no grain. Source code and rebuild steps are in `scripts/mirpur-town/README.md`. More areas may go under `/projects/map/` later. The scope is Mirpur 10 only. Do not put his home on the map.
 
 ## Testing tips
 

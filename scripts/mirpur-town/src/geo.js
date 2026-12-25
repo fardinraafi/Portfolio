@@ -29,7 +29,7 @@ export class Geo {
     this.quad(P(X, y0, -Z), P(-X, y0, -Z), P(-tX + sh, y1, -tZ), P(tX + sh, y1, -tZ), col, { w: W(sx) });
     this.quad(P(X, y0, Z), P(X, y0, -Z), P(tX + sh, y1, -tZ), P(tX + sh, y1, tZ), o.front || col, { w: W(sz) });
     this.quad(P(-X, y0, -Z), P(-X, y0, Z), P(-tX + sh, y1, tZ), P(-tX + sh, y1, -tZ), o.back || col, { w: W(sz) });
-    this.quad(P(-tX + sh, y1, tZ), P(tX + sh, y1, tZ), P(tX + sh, y1, -tZ), P(-tX + sh, y1, -tZ), top);
+    this.quad(P(-tX + sh, y1, tZ), P(tX + sh, y1, tZ), P(tX + sh, y1, -tZ), P(-tX + sh, y1, -tZ), top, o.topId !== undefined ? { id: o.topId } : {});
     if (o.bot) this.quad(P(-X, y0, -Z), P(X, y0, -Z), P(X, y0, Z), P(-X, y0, Z), col);
     return this;
   }

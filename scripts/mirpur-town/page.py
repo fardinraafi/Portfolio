@@ -9,7 +9,7 @@ dict(id='circle',bn='গোলচত্বর',en='The Circle',pbn='মিরপ
  e=['Four roads tie themselves into a knot here. Coming up from Farmgate, straight on is Mirpur 11, right is Kachukhet and left is Mirpur 1. The metro crosses overhead, a footbridge shaped like an X sits in the middle, and buses, rickshaws and people fill whatever is left.','When someone in Mirpur says "I am at number ten", this is nearly always the spot they mean.'],
  t=[('জুলাই ২০২৪','July 2024','১৭ জুলাই থেকে মিরপুরে আন্দোলন পুরোদমে শুরু হয়, আর এই মোড় হয়ে ওঠে তার কেন্দ্র। ৫ আগস্ট পর্যন্ত মিরপুরে অন্তত ৪৭ জন নিহত ও প্রায় ৮০০ জন আহত হওয়ার হিসাব দিয়েছে দ্য বিজনেস স্ট্যান্ডার্ড।','The July movement takes hold in Mirpur from the 17th, with this junction at its centre. The Business Standard counted at least 47 people killed and nearly 800 injured across Mirpur by 5 August.'),
     ('আগস্ট ২০২৪','August 2024','পুড়ে যাওয়া ফুটওভার ব্রিজ আর পুলিশ বক্স তখনো কঙ্কালের মতো দাঁড়িয়ে।','The burned footbridge and police box still stand as bare frames.'),
-    ('৩০ সেপ্টেম্বর ২০২৬','30 September 2026','ঢাকা উত্তর সিটি করপোরেশন ফুটপাতের দোকান তুলে দেয়। কয়েক সপ্তাহ পরেও বেশির ভাগ ফুটপাত ফাঁকা।','Dhaka North City Corporation clears the footpath stalls. Weeks later most of the pavement is still open.')],
+    ('৩০ সেপ্টেম্বর ২০২৬','30 September 2026','ঢাকা উত্তর সিটি করপোরেশন ফুটপাতের দোকান তুলে দেয়। কয়েক সপ্তাহ পরেও বেশির ভাগ ফুটপাত ফাঁকা। এই মডেলে দোকানগুলো আগের মতোই আছে।','Dhaka North City Corporation clears the footpath stalls. Weeks later most of the pavement is still open. This model keeps the stalls as they were.')],
  l=[('ফুটওভার ব্রিজের এক্স আকৃতি আর সিঁড়িগুলো আসল মানচিত্র থেকে নেওয়া।','The X of the footbridge and its stairs follow the real map.'),('চার মুখের গাড়ি পালা করে ছাড়ে। একটু দাঁড়ালেই জ্যাম জমে।','The four arms take turns to move. Wait a little and a jam builds up.')],
  s=[('The Business Standard, September 2024','https://www.tbsnews.net/features/panorama/blood-sweat-and-tears-win-mirpur-945646'),('Voice7 News, August 2024','https://voice7news.tv/bangladesh/news/8078'),('bdnews24, October 2026','https://bdnews24.com/bangladesh/xln8lv8e14'),('Dhaka Tribune, October 2026','https://www.dhakatribune.com/bangladesh/dhaka/421699/no-traffic-jams-unusual-silence-across-mirpur-10')]),
 dict(id='metro',bn='মেট্রো স্টেশন',en='Metro Station',pbn='মিরপুর ১০ মেট্রো স্টেশন',pen='Mirpur 10 Metro Station',
@@ -99,30 +99,73 @@ dict(id='indoor',bn='সোহরাওয়ার্দী ইনডোর',en
     ('২০১৬','2016','আন্তর্জাতিক ভলিবল টুর্নামেন্টের সময় স্টেডিয়ামের কিছু ক্ষতি হয়।','The building takes some damage during an international volleyball tournament.')],
  l=[('মেট্রো থেকে উত্তরে তাকালে বাঁ দিকে এই নীল ছাদটাই চোখে পড়ে।','Look north from the metro and this is the big roof on the left.')],
  s=[('Wikipedia: Shaheed Suhrawardi Indoor Stadium',W+'Shaheed_Suhrawardi_Indoor_Stadium'),('The Daily Star, 2025','https://www.thedailystar.net/sports/more-sports/news/half-venue-athletes-too-many-3978191')]),
+dict(id='adarsha',bn='আদর্শ উচ্চ বিদ্যালয়',en='Adarsha High School',pbn='আদর্শ উচ্চ বিদ্যালয়, মিরপুর ১০',pen='Adarsha High School, Mirpur 10',
+ b=['গোলচত্বর থেকে মিরপুর ১৪-র দিকে দুই মিনিট হাঁটলেই ডান পাশে স্কুলের গেট। দোকানের সারির আড়ালে লম্বা এল আকৃতির ভবন, আর তার পেছনে খোলা মাঠ। এত ঘন পাড়ায় এমন মাঠ এখন আর কটা আছে।','স্কুলটা মিরপুর ১০-এর পুরোনো স্কুলগুলোর একটা। এর নীতিবাক্য “পড় তোমার প্রভুর নামে”।'],
+ e=['Two minutes on foot from the circle towards Mirpur 14, the school gate is on your right. Behind a row of shops stands a long L-shaped building, and behind that an open field, which is rare in a neighbourhood packed this tightly.','It is one of the older schools of Mirpur 10. Its motto is "Read in the name of your Lord".'],
+ t=[('১৯৬৬','1966','স্কুলের যাত্রা শুরু।','The school is founded.'),
+    ('১২ ফেব্রুয়ারি ২০২৬','12 February 2026','সংসদ নির্বাচন ও গণভোটের দিন এখানে ভোটকেন্দ্র বসে, বিদেশি পর্যবেক্ষকেরা ঘুরে দেখেন।','The school is a polling station for the general election and referendum, and foreign observers visit.'),
+    ('২০২৬','2026','এসএসসিতে পাসের হার ৮৮ দশমিক ৬৪ শতাংশ, জিপিএ ৫ পায় ১৬ জন।','In the SSC exams 88.64 per cent of its candidates pass, 16 of them with GPA 5.')],
+ l=[('ভবনের এল আকৃতি আর মাঠের মাপ আসল মানচিত্র থেকে নেওয়া।','The L shape of the building and the size of the field come from the real map.'),('মাঠে সকালের সমাবেশ চলছে, পতাকার সামনে পাঁচ সারি ছাত্রছাত্রী।','Morning assembly is under way: five rows of pupils in front of the flag.')],
+ s=[('Adarsha High School','https://adarshahighschool.edu.bd/'),('দেশ রূপান্তর, সেপ্টেম্বর ২০২৬','https://www.deshrupantor.com/722717'),('Wikimedia Commons: Adarsha High School polling station','https://commons.wikimedia.org/wiki/File:2026-02-12_Foreign_observers_inspect_Adarsha_High_School_polling_station,_Mirpur,_Dhaka,_for_referendum_and_parliamentary_election.jpg')]),
 ]
-XY={'circle':(-4,-16),'metro':(-37,-148),'stadium':(-513,3),'benarasi':(152,-372),'shah-ali':(42,28),'fire-service':(-184,-28),'furniture':(104,250),'abu-taleb':(62,-323),'bmis':(-2,272),'radda':(113,-64),'swimming':(-323,-3),'indoor':(-228,-519)}
-TY={'metro':'TrainStation','stadium':'StadiumOrArena','abu-taleb':'HighSchool','bmis':'School','radda':'MedicalClinic','fire-service':'FireStation','shah-ali':'ShoppingCenter','swimming':'SportsActivityLocation','indoor':'StadiumOrArena'}
+# ---- real photos, shown straight from Wikimedia Commons with author and licence: file, w, h, author, licence, bn, en
+CC={'BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','BY-SA 2.5':'https://creativecommons.org/licenses/by-sa/2.5/','BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','BY 2.0':'https://creativecommons.org/licenses/by/2.0/','BY 4.0':'https://creativecommons.org/licenses/by/4.0/'}
+PH={
+'circle':[('Mirpur 10 Night view.jpg',960,623,'Jubair1985','BY-SA 4.0','রাতের গোলচত্বর, ২০১৫। মেট্রো তখনো আসেনি।','The circle at night in 2015, before the metro.'),
+ ('Bangladesh quota reform movement 2024 in Mirpur 10 05.jpg',960,720,'Nafis24','BY-SA 4.0','মেট্রো লাইনের নিচে আন্দোলনের মিছিল, ১৮ জুলাই ২০২৪।','Protesters under the metro line, 18 July 2024.')],
+'metro':[('Mirpur 10 metro station building.jpg',960,540,'Md Joni Hossain','BY-SA 4.0','বাইরে থেকে স্টেশন, ২০২৩।','The station from the street, 2023.'),
+ ('মিরপুর ১০ এর ভেতরের অংশ.jpg',960,720,'S.M.M.Musabbir Uddin','BY-SA 4.0','প্ল্যাটফর্ম আর ঘড়ি, ২০২৪।','The platform and its clock, 2024.'),
+ ('মিরপুর ১০ মেট্রো স্টেশন ছবি ৪.jpg',960,720,'Shariful Islam (Masum)','BY-SA 4.0','ট্রেন ঢুকছে, ২০২৪।','A train pulls in, 2024.'),
+ ('মিরপুর ১০ মেট্রো স্টেশন টিকেট বুথ.jpg',960,651,'Shariful Islam (Masum)','BY-SA 4.0','টিকেট বিক্রয় মেশিন, ২০২৪।','Ticket vending machines, 2024.')],
+'stadium':[('Sher-e-Bangla National Cricket Stadium ground (1).jpg',960,640,'Nurunnaby Chowdhury (Hasive)','BY-SA 4.0','গ্যালারি থেকে মাঠ, ২০১৮।','The ground from the stands, 2018.'),
+ ('Sher-e-Bangla National Cricket Stadium at night.jpg',960,720,'Xkalponik','BY-SA 4.0','ফ্লাডলাইটে খেলা, ২০২৩।','Under the floodlights, 2023.')],
+'benarasi':[('Mirpur Benarasi Palli.jpg',960,720,'Aashaa','BY-SA 3.0','বেনারসি পল্লীর গেট।','The gate of Benarasi Palli.'),
+ ("Benarasi Palli's shop of Mirpur Dhaka,2014.jpg",960,720,'Aashaa','BY-SA 3.0','একটা শাড়ির দোকান, ২০১৪।','One of the sari shops, 2014.')],
+'shah-ali':[('Rooftop capture ar Mirpur 10.jpg',960,720,'DeloarAkram','BY-SA 4.0','কাছের এক ছাদ থেকে মিরপুর ১০, ২০২৫। এটা প্লাজার নিজের ছবি নয়।','Mirpur 10 from a nearby rooftop, 2025. This is the neighbourhood, not the plaza itself.')],
+'fire-service':[('Fire service and Civil defence Training Complex, Mirpur, Dhaka.jpg',960,1280,'Aashaa','BY-SA 3.0','মিরপুরের প্রশিক্ষণ কমপ্লেক্স।','The training complex in Mirpur.'),
+ ('Fire Institute of Technology Dhaka.jpg',960,720,'Md Joni Hossain','BY-SA 4.0','গোলচত্বরের পাশে ফায়ার ইনস্টিটিউট অব টেকনোলজি, ২০২৪।','The Fire Institute of Technology beside the circle, 2024.'),
+ ('Bangladesh Fire Service and Civil Defence Isuzu FTR fire tender (29340695912).jpg',960,640,'Shadman Samee','BY-SA 2.0','ফায়ার সার্ভিসের গাড়ি, ঢাকায় তোলা, ২০১৬।','One of the service\'s fire engines, photographed in Dhaka in 2016.')],
+'furniture':[('Begum Rokeya Sarani from Rooftop (24498043961).jpg',960,720,'Hasan Iqbal','BY 2.0','একই রাস্তা, আরও দক্ষিণে, ২০১৬। তখনো মেট্রো হয়নি।','The same road further south in 2016, before the metro.')],
+'abu-taleb':[('Shaheed Abu Taleb High School, Mirpur,Dhaka,2014.jpg',960,720,'Aashaa','BY-SA 3.0','স্কুলের ভবন, ২০১৪।','The school building, 2014.'),
+ ('Jalladkhana Killing field November,2015 01.jpg',960,720,'FaysaLBinDaruL','BY-SA 4.0','কাছের জল্লাদখানা বধ্যভূমি স্মৃতিপীঠ, ২০১৫।','The Jalladkhana memorial nearby, 2015.')],
+'radda':[('COVID-19 vaccination at Radda MCH-FP Center Mirpur Dhaka 2021-08-07 (PID-0028239).jpg',960,629,'Press Information Department','PD','রাড্ডায় করোনার গণটিকা, ৭ আগস্ট ২০২১।','Mass Covid vaccination at RADDA, 7 August 2021.')],
+'swimming':[('Syed Nazrul Islam National Swimming Complex - 01012020.jpg',960,613,'FaysaLBinDaruL','BY 4.0','ওপর থেকে পুল, ২০২০।','The pools from above, 2020.'),
+ ('Swiming complex.JPG',960,720,'Mamun2a','BY-SA 2.5','রাস্তা থেকে কমপ্লেক্স।','The complex from the road.')],
+'adarsha':[('Rooftop capture ar Mirpur 10 b.jpg',960,720,'DeloarAkram','BY-SA 4.0','কাছের এক ছাদ থেকে পাড়া, ২০২৫। এটা স্কুলের নিজের ছবি নয়।','The neighbourhood from a nearby rooftop, 2025. This is not the school itself.')],
+}
+import hashlib,urllib.parse as UP
+def purl(f,w=960):
+    n=f.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest();q=UP.quote(n,safe='()!*,-._~');return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{w}px-{q}'
+def photos(s):
+    P=PH.get(s['id']);o=[]
+    for f,w,h,a,l,b,n in P or []:
+        lic='Public domain' if l=='PD' else f'<a href="{CC[l]}" target="_blank" rel="license noopener">CC {l}</a>'
+        o.append(f'<figure><a href="https://commons.wikimedia.org/wiki/File:{UP.quote(f.replace(" ","_"))}" target="_blank" rel="noopener"><img src="{html.escape(purl(f))}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{html.escape(n)}"></a><figcaption>{two(b,n)}<small>{e(a)}, {lic}</small></figcaption></figure>')
+    if o:return f'<div class="ph{" one" if len(o)==1 else ""}" tabindex="0" role="group" aria-label="Photos, ছবি">'+''.join(o)+'</div>'
+    return f'<p class="noph">{two("এই জায়গার মুক্ত লাইসেন্সের কোনো ছবি পাইনি।","I could not find a freely licensed photo of this place.")} <a href="/contact">{two("আপনার তোলা ছবি থাকলে পাঠান।","Send me one if you have it.")}</a></p>'
+XY={'circle':(-4,-16),'metro':(-37,-148),'stadium':(-513,3),'benarasi':(152,-372),'shah-ali':(42,28),'fire-service':(-184,-28),'furniture':(104,250),'abu-taleb':(62,-323),'bmis':(-2,272),'radda':(113,-64),'swimming':(-323,-3),'indoor':(-228,-519),'adarsha':(214,48)}
+TY={'metro':'TrainStation','stadium':'StadiumOrArena','abu-taleb':'HighSchool','bmis':'School','radda':'MedicalClinic','fire-service':'FireStation','shah-ali':'ShoppingCenter','swimming':'SportsActivityLocation','indoor':'StadiumOrArena','adarsha':'HighSchool'}
 BD='০১২৩৪৫৬৭৮৯';bn=lambda n:''.join(BD[int(c)] if c.isdigit() else c for c in str(n))
 e=lambda s:html.escape(s,quote=False)
 two=lambda b,n,tag='span',c='':f'<{tag} class="bn{c}" lang="bn">{e(b)}</{tag}><{tag} class="en{c}" lang="en">{e(n)}</{tag}>'
 def story(i,s):
-    o=[f'<article class="story" id="story-{s["id"]}">',f'<header><b class="no" aria-hidden="true">{bn(i)}</b><h2>{two(s["pbn"],s["pen"])}</h2><p class="other"><span class="bn" lang="en">{e(s["pen"])}</span><span class="en" lang="bn">{e(s["pbn"])}</span></p></header>']
+    o=[f'<article class="story" id="story-{s["id"]}">',f'<header><b class="no" aria-hidden="true">{bn(i)}</b><h2>{two(s["pbn"],s["pen"])}</h2><p class="other"><span class="bn" lang="en">{e(s["pen"])}</span><span class="en" lang="bn">{e(s["pbn"])}</span></p></header>',photos(s)]
     o+=[f'<p class="bn" lang="bn">{e(p)}</p>' for p in s['b']]+[f'<p class="en" lang="en">{e(p)}</p>' for p in s['e']]
     o.append(f'<h3>{two("সময়ের দাগ","Timeline")}</h3><ol class="tl">'+''.join(f'<li><b>{two(a,b)}</b>{two(c,d)}</li>' for a,b,c,d in s['t'])+'</ol>')
     o.append(f'<h3>{two("মডেলে খেয়াল করুন","Look for this in the model")}</h3><ul class="lk">'+''.join(f'<li>{two(a,b)}</li>' for a,b in s['l'])+'</ul>')
     o.append(f'<h3>{two("সূত্র","Sources")}</h3><ul class="src">'+''.join(f'<li><a href="{html.escape(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n,u in s['s'])+'</ul>')
     o.append(f'<button type="button" class="tomap" data-l="{s["id"]}" hidden>{two("মডেলে দেখুন","See it in 3D")}</button></article>');return '\n'.join(o)
-U='https://fardinraafi.com/projects/map/mirpur-10';IMG='https://fardinraafi.com/misc_img/og/mirpur-10-v1.jpg'
+U='https://fardinraafi.com/projects/map/mirpur-10';IMG='https://fardinraafi.com/misc_img/og/mirpur-10-v2.jpg'
 T='Mirpur 10 in 3D: an interactive miniature of Dhaka | মিরপুর ১০'
-DS='Explore Mirpur 10, Dhaka as a hand-drawn 3D miniature: real streets, 12 landmarks with sourced stories in Bangla and English, a running metro, and traffic you can follow.'
+DS='Explore Mirpur 10, Dhaka as a hand-drawn 3D miniature: real streets, 13 landmarks with photos and stories in Bangla and English, a metro you can ride, shops and traffic.'
 ld={"@context":"https://schema.org","@graph":[{"@id":"https://fardinraafi.com/#website","@type":"WebSite","url":"https://fardinraafi.com/","name":"Fardin Rahman Khan Raafi"},{"@id":"https://fardinraafi.com/#person","@type":"Person","name":"Fardin Rahman Khan Raafi","url":"https://fardinraafi.com/"},
  {"@type":["WebPage","LearningResource"],"@id":U+"#page","url":U,"name":T,"description":DS,"inLanguage":["bn","en"],"isPartOf":{"@id":"https://fardinraafi.com/#website"},"author":{"@id":"https://fardinraafi.com/#person"},"primaryImageOfPage":IMG,"datePublished":"2026-12-25","dateModified":"2026-12-25","mainEntity":{"@id":U+"#map"}},
  {"@type":"Map","@id":U+"#map","name":"Mirpur 10 in miniature","alternateName":"মিরপুর ১০","mapType":"https://schema.org/VenueMap","url":U,"image":IMG,"inLanguage":["bn","en"],"creator":{"@id":"https://fardinraafi.com/#person"},"isAccessibleForFree":True,"isBasedOn":"https://www.openstreetmap.org/copyright","about":{"@type":"Place","name":"Mirpur 10, Dhaka","geo":{"@type":"GeoCoordinates","latitude":23.80709,"longitude":90.36861},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","postalCode":"1216","addressCountry":"BD"}}},
- {"@type":"ItemList","name":"12 landmarks of Mirpur 10","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":i,"item":{"@type":TY.get(s['id'],'Place'),"name":s['pen'],"alternateName":s['pbn'],"url":U+'#'+s['id'],"description":s['e'][0],"geo":{"@type":"GeoCoordinates","latitude":round(23.80695-XY[s['id']][1]/110750,5),"longitude":round(90.36865+XY[s['id']][0]/101800,5)},"address":{"@type":"PostalAddress","addressLocality":"Mirpur, Dhaka","addressCountry":"BD"}}} for i,s in enumerate(S,1)]},
+ {"@type":"ItemList","name":"13 landmarks of Mirpur 10","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":i,"item":{"@type":TY.get(s['id'],'Place'),"name":s['pen'],"alternateName":s['pbn'],"url":U+'#'+s['id'],"description":s['e'][0],"geo":{"@type":"GeoCoordinates","latitude":round(23.80695-XY[s['id']][1]/110750,5),"longitude":round(90.36865+XY[s['id']][0]/101800,5)},"address":{"@type":"PostalAddress","addressLocality":"Mirpur, Dhaka","addressCountry":"BD"},**({"image":purl(PH[s['id']][0][0])} if s['id'] in PH and s['id'] not in('shah-ali','adarsha') else {})}} for i,s in enumerate(S,1)]},
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fardinraafi.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://fardinraafi.com/projects"},{"@type":"ListItem","position":3,"name":"Mirpur 10 in miniature","item":U}]}]}
 lab=lambda b,n:f'data-bn="{html.escape(b)}" data-en="{html.escape(n)}"'
 al=lambda b,n:f'data-abn="{html.escape(b)}" data-aen="{html.escape(n)}" aria-label="{html.escape(n)}" title="{html.escape(n)}"'
-I=dict(day='<svg viewBox="0 0 24 24"><path d="M15.5 3.6a8.6 8.6 0 1 0 5 12.3A7.2 7.2 0 0 1 15.5 3.6z"/></svg>',home='<svg viewBox="0 0 24 24"><path d="M4 9.5 12 4l8 5.5M6 9v10h12V9M10 19v-5h4v5"/></svg>',plus='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',minus='<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',x='<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',dog='<svg viewBox="0 0 24 24"><path d="M3 9.5 5 7l3 1v3h7l4-1.5M8 11v8M6 11.5V19M15 12v7M17.500 11v8M19 9.500 20.500 6"/></svg>',train='<svg viewBox="0 0 24 24"><path d="M6 4h12v12H6zM6 10h12M9 16l-2.500 4M15 16l2.500 4M9 13h.1M15 13h.1"/></svg>',down='<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',l='<svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>',r='<svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>')
+I=dict(day='<svg viewBox="0 0 24 24"><path d="M15.5 3.6a8.6 8.6 0 1 0 5 12.3A7.2 7.2 0 0 1 15.5 3.6z"/></svg>',home='<svg viewBox="0 0 24 24"><path d="M4 9.5 12 4l8 5.5M6 9v10h12V9M10 19v-5h4v5"/></svg>',plus='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',minus='<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',x='<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',dog='<svg viewBox="0 0 24 24"><path d="M3 9.5 5 7l3 1v3h7l4-1.5M8 11v8M6 11.5V19M15 12v7M17.500 11v8M19 9.500 20.500 6"/></svg>',train='<svg viewBox="0 0 24 24"><path d="M6 4h12v12H6zM6 10h12M9 16l-2.500 4M15 16l2.500 4M9 13h.1M15 13h.1"/></svg>',snd='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wv" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/><path class="no-s" d="m15.500 9.500 5 5M20.500 9.500l-5 5"/></svg>',seat='<svg viewBox="0 0 24 24"><path d="M7 4v9h9M7 13v6M16 13v6M16 9v4"/></svg>',wheel='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M4 12h6M14 12h6M12 14v6"/></svg>',stn='<svg viewBox="0 0 24 24"><path d="M4 10c3-5 13-5 16 0M4 10v9M20 10v9M4 15h16M9 15v4M15 15v4"/></svg>',shop='<svg viewBox="0 0 24 24"><path d="M4 9 6 5h12l2 4a2.700 2.700 0 0 1-5.300 0 2.700 2.700 0 0 1-5.400 0A2.700 2.700 0 0 1 4 9zM6 12v7h12v-7"/></svg>',heli='<svg viewBox="0 0 24 24"><path d="M5 5h12M11 5v3M7 12a4 4 0 0 1 4-4h2c3 0 5 2.500 5 5v2H9a2 2 0 0 1-2-2zM7 11 2.500 9.500M8 19h10M10.500 15v4M15 15v4"/></svg>',plane='<svg viewBox="0 0 24 24"><path d="m3 13 7-1.500L13 4l2 .5-1 6.500 5-1c2-.3 2.500 2 .8 2.600L14 14.500l1 5-1.700.5-3.300-4.500-5 .8z"/></svg>',down='<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',up='<svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',l='<svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>',r='<svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>')
 H=f'''<!DOCTYPE html>
 <html lang="en" data-l="en">
 <head>
@@ -134,18 +177,19 @@ H=f'''<!DOCTYPE html>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{U}">
 <meta name="geo.region" content="BD-13"><meta name="geo.placename" content="Mirpur 10, Dhaka"><meta name="geo.position" content="23.80709;90.36861">
-<meta name="theme-color" content="#ece4d0">
+<meta name="theme-color" content="#f3ecdc">
+<link rel="preconnect" href="https://thumb.wikimedia.org">
 <link rel="icon" type="image/png" href="/misc_img/site_favicon.png">
 <link rel="apple-touch-icon" href="/misc_img/site_favicon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="bn_BD">
 <meta property="og:site_name" content="Fardin Rahman Khan Raafi">
 <meta property="og:url" content="{U}">
 <meta property="og:title" content="মিরপুর ১০ in miniature: a 3D town you can walk around">
-<meta property="og:description" content="Real streets, 12 landmarks, a running metro, rickshaws with number plates and nine street dogs to find. In Bangla and English.">
+<meta property="og:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 13 landmark stories. In Bangla and English.">
 <meta property="og:image" content="{IMG}"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:alt" content="A hand-drawn 3D miniature of Mirpur 10, Dhaka, with the metro line, the cricket stadium and the circle">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fardin_raafi">
 <meta name="twitter:title" content="মিরপুর ১০ in miniature: a 3D town you can walk around">
-<meta name="twitter:description" content="Real streets, 12 landmarks, a running metro, rickshaws with number plates and nine street dogs to find.">
+<meta name="twitter:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 13 landmark stories.">
 <meta name="twitter:image" content="{IMG}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(',',':'))}</script>
 <script>(function(d){{var l;try{{l=localStorage.getItem('town-lang')}}catch(e){{}}if(!l)l=(navigator.languages||[]).some(function(x){{return /^bn/i.test(x)}})?'bn':'en';d.dataset.l=l;d.classList.add('js')}})(document.documentElement)</script>
@@ -167,14 +211,33 @@ H=f'''<!DOCTYPE html>
 </header>
 <div id="tools">
 <div id="b-lang" role="group" aria-label="Language, ভাষা"><button type="button" data-v="bn" lang="bn">বাংলা</button><button type="button" data-v="en" lang="en">English</button></div>
+<div class="bar">
+<button type="button" class="ic" id="b-snd" aria-pressed="false" {al('রাস্তার শব্দ','Street sound')}>{I['snd']}</button>
 <button type="button" class="ic" id="b-day" aria-pressed="false" {al('দিন বা রাত','Day or night')}>{I['day']}</button>
 <button type="button" class="ic" id="b-home" {al('পুরো মহল্লা দেখুন','See the whole town')}>{I['home']}</button>
 <button type="button" class="ic z" id="b-in" {al('কাছে আনুন','Zoom in')}>{I['plus']}</button>
 <button type="button" class="ic z" id="b-out" {al('দূরে নিন','Zoom out')}>{I['minus']}</button>
 </div>
-<div id="find"><button type="button" id="b-dog">{I['dog']}<span {lab('পথের কুকুর','Street dogs')}>Street dogs</span> <b>0/9</b></button><button type="button" id="b-train">{I['train']}<span {lab('মেট্রো ধরুন','Ride the metro')}>Ride the metro</span></button></div>
-<p id="hint"><span class="pc" {lab('টেনে ঘোরান, স্ক্রল করে কাছে যান, ডান বাটনে সরান। গাড়ি, মানুষ বা কুকুরে ক্লিক করলেই পিছু নেবে।','Drag to turn, scroll to zoom, right-drag to move. Click any vehicle, person or dog to follow it.')}></span><span class="ph" {lab('এক আঙুলে ঘোরান, দুই আঙুলে সরান ও জুম করুন। যেকোনো গাড়িতে চাপ দিন।','One finger turns, two fingers move and zoom. Tap any vehicle to follow it.')}></span></p>
-<nav id="strip" aria-label="Landmarks, দেখার জায়গা">{''.join(f'<a href="#story-{s["id"]}" data-l="{s["id"]}"><i>{bn(i)}</i>{two(s["bn"],s["en"])}</a>' for i,s in enumerate(S,1))}<a class="more" href="#stories" id="b-more">{two('সব গল্প পড়ুন','Read all the stories')}{I['down']}</a></nav>
+</div>
+<p id="hint"><span class="pc" {lab('টেনে ঘোরান, স্ক্রল করে কাছে যান, গাড়ি বা দোকানে ক্লিক করুন','Drag to turn, scroll to zoom, click any vehicle or shop')}></span><span class="ph2" {lab('এক আঙুলে ঘোরান, দুই আঙুলে কাছে যান, গাড়িতে চাপ দিন','One finger turns, two fingers zoom, tap any vehicle')}></span></p>
+<button type="button" id="b-ex" aria-expanded="false" aria-controls="menu"><span {lab('ঘুরে দেখুন','Explore Mirpur 10')}>Explore Mirpur 10</span>{I['down']}</button>
+<div id="menu" hidden>
+<div class="acts" role="group" aria-label="Things to do">
+<button type="button" data-act="coach">{I['seat']}<span {lab('মেট্রোর কামরায় বসুন','Ride in a metro coach')}></span></button>
+<button type="button" data-act="cab">{I['wheel']}<span {lab('চালকের আসন থেকে দেখুন','See it from the driver’s seat')}></span></button>
+<button type="button" data-act="station">{I['stn']}<span {lab('স্টেশনের ভেতরে যান','Go inside the station')}></span></button>
+<button type="button" data-act="street">{I['shop']}<span {lab('ফুটপাতে হাঁটুন','Walk the footpath')}></span></button>
+<button type="button" data-act="heli">{I['heli']}<span {lab('হেলিকপ্টারের পিছু নিন','Follow a helicopter')}></span></button>
+<button type="button" data-act="plane">{I['plane']}<span {lab('বিমানের পিছু নিন','Follow a plane')}></span></button>
+<button type="button" id="b-train">{I['train']}<span {lab('ট্রেনটা বাইরে থেকে দেখুন','Watch the train go by')}></span></button>
+<button type="button" id="b-dog">{I['dog']}<span {lab('পথের কুকুর খুঁজুন','Find the street dogs')}></span> <b>0/9</b></button>
+</div>
+<nav id="strip" aria-label="Landmarks, দেখার জায়গা">{''.join(f'<a href="#story-{s["id"]}" data-l="{s["id"]}"><i>{bn(i)}</i>{two(s["bn"],s["en"])}</a>' for i,s in enumerate(S,1))}<a class="more" href="#stories" id="b-more">{two('সব গল্প একসঙ্গে পড়ুন','Read all the stories')}{I['down']}</a></nav>
+</div>
+<p id="say" role="status"></p>
+<div id="ride" hidden role="group" aria-label="Controls"></div>
+<div id="walk"><button type="button" data-d="1" {al('সামনে হাঁটুন','Walk forward')}>{I['up']}</button><button type="button" data-d="-1" {al('পেছনে হাঁটুন','Walk back')}>{I['down']}</button></div>
+<div id="veil" aria-hidden="true"></div>
 <div id="card" hidden role="dialog" aria-label="Following"><button type="button" class="ic" id="c-close" {al('বন্ধ করুন','Close')}>{I['x']}</button><div id="card-b"></div><div class="act"><button type="button" id="c-follow">Follow</button><button type="button" id="c-next">Next</button></div></div>
 <aside id="panel" hidden aria-label="Landmark"><div id="panel-b" tabindex="0"></div><div class="pn"><button type="button" class="ic" id="p-prev" {al('আগেরটি','Previous landmark')}>{I['l']}</button><button type="button" class="ic" id="p-next" {al('পরেরটি','Next landmark')}>{I['r']}</button><button type="button" id="p-close" {lab('মহল্লায় ফিরুন','Back to the town')}>Back to the town</button></div></aside>
 <div id="tip" hidden></div>
@@ -182,18 +245,18 @@ H=f'''<!DOCTYPE html>
 </section>
 <section id="stories">
 <div class="intro">
-<h2>{two('বারোটা জায়গা, একটা গোলচত্বর','Twelve places around one circle')}</h2>
-<p class="bn" lang="bn">এই মডেলের রাস্তা, ভবনের মাপ আর মেট্রোর পথ আসল মানচিত্র থেকে নেওয়া, প্রতিটি দিকে মোটামুটি ৫০০ মিটার। নিচে প্রতিটি জায়গার ছোট গল্প, আর গল্প যেখান থেকে এসেছে তার লিংক।</p>
-<p class="en" lang="en">The streets, the building footprints and the metro line in this model come from the real map, roughly 500 metres in every direction. Below is a short story for each place, with links to where the story came from.</p>
+<h2>{two('তেরোটা জায়গা, একটা গোলচত্বর','Thirteen places around one circle')}</h2>
+<p class="bn" lang="bn">এই মডেলের রাস্তা, ভবনের মাপ আর মেট্রোর পথ আসল মানচিত্র থেকে নেওয়া, প্রতিটি দিকে মোটামুটি ৫০০ মিটার। নিচে প্রতিটি জায়গার ছোট গল্প, আসল ছবি, আর গল্প যেখান থেকে এসেছে তার লিংক।</p>
+<p class="en" lang="en">The streets, the building footprints and the metro line in this model come from the real map, roughly 500 metres in every direction. Below is a short story for each place, with real photos and links to where the story came from.</p>
 </div>
 <div class="grid">
 {chr(10).join(story(i,s) for i,s in enumerate(S,1))}
 </div>
 <div class="about" id="about">
 <h2>{two('কতটা সত্যি, কতটা আঁকা','What is real and what is drawn')}</h2>
-<div class="bn" lang="bn"><p><strong>আসল:</strong> রাস্তা ও রাস্তার নাম, ৩ হাজার ৬০০-র বেশি ভবনের মাপ, মেট্রোর লাইন, ফুটওভার ব্রিজ, খেলার মাঠ, পুকুর ও পুল। সব ওপেনস্ট্রিটম্যাপ থেকে।</p><p><strong>অনুমান বা কল্পনা:</strong> বেশির ভাগ ভবনের উচ্চতা ও রং, গাছ, দোকানের সাইনবোর্ড, নম্বরপ্লেট, মানুষ আর কুকুরের নাম। নম্বরপ্লেটগুলো বানানো, কারও গাড়ির সঙ্গে মিললে সেটা কাকতালীয়।</p><p>ভুল চোখে পড়লে বা কোনো গল্প যোগ করতে চাইলে <a href="/contact">আমাকে জানান</a>।</p></div>
-<div class="en" lang="en"><p><strong>Real:</strong> the roads and their names, the footprints of more than 3,600 buildings, the metro line, the footbridge, the playing fields, ponds and pools. All of it comes from OpenStreetMap.</p><p><strong>Estimated or made up:</strong> the height and colour of most buildings, the trees, the shop signs, the number plates, the people and the names of the dogs. The plates are invented, so any match with a real vehicle is a coincidence.</p><p>Spotted a mistake, or have a Mirpur story that belongs here? <a href="/contact">Tell me</a>.</p></div>
-<p class="credit"><span class="bn" lang="bn">মানচিত্রের তথ্য</span><span class="en" lang="en">Map data</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. <span class="en" lang="en">Drawn and built by</span><span class="bn" lang="bn">এঁকেছেন ও বানিয়েছেন</span> <a href="/">Fardin Raafi</a>.</p>
+<div class="bn" lang="bn"><p><strong>আসল:</strong> রাস্তা ও রাস্তার নাম, ৩ হাজার ৬০০-র বেশি ভবনের মাপ, মেট্রোর লাইন, ফুটওভার ব্রিজ, খেলার মাঠ, পুকুর, পুল আর সাত শর বেশি দোকানের নাম। সব ওপেনস্ট্রিটম্যাপ থেকে।</p><p><strong>অনুমান বা কল্পনা:</strong> বেশির ভাগ ভবনের উচ্চতা ও রং, গাছ, সাইনবোর্ডের রং আর বাংলা বানান, ফুটপাতের দোকান, নম্বরপ্লেট, মানুষ আর কুকুরের নাম। মেট্রোর কামরা আর স্টেশনের ভেতরটা ছবি দেখে আন্দাজে আঁকা, সময়সূচিও আসল নয়। হেলিকপ্টার, বিমান, পাইলট, ব্যাজ আর রেজিস্ট্রেশন নম্বর পুরোটাই কাল্পনিক। নম্বরপ্লেটগুলো বানানো, কারও গাড়ির সঙ্গে মিললে সেটা কাকতালীয়।</p><p>ভুল চোখে পড়লে বা কোনো গল্প যোগ করতে চাইলে <a href="/contact">আমাকে জানান</a>।</p></div>
+<div class="en" lang="en"><p><strong>Real:</strong> the roads and their names, the footprints of more than 3,600 buildings, the metro line, the footbridge, the playing fields, ponds and pools, and the names of more than 700 shops. All of it comes from OpenStreetMap.</p><p><strong>Estimated or made up:</strong> the height and colour of most buildings, the trees, the colours and Bangla spelling of the signs, the footpath stalls, the number plates, the people and the names of the dogs. The metro coach and the inside of the station are sketched from photos rather than measured, and the train times are not the real timetable. The helicopters, the plane, their crews, badges and registrations are entirely fictional. The plates are invented, so any match with a real vehicle is a coincidence.</p><p>Spotted a mistake, or have a Mirpur story that belongs here? <a href="/contact">Tell me</a>.</p></div>
+<p class="credit"><span class="bn" lang="bn">মানচিত্রের তথ্য</span><span class="en" lang="en">Map data</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. <span class="bn" lang="bn">ছবি</span><span class="en" lang="en">Photos</span>: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, <span class="bn" lang="bn">প্রতিটির নিচে আলোকচিত্রীর নাম আর লাইসেন্স আছে।</span><span class="en" lang="en">each credited to its photographer and licence.</span> <span class="en" lang="en">Drawn and built by</span><span class="bn" lang="bn">এঁকেছেন ও বানিয়েছেন</span> <a href="/">Fardin Raafi</a>.</p>
 </div>
 </section>
 </main>
