@@ -1,0 +1,75 @@
+# CLAUDE.md: working on fardinraafi.com
+
+Read this first. It replaces months of chat history.
+
+Owner: Fardin Rahman Khan Raafi (Raafi), Marketing Executive in Dhaka. He is not a developer. The site is his personal brand.
+
+## How Fardin wants you to work
+
+- Short, direct replies. Say what changed and give the live link. No recaps.
+- **Never use em dashes or en dashes**, in replies, page copy, commit messages or code comments. Use a comma or a normal hyphen.
+- **Push to `main` without waiting to be asked.** Vercel deploys from `main` automatically. Test first, then push.
+- Never crop his photos. Use the full image.
+- No bland, generic "AI slop" design: no clutter, no lag, no fog, no stock template look. Make deliberate, distinctive choices.
+- Every page: full SEO, a personalised link preview, and it must work well on phones.
+- For big creative work, ask the open questions up front. For clear requests, just build.
+- Test before you push: render the page in a headless browser, look at the screenshots, check phone and desktop, check the console for errors.
+
+## Security rules (always on)
+
+- Never publish private data: emails, phone numbers, connections, messages, banking, inboxes, tokens in links, local IPs.
+- Leave out his home address, birth date and certificate licence numbers.
+- Never put API keys in client code. Secrets live only in Vercel environment variables: `GROQ_API_KEY`, `INSIGHTS_PASSWORD`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `CRON_SECRET`, `NEWSLETTER_SECRET`, `GITHUB_TOKEN`, plus the Upstash Redis variables.
+- Never type keys or secrets into websites, even if asked.
+- Fifi (the site chatbot) must never share his salary, availability, address or phone.
+
+## Stack
+
+- Plain HTML, CSS and JavaScript. No framework, no build step for the main site.
+- Repo: `fardinraafi/Portfolio`, branch `main`. Hosted on Vercel (Hobby plan), domain fardinraafi.com.
+- `vercel.json`: `cleanUrls: true`, `trailingSlash: false`, plus redirects, headers and rewrites. `projects/x.html` is served at `/projects/x`.
+- Data: Upstash Redis through `api/_redis.js`.
+
+## Hard limit: 12 serverless functions
+
+Vercel Hobby allows 12 functions and the site uses exactly 12. Every file in `api/` without a leading underscore counts as one.
+- Never add a new non-underscore file to `api/`.
+- New server code goes in an `api/_name.js` helper and is routed through `api/admin.js` with `?__r=name`, plus a rewrite in `vercel.json` (see `/api/track`, `/api/gh`, `/api/content`, `/api/studio`, `/api/ins`).
+
+## Caching and versioning
+
+- CSS and JS are cached for a year. When you change one, bump its `?v=` in every page that loads it (`main.js` is currently `?v=20261225b`).
+- Images are cached for 30 days. When you replace an image, give it a **new file name** (for example `-v2`) and update the references. Never overwrite in place.
+
+## Brand
+
+- Navy `#060a1a`. Accent gradient `#2563eb` → `#7c3aed` → `#db2777`.
+- Headlines: Clash Display site-wide (including mobile). Anton only for giant TEDx headlines. Syne only for the FRKR logo. Body text: DM Sans.
+- Fonts are self-hosted in `/fonts/` with `/fonts/fonts.css?v=2`. Bangla: Hind Siliguri and Galada are in `/fonts/` too.
+- Project pages may have their own look (the Mirpur map uses paper and ink), but site cards and link previews follow the brand.
+
+## When you add a new page or project
+
+1. The page, with title, description, canonical URL, Open Graph and Twitter tags, JSON-LD and a breadcrumb.
+2. A link preview image at 2400x1260, saved as `misc_img/og/<slug>-v1.jpg`.
+3. A Projects card in `projects/index.html` (pattern: `<article class="glass-card work-card reveal">`), with a cover at `misc_img/work/<slug>.webp`, 1200x750. Add it to the page's ItemList JSON-LD too.
+4. Entries in `sitemap.xml`, `llms.txt`, `llms-full.txt` and `README.md`. Add a line to `api/_kb.js` if Fifi should know about it.
+5. The site tracker: copy the small inline tracker script from the bottom of `projects/viral-rush.html`. For tool use, send `{e:'tool:<name>'}` to `/api/track` (names match `tool:[a-z0-9-]{2,24}`).
+
+## What exists
+
+- Home, resume, blog (also his newsletter), gallery, certificates, leadership, TEDx case study (`/tedx`), resources, contact, volunteer, visitors wall.
+- Admin panel at `/admin` (password, in Vercel env): content CMS, insights, studio, game leaderboards. Files: `admin*.js`, `api/_gh.js`, `_track.js`, `_insights2.js`, `_content.js`, `_studio.js`.
+- Fifi chatbot: `fifi.js`, `api/fifi.js`, knowledge in `api/_kb.js`. Also hosts the game leaderboards.
+- Tools and games in `/projects`: Hook Lab, Caption Maker, Swipe the Hook, Viral Rush (3D runner, Three.js r160 from jsdelivr), Bookmarks, LinkedIn Archive, Social Media Size Cheat Sheet, Content Calendar Generator. Fifi Run lives on the 404 page.
+- **Mirpur 10 in miniature** (`/projects/map/mirpur-10`): a hand-drawn 3D map built from OpenStreetMap data, with 12 bilingual landmark stories and sources. Source code and rebuild steps are in `scripts/mirpur-town/README.md`. More areas may go under `/projects/map/` later. The scope is Mirpur 10 only. Do not put his home on the map.
+
+## Testing tips
+
+- Serve locally: `python3 -m http.server 8790` in the repo root.
+- WebGL in headless Chromium: launch with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
+- His own laptop has 8 GB RAM and Intel UHD 620 graphics. 3D work must stay smooth on that.
+
+## Commits
+
+Clear, plain-English messages that say what changed for a visitor. No dashes.
