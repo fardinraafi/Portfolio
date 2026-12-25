@@ -2,7 +2,7 @@
 const CARDS = [
   { id: 'rotaract', org: 'Rotaract Club of Dhaka Dynamic', role: 'Secretary, 2023 to 2026', front: 'rotaract-front.webp', back: 'rotaract-back.webp', strap: 'rotaract-strap.webp', flat: 'rotaract-flat.webp', color: '#e5004d' },
   { id: 'carnival', org: 'Marketing Carnival 2025', role: 'Organizer, Department of Marketing, BUBT', front: 'carnival-front-v2.webp', back: 'carnival-back-v2.webp', strap: 'carnival-strap.webp', flat: 'carnival-flat-v2.webp', color: '#e8762b', opts: { size: .69, strapWidth: .5, finish: 'matte', cardColor: '#F7F6F3' } },
-  { id: 'tedx', org: 'TEDxUttara 2025', role: 'Executive, Graphics', front: 'tedx-front.webp', back: 'tedx-back.webp', strap: 'tedx-strap.webp', flat: 'tedx-flat.webp', color: '#e62b1e', opts: { size: .72, strapWidth: 1, cardColor: '#e4e8ec', finish: 'glossy', cornerRadius: .18 } },
+  { id: 'tedx', org: 'TEDxUttara 2025', role: 'Executive, Graphics', front: 'tedx-front-v2.webp', back: 'tedx-back-v2.webp', strap: 'tedx-strap.webp', flat: 'tedx-flat-v2.webp', color: '#e62b1e', opts: { size: .72, strapWidth: 1, cardColor: '#e9edf1', finish: 'glossy', cornerRadius: .2 } },
 ];
 const P = '/misc_img/lanyards/', row = document.getElementById('lyRow'); if (row) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches, MAX = coarse ? 3 : 6;
@@ -16,10 +16,12 @@ async function mount(el) { if (live.has(el) || !gl) return; live.set(el, null); 
   const off = mod.mountLanyard(el.querySelector('.ly-stage'), { frontImage: P + c.front, backImage: P + c.back, strapImage: P + c.strap, cardColor: '#F8F7FC', finish: 'glossy', cornerRadius: .22, size: .66, strapLength: .3, strapWidth: .75, strapColor: '#000000', metal: 'silver', breeze: reduce ? 0 : .16, damping: .8, intro: true, ...(c.opts || {}) });
   if (off) { live.set(el, off); el.classList.add('ready'); } else live.delete(el); }
 function unmount(el) { const off = live.get(el); if (off) off(); live.delete(el); el.classList.remove('ready'); }
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? mount(e.target) : unmount(e.target)), { root: row, rootMargin: '0px 200px' });
+const tm = new Map(), io = new IntersectionObserver(es => es.forEach(e => { clearTimeout(tm.get(e.target)); if (e.isIntersecting) tm.set(e.target, setTimeout(() => mount(e.target), live.size ? 0 : Math.random() * 1100)); else unmount(e.target); }), { root: row, rootMargin: '0px 200px' });
 const vis = new IntersectionObserver(([e]) => { items.forEach(el => e.isIntersecting ? io.observe(el) : (io.unobserve(el), unmount(el))); }, { rootMargin: '300px 0px' }); vis.observe(row);
 // scrolling the row gives each card a small, slightly random tilt that grows with the scroll speed
 let lx = row.scrollLeft, lt = performance.now(); row.addEventListener('scroll', () => { const t = performance.now(), v = Math.max(-1.5, Math.min(1.5, (row.scrollLeft - lx) / Math.max(8, t - lt))); lx = row.scrollLeft; lt = t; if (reduce || !v) return; for (const off of live.values()) if (off) { const k = .6 + Math.random() * .8; off.nudge(-v * .5 * k, 0, -v * .35 * k * (Math.random() < .25 ? -1 : 1)); } }, { passive: true });
+const pick = x => { let best = null, bd = 1e9; for (const el of items) { const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - x); if (d < bd) { bd = d; best = el; } } items.forEach(el => el.classList.toggle('on', el === best)); };
+row.addEventListener('pointermove', e => { if (!e.buttons) pick(e.clientX); }); row.addEventListener('pointerdown', e => pick(e.clientX), true); pick(innerWidth / 2);
 // drag the row with the mouse on desktop, wheel scrolls it sideways
 let dn = null; row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('canvas')) return; dn = [e.clientX, row.scrollLeft]; row.classList.add('drag'); });
 addEventListener('pointermove', e => { if (dn) row.scrollLeft = dn[1] - (e.clientX - dn[0]); }); addEventListener('pointerup', () => { dn = null; row.classList.remove('drag'); });
