@@ -2,6 +2,7 @@
 const CARDS = [
   { id: 'rotaract', org: 'Rotaract Club of Dhaka Dynamic', role: 'Secretary, 2023 to 2026', front: 'rotaract-front.webp', back: 'rotaract-back.webp', strap: 'rotaract-strap.webp', flat: 'rotaract-flat.webp', color: '#e5004d' },
   { id: 'carnival', org: 'Marketing Carnival 2025', role: 'Organizer, Department of Marketing, BUBT', front: 'carnival-front-v2.webp', back: 'carnival-back-v2.webp', strap: 'carnival-strap.webp', flat: 'carnival-flat-v2.webp', color: '#e8762b', opts: { size: .69, strapWidth: .5, finish: 'matte', cardColor: '#F7F6F3' } },
+  { id: 'tedx', org: 'TEDxUttara 2025', role: 'Executive, Graphics', front: 'tedx-front.webp', back: 'tedx-back.webp', strap: 'tedx-strap.webp', flat: 'tedx-flat.webp', color: '#e62b1e', opts: { size: .72, strapWidth: 1, cardColor: '#e4e8ec', finish: 'glossy', cornerRadius: .18 } },
 ];
 const P = '/misc_img/lanyards/', row = document.getElementById('lyRow'); if (row) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches, MAX = coarse ? 3 : 6;
