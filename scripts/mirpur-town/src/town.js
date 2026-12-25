@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { U, inkMat, depthMat, keepId, addId } from './ink.js';
 import { Geo, dec, cen, rng, offs } from './geo.js';
-import { M } from './models.js';
+import { M, LOW } from './models.js';
 import { STALL, stallGeo } from './stalls.js';
 import { LM, buildLandmarks, buildMetro } from './landmarks.js';
 const R = [-640, -570, 500, 500];
@@ -14,6 +14,8 @@ export function inst(geo, n, scene, o = {}) { // instanced mesh in the ink style
   if (o.defs && o.defs.SWING) { const a = new THREE.InstancedBufferAttribute(mv, 1); a.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('iMv', a); }
   m.frustumCulled = false; m.receiveShadow = true; m.castShadow = !!o.cast; if (o.cast) m.customDepthMaterial = depthMat({ defs: { INST: 1, ...(o.defs || {}) } }); if (o.dyn) m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m;
 }
+export const LODS = []; // [detailed, simple, switch distance, furthest distance]
+export function lod(hi, low, at, max) { const g = low.build(1), m = new THREE.InstancedMesh(g, hi.material, hi.count); for (const k of ['iCol', 'iPh', 'iMv']) if (hi.geometry.attributes[k]) g.setAttribute(k, hi.geometry.attributes[k]); m.instanceMatrix = hi.instanceMatrix; m.frustumCulled = false; m.receiveShadow = hi.receiveShadow; m.castShadow = hi.castShadow; m.customDepthMaterial = hi.customDepthMaterial; m.visible = false; hi.parent.add(m); LODS.push([hi, m, at, max]); return m; }
 const mat4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
 export const place = (m, i, x, y, z, r, s = 1, sy) => { q4.setFromAxisAngle(up, r); mat4.compose(v3.set(x, y, z), q4, s3.set(s, sy || s, s)); m.setMatrixAt(i, mat4); };
 export function buildTown(scene, D, lite) {
@@ -93,7 +95,7 @@ export function buildTown(scene, D, lite) {
   for (let i = 0; i < 230 && !lite || i < 110; i++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0); if (free(x, z, 1.4) && near(x, z, E, 8)[0] > 1.6) (rnd() < .22 ? palms : trees).push([x, z, .7 + rnd() * .55]); }
   for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; trees.push([-513 + Math.cos(a) * 131, 3 + Math.sin(a) * 137, .75 + rnd() * .3]); }
   const put = (mk, L, col, o) => { const m = inst(mk, L.length, scene, { defs: { INST: 1, FOLD: 1 }, cast: true, ...o }); L.forEach((p, i) => { place(m, i, p[0], .1, p[1], p[2] !== undefined && o && o.rot ? p[2] : rnd() * 6.28, o && o.rot ? 1 : p[2] || 1); const c = new THREE.Color(col ? col[(rnd() * col.length) | 0] : '#fff'); m.geometry.attributes.iCol.setXYZ(i, c.r, c.g, c.b); }); return m; };
-  T.trees_ = put(M.tree().build(1), trees, greens); put(M.palm().build(1), palms, ['#9cc07a', '#86b06c']); T.polesM = null; T.lampsM = put(M.lamp().build(1), lamps, null, { rot: 1, cast: false });
+  T.trees_ = put(M.tree().build(1), trees, greens); lod(T.trees_, LOW.tree(), 260, 1e9); put(M.palm().build(1), palms, ['#9cc07a', '#86b06c']); T.polesM = null; T.lampsM = put(M.lamp().build(1), lamps, null, { rot: 1, cast: false });
   { const m = inst(M.tank().build(1), tanks.length, scene, { defs: { INST: 1, TANK: 1 } }); m.visible = true; tanks.forEach((p, i) => place(m, i, p[0], p[1], p[2], 0, p[3])); T.tanks = m; }
   // the footpath: shops on the pavement of all four arms, the book row by the stadium, tea at the corners
   { const N = STALL, by = {}, H = T.stalls = []; for (const k in N) by[k] = []; const keys = Object.keys(N), tone = ['#ef6a5a', '#f6cb4f', '#5aa7a0', '#7fb3cf', '#f29a72', '#9cc27a', '#e58fb0'];
@@ -103,7 +105,10 @@ export function buildTown(scene, D, lite) {
     for (const e of E) { if (e.jn || !bigR(e) || e.ty === 1) continue; for (const s of e.ow ? [1] : [1, -1]) { const L = offs(e.P, s * (e.w / 2 + (e.ty === 0 ? 2.55 : 1.9))); let acc = 3 + rnd() * 4; for (let i = 0; i < L.length - 1; i++) { const [a, b] = L[i], [c, d] = L[i + 1], l = Math.hypot(c - a, d - b); while (acc < l) { const t = acc / l, x = a + (c - a) * t, z = b + (d - b) * t, R0 = Math.hypot(x + 4, z + 16), sari = x > 100 && x < 190 && z < -290, fur = x > 60 && z > 185 && z < 345; const p = fur ? 0 : R0 < 45 ? 0 : R0 < 230 ? .8 : sari ? .5 : .28; if (rnd() < p && inside([x - 3, z - 3]) && inside([x + 3, z + 3]) && !wet(x, z) && !blocked(x, z)) add(mix[q++ % 20], x, z, Math.atan2(-(d - b), c - a) + (s > 0 ? -Math.PI / 2 : Math.PI / 2)); acc += 4.4 + rnd() * 2.4; } acc -= l; } } }
     for (const [x, z] of [[-428, 141], [30, -300], [-94, -300], [330, -372], [-300, 262], [258, 118], [440, -120], [-560, 262], [-240, -350], [120, 420], [-360, -470]]) { const k = near(x, z, E, 60); if (!k[1]) continue; const d = Math.hypot(x - k[2], z - k[3]) || 1, o = k[1].w / 2 + (bigR(k[1]) ? 2.2 : 1.2), X = k[2] + (x - k[2]) / d * o, Z = k[3] + (z - k[3]) / d * o; if (!blocked(X, Z)) add(['tea', 'fuchka', 'rice'][q++ % 3], X, Z, Math.atan2(-(k[3] - Z), k[2] - X)); }
     const Q = offs([[-399, 121], [-382, 110], [-330, 77], [-292, 58]], 8.3); for (let i = 0; i < 9; i++) { let d = i * 6.2, k = 0; while (k < 2 && d > Math.hypot(Q[k + 1][0] - Q[k][0], Q[k + 1][1] - Q[k][1])) { d -= Math.hypot(Q[k + 1][0] - Q[k][0], Q[k + 1][1] - Q[k][1]); k++; } const dx = Q[k + 1][0] - Q[k][0], dz = Q[k + 1][1] - Q[k][1], l = Math.hypot(dx, dz); add('book', Q[k][0] + dx / l * d, Q[k][1] + dz / l * d, Math.atan2(-dz, dx) - Math.PI / 2); }
-    T.stallM = []; for (const k in by) if (by[k].length) { const m = inst(stallGeo(k).build(1), by[k].length, scene, { defs: { INST: 1, FOLD: 1 }, cast: true }); by[k].forEach((o, i) => { place(m, i, o.x, .15, o.z, o.h); const c = new THREE.Color(tone[(o.id * 5) % 7]); m.geometry.attributes.iCol.setXYZ(i, c.r, c.g, c.b); }); T.stallM.push(m); } }
+    T.near_ = []; for (const k in by) if (by[k].length) { const L = by[k], mk = (g, cast) => inst(g.build(1), L.length, scene, { defs: { INST: 1, FOLD: 1 }, cast }), A = mk(stallGeo(k), true), B = mk(stallGeo(k, 1), true); T.near_.push([L, A, B]); } const col = new THREE.Color();
+    // full detail only for the stalls around whatever is being looked at
+    T.focus = (x, z, R) => { for (const [L, A, B] of T.near_) { let i = 0, j = 0; for (const o of L) { const hi = Math.hypot(o.x - x, o.z - z) < R, m = hi ? A : B, n = hi ? i++ : j++; place(m, n, o.x, .15, o.z, o.h); col.set(tone[(o.id * 5) % 7]); m.geometry.attributes.iCol.setXYZ(n, col.r, col.g, col.b); } for (const [m, n] of [[A, i], [B, j]]) { m.count = n; m.instanceMatrix.needsUpdate = true; m.geometry.attributes.iCol.needsUpdate = true; } } }; T.focus(0, 0, 0);
+    T.stallM = T.near_.flatMap(q => [q[1], q[2]]); }
   T.lamps = lamps; T.flood = prop.flood; T.trees = trees; T.counts = { b: D.b.length, trees: trees.length + palms.length, stalls: T.stalls.length, shops: T.shops.length, lost: T.lost || 0, lamps: lamps.length };
   return T;
 }

@@ -39,6 +39,17 @@ export const M = {
   cart() { const g = new Geo(); // fuchka cart
     g.box(0, .7, 0, 1.7, .5, .95, '#e3b23c', { front: '#c33b4c' }); g.box(0, 1.2, 0, 1.6, .42, .85, '#cfe0e6'); g.cyl(-.5, .36, .5, .36, .36, .05, 12, '#5c5966', { axis: 'z', capCol: '#cfc9b8' }); g.cyl(-.5, .36, -.55, .36, .36, .05, 12, '#5c5966', { axis: 'z', capCol: '#cfc9b8' }); g.box(.7, 0, 0, .08, .7, .08, '#7b5b45'); g.box(0, 1.2, 0, .06, 1.2, .06, '#7b5b45'); g.tint = 1; g.cyl(0, 2.3, 0, 1.35, .05, .5, 8, W); g.tint = 0; g.blob(.2, 1.7, .1, .35, .2, .3, '#e8c793', 4, 1); return g; },
 };
+// far away nobody can tell: a few boxes stand in for the full model
+const B2 = (l, w, y, h, cy, ch, cl, cx = 0, top) => () => { const g = new Geo(); g.tint = 1; g.box(0, y, 0, l, h, w, W); g.tint = 0; g.box(cx, cy, 0, cl, ch, w * .92, G); if (top) { g.tint = 1; g.box(cx, cy + ch, 0, cl, .1, w * .94, W); } return g; };
+export const LOW = {
+  car: B2(4.2, 1.72, .2, .74, .94, .58, 2.1, -.25, 1), micro: B2(4.6, 1.75, .2, .9, 1.1, .68, 4, -.1, 1), cng: B2(2.5, 1.32, .2, .75, .95, .7, 1.9, -.2, 1), auto: B2(2.6, 1.1, .3, .4, .7, 1, 1.9, -.2, 1), bus: B2(9.6, 2.42, .3, 1.15, 1.45, .92, 9.5, 0, 1), truck: B2(6.4, 2.1, .4, 1.4, 1.35, .6, 1.4, 2.5), amb: B2(4.9, 1.8, .2, 1.05, 1.25, .9, 4.2, -.2, 1),
+  rick() { const g = new Geo(); g.box(.2, .3, 0, 2.2, .3, .8, '#4a4754'); g.tint = 1; g.box(-.7, .7, 0, 1, 1.35, 1, W, { tx: .8 }); g.tint = 0; g.box(.7, .5, 0, .4, 1.3, .4, '#e8e2d2'); return g; },
+  moto() { const g = new Geo(); g.tint = 1; g.box(0, .15, 0, 1.6, .55, .3, W); g.tint = 0; g.box(-.2, .7, 0, .4, .95, .4, '#4a6d8c'); return g; },
+  person() { const g = new Geo(); g.box(0, 0, 0, .34, .78, .34, '#4d5570'); g.tint = 1; g.box(0, .74, 0, .46, .72, .5, W, { tx: .6, tz: .6 }); g.tint = 0; g.box(0, 1.44, 0, .28, .36, .28, '#3a2a2a'); return g; },
+  woman() { const g = new Geo(); g.tint = 1; g.box(0, 0, 0, .58, 1.4, .58, W, { tx: .5, tz: .5 }); g.box(-.02, 1.4, 0, .32, .36, .32, '#f0f0f0'); g.tint = 0; return g; },
+  student() { const g = new Geo(); g.box(0, 0, 0, .32, .62, .32, '#33405f'); g.box(0, .6, 0, .4, .56, .4, '#ffffff', { tx: .6, tz: .6 }); g.box(0, 1.14, 0, .28, .33, .28, '#3a2a2a'); return g; },
+  tree() { const g = new Geo(); g.box(0, 0, 0, .34, 3, .34, '#7b6152'); g.tint = 1; g.blob(0, 4.3, 0, 2.4, 2, 2.3, W, 1, 0); g.blob(.4, 5.3, 0, 1.7, 1.5, 1.7, '#f4fff0', 3, 0); return g; },
+};
 export const AIR = {
   heli(c) { const g = new Geo(); g.blob(.4, 1.75, 0, 2.5, 1.25, 1.15, c, 0, 2); g.blob(1.55, 1.95, 0, 1.5, .98, 1.0, '#bfe0ec', 0, 2); g.box(.2, 2.75, 0, 1.7, .45, .8, c, { tx: .7 }); g.box(.2, 3, 0, .18, .3, .18, '#6b7486'); g.box(-4.2, 1.7, 0, 5, .52, .5, c); g.box(-6.5, 2.0, 0, .9, 1.7, .14, c, { tx: .6, sh: -.3 }); g.box(-5.8, 1.95, 0, .6, .1, 2, '#ffffff'); g.box(-.2, 1.35, 0, 3.2, .16, 2.36, '#ffffff'); for (const z of [1.05, -1.05]) { g.box(.3, 0, z, 4, .12, .14, '#4b5263'); for (const x of [-.8, 1.3]) g.box(x, .1, z * .9, .1, .9, .1, '#4b5263'); } return g; },
   rotor() { const g = new Geo(); for (const r of [0, Math.PI / 2]) { g.xf(0, 0, 0, r); g.box(0, 0, 0, 11.4, .07, .34, '#4b5263', { bot: 1 }); } g.M = null; g.cyl(0, -.1, 0, .28, .2, .3, 8, '#6b7486'); return g; },
