@@ -22,6 +22,6 @@ let lx = row.scrollLeft, lt = performance.now(); row.addEventListener('scroll', 
 let dn = null; row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('canvas')) return; dn = [e.clientX, row.scrollLeft]; row.classList.add('drag'); });
 addEventListener('pointermove', e => { if (dn) row.scrollLeft = dn[1] - (e.clientX - dn[0]); }); addEventListener('pointerup', () => { dn = null; row.classList.remove('drag'); });
 document.querySelectorAll('.ly-arrow').forEach(b => b.onclick = () => row.scrollBy({ left: (+b.dataset.d) * row.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
-// tilt the phone, the cards hang the other way
-if (coarse && !reduce && 'DeviceOrientationEvent' in window) { const on = () => addEventListener('deviceorientation', e => { const g = Math.max(-1, Math.min(1, (e.gamma || 0) / 45)); for (const off of live.values()) off && off.setGravity(-g * .8, -1); }); if (typeof DeviceOrientationEvent.requestPermission === 'function') row.addEventListener('click', () => DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}), { once: true }); else on(); }
+// tilt the phone, the cards lean the same way
+if (coarse && !reduce && 'DeviceOrientationEvent' in window) { const on = () => addEventListener('deviceorientation', e => { const g = Math.max(-1, Math.min(1, (e.gamma || 0) / 45)); for (const off of live.values()) off && off.setGravity(g * .8, -1); }); if (typeof DeviceOrientationEvent.requestPermission === 'function') row.addEventListener('click', () => DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}), { once: true }); else on(); }
 }
