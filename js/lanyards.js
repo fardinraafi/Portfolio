@@ -41,13 +41,18 @@ row.addEventListener('pointermove', e => { if (!e.buttons) pick(e.clientX); }); 
 let dn = null; row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('canvas')) return; dn = [e.clientX, row.scrollLeft]; row.classList.add('drag'); });
 addEventListener('pointermove', e => { if (dn) row.scrollLeft = dn[1] - (e.clientX - dn[0]); }); addEventListener('pointerup', () => { dn = null; row.classList.remove('drag'); });
 // tilt the phone, the cards lean the same way
-if (coarse && !reduce && 'DeviceOrientationEvent' in window) {
-  // tilt sideways in portrait uses gamma; when the phone is turned on its side, beta is the sideways tilt
-  const lean = e => { const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0; const t = a === 90 ? e.beta : a === -90 || a === 270 ? -e.beta : a === 180 ? -e.gamma : e.gamma; return Math.max(-1, Math.min(1, (t || 0) / 45)); };
-  let gOn = false; const on = () => { if (gOn) return; gOn = true; addEventListener('deviceorientation', e => { const g = lean(e); for (const off of live.values()) off && off.setGravity(g * .8, -1); }); };
-  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-    // iPhone asks once. The cards swallow taps, so ask on any touch anywhere on the page, not only a click on the row
-    const ask = () => { if (gOn) return; DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') { on(); ['touchend', 'click'].forEach(t => removeEventListener(t, ask, true)); } }).catch(() => {}); };
+if (coarse && !reduce && 'DeviceMotionEvent' in window) {
+  // read the pull of gravity along the screen's sideways edge, so the lean is right whether the phone lies flat or is held upright
+  // (the tilt angles used before flip over when the phone stands up)
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); // iPhone and Android report the sideways pull with opposite signs
+  let sm = 0, gOn = false;
+  const on = () => { if (gOn) return; gOn = true; addEventListener('devicemotion', e => { const q = e.accelerationIncludingGravity; if (!q || q.x == null) return;
+    const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    let x = a === 90 ? -q.y : a === -90 || a === 270 ? q.y : a === 180 ? -q.x : q.x; x = ios ? x : -x / 9.81;
+    sm += (Math.max(-1, Math.min(1, x * 1.4)) - sm) * .25; for (const off of live.values()) off && off.setGravity(sm * .8, -1); }); };
+  if (typeof DeviceMotionEvent.requestPermission === 'function') {
+    // iPhone asks once. The cards swallow taps, so ask on any touch anywhere on the page
+    const ask = () => { if (gOn) return; DeviceMotionEvent.requestPermission().then(r => { if (r === 'granted') { on(); ['touchend', 'click'].forEach(t => removeEventListener(t, ask, true)); } }).catch(() => {}); };
     ['touchend', 'click'].forEach(t => addEventListener(t, ask, true));
   } else on(); }
 }
