@@ -14,6 +14,10 @@ uniform float uT,uGrow,uFold; uniform vec3 uFocus,uDet;
  #ifdef SWING
   attribute float aSw; attribute float iMv;
  #endif
+ #ifdef DOG
+  attribute float aSw; attribute float aAc; attribute float iAc; attribute vec4 iPo;
+  vec2 rot(vec2 p,vec2 o,float a){float c=cos(a),s=sin(a);p-=o;return o+vec2(p.x*c-p.y*s,p.x*s+p.y*c);}
+ #endif
 #else
  attribute vec2 aC; attribute vec4 aW; varying vec4 vWn;
 #endif
@@ -27,6 +31,16 @@ vec3 transformed=vec3(position);
  #ifdef SWING
   transformed.x+=aSw*sin(uT*9.+iPh*40.)*iMv*max(0.,.75-position.y)*.55;
   transformed.y+=abs(cos(uT*9.+iPh*40.))*iMv*.04;
+ #endif
+ #ifdef DOG
+ { float ph=iPo.x,am=min(iPo.y,1.),rn=clamp(iPo.y-1.,0.,1.),hd=iPo.z,ly=iPo.w;
+  if(aAc>.5&&abs(aAc-iAc)>.5) transformed=vec3(0.,.4,0.);
+  else if(aSw>.5&&aSw<4.5){ float fr=step(aSw,2.5),sd=mod(aSw,2.)*2.-1.; float a=mix(sin(ph+(fr*2.-1.)*sd*1.5708),sin(ph+fr*2.3+sd*.35),rn)*am*mix(.5,.92,rn);
+   transformed.xy=rot(transformed.xy,vec2(fr>.5?.235:-.235,.35),a*(1.-ly)+ly*(fr>.5?1.42:-1.42)); }
+  else { if(aSw>9.5&&aSw<10.5) transformed.xy=rot(transformed.xy,vec2(.29,.52),-hd-step(.99,hd)*.13*sin(uT*8.+iPh*40.)-rn*am*.1*sin(ph));
+   if(aSw>19.) transformed.z+=(transformed.y-.48)*sin(uT*(9.+rn*7.)+iPh*30.)*.55*(1.-ly*.75);
+   float pt=-max(hd-.6,0.)*.34*(1.-ly)+rn*am*.13*sin(ph+.6); transformed.xy=rot(transformed.xy,vec2(-.1,.35),pt); }
+  transformed.y+=am*(.018+rn*.07)*abs(sin(ph))-ly*.27; if(ly>.02) transformed.y=max(transformed.y,.015); }
  #endif
  #ifdef TANK
   {vec2 c=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xz;float k=growK(c)*foldK(c);if(k<.98)transformed*=0.;}

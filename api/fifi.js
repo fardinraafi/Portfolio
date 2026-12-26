@@ -153,9 +153,9 @@ async function stats() {
     if (!o) return { questions: 0, learned: 0 };
     return { questions: (o[0] || []).reduce((a, b) => a + (+b || 0), 0), learned: +o[1] || 0 };
 }
-// Boards: Fifi Run (404 page) and Viral Rush (/projects/viral-rush)
-const GAMES = { run: { key: 'fifi:run', tk: 'fifi:runtk:', max: 3000, perSec: 8 }, viralrush: { key: 'vr:run', tk: 'vr:runtk:', max: 2000000, perSec: 900 } };
-const gameOf = g => GAMES[g === 'viralrush' ? 'viralrush' : 'run'];
+// Boards: Fifi Run (404 page), Viral Rush (/projects/viral-rush) and Kutta Khoj (/projects/map/mirpur-10)
+const GAMES = { run: { key: 'fifi:run', tk: 'fifi:runtk:', max: 3000, perSec: 8 }, viralrush: { key: 'vr:run', tk: 'vr:runtk:', max: 2000000, perSec: 900 }, kutta: { key: 'kk:run', tk: 'kk:runtk:', max: 12000, perSec: 60, ttl: 21600 } };
+const gameOf = g => GAMES[g === 'viralrush' || g === 'kutta' ? g : 'run'];
 async function board(g) {
     if (!R.enabled) return [];
     const o = await R.pipeline([['ZREVRANGE', gameOf(g).key, '0', '9', 'WITHSCORES']]);
@@ -198,7 +198,7 @@ module.exports = async (req, res) => {
     if (body.runStart) {
         if (await R.limited('runs:' + ip, 60, 3600)) return res.status(429).json({ error: 'slow down' });
         const id = require('crypto').randomBytes(12).toString('hex');
-        if (R.enabled) await R.pipeline([['SET', gameOf(body.game).tk + id, String(Date.now()), 'EX', '3600']]);
+        if (R.enabled) await R.pipeline([['SET', gameOf(body.game).tk + id, String(Date.now()), 'EX', String(gameOf(body.game).ttl || 3600)]]);
         return res.status(200).json({ run: id });
     }
     // Fifi Run score from the 404 page
