@@ -121,3 +121,30 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;padding:5
 
 /* quality switch: shows HD or SD */
 #b-hq::after{content:attr(data-q);font:800 11px/1 'DM Sans',sans-serif;letter-spacing:.04em}
+
+/* Kutta Khoj */
+.kk-btn{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 18px 4px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--gold);color:#26262e;font:700 17px/1 "Hind Siliguri",sans-serif;box-shadow:0 3px 0 #26262e;cursor:pointer}
+.kk-btn svg{width:26px;height:26px}.kk-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #26262e}
+.inside .kk-btn,.kk .kk-btn{display:none}
+#kk-hud{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;width:min(620px,calc(100vw - 24px));padding:10px 14px 8px;background:#26262e;color:#fffdf6;border-radius:14px;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#kk-hud[hidden]{display:none}
+#kk-hud>span{display:flex;flex-direction:column;align-items:center;line-height:1.15}#kk-hud i{font-style:normal;font-size:12px;opacity:.7}#kk-hud>span>b{font-size:21px}
+.kk-name{font:400 24px/1 Galada,"Hind Siliguri",cursive;color:var(--gold);margin-right:4px}
+#kk-hud button{min-height:36px;border:0;border-radius:999px;padding:4px 14px 2px;font:600 15px "Hind Siliguri",sans-serif;cursor:pointer;background:#3b3b46;color:#fffdf6}
+#kk-x{width:36px;padding:0!important;font-size:22px!important}
+.kk-how{flex-basis:100%;margin:2px 0 0;text-align:center;font-size:13.500px;opacity:.75}
+.kk-pop{position:absolute;z-index:6;transform:translate(-50%,-50%);pointer-events:none;color:#fff;background:#c23a31;padding:4px 12px 2px;border-radius:999px;font:700 18px "Hind Siliguri",sans-serif;white-space:nowrap;animation:kkPop 1.3s ease-out forwards}
+@keyframes kkPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-80%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
+#kk-win{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:rgba(20,20,30,.45);padding:20px}
+#kk-win[hidden]{display:none}
+#kk-win>div{width:min(420px,100%);padding:28px 24px 22px;border-radius:18px;background:var(--paper);color:var(--ink);text-align:center;border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink);animation:kkIn .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes kkIn{from{transform:scale(.7);opacity:0}}
+.kk-k{margin:0;color:var(--soft);font-weight:600}
+#kk-wt{margin:6px 0 0;font:400 clamp(44px,12vw,64px)/1.15 Galada,"Hind Siliguri",cursive;color:var(--red)}
+.kk-en{margin:0 0 10px;font-weight:700;letter-spacing:.02em}
+#kk-ws{margin:0;font-size:19px;font-weight:700}#kk-wb{margin:2px 0 16px;color:var(--soft)}
+.kk-b{display:flex;gap:10px;justify-content:center}.kk-b button{min-height:46px;padding:6px 20px 4px;border-radius:999px;border:2px solid var(--ink);font:700 16px "Hind Siliguri",sans-serif;cursor:pointer;background:var(--paper);color:var(--ink)}
+#kk-again{background:var(--gold);color:#26262e}
+@media (prefers-reduced-motion:reduce){.kk-pop,#kk-win>div{animation:none}}
+#kk-hud.brief .kk-how{display:none}@media (max-width:600px){#kk-hud{top:74px;gap:2px 12px;padding:8px 10px 6px}.kk-name{font-size:20px;flex-basis:100%;text-align:center}#kk-hud>span>b{font-size:18px}}
+@media (max-width:600px){.kk-btn{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 112px);top:auto;left:max(14px,env(safe-area-inset-left));min-height:42px;font-size:16px}}

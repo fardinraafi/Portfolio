@@ -277,6 +277,9 @@ H=f'''<!DOCTYPE html>
 <nav id="strip" aria-label="Landmarks, দেখার জায়গা">{''.join(f'<a href="#story-{s["id"]}" data-l="{s["id"]}"><i>{bn(i)}</i>{two(s["bn"],s["en"])}</a>' for i,s in enumerate(S,1))}<a class="more" href="#stories" id="b-more">{two('সব গল্প একসঙ্গে পড়ুন','Read all the stories')}{I['down']}</a></nav>
 </div>
 <p id="say" role="status"></p>
+<button type="button" id="b-kk" class="kk-btn">{I['dog']}<span>{two('কুত্তা খোঁজ','Kutta Khoj')}</span></button>
+<div id="kk-hud" hidden role="status"><b class="kk-name">{two('কুত্তা খোঁজ','Kutta Khoj')}</b><span><i>{two('পেয়েছেন','Found')}</i><b id="kk-n">০/১০</b></span><span><i>{two('পয়েন্ট','Points')}</i><b id="kk-p">০</b></span><span><i>{two('সময়','Time')}</i><b id="kk-t">০:০০</b></span><button type="button" id="kk-h">{two('ইঙ্গিত -৫০','Hint -50')}</button><button type="button" id="kk-x" aria-label="Stop the game, খেলা বন্ধ">×</button><p class="kk-how">{two('ম্যাপ ঘুরিয়ে কাছে গিয়ে কুকুর খুঁজুন, পেলেই ট্যাপ করুন। দৌড়ানো কুকুর ধরলে বাড়তি পয়েন্ট।','Pan and zoom to hunt for dogs, then tap one to catch it. Running dogs score extra.')}</p></div>
+<div id="kk-win" hidden role="dialog" aria-labelledby="kk-wt"><div><p class="kk-k">{two('১০টা কুকুর খুঁজে পেয়েছেন','You found 10 dogs')}</p><h2 id="kk-wt">কুত্তা মারা বিজয়</h2><p class="kk-en" lang="en">Kutta Mara Bijoy</p><p id="kk-ws"></p><p id="kk-wb"></p><div class="kk-b"><button type="button" id="kk-again">{two('আবার খেলুন','Play again')}</button><button type="button" id="kk-close">{two('বন্ধ করুন','Close')}</button></div></div></div>
 <div id="ride" hidden role="group" aria-label="Controls"></div>
 <div id="walk"><button type="button" data-d="1" {al('সামনে হাঁটুন','Walk forward')}>{I['up']}</button><button type="button" data-d="-1" {al('পেছনে হাঁটুন','Walk back')}>{I['down']}</button></div>
 <div id="veil" aria-hidden="true"></div>
