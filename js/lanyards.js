@@ -41,5 +41,13 @@ row.addEventListener('pointermove', e => { if (!e.buttons) pick(e.clientX); }); 
 let dn = null; row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('canvas')) return; dn = [e.clientX, row.scrollLeft]; row.classList.add('drag'); });
 addEventListener('pointermove', e => { if (dn) row.scrollLeft = dn[1] - (e.clientX - dn[0]); }); addEventListener('pointerup', () => { dn = null; row.classList.remove('drag'); });
 // tilt the phone, the cards lean the same way
-if (coarse && !reduce && 'DeviceOrientationEvent' in window) { const on = () => addEventListener('deviceorientation', e => { const g = Math.max(-1, Math.min(1, (e.gamma || 0) / 45)); for (const off of live.values()) off && off.setGravity(g * .8, -1); }); if (typeof DeviceOrientationEvent.requestPermission === 'function') row.addEventListener('click', () => DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}), { once: true }); else on(); }
+if (coarse && !reduce && 'DeviceOrientationEvent' in window) {
+  // tilt sideways in portrait uses gamma; when the phone is turned on its side, beta is the sideways tilt
+  const lean = e => { const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0; const t = a === 90 ? e.beta : a === -90 || a === 270 ? -e.beta : a === 180 ? -e.gamma : e.gamma; return Math.max(-1, Math.min(1, (t || 0) / 45)); };
+  let gOn = false; const on = () => { if (gOn) return; gOn = true; addEventListener('deviceorientation', e => { const g = lean(e); for (const off of live.values()) off && off.setGravity(g * .8, -1); }); };
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    // iPhone asks once. The cards swallow taps, so ask on any touch anywhere on the page, not only a click on the row
+    const ask = () => { if (gOn) return; DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') { on(); ['touchend', 'click'].forEach(t => removeEventListener(t, ask, true)); } }).catch(() => {}); };
+    ['touchend', 'click'].forEach(t => addEventListener(t, ask, true));
+  } else on(); }
 }
