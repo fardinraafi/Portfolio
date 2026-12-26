@@ -167,7 +167,7 @@ lab=lambda b,n:f'data-bn="{html.escape(b)}" data-en="{html.escape(n)}"'
 al=lambda b,n:f'data-abn="{html.escape(b)}" data-aen="{html.escape(n)}" aria-label="{html.escape(n)}" title="{html.escape(n)}"'
 I=dict(day='<svg viewBox="0 0 24 24"><path d="M15.5 3.6a8.6 8.6 0 1 0 5 12.3A7.2 7.2 0 0 1 15.5 3.6z"/></svg>',home='<svg viewBox="0 0 24 24"><path d="M4 9.5 12 4l8 5.5M6 9v10h12V9M10 19v-5h4v5"/></svg>',plus='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',minus='<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',x='<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',dog='<svg viewBox="0 0 24 24"><path d="M3 9.5 5 7l3 1v3h7l4-1.5M8 11v8M6 11.5V19M15 12v7M17.500 11v8M19 9.500 20.500 6"/></svg>',train='<svg viewBox="0 0 24 24"><path d="M6 4h12v12H6zM6 10h12M9 16l-2.500 4M15 16l2.500 4M9 13h.1M15 13h.1"/></svg>',snd='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wv" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/><path class="no-s" d="m15.500 9.500 5 5M20.500 9.500l-5 5"/></svg>',seat='<svg viewBox="0 0 24 24"><path d="M7 4v9h9M7 13v6M16 13v6M16 9v4"/></svg>',wheel='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M4 12h6M14 12h6M12 14v6"/></svg>',stn='<svg viewBox="0 0 24 24"><path d="M4 10c3-5 13-5 16 0M4 10v9M20 10v9M4 15h16M9 15v4M15 15v4"/></svg>',shop='<svg viewBox="0 0 24 24"><path d="M4 9 6 5h12l2 4a2.700 2.700 0 0 1-5.300 0 2.700 2.700 0 0 1-5.400 0A2.700 2.700 0 0 1 4 9zM6 12v7h12v-7"/></svg>',heli='<svg viewBox="0 0 24 24"><path d="M5 5h12M11 5v3M7 12a4 4 0 0 1 4-4h2c3 0 5 2.500 5 5v2H9a2 2 0 0 1-2-2zM7 11 2.500 9.500M8 19h10M10.500 15v4M15 15v4"/></svg>',plane='<svg viewBox="0 0 24 24"><path d="m3 13 7-1.500L13 4l2 .5-1 6.500 5-1c2-.3 2.500 2 .8 2.600L14 14.500l1 5-1.700.5-3.300-4.500-5 .8z"/></svg>',down='<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',up='<svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',l='<svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>',r='<svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>')
 H=f'''<!DOCTYPE html>
-<html lang="en" data-l="en">
+<html lang="bn" data-l="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -192,7 +192,7 @@ H=f'''<!DOCTYPE html>
 <meta name="twitter:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 13 landmark stories.">
 <meta name="twitter:image" content="{IMG}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(',',':'))}</script>
-<script>(function(d){{var l;try{{l=localStorage.getItem('town-lang')}}catch(e){{}}if(!l)l=(navigator.languages||[]).some(function(x){{return /^bn/i.test(x)}})?'bn':'en';d.dataset.l=l;d.classList.add('js')}})(document.documentElement)</script>
+<script>(function(d){{var l;try{{l=localStorage.getItem('town-lang')}}catch(e){{}}if(!l)l='bn';d.dataset.l=l;d.classList.add('js')}})(document.documentElement)</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/hind-siliguri-bengali-600-normal.woff2">
 <link rel="preload" as="fetch" crossorigin href="/projects/map/mirpur-10-data.json?v={V}">
 <link rel="stylesheet" href="/projects/map/mirpur-10.css?v={V}">
