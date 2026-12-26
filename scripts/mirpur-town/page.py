@@ -155,9 +155,9 @@ def story(i,s):
     o.append(f'<h3>{two("মডেলে খেয়াল করুন","Look for this in the model")}</h3><ul class="lk">'+''.join(f'<li>{two(a,b)}</li>' for a,b in s['l'])+'</ul>')
     o.append(f'<h3>{two("সূত্র","Sources")}</h3><ul class="src">'+''.join(f'<li><a href="{html.escape(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n,u in s['s'])+'</ul>')
     o.append(f'<button type="button" class="tomap" data-l="{s["id"]}" hidden>{two("মডেলে দেখুন","See it in 3D")}</button></article>');return '\n'.join(o)
-U='https://fardinraafi.com/projects/map/mirpur-10';IMG='https://fardinraafi.com/misc_img/og/mirpur-10-v2.jpg'
+U='https://fardinraafi.com/projects/map/mirpur-10';IMG='https://fardinraafi.com/misc_img/og/mirpur-10-v3.jpg'
 T='Mirpur 10 in 3D: an interactive miniature of Dhaka | মিরপুর ১০'
-DS='Explore Mirpur 10, Dhaka as a hand-drawn 3D miniature: real streets, 13 landmarks with photos and stories in Bangla and English, a metro you can ride, shops and traffic.'
+DS='Explore Mirpur 10, Dhaka as a 3D miniature: real streets, 13 landmarks with photos and stories in Bangla and English, a metro you can ride, shops and traffic.'
 ld={"@context":"https://schema.org","@graph":[{"@id":"https://fardinraafi.com/#website","@type":"WebSite","url":"https://fardinraafi.com/","name":"Fardin Rahman Khan Raafi"},{"@id":"https://fardinraafi.com/#person","@type":"Person","name":"Fardin Rahman Khan Raafi","url":"https://fardinraafi.com/"},
  {"@type":["WebPage","LearningResource"],"@id":U+"#page","url":U,"name":T,"description":DS,"inLanguage":["bn","en"],"isPartOf":{"@id":"https://fardinraafi.com/#website"},"author":{"@id":"https://fardinraafi.com/#person"},"primaryImageOfPage":IMG,"datePublished":"2026-12-25","dateModified":"2026-12-25","mainEntity":{"@id":U+"#map"}},
  {"@type":"Map","@id":U+"#map","name":"Mirpur 10 in miniature","alternateName":"মিরপুর ১০","mapType":"https://schema.org/VenueMap","url":U,"image":IMG,"inLanguage":["bn","en"],"creator":{"@id":"https://fardinraafi.com/#person"},"isAccessibleForFree":True,"isBasedOn":"https://www.openstreetmap.org/copyright","about":{"@type":"Place","name":"Mirpur 10, Dhaka","geo":{"@type":"GeoCoordinates","latitude":23.80709,"longitude":90.36861},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","postalCode":"1216","addressCountry":"BD"}}},
@@ -186,7 +186,7 @@ H=f'''<!DOCTYPE html>
 <meta property="og:url" content="{U}">
 <meta property="og:title" content="মিরপুর ১০ in miniature: a 3D town you can walk around">
 <meta property="og:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 13 landmark stories. In Bangla and English.">
-<meta property="og:image" content="{IMG}"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:alt" content="A hand-drawn 3D miniature of Mirpur 10, Dhaka, with the metro line, the cricket stadium and the circle">
+<meta property="og:image" content="{IMG}"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:alt" content="A 3D miniature of Mirpur 10, Dhaka, with the metro line, the cricket stadium and the circle">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fardin_raafi">
 <meta name="twitter:title" content="মিরপুর ১০ in miniature: a 3D town you can walk around">
 <meta name="twitter:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 13 landmark stories.">

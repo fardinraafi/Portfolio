@@ -46,7 +46,7 @@ Vercel Hobby allows 12 functions and the site uses exactly 12. Every file in `ap
 - Navy `#060a1a`. Accent gradient `#2563eb` → `#7c3aed` → `#db2777`.
 - Headlines: Clash Display site-wide (including mobile). Anton only for giant TEDx headlines. Syne only for the FRKR logo. Body text: DM Sans.
 - Fonts are self-hosted in `/fonts/` with `/fonts/fonts.css?v=2`. Bangla: Hind Siliguri and Galada are in `/fonts/` too.
-- Project pages may have their own look (the Mirpur map uses paper and ink), but site cards and link previews follow the brand.
+- Project pages may have their own look (the Mirpur map is a painted toy model on a cream desk), but site cards and link previews follow the brand.
 
 ## When you add a new page or project
 
@@ -62,7 +62,7 @@ Vercel Hobby allows 12 functions and the site uses exactly 12. Every file in `ap
 - Admin panel at `/admin` (password, in Vercel env): content CMS, insights, studio, game leaderboards. Files: `admin*.js`, `api/_gh.js`, `_track.js`, `_insights2.js`, `_content.js`, `_studio.js`.
 - Fifi chatbot: `fifi.js`, `api/fifi.js`, knowledge in `api/_kb.js`. Also hosts the game leaderboards.
 - Tools and games in `/projects`: Hook Lab, Caption Maker, Swipe the Hook, Viral Rush (3D runner, Three.js r160 from jsdelivr), Bookmarks, LinkedIn Archive, Social Media Size Cheat Sheet, Content Calendar Generator. Fifi Run lives on the 404 page.
-- **Mirpur 10 in miniature** (`/projects/map/mirpur-10`): a hand-drawn 3D map built from OpenStreetMap data, with 13 bilingual landmark stories, sources and credited Wikimedia Commons photos (hotlinked, never copied into the repo). You can ride the metro, drive it, walk the station and the footpath, and follow aircraft with openly fictional crews. Street sound is synthesized in `src/sound.js`. Keep the look clean: straight thin lines, flat light colours, no wobble, no grain. Source code and rebuild steps are in `scripts/mirpur-town/README.md`. More areas may go under `/projects/map/` later. The scope is Mirpur 10 only. Do not put his home on the map.
+- **Mirpur 10 in miniature** (`/projects/map/mirpur-10`): a 3D miniature built from OpenStreetMap data, with 13 bilingual landmark stories, sources and credited Wikimedia Commons photos (hotlinked, never copied into the repo). You can ride the metro, drive it, walk the station and the footpath, and follow aircraft with openly fictional crews. Street sound is synthesized in `src/sound.js`. The look is a polished toy model: real materials, bevelled edges, soft shadows, rooms behind the windows, warm light at night. No ink outlines, no grain. HD or SD is picked per device and has a button; SD must stay light enough for his laptop. Balconies, AC units, tanks and other clutter come from `src/details.js` and are only drawn near the point being looked at. Source code and rebuild steps are in `scripts/mirpur-town/README.md`. More areas may go under `/projects/map/` later. The scope is Mirpur 10 only. Do not put his home on the map.
 
 ## Testing tips
 

@@ -18,7 +18,7 @@ Personal portfolio of **Fardin Rahman Khan Raafi**, Marketing Executive at Augme
 
 ## Projects
 
-- **[Mirpur 10 in miniature](https://fardinraafi.com/projects/map/mirpur-10)** - a hand-drawn 3D map of my part of Dhaka, with 13 landmark stories and photos, a metro you can ride, a station to walk through, footpath shops, and helicopters to follow
+- **[Mirpur 10 in miniature](https://fardinraafi.com/projects/map/mirpur-10)** - a 3D miniature of my part of Dhaka, with 13 landmark stories and photos, a metro you can ride, a station to walk through, footpath shops, and helicopters to follow
 - **[Hook Lab](https://fardinraafi.com/projects/hook-lab)** - scores your first line for scroll-stopping power, with rewrites and 38 hook formulas
 - **[Swipe the Hook](https://fardinraafi.com/projects/swipe-the-hook)** - Tinder-style game, swipe right on good hooks, left on bad ones
 - **[Caption Maker](https://fardinraafi.com/projects/caption-maker)** - AI captions and hashtags in 7 styles

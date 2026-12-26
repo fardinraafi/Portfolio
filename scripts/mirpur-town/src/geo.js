@@ -5,7 +5,7 @@ const C = new THREE.Color(), cache = {};
 export const rgb = c => { if (Array.isArray(c)) return c; if (cache[c]) return cache[c]; C.set(c); return cache[c] = [C.r, C.g, C.b]; };
 let idn = 1; const nid = () => (idn = (idn * 0.61803398875 + 0.137) % 1, .04 + idn * .92);
 export class Geo {
-  constructor() { this.p = []; this.n = []; this.c = []; this.i = []; this.w = []; this.ct = []; this.x = []; this.t = []; this.sw = []; this.ctr = [9999, 0]; this.tint = 0; this.swing = 0; this.M = null; }
+  constructor() { this.p = []; this.n = []; this.c = []; this.i = []; this.w = []; this.ct = []; this.x = []; this.t = []; this.sw = []; this.ctr = [9999, 0]; this.tint = 0; this.swing = 0; this.M = null; this.bev = 0; this.fine = []; }
   at(x, z) { this.ctr = [x, z]; return this; }
   xf(x = 0, y = 0, z = 0, r = 0) { this.M = [x, y, z, Math.cos(r), Math.sin(r)]; return this; }
   v(x, y, z, nx, ny, nz, c, id, w) {
@@ -24,6 +24,15 @@ export class Geo {
   box(cx, cy, cz, sx, sy, sz, col, o = {}) { // cy is the bottom
     const r = o.r || 0, co = Math.cos(r), si = Math.sin(r), X = sx / 2, Z = sz / 2, y0 = cy, y1 = cy + sy, tX = X * (o.tx ?? 1), tZ = Z * (o.tz ?? 1), sh = o.sh || 0;
     const P = (x, y, z) => [cx + x * co + z * si, y, cz - x * si + z * co]; const top = o.top || col, k = o.win || 0, s = Math.round(o.seed ?? Math.random() * 90);
+    if (this.bev && !k && o.topId === undefined && !o.bot) { const b = Math.min(this.bev, Math.min(sx, sy, sz) * .24); if (b > .012) { // rounded box: five faces pulled in, joined by strips whose normals blend from face to face
+      const V = [P(-X, y0, Z), P(X, y0, Z), P(X, y0, -Z), P(-X, y0, -Z), P(-tX + sh, y1, tZ), P(tX + sh, y1, tZ), P(tX + sh, y1, -tZ), P(-tX + sh, y1, -tZ)], F = [[0, 1, 5, 4, col], [1, 2, 6, 5, o.front || col], [2, 3, 7, 6, col], [3, 0, 4, 7, o.back || col], [4, 5, 6, 7, top]], id = nid(), at = {}, nm = [];
+      const mv = (p, q, d) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) || 1, t = Math.min(d, l * .4) / l; return [(q[0] - p[0]) * t, (q[1] - p[1]) * t, (q[2] - p[2]) * t]; };
+      F.forEach((f, fi) => { const [A, B, , E] = f.slice(0, 4).map(i => V[i]), u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], v = [E[0] - A[0], E[1] - A[1], E[2] - A[2]]; let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...n) || 1; n = n.map(q => q / l); nm.push(n); const cc = rgb(f[4]);
+        const ix = [0, 1, 2, 3].map(i => { const p = V[f[i]], a = V[f[(i + 1) % 4]], c = V[f[(i + 3) % 4]], low = fi < 4 && i < 2; const s1 = low ? (i === 0 ? mv(p, a, b) : [0, 0, 0]) : mv(p, a, b), s2 = low ? (i === 1 ? mv(p, c, b) : [0, 0, 0]) : mv(p, c, b); const q = [p[0] + s1[0] + s2[0], p[1] + s1[1] + s2[1], p[2] + s1[2] + s2[2]]; return at[fi + '_' + f[i]] = this.v(...q, ...n, cc, id); }); this.x.push(ix[0], ix[1], ix[2], ix[0], ix[2], ix[3]); });
+      const st = (f, g2, i, j) => { const a = at[f + '_' + j], c = at[f + '_' + i], d = at[g2 + '_' + i], e = at[g2 + '_' + j]; this.x.push(a, c, d, a, d, e); };
+      st(0, 1, 1, 5); st(1, 2, 2, 6); st(2, 3, 3, 7); st(3, 0, 0, 4); st(0, 4, 5, 4); st(1, 4, 6, 5); st(2, 4, 7, 6); st(3, 4, 4, 7);
+      for (const [i, f, g2] of [[4, 3, 0], [5, 0, 1], [6, 1, 2], [7, 2, 3]]) this.x.push(at[f + '_' + i], at[g2 + '_' + i], at['4_' + i]);
+      return this; } }
     const W = l => k ? [[0, 0, s, k], [l, 0, s, k], [l, sy, s, k], [0, sy, s, k]] : null;
     this.quad(P(-X, y0, Z), P(X, y0, Z), P(tX + sh, y1, tZ), P(-tX + sh, y1, tZ), col, { w: W(sx) });
     this.quad(P(X, y0, -Z), P(-X, y0, -Z), P(-tX + sh, y1, -tZ), P(tX + sh, y1, -tZ), col, { w: W(sx) });
@@ -44,16 +53,16 @@ export class Geo {
       C.push([q[0] - (q[0] - p[0]) / l1 * k1, q[1] - (q[1] - p[1]) / l1 * k1], [q[0] + (r[0] - q[0]) / l2 * k2, q[1] + (r[1] - q[1]) / l2 * k2]); }
     const m = C.length; if (m < 3) return this.prism(poly, y0, y1, col, o);
     // the roof, pulled in by b with mitred corners
-    const I = C.map((q, i) => { const p = C[(i + m - 1) % m], r = C[(i + 1) % m]; let ax = q[0] - p[0], az = q[1] - p[1], bx = r[0] - q[0], bz = r[1] - q[1]; const la = Math.hypot(ax, az) || 1, lb = Math.hypot(bx, bz) || 1; ax /= la; az /= la; bx /= lb; bz /= lb;
-      const nx = (az + bz), nz = -(ax + bx), ln = Math.hypot(nx, nz) || 1, cs = Math.max(.35, (az * nx - ax * nz) / ln); return [q[0] - nx / ln * b / cs, q[1] - nz / ln * b / cs]; });
-    const k = o.win || 0, s = Math.round(o.seed ?? Math.random() * 90), ye = y1 - b; let u = 0; const id = o.id;
-    for (let i = 0; i < m; i++) { const [a1, b1] = C[i], [c1, d1] = C[(i + 1) % m], l = Math.hypot(c1 - a1, d1 - b1); if (l < .02) continue; const cc = typeof col === 'function' ? col(i) : col, wk = l > 1.2 ? k : 0;
-      this.quad([a1, y0, b1], [c1, y0, d1], [c1, ye, d1], [a1, ye, b1], cc, { w: wk ? [[u, y0, s, wk], [u + l, y0, s, wk], [u + l, ye, s, wk], [u, ye, s, wk]] : null }); if (wk) u += Math.ceil(l / 3) * 3;
-      const p = I[i], q = I[(i + 1) % m]; this.quad([a1, ye, b1], [c1, ye, d1], [q[0], y1, q[1]], [p[0], y1, p[1]], o.top || cc, { id: o.edgeId }); }
+    const ins = (C, b) => fold(C, C.map((q, i) => { const p = C[(i + m - 1) % m], r = C[(i + 1) % m]; let ax = q[0] - p[0], az = q[1] - p[1], bx = r[0] - q[0], bz = r[1] - q[1]; const la = Math.hypot(ax, az) || 1, lb = Math.hypot(bx, bz) || 1; ax /= la; az /= la; bx /= lb; bz /= lb;
+      const nx = (az + bz), nz = -(ax + bx), ln = Math.hypot(nx, nz) || 1, cs = Math.max(.35, (az * nx - ax * nz) / ln); return [q[0] + nx / ln * b / cs, q[1] + nz / ln * b / cs]; })), fold = (A, R) => { for (let i = 0; i < m; i++) { const j = (i + 1) % m; if ((A[j][0] - A[i][0]) * (R[j][0] - R[i][0]) + (A[j][1] - A[i][1]) * (R[j][1] - R[i][1]) <= 0) R[i] = R[j] = [(R[i][0] + R[j][0]) / 2, (R[i][1] + R[j][1]) / 2]; } return R; }, I = ins(C, b); // an edge too short to survive the inset closes to a point
+    const k = o.win || 0, cwf = o.cw ?? .1, cw = 2.9 + cwf * 2.6, s = Math.round(o.seed ?? Math.random() * 90) + cwf, ye = y1 - b; let cell = 0; // every wall gets a whole number of windows
+    for (let i = 0; i < m; i++) { const [a1, b1] = C[i], [c1, d1] = C[(i + 1) % m], l = Math.hypot(c1 - a1, d1 - b1); if (l < .02) continue; const cc = typeof col === 'function' ? col(i) : col, wk = l > 1.6 ? k : 0, nc = Math.max(1, Math.round(l / cw)), u = cell * cw, u2 = (cell + nc) * cw; if (wk && o.out) o.out.push({ x: a1, z: b1, tx: (c1 - a1) / l, tz: (d1 - b1) / l, l, nc, cell });
+      this.quad([a1, y0, b1], [c1, y0, d1], [c1, ye, d1], [a1, ye, b1], cc, { w: wk ? [[u, y0, s, wk], [u2, y0, s, wk], [u2, ye, s, wk], [u, ye, s, wk]] : null }); if (wk) cell += nc;
+      const p = I[i], q = I[(i + 1) % m]; this.quad([a1, ye, b1], [c1, ye, d1], [q[0], y1, q[1]], [p[0], y1, p[1]], o.top || cc, {}); }
     if (o.top !== null) this.flat(I, y1, o.top || col, o.topW);
     if (o.par) { // a low parapet wall around the roof, inside face and cap
-      const ph = o.par, J = I.map((q, i) => { const c = I.reduce((s, v) => [s[0] + v[0] / m, s[1] + v[1] / m], [0, 0]), dx = c[0] - q[0], dz = c[1] - q[1], l = Math.hypot(dx, dz) || 1, t = Math.min(.28, l * .2); return [q[0] + dx / l * t, q[1] + dz / l * t]; });
-      for (let i = 0; i < m; i++) { const j = (i + 1) % m, p = I[i], q = I[j], P2 = J[i], Q2 = J[j]; this.quad([p[0], y1, p[1]], [q[0], y1, q[1]], [q[0], y1 + ph, q[1]], [p[0], y1 + ph, p[1]], o.top || col); this.quad([Q2[0], y1, Q2[1]], [P2[0], y1, P2[1]], [P2[0], y1 + ph, P2[1]], [Q2[0], y1 + ph, Q2[1]], o.top || col); this.quad([p[0], y1 + ph, p[1]], [q[0], y1 + ph, q[1]], [Q2[0], y1 + ph, Q2[1]], [P2[0], y1 + ph, P2[1]], o.cap || '#ffffff'); } }
+      const x0 = this.x.length, ph = o.par, J = ins(C, b + .24);
+      for (let i = 0; i < m; i++) { const j = (i + 1) % m, p = I[i], q = I[j], P2 = J[i], Q2 = J[j]; this.quad([p[0], y1, p[1]], [q[0], y1, q[1]], [q[0], y1 + ph, q[1]], [p[0], y1 + ph, p[1]], o.top || col); this.quad([Q2[0], y1, Q2[1]], [P2[0], y1, P2[1]], [P2[0], y1 + ph, P2[1]], [Q2[0], y1 + ph, Q2[1]], o.top || col); this.quad([p[0], y1 + ph, p[1]], [q[0], y1 + ph, q[1]], [Q2[0], y1 + ph, Q2[1]], [P2[0], y1 + ph, P2[1]], o.cap || '#ffffff'); } this.fine.push([x0, this.x.length]); }
     return this;
   }
   prism(poly, y0, y1, col, o = {}) { // poly [[x,z]], any winding
