@@ -14,6 +14,12 @@ export const LM = [
   { id: 'swimming', n: 11, x: -323, z: -3, r: 26, az: 48, el: 44, d: 150, h: 16, t: ['জাতীয় সুইমিং কমপ্লেক্স', 'National Swimming Complex'] },
   { id: 'indoor', n: 12, x: -228, z: -519, r: 26, az: 22, el: 32, d: 180, h: 26, t: ['সোহরাওয়ার্দী ইনডোর', 'Suhrawardi Indoor Stadium'] },
   { id: 'adarsha', n: 13, x: 214, z: 48, r: 34, fx: 215, fz: 62, az: 16, el: 38, d: 135, h: 20, t: ['আদর্শ উচ্চ বিদ্যালয়', 'Adarsha High School'] },
+  { id: 'meena', n: 14, x: 62, z: 277, r: 14, az: 30, el: 34, d: 110, h: 26, t: ['মীনা বাজার', 'Meena Bazar'] },
+  { id: 'thana', n: 15, x: -564, z: 284, r: 16, az: 36, el: 34, d: 130, h: 36, t: ['মিরপুর মডেল থানা', 'Mirpur Model Thana'] },
+  { id: 'girls', n: 16, x: 278, z: -52, r: 18, az: 20, el: 36, d: 120, h: 17, t: ['গার্লস আইডিয়াল', 'Girls Ideal'] },
+  { id: 'health', n: 17, x: -122, z: 47, r: 12, az: 30, el: 34, d: 110, h: 26, t: ['মেডিনোভা আর পপুলার', 'Medinova and Popular'] },
+  { id: 'stadium-market', n: 18, x: -572, z: 105, r: 12, az: 50, el: 32, d: 150, h: 24, t: ['স্টেডিয়াম মার্কেট', 'Stadium Market'] },
+  { id: 'convention', n: 19, x: -490, z: 216, r: 12, az: 34, el: 34, d: 120, h: 27, t: ['কনভেনশন সেন্টার', 'Convention Centre'] },
 ];
 const flag = (g, x, z, h = 11) => { g.cyl(x, 0, z, .09, .06, h, 6, '#8d877f'); for (const f of [0, 1]) { const a = [x + .1, h - 2.1, z], b = [x + 3.4, h - 2.1, z + .5], c = [x + 3.4, h - .1, z + .5], d = [x + .1, h - .1, z]; f ? g.quad(a, b, c, d, '#11684a') : g.quad(b, a, d, c, '#11684a'); for (const s of [.03, -.03]) { const P = []; for (let i = 0; i < 10; i++) { const q = i / 10 * 6.283 * (s > 0 ? 1 : -1); P.push([x + 1.6 + Math.cos(q) * .66, h - 1.1 + Math.sin(q) * .66, z + .23 + s + Math.cos(q) * .1]); } for (let i = 1; i < 9; i++) g.tri(P[0], P[i], P[i + 1], '#d6322f', { id: .5 }); } } };
 const slab = (g, P, w, y0, y1, col, side) => { const L = offs(P, w / 2), R = offs(P, -w / 2); const id = Math.random(), i2 = Math.random(), i3 = Math.random(); for (let i = 0; i < P.length - 1; i++) { const l = L[i], r = R[i], l2 = L[i + 1], r2 = R[i + 1]; g.quad([l[0], y1, l[1]], [r[0], y1, r[1]], [r2[0], y1, r2[1]], [l2[0], y1, l2[1]], col, { id }); g.quad([r[0], y0, r[1]], [r2[0], y0, r2[1]], [r2[0], y1, r2[1]], [r[0], y1, r[1]], side || col, { id: i2 }); g.quad([l2[0], y0, l2[1]], [l[0], y0, l[1]], [l[0], y1, l[1]], [l2[0], y1, l2[1]], side || col, { id: i2 }); g.quad([r[0], y0, r[1]], [l[0], y0, l[1]], [l2[0], y0, l2[1]], [r2[0], y0, r2[1]], side || col, { id: i3 }); } };
