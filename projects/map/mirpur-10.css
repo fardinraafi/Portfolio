@@ -118,3 +118,6 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;padding:5
 @media (max-height:520px) and (orientation:landscape){#stage{min-height:300px}#hint,#live{display:none}h1 .big{font-size:38px}h1 .sub{display:none}#panel{left:auto;top:0;height:auto;width:46vw;border-radius:0}#card{width:330px;right:auto;max-height:calc(100svh - 80px)}.carded #b-ex{display:flex}#menu{max-height:88svh}.acts{grid-template-columns:repeat(3,1fr)}#strip{grid-template-columns:repeat(3,1fr)}#say{top:62px}#walk{flex-direction:row}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{#stage{display:none}}
+
+/* quality switch: shows HD or SD */
+#b-hq::after{content:attr(data-q);font:800 11px/1 'DM Sans',sans-serif;letter-spacing:.04em}

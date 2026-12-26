@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { U, Composer } from './ink.js';
 import { buildTown, LODS } from './town.js';
 import { LM } from './landmarks.js';
@@ -25,8 +26,13 @@ async function boot() {
   const renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.info.autoReset = true;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 2, 4000), dayBg = new THREE.Color('#f3ecdc'), nightBg = new THREE.Color('#171c36'); scene.background = dayBg.clone();
-  const sun = new THREE.DirectionalLight('#fff', Math.PI); sun.position.set(-420, 620, 380); sun.target.position.set(-70, 0, -35); sun.castShadow = true; const sc = sun.shadow.camera; sc.left = -760; sc.right = 760; sc.top = 620; sc.bottom = -620; sc.near = 50; sc.far = 1700; sun.shadow.mapSize.set(lite ? 2048 : 4096, lite ? 2048 : 4096); sun.shadow.bias = -.0006; sun.shadow.normalBias = .9; scene.add(sun, sun.target);
+  const sun = new THREE.DirectionalLight('#fff1dc', Math.PI * 1.08); sun.position.set(-420, 620, 380); sun.target.position.set(-70, 0, -35); sun.castShadow = true; const sc = sun.shadow.camera; sc.left = -760; sc.right = 760; sc.top = 620; sc.bottom = -620; sc.near = 50; sc.far = 1700; sun.shadow.mapSize.set(lite ? 2048 : 4096, lite ? 2048 : 4096); sun.shadow.bias = -.0006; sun.shadow.normalBias = .9; scene.add(sun, sun.target);
   const T = buildTown(scene, D, lite), sim = new Sim(scene, T, D, lite), comp = new Composer(renderer, 0); let weak = lite; { const x = gl.getExtension('WEBGL_debug_renderer_info'), n = x ? String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''; if (!lite) weak = !/nvidia|geforce|rtx|radeon rx|apple m|apple gpu|arc\(tm\)|arc a/i.test(n); } comp.aa(weak ? 0 : 4);
+  // a soft studio sky for reflections and fill light, made once
+  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(renderer), .04).texture; pm.dispose(); }
+  // quality: High has soft shadows, glow around lights and smoother edges; Low keeps weak laptops and phones smooth
+  let hq = get('town-hq', weak ? '0' : '1') === '1'; const setHQ = v => { hq = v; set('town-hq', v ? '1' : '0'); comp.bloom = v; renderer.shadowMap.type = v ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; sun.shadow.radius = v ? 4 : 1;
+    scene.traverse(o => { if (o.material && !Array.isArray(o.material)) o.material.needsUpdate = true; }); renderer.shadowMap.needsUpdate = true; const b = $('#b-hq'); if (b) { b.setAttribute('aria-pressed', v); b.dataset.q = v ? 'HD' : 'SD'; } dirty = 1; };
   // the page the town sits on: a soft shadow on the desk
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(1900, 1850).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uN: U.uN }, vertexShader: 'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;uniform float uN;void main(){vec2 q=max(abs(v)-vec2(.60,.58),0.);float d=1.-smoothstep(0.,.17,length(q));gl_FragColor=vec4(mix(vec3(.52,.46,.42),vec3(.03,.04,.10),uN),d*.36);}', blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor })); m.position.set(-55, -27.5, -18); m.renderOrder = -20; scene.add(m); }
   const ctl = new OrbitControls(cam, canvas); Object.assign(ctl, { enableDamping: true, dampingFactor: .08, minDistance: 16, maxDistance: 2300, maxPolarAngle: 1.47, minPolarAngle: .05, zoomSpeed: 1.1, rotateSpeed: .55, panSpeed: .9, screenSpacePanning: false, zoomToCursor: false }); ctl.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }; ctl.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
@@ -37,7 +43,7 @@ async function boot() {
   const resize = () => { const r = stage.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, stage.clientHeight); cam.aspect = W / H; cam.updateProjectionMatrix(); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); comp.size(Math.round(W * pr), Math.round(H * pr), pr); dirty = 1; };
   const dhaka = () => { try { const p = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Dhaka' }).format(new Date()).split(':'); return [+p[0], +p[1]]; } catch { return [10, 10]; } };
   const ins = new Inside(scene, T, sim, D, cam, { lite, bn: bnum, dhaka, hud: () => hud() }), snd = new Sound();
-  let dirty = 1; pr = prMax; resize(); addEventListener('resize', resize);
+  let dirty = 1; pr = prMax; resize(); setHQ(hq); { const b = $('#b-hq'); if (b) b.onclick = () => setHQ(!hq); } addEventListener('resize', resize);
   let pz = home(); cam.position.copy(pz.p); ctl.target.copy(pz.t); ctl.update();
   // ---------- camera flights
   let auto = true, shiftY = 0; let fly = null; const go = (q, ms = 1500, cb) => { fly = { a: { t: ctl.target.clone(), p: cam.position.clone() }, b: q, k: 0, ms: calm ? 1 : ms, cb }; ctl.enabled = false; };

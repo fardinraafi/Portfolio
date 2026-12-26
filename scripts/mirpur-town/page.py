@@ -213,7 +213,7 @@ H=f'''<!DOCTYPE html>
 <div id="b-lang" role="group" aria-label="Language, ভাষা"><button type="button" data-v="bn" lang="bn">বাংলা</button><button type="button" data-v="en" lang="en">English</button></div>
 <div class="bar">
 <button type="button" class="ic" id="b-snd" aria-pressed="false" {al('রাস্তার শব্দ','Street sound')}>{I['snd']}</button>
-<button type="button" class="ic" id="b-day" aria-pressed="false" {al('দিন বা রাত','Day or night')}>{I['day']}</button>
+<button type="button" class="ic" id="b-day" aria-pressed="false" {al('দিন বা রাত','Day or night')}>{I['day']}</button><button type="button" class="ic q" id="b-hq" aria-pressed="true" data-q="HD" {al('ছবির মান: উঁচু বা হালকা','Picture quality: high or light')}></button>
 <button type="button" class="ic" id="b-home" {al('পুরো মহল্লা দেখুন','See the whole town')}>{I['home']}</button>
 <button type="button" class="ic z" id="b-in" {al('কাছে আনুন','Zoom in')}>{I['plus']}</button>
 <button type="button" class="ic z" id="b-out" {al('দূরে নিন','Zoom out')}>{I['minus']}</button>

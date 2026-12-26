@@ -33,6 +33,29 @@ export class Geo {
     if (o.bot) this.quad(P(-X, y0, -Z), P(X, y0, -Z), P(X, y0, Z), P(-X, y0, Z), col);
     return this;
   }
+  // a building block with rounded-off edges: every corner is cut at 45 degrees and the roof edge is chamfered,
+  // so the sun catches a thin bright line along each edge, like a painted wooden model
+  bevel(poly, y0, y1, col, o = {}) {
+    let A = 0, n = poly.length; for (let i = 0; i < n; i++) { const [a, b] = poly[(i + n - 1) % n], [c, d] = poly[i]; A += a * d - c * b; } if (A > 0) poly = poly.slice().reverse();
+    const b = o.b || .35, C = [];
+    for (let i = 0; i < n; i++) { const p = poly[(i + n - 1) % n], q = poly[i], r = poly[(i + 1) % n], l1 = Math.hypot(q[0] - p[0], q[1] - p[1]), l2 = Math.hypot(r[0] - q[0], r[1] - q[1]); if (l1 < .05 || l2 < .05) continue;
+      const k1 = Math.min(b, l1 * .3), k2 = Math.min(b, l2 * .3), cr = ((q[0] - p[0]) * (r[1] - q[1]) - (q[1] - p[1]) * (r[0] - q[0])) / (l1 * l2);
+      if (Math.abs(cr) < .17) { C.push(q); continue; } // nearly straight: no corner to cut
+      C.push([q[0] - (q[0] - p[0]) / l1 * k1, q[1] - (q[1] - p[1]) / l1 * k1], [q[0] + (r[0] - q[0]) / l2 * k2, q[1] + (r[1] - q[1]) / l2 * k2]); }
+    const m = C.length; if (m < 3) return this.prism(poly, y0, y1, col, o);
+    // the roof, pulled in by b with mitred corners
+    const I = C.map((q, i) => { const p = C[(i + m - 1) % m], r = C[(i + 1) % m]; let ax = q[0] - p[0], az = q[1] - p[1], bx = r[0] - q[0], bz = r[1] - q[1]; const la = Math.hypot(ax, az) || 1, lb = Math.hypot(bx, bz) || 1; ax /= la; az /= la; bx /= lb; bz /= lb;
+      const nx = (az + bz), nz = -(ax + bx), ln = Math.hypot(nx, nz) || 1, cs = Math.max(.35, (az * nx - ax * nz) / ln); return [q[0] - nx / ln * b / cs, q[1] - nz / ln * b / cs]; });
+    const k = o.win || 0, s = Math.round(o.seed ?? Math.random() * 90), ye = y1 - b; let u = 0; const id = o.id;
+    for (let i = 0; i < m; i++) { const [a1, b1] = C[i], [c1, d1] = C[(i + 1) % m], l = Math.hypot(c1 - a1, d1 - b1); if (l < .02) continue; const cc = typeof col === 'function' ? col(i) : col, wk = l > 1.2 ? k : 0;
+      this.quad([a1, y0, b1], [c1, y0, d1], [c1, ye, d1], [a1, ye, b1], cc, { w: wk ? [[u, y0, s, wk], [u + l, y0, s, wk], [u + l, ye, s, wk], [u, ye, s, wk]] : null }); if (wk) u += Math.ceil(l / 3) * 3;
+      const p = I[i], q = I[(i + 1) % m]; this.quad([a1, ye, b1], [c1, ye, d1], [q[0], y1, q[1]], [p[0], y1, p[1]], o.top || cc, { id: o.edgeId }); }
+    if (o.top !== null) this.flat(I, y1, o.top || col, o.topW);
+    if (o.par) { // a low parapet wall around the roof, inside face and cap
+      const ph = o.par, J = I.map((q, i) => { const c = I.reduce((s, v) => [s[0] + v[0] / m, s[1] + v[1] / m], [0, 0]), dx = c[0] - q[0], dz = c[1] - q[1], l = Math.hypot(dx, dz) || 1, t = Math.min(.28, l * .2); return [q[0] + dx / l * t, q[1] + dz / l * t]; });
+      for (let i = 0; i < m; i++) { const j = (i + 1) % m, p = I[i], q = I[j], P2 = J[i], Q2 = J[j]; this.quad([p[0], y1, p[1]], [q[0], y1, q[1]], [q[0], y1 + ph, q[1]], [p[0], y1 + ph, p[1]], o.top || col); this.quad([Q2[0], y1, Q2[1]], [P2[0], y1, P2[1]], [P2[0], y1 + ph, P2[1]], [Q2[0], y1 + ph, Q2[1]], o.top || col); this.quad([p[0], y1 + ph, p[1]], [q[0], y1 + ph, q[1]], [Q2[0], y1 + ph, Q2[1]], [P2[0], y1 + ph, P2[1]], o.cap || '#ffffff'); } }
+    return this;
+  }
   prism(poly, y0, y1, col, o = {}) { // poly [[x,z]], any winding
     let A = 0; const n = poly.length; for (let i = 0; i < n; i++) { const [a, b] = poly[(i + n - 1) % n], [c, d] = poly[i]; A += a * d - c * b; } if (A > 0) poly = poly.slice().reverse(); // want walls facing out
     const k = o.win || 0, s = Math.round(o.seed ?? Math.random() * 90); let u = 0;
