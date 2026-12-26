@@ -23,12 +23,20 @@ async function mount(el) { if (live.has(el) || !gl) return; live.set(el, null); 
   const off = mod.mountLanyard(st, { frontImage: P + (coarse ? c.front.replace('.webp', '-m.webp') : c.front), backImage: P + (coarse ? c.back.replace('.webp', '-m.webp') : c.back), strapImage: P + c.strap, cardColor: '#F8F7FC', finish: 'glossy', cornerRadius: .22, size: .66, strapLength: .3, strapWidth: .75, strapColor: '#000000', metal: 'silver', breeze: reduce ? 0 : .16, damping: .8, intro: true, ...(c.opts || {}), size: ((c.opts && c.opts.size) || .66) * fit });
   if (off) { live.set(el, off); el.classList.add('ready'); } else live.delete(el); }
 function unmount(el) { const off = live.get(el); if (off) off(); live.delete(el); el.classList.remove('ready'); }
-// load the 3D engine early, then start every card once the section is near, in random order, and never stop them
-// (each card pauses its own drawing while off screen, so keeping them costs almost nothing)
+// phones can only keep a handful of 3D views alive; past that the browser drops the oldest and it turns white.
+// so keep the cards around the one on screen live, swap the far ones back to their picture, and never drop a card just because it scrolled away
+const MAX = coarse ? 5 : 10;
 const warm = () => { if (!mod && gl) import('/js/lanyard.min.js').then(m => { mod = m; }); };
 if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 1500);
-let started = false; const vis = new IntersectionObserver(([e]) => { if (!e.isIntersecting || started) return; started = true; vis.disconnect(); warm();
-  items.map(el => [Math.random(), el]).sort((a, b) => a[0] - b[0]).forEach(([, el], k) => setTimeout(() => mount(el), k * 120)); }, { rootMargin: '900px 0px' }); vis.observe(row);
+const mid = el => { const r = el.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - innerWidth / 2); };
+let started = false, st0 = 0;
+function sync() { if (!started) return; const order = [...items].sort((a, b) => mid(a) - mid(b)), keep = order.slice(0, MAX);
+  for (const el of live.keys()) if (!keep.includes(el)) unmount(el);
+  keep.forEach((el, k) => { if (!live.has(el)) setTimeout(() => { if (keep.includes(el)) mount(el); }, started === 1 ? k * 120 + Math.random() * 80 : 0); }); started = 2; }
+const vis = new IntersectionObserver(([e]) => { if (!e.isIntersecting || started) return; started = 1; vis.disconnect(); warm(); sync(); }, { rootMargin: '900px 0px' }); vis.observe(row);
+row.addEventListener('scroll', () => { clearTimeout(st0); st0 = setTimeout(sync, 120); }, { passive: true });
+// if the browser still drops a 3D view, put the picture back and start it again
+row.addEventListener('webglcontextlost', e => { const el = e.target.closest('.ly'); if (el) { unmount(el); setTimeout(sync, 300); } }, true);
 // scrolling the row gives each card a small, slightly random tilt that grows with the scroll speed
 const hint = document.getElementById('lyHint'); if (hint) row.addEventListener('scroll', () => { if (row.scrollLeft > 40) hint.classList.add('gone'); }, { passive: true });
 let lx = row.scrollLeft, lt = performance.now(), acc = 0, raf = 0; const K = coarse ? .22 : .38;

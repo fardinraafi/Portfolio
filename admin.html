@@ -281,7 +281,6 @@ iframe.panel { width: 100%; height: calc(100vh - 150px); border: 0; border-radiu
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
 <div id="login" class="login">
     <div class="lcard" role="region" aria-labelledby="lh">
@@ -394,7 +393,7 @@ $('pwEye').addEventListener('click', () => {
     $('pwEye').setAttribute('aria-pressed', show); $('pwEye').setAttribute('aria-label', show ? 'Hide password' : 'Show password'); $('pw').focus();
 });
 ['keydown', 'keyup'].forEach(ev => $('pw').addEventListener(ev, e => { if (e.getModifierState) $('capsw').hidden = !e.getModifierState('CapsLock'); }));
-const d0 = document.querySelector('.skip'); d0.addEventListener('click', e => { e.preventDefault(); const mn = $('shell').hidden ? $('pw') : $('main'); mn.focus(); });
+
 $('logout').addEventListener('click', e => { e.preventDefault(); store.clear(); location.href = '/admin'; });
 const badges = d => {
     $('nSubs').textContent = d.subs || ''; $('nMarks').textContent = d.marks || '';

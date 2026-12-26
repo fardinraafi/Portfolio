@@ -360,14 +360,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ['neural-canvas', 'preloader'].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('aria-hidden', 'true'); });
     document.querySelectorAll('.bg-mesh, .cursor-glow, .scroll-progress-container').forEach(el => el.setAttribute('aria-hidden', 'true'));
     const mainEl = document.querySelector('main');
-    if (mainEl && !document.querySelector('.skip-link')) {
-        if (!mainEl.id) mainEl.id = 'main-content';
-        if (!mainEl.hasAttribute('tabindex')) mainEl.setAttribute('tabindex', '-1');
-        const skip = document.createElement('a');
-        skip.className = 'skip-link'; skip.href = '#' + mainEl.id; skip.textContent = 'Skip to content';
-        skip.addEventListener('click', (e) => { e.preventDefault(); mainEl.focus({ preventScroll: true }); mainEl.scrollIntoView(); });
-        document.body.prepend(skip);
-    }
     if (globalFooter) {
         const ftClock = document.getElementById('ftClock');
         const tickFt = () => { if (ftClock) ftClock.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' }); };

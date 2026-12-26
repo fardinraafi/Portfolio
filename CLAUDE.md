@@ -38,7 +38,7 @@ Vercel Hobby allows 12 functions and the site uses exactly 12. Every file in `ap
 
 ## Caching and versioning
 
-- CSS and JS are cached for a year. When you change one, bump its `?v=` in every page that loads it (`main.js` is currently `?v=20261225b`).
+- CSS and JS are cached for a year. When you change one, bump its `?v=` in every page that loads it (`main.js` is currently `?v=20261226a`).
 - Images are cached for 30 days. When you replace an image, give it a **new file name** (for example `-v2`) and update the references. Never overwrite in place.
 
 ## Brand
