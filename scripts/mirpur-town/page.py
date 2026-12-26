@@ -143,6 +143,12 @@ dict(id='convention',bn='মিরপুর কনভেনশন সেন্�
  t=[],
  l=[('ভবনটার জায়গা আসল মানচিত্র থেকে নেওয়া।','The building\'s spot comes from the real map.')],
  s=[('OpenStreetMap','https://www.openstreetmap.org/'),('The Business Standard: wedding food business','https://www.tbsnews.net/features/food/bangladeshs-wedding-food-business-basic-meat-rice-menu-tk20000cr-industry-952091')]),
+dict(id='fs-square',bn='এফএস স্কয়ার',en='FS Square',pbn='এফএস স্কয়ার শপিং মল',pen='FS Square Shopping Mall',
+ b=['গোলচত্বর থেকে মেট্রো স্টেশনের দিকে তাকালে ডান পাশে যে গোল নীল কাচের টাওয়ার, সেটাই এফএস স্কয়ার। মিরপুর ১০-এর নতুন শপিং মল, ছাদের ওপরে লাল অক্ষরে নাম।','নিচতলায় গয়নার দোকান আর সারি সারি শোরুম, ওপরে ফুড কোর্ট। প্রতিটা তলায় কাচের গায়ে একটা করে সাদা দাগ, তাই দূর থেকে টাওয়ারটাকে ডোরাকাটা লাগে।','রাতে টাওয়ারের গা বেয়ে নামে রঙিন বাতির সারি, ঠিক বিয়েবাড়ির মতো। মেট্রো লাইনের পাশে পুরো মোড়টা তখন আলোয় ঝলমল করে।'],
+ e=['Look from the circle towards the metro station and the round blue glass tower on your right is FS Square, the newest shopping mall in Mirpur 10, with its name in red letters on the roof.','Jewellers and showrooms fill the ground floor, and there is a food court upstairs. A white band runs around the glass at every floor, so from a distance the tower looks striped.','At night strings of coloured lights run down the whole tower, just like a wedding house, and the junction under the metro line glows.'],
+ t=[],
+ l=[('রাতের মোডে টাওয়ারের রঙিন বাতি জ্বলে ওঠে।','Switch to night and the tower\'s coloured lights come on.')],
+ s=[('OpenStreetMap','https://www.openstreetmap.org/')]),
 ]
 # ---- real photos, shown straight from Wikimedia Commons with author and licence: file, w, h, author, licence, bn, en
 CC={'BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','BY-SA 2.5':'https://creativecommons.org/licenses/by-sa/2.5/','BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','BY 2.0':'https://creativecommons.org/licenses/by/2.0/','BY 4.0':'https://creativecommons.org/licenses/by/4.0/'}
@@ -179,8 +185,8 @@ def photos(s):
         o.append(f'<figure><a href="https://commons.wikimedia.org/wiki/File:{UP.quote(f.replace(" ","_"))}" target="_blank" rel="noopener"><img src="{html.escape(purl(f))}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{html.escape(n)}"></a><figcaption>{two(b,n)}<small>{e(a)}, {lic}</small></figcaption></figure>')
     if o:return f'<div class="ph{" one" if len(o)==1 else ""}" tabindex="0" role="group" aria-label="Photos, ছবি">'+''.join(o)+'</div>'
     return f'<p class="noph">{two("এই জায়গার মুক্ত লাইসেন্সের কোনো ছবি পাইনি।","I could not find a freely licensed photo of this place.")} <a href="/contact">{two("আপনার তোলা ছবি থাকলে পাঠান।","Send me one if you have it.")}</a></p>'
-XY={'circle':(-4,-16),'metro':(-37,-148),'stadium':(-513,3),'benarasi':(152,-372),'shah-ali':(42,28),'fire-service':(-184,-28),'furniture':(104,250),'abu-taleb':(62,-323),'bmis':(-2,272),'radda':(113,-64),'swimming':(-323,-3),'indoor':(-228,-519),'adarsha':(214,48),'meena':(62,277),'thana':(-564,284),'girls':(278,-52),'health':(-122,47),'stadium-market':(-572,105),'convention':(-490,216)}
-TY={'metro':'TrainStation','stadium':'StadiumOrArena','abu-taleb':'HighSchool','bmis':'School','radda':'MedicalClinic','fire-service':'FireStation','shah-ali':'ShoppingCenter','swimming':'SportsActivityLocation','indoor':'StadiumOrArena','adarsha':'HighSchool','meena':'GroceryStore','thana':'PoliceStation','girls':'School','health':'MedicalClinic','stadium-market':'ShoppingCenter','convention':'EventVenue'}
+XY={'circle':(-4,-16),'metro':(-37,-148),'stadium':(-513,3),'benarasi':(152,-372),'shah-ali':(42,28),'fire-service':(-184,-28),'furniture':(104,250),'abu-taleb':(62,-323),'bmis':(-2,272),'radda':(113,-64),'swimming':(-323,-3),'indoor':(-228,-519),'adarsha':(214,48),'meena':(62,277),'thana':(-564,284),'girls':(278,-52),'health':(-122,47),'stadium-market':(-572,105),'convention':(-490,216),'fs-square':(20,-74)}
+TY={'metro':'TrainStation','stadium':'StadiumOrArena','abu-taleb':'HighSchool','bmis':'School','radda':'MedicalClinic','fire-service':'FireStation','shah-ali':'ShoppingCenter','swimming':'SportsActivityLocation','indoor':'StadiumOrArena','adarsha':'HighSchool','meena':'GroceryStore','thana':'PoliceStation','girls':'School','health':'MedicalClinic','stadium-market':'ShoppingCenter','convention':'EventVenue','fs-square':'ShoppingCenter'}
 BD='০১২৩৪৫৬৭৮৯';bn=lambda n:''.join(BD[int(c)] if c.isdigit() else c for c in str(n))
 e=lambda s:html.escape(s,quote=False)
 two=lambda b,n,tag='span',c='':f'<{tag} class="bn{c}" lang="bn">{e(b)}</{tag}><{tag} class="en{c}" lang="en">{e(n)}</{tag}>'
@@ -193,11 +199,11 @@ def story(i,s):
     o.append(f'<button type="button" class="tomap" data-l="{s["id"]}" hidden>{two("মডেলে দেখুন","See it in 3D")}</button></article>');return '\n'.join(o)
 U='https://fardinraafi.com/projects/map/mirpur-10';IMG='https://fardinraafi.com/misc_img/og/mirpur-10-v3.jpg'
 T='Mirpur 10 in 3D: an interactive miniature of Dhaka | মিরপুর ১০'
-DS='Explore Mirpur 10, Dhaka as a 3D miniature: real streets, 19 landmarks with photos and stories in Bangla and English, a metro you can ride, shops and traffic.'
+DS='Explore Mirpur 10, Dhaka as a 3D miniature: real streets, 20 landmarks with photos and stories in Bangla and English, a metro you can ride, shops and traffic.'
 ld={"@context":"https://schema.org","@graph":[{"@id":"https://fardinraafi.com/#website","@type":"WebSite","url":"https://fardinraafi.com/","name":"Fardin Rahman Khan Raafi"},{"@id":"https://fardinraafi.com/#person","@type":"Person","name":"Fardin Rahman Khan Raafi","url":"https://fardinraafi.com/"},
  {"@type":["WebPage","LearningResource"],"@id":U+"#page","url":U,"name":T,"description":DS,"inLanguage":["bn","en"],"isPartOf":{"@id":"https://fardinraafi.com/#website"},"author":{"@id":"https://fardinraafi.com/#person"},"primaryImageOfPage":IMG,"datePublished":"2026-12-25","dateModified":"2026-12-25","mainEntity":{"@id":U+"#map"}},
  {"@type":"Map","@id":U+"#map","name":"Mirpur 10 in miniature","alternateName":"মিরপুর ১০","mapType":"https://schema.org/VenueMap","url":U,"image":IMG,"inLanguage":["bn","en"],"creator":{"@id":"https://fardinraafi.com/#person"},"isAccessibleForFree":True,"isBasedOn":"https://www.openstreetmap.org/copyright","about":{"@type":"Place","name":"Mirpur 10, Dhaka","geo":{"@type":"GeoCoordinates","latitude":23.80709,"longitude":90.36861},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","postalCode":"1216","addressCountry":"BD"}}},
- {"@type":"ItemList","name":"19 landmarks of Mirpur 10","numberOfItems":19,"itemListElement":[{"@type":"ListItem","position":i,"item":{"@type":TY.get(s['id'],'Place'),"name":s['pen'],"alternateName":s['pbn'],"url":U+'#'+s['id'],"description":s['e'][0],"geo":{"@type":"GeoCoordinates","latitude":round(23.80695-XY[s['id']][1]/110750,5),"longitude":round(90.36865+XY[s['id']][0]/101800,5)},"address":{"@type":"PostalAddress","addressLocality":"Mirpur, Dhaka","addressCountry":"BD"},**({"image":purl(PH[s['id']][0][0])} if s['id'] in PH and s['id'] not in('shah-ali','adarsha') else {})}} for i,s in enumerate(S,1)]},
+ {"@type":"ItemList","name":"20 landmarks of Mirpur 10","numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":i,"item":{"@type":TY.get(s['id'],'Place'),"name":s['pen'],"alternateName":s['pbn'],"url":U+'#'+s['id'],"description":s['e'][0],"geo":{"@type":"GeoCoordinates","latitude":round(23.80695-XY[s['id']][1]/110750,5),"longitude":round(90.36865+XY[s['id']][0]/101800,5)},"address":{"@type":"PostalAddress","addressLocality":"Mirpur, Dhaka","addressCountry":"BD"},**({"image":purl(PH[s['id']][0][0])} if s['id'] in PH and s['id'] not in('shah-ali','adarsha') else {})}} for i,s in enumerate(S,1)]},
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fardinraafi.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://fardinraafi.com/projects"},{"@type":"ListItem","position":3,"name":"Mirpur 10 in miniature","item":U}]}]}
 lab=lambda b,n:f'data-bn="{html.escape(b)}" data-en="{html.escape(n)}"'
 al=lambda b,n:f'data-abn="{html.escape(b)}" data-aen="{html.escape(n)}" aria-label="{html.escape(n)}" title="{html.escape(n)}"'
@@ -221,11 +227,11 @@ H=f'''<!DOCTYPE html>
 <meta property="og:site_name" content="Fardin Rahman Khan Raafi">
 <meta property="og:url" content="{U}">
 <meta property="og:title" content="মিরপুর ১০ in miniature: a 3D town you can walk around">
-<meta property="og:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 19 landmark stories. In Bangla and English.">
+<meta property="og:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 20 landmark stories. In Bangla and English.">
 <meta property="og:image" content="{IMG}"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:alt" content="A 3D miniature of Mirpur 10, Dhaka, with the metro line, the cricket stadium and the circle">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fardin_raafi">
 <meta name="twitter:title" content="মিরপুর ১০ in miniature: a 3D town you can walk around">
-<meta name="twitter:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 19 landmark stories.">
+<meta name="twitter:description" content="Ride the metro from the driver's seat, walk the footpath shops, follow a helicopter and read 20 landmark stories.">
 <meta name="twitter:image" content="{IMG}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(',',':'))}</script>
 <script>(function(d){{var l;try{{l=localStorage.getItem('town-lang')}}catch(e){{}}if(!l)l='bn';d.dataset.l=l;d.classList.add('js')}})(document.documentElement)</script>
