@@ -1,4 +1,5 @@
 // What stands on the footpath. The front (where the customer stands) is +x, one stall is about 2.4 m wide along z.
+import { sitter, stand } from './folk.js';
 import { Geo } from './geo.js';
 const W = '#ffffff', WD = '#c99a66', DK = '#8a6345';
 export const STALL = { // bn, en, on sale bn, on sale en
@@ -8,7 +9,7 @@ export const STALL = { // bn, en, on sale bn, on sale en
   watch: ['ঘড়ি ও চশমা', 'Watches and sunglasses', 'ঘড়ি, রোদচশমা, বেল্ট', 'Watches, sunglasses, belts'], veg: ['সবজির ভ্যান', 'Vegetable van', 'টমেটো, লাউ, শিম, ধনেপাতা', 'Tomatoes, gourds, beans, coriander'], kebab: ['কাবাব ও চাপ', 'Kebab grill', 'শিক কাবাব, গরুর চাপ, লুচি', 'Seekh kebab, beef chap, luchi'],
   toy: ['খেলনার দোকান', 'Toys and balloons', 'বেলুন, গাড়ি, পুতুল', 'Balloons, cars, dolls'], dab: ['ডাবের ভ্যান', 'Green coconuts', 'কচি ডাব', 'Fresh green coconuts'], rice: ['ভাতের হোটেল', 'Street kitchen', 'ভাত, ডাল, ভর্তা, মাছ', 'Rice, dal, bhorta, fish'], book: ['পুরোনো বই', 'Second-hand books', 'গল্প, উপন্যাস, গাইড, ম্যাগাজিন', 'Novels, stories, guides, magazines'],
 };
-const man = (g, x, z, shirt, sit) => { const y = sit ? -.35 : 0; g.cyl(x, Math.max(0, y), z, .2, .17, .75, 7, '#4d5570'); g.cyl(x, .7 + y, z, .24, .15, .66, 7, shirt); g.blob(x, 1.52 + y, z, .155, .17, .155, '#8a5a3c', 0, 1); g.blob(x - .02, 1.6 + y, z, .165, .12, .165, '#26202a', 0, 1); };
+const man = (g, x, z, shirt, sit) => sit ? sitter(g, x, .4, z, shirt, { drop: .36, knee: .34 }) : stand(g, x, z, shirt, x * 7 + z * 13 > 3 ? 'panjabi' : 'person');
 const umb = (g, x, z, y = 2.5, r = 1.35) => { g.box(x, .4, z, .06, y - .1, .06, DK); g.tint = 1; const c = [x, y + .45, z]; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.2832, b = (i + 1) / 8 * 6.2832, p = [x + Math.cos(b) * r, y, z + Math.sin(b) * r], q = [x + Math.cos(a) * r, y, z + Math.sin(a) * r]; g.tri(p, q, c, i % 2 ? W : '#fff3d6', { id: .3 + (i % 2) * .2 }); g.tri(q, p, c, '#e9e4da', { id: .3 + (i % 2) * .2 }); } g.tint = 0; };
 const roof = (g, w = 2.6, d = 1.9, y = 2.35) => { for (const a of [d / 2 - .1, .1 - d / 2]) for (const b of [w / 2 - .1, .1 - w / 2]) g.box(a, 0, b, .06, y + (a > 0 ? -.2 : .1), .06, DK); g.tint = 1; const h = [[d / 2 + .3, y - .25], [-d / 2, y + .15]], P = (k, z, o) => [h[k][0], h[k][1] + o, z]; g.quad(P(0, w / 2, .05), P(0, -w / 2, .05), P(1, -w / 2, .05), P(1, w / 2, .05), W); g.quad(P(1, w / 2, 0), P(1, -w / 2, 0), P(0, -w / 2, 0), P(0, w / 2, 0), '#e3ded2'); g.quad(P(0, w / 2, -.28), P(0, -w / 2, -.28), P(0, -w / 2, .05), P(0, w / 2, .05), W); g.tint = 0; };
 const table = (g, h = .75, w = 2.2, d = 1.0, c = WD) => { g.box(0, h, 0, d, .1, w, c); for (const a of [d / 2 - .08, .08 - d / 2]) for (const b of [w / 2 - .1, .1 - w / 2]) g.box(a, 0, b, .08, h, .08, DK); };

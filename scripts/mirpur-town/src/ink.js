@@ -29,7 +29,7 @@ const VB = `
 vec3 transformed=vec3(position);
 #ifdef INST
  #ifdef SWING
-  transformed.x+=aSw*sin(uT*9.+iPh*40.)*iMv*max(0.,.75-position.y)*.55;
+  if(abs(aSw)>1.) transformed.x+=sign(aSw)*sin(uT*9.+iPh*40.)*iMv*max(0.,1.34-position.y)*.42; else transformed.x+=aSw*sin(uT*9.+iPh*40.)*iMv*max(0.,.75-position.y)*.55;
   transformed.y+=abs(cos(uT*9.+iPh*40.))*iMv*.04;
  #endif
  #ifdef DOG
@@ -188,7 +188,7 @@ export function inkMat(o = {}) {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
     s.vertexShader = VH + s.vertexShader.replace('#include <begin_vertex>', VB)
-      .replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef INST\n vColor*=mix(vec3(1.),iCol,aTint);\n#endif')
+      .replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef INST\n vColor*=mix(vec3(1.),iCol,max(aTint,0.)); if(aTint<-1.5){float q=fract(iPh*5.7); vColor*=q<.3?vec3(.20,.24,.36):q<.55?vec3(.17,.16,.20):q<.78?vec3(.45,.40,.33):vec3(.33,.38,.45);} else if(aTint<-.5) vColor*=mix(vec3(.70,.66,.64),vec3(1.12,1.1,1.08),fract(iPh*9.3));\n#endif')
       .replace('#include <project_vertex>', '#include <project_vertex>\n' + VW);
     s.fragmentShader = FH + s.fragmentShader.replace('#include <color_fragment>', FC).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n if(gR>=0.) roughnessFactor=gR;').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n if(gM>=0.) metalnessFactor=gM;').replace('#include <opaque_fragment>', FO);
   };
