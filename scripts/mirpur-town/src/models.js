@@ -46,13 +46,14 @@ RIDES.head = head; for (const k in RIDES) if (k !== 'head') M[k] = RIDES[k]; for
 // far away nobody can tell: a few boxes stand in for the full model
 const B2 = (l, w, y, h, cy, ch, cl, cx = 0, top) => () => { const g = new Geo(); g.tint = 1; g.box(0, y, 0, l, h, w, W); g.tint = 0; g.box(cx, cy, 0, cl, ch, w * .92, G); if (top) { g.tint = 1; g.box(cx, cy + ch, 0, cl, .1, w * .94, W); } return g; };
 export const LOW = {
+  palm() { return M.palm(); }, pole() { const g = new Geo(); g.box(0, 0, 0, .22, 8.2, .22, '#a7a29a', { tx: .7, tz: .7 }); g.box(0, 7.2, 0, .12, .12, 1.7, '#8d877f'); return g; },
   car: B2(4.2, 1.72, .2, .74, .94, .58, 2.1, -.25, 1), micro: B2(4.6, 1.75, .2, .9, 1.1, .68, 4, -.1, 1), cng: B2(2.5, 1.32, .2, .75, .95, .7, 1.9, -.2, 1), auto: B2(2.6, 1.1, .3, .4, .7, 1, 1.9, -.2, 1), bus: B2(9.6, 2.42, .3, 1.15, 1.45, .92, 9.5, 0, 1), truck: B2(6.4, 2.1, .4, 1.4, 1.35, .6, 1.4, 2.5), amb: B2(4.9, 1.8, .2, 1.05, 1.25, .9, 4.2, -.2, 1),
   rick() { const g = new Geo(); g.box(.2, .3, 0, 2.2, .3, .8, '#4a4754'); g.tint = 1; g.box(-.7, .7, 0, 1, 1.35, 1, W, { tx: .8 }); g.tint = 0; g.box(.7, .5, 0, .4, 1.3, .4, '#e8e2d2'); return g; },
   moto() { const g = new Geo(); g.tint = 1; g.box(0, .15, 0, 1.6, .55, .3, W); g.tint = 0; g.box(-.2, .7, 0, .4, .95, .4, '#4a6d8c'); return g; },
   person() { const g = new Geo(); g.box(0, 0, 0, .34, .78, .34, '#4d5570'); g.tint = 1; g.box(0, .74, 0, .46, .72, .5, W, { tx: .6, tz: .6 }); g.tint = 0; g.box(0, 1.44, 0, .28, .36, .28, '#3a2a2a'); return g; },
   woman() { const g = new Geo(); g.tint = 1; g.box(0, 0, 0, .58, 1.4, .58, W, { tx: .5, tz: .5 }); g.box(-.02, 1.4, 0, .32, .36, .32, '#f0f0f0'); g.tint = 0; return g; },
   student() { const g = new Geo(); g.box(0, 0, 0, .32, .62, .32, '#33405f'); g.box(0, .6, 0, .4, .56, .4, '#ffffff', { tx: .6, tz: .6 }); g.box(0, 1.14, 0, .28, .33, .28, '#3a2a2a'); return g; },
-  panjabi() { return LOW.person(); }, girl() { return LOW.woman(); },
+  panjabi() { return LOW.person(); }, boy() { return LOW.person(); }, sir() { return LOW.person(); }, girl() { return LOW.woman(); },
   tree() { const g = new Geo(); g.box(0, 0, 0, .34, 3, .34, '#7b6152'); g.tint = 1; g.blob(0, 4.3, 0, 2.4, 2, 2.3, W, 1, 0); g.blob(.4, 5.3, 0, 1.7, 1.5, 1.7, '#f4fff0', 3, 0); return g; },
 };
 export const AIR = {

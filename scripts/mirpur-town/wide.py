@@ -1,0 +1,198 @@
+# The wider map: Mirpur 11 to Shewrapara along the metro, and west to BUBT in Rupnagar.
+# Reads osm-wide.txt.gz and mirpur-10-data.json, writes mirpur-10-wide.json. Run after prep.py and shops.py.
+import gzip,json,math,random,collections,re
+D=json.load(open('../../projects/map/mirpur-10-data.json'))
+CORE=(-640,-570,500,500)
+OUT=[(-1480,-1090),(-650,-1090),(-600,-1500),(-110,-1500),(40,-570),(500,-570),(500,500),(410,500),(900,1730),(900,1900),(500,1900),(20,500),(-640,500),(-640,90),(-1480,90)]
+FINE=(-1362,-668,-1060,-398)  # the streets around BUBT, drawn with the same care as Mirpur 10
+def dec(a):
+    o=[];x=y=0
+    for i in range(0,len(a),2): x+=a[i];y+=a[i+1];o.append((x/2,y/2))
+    return o
+def inp(x,y,P):
+    r=False
+    for i in range(len(P)):
+        (a,b),(c,d)=P[i-1],P[i]
+        if (b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a:r=not r
+    return r
+def core(x,y,m=0): return CORE[0]+m<x<CORE[2]-m and CORE[1]+m<y<CORE[3]-m
+def segd(px,py,a,b):
+    dx,dy=b[0]-a[0],b[1]-a[1];l=dx*dx+dy*dy;t=0 if l==0 else max(0,min(1,((px-a[0])*dx+(py-a[1])*dy)/l));return math.hypot(px-a[0]-t*dx,py-a[1]-t*dy),t
+def edge(x,y): return min(segd(x,y,OUT[i-1],OUT[i])[0] for i in range(len(OUT)))
+def cen(P):
+    A=cx=cy=0
+    for i in range(len(P)):
+        x0,y0=P[i-1];x1,y1=P[i];c=x0*y1-x1*y0;A+=c;cx+=(x0+x1)*c;cy+=(y0+y1)*c
+    return (sum(p[0] for p in P)/len(P),sum(p[1] for p in P)/len(P),0) if abs(A)<1e-6 else (cx/(3*A),cy/(3*A),A/2)
+L=[l.rstrip('\n').split('|') for l in gzip.open('osm-wide.txt.gz','rt')]
+pts=lambda s:[tuple(map(float,p.split(','))) for p in s.split()]
+def X(a,b,c,d):
+    r=(b[0]-a[0],b[1]-a[1]);s=(d[0]-c[0],d[1]-c[1]);k=r[0]*s[1]-r[1]*s[0]
+    if abs(k)<1e-9:return None
+    q=(c[0]-a[0],c[1]-a[1]);t=(q[0]*s[1]-q[1]*s[0])/k;u=(q[0]*r[1]-q[1]*r[0])/k
+    return (t,u) if -1e-6<=t<=1+1e-6 and -1e-6<=u<=1+1e-6 else None
+RC=[(CORE[0],CORE[1]),(CORE[2],CORE[1]),(CORE[2],CORE[3]),(CORE[0],CORE[3])]
+lines=[(OUT[i-1],OUT[i]) for i in range(len(OUT))]+[(RC[i-1],RC[i]) for i in range(4)]
+def clip(P):
+    out=[];cur=[]
+    for a,b in zip(P,P[1:]):
+        ts=sorted({0,1}|{max(0,min(1,z[0])) for z in (X(a,b,*l) for l in lines) if z})
+        for t0,t1 in zip(ts,ts[1:]):
+            if t1-t0<1e-6: continue
+            f=lambda t:(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t);m=f((t0+t1)/2)
+            if inp(*m,OUT) and not core(*m):
+                if not cur: cur=[f(t0)]
+                cur.append(f(t1))
+            elif cur: out.append(cur);cur=[]
+    if cur: out.append(cur)
+    return [c for c in out if sum(math.dist(p,q) for p,q in zip(c,c[1:]))>3]
+names=[list(n) for n in D['names']];nidx={tuple(n):i for i,n in enumerate(names)};dg=str.maketrans('0123456789','০১২৩৪৫৬৭৮৯');isb=lambda s:any('\u0980'<=c<='\u09ff' for c in s)
+FIX={'Begum Rokeya Sharani':('বেগম রোকেয়া সরণি','Begum Rokeya Sarani'),'Begum Rokeya Avenue':('বেগম রোকেয়া সরণি','Begum Rokeya Sarani'),'Rupnagar Road':('রূপনগর রোড','Rupnagar Road'),'Milk Vita Road':('মিল্ক ভিটা রোড','Milk Vita Road'),'Hazi Road':('হাজী রোড','Hazi Road'),'Commerce College Road':('কমার্স কলেজ রোড','Commerce College Road'),'Main Road':('মিরপুর রোড','Mirpur Road (towards Mirpur 1)'),'Shialbari Housing Estate Road':('শিয়ালবাড়ি হাউজিং রোড','Shialbari Housing Road'),'Rupnagar Back Side Service Road':('রূপনগর সার্ভিস রোড','Rupnagar Service Road')}
+miss=collections.Counter()
+def nm(s):
+    a=(s.split('~')+['','',''])[:3];bn=next((q for q in(a[1],a[2],a[0]) if isb(q)),'');en=a[0] if not isb(a[0]) else (a[2] if not isb(a[2]) else '')
+    if en in FIX: bn,en=FIX[en]
+    elif en:
+        m=re.match(r'(?i)(road|rd|line|lane|avenue|block)[\s\-]*(?:no\.?|number)?[\s\-]*0*(\d+)\b',en)
+        if m:
+            k=m[1].lower();w={'road':('রোড','Road'),'rd':('রোড','Road'),'line':('লেন','Lane'),'lane':('লেন','Lane'),'avenue':('এভিনিউ','Avenue'),'block':('ব্লক','Block')}[k];bn=w[0]+' '+m[2].translate(dg);en=w[1]+' '+m[2]
+        elif not bn: miss[en]+=1;return -1
+    elif bn:
+        if 'রোকেয়া' in bn: bn,en=FIX['Begum Rokeya Sharani']
+        elif 'রূপনগর' in bn: bn,en=FIX['Rupnagar Road']
+        else: en=bn
+    if not en: return -1
+    k=(bn,en)
+    if k not in nidx: nidx[k]=len(names);names.append([bn,en])
+    return nidx[k]
+def width(t,lanes,ow):
+    if t=='primary':return {1:6,2:8.5,3:11}.get(lanes,11)
+    if t in('primary_link','tertiary_link'):return 5
+    if t in('tertiary','secondary'):return (7 if ow else {0:9,2:8,4:13}.get(lanes,9)) if not(ow and lanes==4) else 10
+    return {'residential':5.2,'unclassified':7,'living_street':4,'service':4.5}[t]
+TY=['primary','primary_link','tertiary','unclassified','residential','living_street','service'];MAP={'secondary':'tertiary','tertiary_link':'primary_link'}
+rd=[]
+for l in L:
+    if l[0]!='R': continue
+    ln=int(l[2]) if l[2].isdigit() else 0;ow='ow' in l[3]
+    for P in clip(pts(l[5])): rd.append(dict(t=MAP.get(l[1],l[1]),w=width(l[1],ln,ow),ow=ow or l[1].endswith('_link'),n=nm(l[4]),P=P,jn='jn' in l[3]))
+print('roads',len(rd),'unnamed',miss.most_common(12))
+segs=[(i,j) for i,r in enumerate(rd) for j in range(len(r['P'])-1)];cuts=collections.defaultdict(list);G=collections.defaultdict(list)
+for i,j in segs:
+    a,b=rd[i]['P'][j],rd[i]['P'][j+1]
+    for gx in range(int(min(a[0],b[0])//40),int(max(a[0],b[0])//40)+1):
+        for gy in range(int(min(a[1],b[1])//40),int(max(a[1],b[1])//40)+1): G[gx,gy].append((i,j))
+done=set()
+for c in G.values():
+    for A in range(len(c)):
+        for B in range(A+1,len(c)):
+            (i,j),(k,m)=c[A],c[B]
+            if i==k or (c[A],c[B]) in done: continue
+            done.add((c[A],c[B]));z=X(rd[i]['P'][j],rd[i]['P'][j+1],rd[k]['P'][m],rd[k]['P'][m+1])
+            if z: cuts[i,j].append(z[0]);cuts[k,m].append(z[1])
+for i,r in enumerate(rd):
+    for e in(0,-1):
+        p=r['P'][e]
+        if edge(*p)<.6 or min(abs(p[0]-CORE[0]),abs(p[0]-CORE[2]),abs(p[1]-CORE[1]),abs(p[1]-CORE[3]))<.6: continue
+        best=None
+        for dx in(-1,0,1):
+            for dy in(-1,0,1):
+                for k,m in G.get((int(p[0]//40)+dx,int(p[1]//40)+dy),()):
+                    if k==i: continue
+                    d,t=segd(*p,rd[k]['P'][m],rd[k]['P'][m+1])
+                    if d<3 and(best is None or d<best[0]): best=(d,k,m,t)
+        if best:
+            d,k,m,t=best;cuts[k,m].append(t);a,b=rd[k]['P'][m],rd[k]['P'][m+1];r['P'][e]=(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
+nodes=dec(D['nodes']);N0=len(nodes);grid=collections.defaultdict(list);border=[i for i,p in enumerate(nodes) if min(abs(p[0]-CORE[0]),abs(p[0]-CORE[2]),abs(p[1]-CORE[1]),abs(p[1]-CORE[3]))<1.5]
+for i in border: grid[round(nodes[i][0]/1.6),round(nodes[i][1]/1.6)].append(i)
+joined=set()
+def node(p):
+    kx,ky=round(p[0]/1.6),round(p[1]/1.6)
+    for dx in(-1,0,1):
+        for dy in(-1,0,1):
+            for n in grid.get((kx+dx,ky+dy),()):
+                if math.dist(nodes[n],p)<1.8:
+                    if n<N0: joined.add(n)
+                    return n
+    nodes.append(p);grid[kx,ky].append(len(nodes)-1);return len(nodes)-1
+raw=[];use=collections.Counter()
+for i,r in enumerate(rd):
+    Q=[];P=r['P']
+    for j in range(len(P)-1):
+        a,b=P[j],P[j+1]
+        for t in sorted({0}|{t for t in cuts[i,j] if .001<t<.999}): Q.append((node((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)),t>0 or any(u<=.001 for u in cuts[i,j]) or(j>0 and any(u>=.999 for u in cuts[i,j-1]))))
+    Q.append((node(P[-1]),True));seq=[]
+    for n,c in Q:
+        if not seq or seq[-1][0]!=n: seq.append([n,c])
+    seq[0][1]=seq[-1][1]=True;raw.append(seq)
+    for n in {n for n,c in seq}: use[n]+=1
+edges=[]
+for r,seq in zip(rd,raw):
+    cur=[seq[0][0]]
+    for n,c in seq[1:]:
+        cur.append(n)
+        if c or use[n]>1 or n<N0:
+            if len(cur)>1 and not(len(cur)==2 and cur[0]==cur[1]): edges.append([cur[0],cur[-1],TY.index(r['t']),r['w'],int(r['ow']),r['n'],int(r['jn']),0]+cur[1:-1])
+            cur=[n]
+print('joined to the old map at',len(joined),'of',len(border),'border points, edges',len(edges))
+adj=collections.defaultdict(set)
+for e in D['edges']+edges: adj[e[0]].add(e[1]);adj[e[1]].add(e[0])
+start=next(e[0] for e in D['edges'] if e[7]);seen={start};st=[start]
+while st:
+    u=st.pop()
+    for v in adj[u]-seen: seen.add(v);st.append(v)
+for e in edges: e[7]=int(e[0] in seen)
+print('connected',sum(e[7] for e in edges))
+# buildings
+RS=[(r['P'],r['w'],r['t']) for r in rd];RG=collections.defaultdict(list)
+for P,w,t in RS:
+    for a,b in zip(P,P[1:]):
+        for gx in range(int((min(a[0],b[0])-30)//40),int((max(a[0],b[0])+30)//40)+1):
+            for gy in range(int((min(a[1],b[1])-30)//40),int((max(a[1],b[1])+30)//40)+1): RG[gx,gy].append((a,b,w,t))
+def rdp(P,e):
+    if len(P)<3: return P
+    d,i=max((segd(*P[i],P[0],P[-1])[0],i) for i in range(1,len(P)-1));return [P[0],P[-1]] if d<e else rdp(P[:i+1],e)[:-1]+rdp(P[i:],e)
+CAMP=[(-1184,-533),(-1181,-564),(-1148,-542),(-1128,-552),(-1122,-535),(-1175,-486),(-1157,-490),(-1196,-452)]  # drawn by hand in src/campus.js (the last one is a plain neighbour)
+random.seed(77);fine=[];far=[];q=lambda v:int(round(v*2))
+def enc(P):
+    o=[];px=py=0
+    for x,y in P: X_,Y=q(x),q(y);o+=[X_-px,Y-py];px,py=X_,Y
+    return o
+for l in L:
+    if l[0]!='B': continue
+    P=pts(l[4])
+    if P[0]==P[-1]: P=P[:-1]
+    if len(P)<3: continue
+    c=cen(P);a=abs(c[2])
+    if a<42 or not inp(c[0],c[1],OUT) or core(c[0],c[1],-4): continue
+    if any(math.dist(c[:2],k)<8 for k in CAMP[:-1]): print('campus',[round(v) for v in c],l[3]);continue
+    if edge(c[0],c[1])<math.sqrt(a)*.72 or any(not inp(x,y,OUT) or core(x,y) for x,y in P): continue
+    near=RG.get((int(c[0]//40),int(c[1]//40)),())
+    if any(segd(c[0],c[1],A,B)[0]<w*.45 for A,B,w,t in near): continue
+    big=min([segd(c[0],c[1],A,B)[0]-w/2 for A,B,w,t in near if t in('primary','tertiary')] or [99])
+    try: n=max(1,min(20,int(float(l[1]))))
+    except: n=(random.choice([4,5,6,6,7,8,9,10]) if a>90 else random.choice([2,3,4,5])) if big<26 else (random.choice([3,4,5,8]) if a>450 else random.choice([3,4,5,5,6,6,6,7,8]) if a>90 else random.choice([2,3,4,5]))
+    if -1070<c[0]<-840 and -760<c[1]<-560 and a<130: n=1  # the tin roofs of the Shialbari settlement
+    lx=(c[0]+1194)*.96-(c[1]+502)*.28; lz=(c[0]+1194)*.28+(c[1]+502)*.96
+    if -48<lx<-5 and -85<lz<46: n=min(n,3 if a>90 else 2)  # low across the road, so the campus can be seen (heights there are guesses anyway)
+    if c[2]<0: P=P[::-1]
+    F=FINE[0]<c[0]<FINE[2] and FINE[1]<c[1]<FINE[3]
+    if not F and len(P)>5: P=rdp(P+[P[0]],1.6)[:-1]
+    if len(P)<3: continue
+    (fine if F else far).append([n,1 if l[2]=='place_of_worship' else 0]+enc(P))
+print('buildings near BUBT',len(fine),'further out',len(far))
+# metro, both tracks averaged
+rl=[pts(l[4]) for l in L if l[0]=='M']
+def at(P,y):
+    for a,b in zip(P,P[1:]):
+        if min(a[1],b[1])<=y<=max(a[1],b[1]) and a[1]!=b[1]: return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])
+metro=[]
+for y in range(-1540,1941,40):
+    x=[v for v in(at(P,y) for P in rl) if v is not None]
+    if x: metro.append((sum(x)/len(x),y))
+print('metro',metro[0],metro[-1],len(metro))
+K={k[1]:i for i,k in enumerate(D['kinds'])};shop=[[x,z,K[k],bn,en] for x,z,k,bn,en in [
+ (-1211,-486,'Pharmacy','এম মেডিসিন কর্নার','M Medicine Corner'),(-1212,-486,'Department store','সোলেমান জেনারেল স্টোর','Soleman General Store'),(-1218,-485,'Hairdresser','রিলাক্স হেয়ার কাটার','Relux Hair Cutter'),(-1227,-481,'Restaurant','আল মদিনা হোটেল','Al Madina Hotel'),(-1229,-480,'Books','বুক ভিলেজ লাইব্রেরি','Book Village Library'),(-1231,-479,'Dry cleaning','কাদের ড্রাই ক্লিনার্স','Kadir Dry Cleaners'),(-1233,-488,'Cafe','ক্যাফে বারিস্তা','Cafe Barista'),(-1205,-475,'Corner shop','শারমিন জেনারেল স্টোর','Sharmin General Store'),(-1232,-470,'Tea stall','আবুল মোল্লা টি স্টোর','Abul Molla Tea Store'),(-1328,-445,'Corner shop','শাহ জালাল জেনারেল স্টোর','Shah Zalal General Store'),(-1350,-438,'Tea stall','দোয়েল টি স্টোর','Doyel Tea Store'),(-1236,-541,'Dry cleaning','ক্লিন কেয়ার লন্ড্রি','Clean Care Laundry'),(-1225,-545,'Fast food','তূর্য ফাস্টফুড','Turzo Fastfood'),(-1228,-555,'Pharmacy','জিনিল ফার্মেসি','Jinil Pharmacy'),(-1231,-554,'Photocopy','ডিজিটাল প্রেস','Digital Press'),(-1213,-600,'Tailor','সাজ ঘর','Saj Ghor'),(-1206,-584,'Pharmacy','আপন ফার্মেসি','Apon Pharmacy')]]
+areas=[['wood',enc([(-1050,-640),(-1000,-618),(-940,-585),(-900,-556),(-872,-515),(-856,-440),(-866,-385),(-908,-366),(-962,-388),(-1012,-436),(-1030,-470),(-1050,-500),(-1052,-560)])],['pitch',enc([(-1150,-280),(-1069,-300),(-1060,-262),(-1140,-242)])],['play',enc([(-1329,-622),(-1303,-630),(-1296,-606),(-1322,-599)])],['pitch',enc([(-708,-175),(-660,-186),(-650,-130),(-697,-120)])],['grave',enc([(-176,-745),(-90,-765),(-60,-660),(-120,-640),(-160,-660)])]]
+J=dict(out=[v for p in OUT for v in p],fine=FINE,names=names[len(D['names']):],nodes=enc(nodes[N0:]),edges=edges,b=fine,far=far,metro=enc(metro),shop=shop,areas=areas)
+s=json.dumps(J,ensure_ascii=False,separators=(',',':'));open('../../projects/map/mirpur-10-wide.json','w').write(s);print(len(s),len(gzip.compress(s.encode())))

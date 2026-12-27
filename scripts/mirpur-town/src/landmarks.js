@@ -1,4 +1,5 @@
 import { offs, cen } from './geo.js';
+import { inside } from './world.js';
 // x, z = metres east / south of the circle's survey point; r = how much stays standing when the town folds flat
 export const LM = [
   { id: 'circle', n: 1, x: -4, z: -16, r: 52, az: 28, el: 38, d: 135, h: 24, t: ['গোলচত্বর', 'The Circle'] },
@@ -20,6 +21,7 @@ export const LM = [
   { id: 'health', n: 17, x: -122, z: 47, r: 12, az: 30, el: 34, d: 110, h: 26, t: ['মেডিনোভা আর পপুলার', 'Medinova and Popular'] },
   { id: 'stadium-market', n: 18, x: -572, z: 105, r: 12, az: 50, el: 32, d: 150, h: 24, t: ['স্টেডিয়াম মার্কেট', 'Stadium Market'] },
   { id: 'convention', n: 19, x: -490, z: 216, r: 12, az: 34, el: 34, d: 120, h: 27, t: ['কনভেনশন সেন্টার', 'Convention Centre'] },
+  { id: 'bubt', n: 21, x: -1172, z: -528, r: 72, az: 305, el: 30, d: 200, h: 42, t: ['বিইউবিটি', 'BUBT'] },
   { id: 'fs-square', n: 20, x: 20, z: -74, r: 20, az: 26, el: 26, d: 150, h: 52, t: ['এফএস স্কয়ার', 'FS Square'] },
 ];
 const flag = (g, x, z, h = 11) => { g.cyl(x, 0, z, .09, .06, h, 6, '#8d877f'); for (const f of [0, 1]) { const a = [x + .1, h - 2.1, z], b = [x + 3.4, h - 2.1, z + .5], c = [x + 3.4, h - .1, z + .5], d = [x + .1, h - .1, z]; f ? g.quad(a, b, c, d, '#11684a') : g.quad(b, a, d, c, '#11684a'); for (const s of [.03, -.03]) { const P = []; for (let i = 0; i < 10; i++) { const q = i / 10 * 6.283 * (s > 0 ? 1 : -1); P.push([x + 1.6 + Math.cos(q) * .66, h - 1.1 + Math.sin(q) * .66, z + .23 + s + Math.cos(q) * .1]); } for (let i = 1; i < 9; i++) g.tri(P[0], P[i], P[i + 1], '#d6322f', { id: .5 }); } } };
@@ -30,8 +32,10 @@ export function buildMetro(g, D, sign, GL) { // viaduct from edge to edge, then 
   g.at(9999, 0); const P = D.metro; slab(g, P, 9.6, 10.4, 11.9, '#cfcac0', '#ded8ca');
   for (const s of [4.7, -4.7]) slab(g, offs(P, s), .3, 11.9, 13, '#fbfaf4', '#efece2');
   for (const s of [2.1 + .72, 2.1 - .72, -2.1 + .72, -2.1 - .72]) slab(g, offs(P, s), .16, 11.9, 12.1, '#77757f');
-  let acc = 0; for (let i = 0; i < P.length - 1; i++) { const [a, b] = P[i], [c, d] = P[i + 1], l = Math.hypot(c - a, d - b), r = Math.atan2(-(d - b), c - a); while (acc < l) { const t = acc / l, x = a + (c - a) * t, z = b + (d - b) * t; if (z > -565 && z < 495 && !(z > -232 && z < -62) && D.road(x, z)[0] > .75) { const R = Math.min(1.15, D.road(x, z)[0] - .1); (D.posts = D.posts || []).push([x, z, R + .15]); g.cyl(x, 0, z, R, R * .92, 8.2, 12, '#ece8dc'); g.xf(x, 0, z, r); g.box(0, 8.2, 0, 2.6, 2.2, 3, '#ece8dc', { tz: 2.7, r: 0 }); g.M = null; } g.xf(x, 0, z, r); if (!(z > -240 && z < -54) && z > -565 && z < 495) { for (const q of [4.55, -4.55]) g.box(0, 11.9, q, .22, 6.6, .22, '#8f9aa1'); g.box(0, 18.3, 0, .2, .22, 9.3, '#8f9aa1'); } g.M = null; acc += 29; } acc -= l; }
-  const [a, b] = D.stn, L = Math.hypot(b[0] - a[0], b[1] - a[1]), r = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); const cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2; g.at(cx, cz).xf(cx, 0, cz, r); GL.at(cx, cz).xf(cx, 0, cz, r);
+  let acc = 0; for (let i = 0; i < P.length - 1; i++) { const [a, b] = P[i], [c, d] = P[i + 1], l = Math.hypot(c - a, d - b), r = Math.atan2(-(d - b), c - a); while (acc < l) { const t = acc / l, x = a + (c - a) * t, z = b + (d - b) * t; const inS = D.stations.some(s => z > s.z0 && z < s.z1); if (inside(x, z, 4) && !inS && D.road(x, z)[0] > .75) { const R = Math.min(1.15, D.road(x, z)[0] - .1); (D.posts = D.posts || []).push([x, z, R + .15]); g.cyl(x, 0, z, R, R * .92, 8.2, 12, '#ece8dc'); g.xf(x, 0, z, r); g.box(0, 8.2, 0, 2.6, 2.2, 3, '#ece8dc', { tz: 2.7, r: 0 }); g.M = null; } g.xf(x, 0, z, r); if (!D.stations.some(s => z > s.z0 - 8 && z < s.z1 + 8) && inside(x, z, 4)) { for (const q of [4.55, -4.55]) g.box(0, 11.9, q, .22, 6.6, .22, '#8f9aa1'); g.box(0, 18.3, 0, .2, .22, 9.3, '#8f9aa1'); } g.M = null; acc += 29; } acc -= l; }
+  let main; for (const S of D.stations) { const q = station(g, D, sign, GL, S); if (S.q[1] === 5) main = q; } return main; }
+function station(g, D, sign, GL, S) {
+  const a = S.a, b = S.b, L = Math.hypot(b[0] - a[0], b[1] - a[1]), r = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); const cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2; g.at(cx, cz).xf(cx, 0, cz, r); GL.at(cx, cz).xf(cx, 0, cz, r);
   const H = L / 2 - 2, co = '#f7f5ee';
   for (let x = -H + 6; x <= H - 5; x += 13.4) { for (const z of [12.1, 0, -12.1]) { const X = cx + x * Math.cos(r) + z * Math.sin(r), Z = cz - x * Math.sin(r) + z * Math.cos(r); if (D.road(X, Z)[0] < .8) continue; D.posts.push([X, Z, .95]); g.cyl(x, 0, z, .75, .75, 6.6, 10, '#e6e2d6'); } g.box(x, 5.8, 0, 1.4, 1, 25.6, '#e6e2d6'); }
   g.box(0, 6.7, 0, H * 2 - 6, .7, 25, co, { top: '#eef0ee' }); const ex = H - 27.6; for (const s of [1, -1]) { for (const [p, q] of [[-H + 4, -ex - 1.7], [-ex + 1.7, ex - 1.7], [ex + 1.7, H - 4]]) { g.box((p + q) / 2, 7.4, s * 12.1, q - p, 1.05, .3, '#1f8a55'); g.box((p + q) / 2, 8.45, s * 12.1, q - p, .1, .4, '#dfe6e2'); } for (let x = -H + 4; x <= H - 3.9; x += (H * 2 - 8) / 26) g.box(x, 7.4, s * 12.1, .16, 3.4, .2, '#dfe6e2'); g.box(0, 10.7, s * 11.9, H * 2 - 6, .8, 1, co); for (const [p, q] of [[-H + 4, -ex - 1.7], [-ex + 1.7, ex - 1.7], [ex + 1.7, H - 4]]) GL.quad([p, 8.55, s * 12.1], [q, 8.55, s * 12.1], [q, 10.7, s * 12.1], [p, 10.7, s * 12.1], '#9fd3dc', { n: [0, 0, s] }); }
@@ -42,7 +46,7 @@ export function buildMetro(g, D, sign, GL) { // viaduct from edge to edge, then 
   for (let x = -HL; x <= HL + .1; x += HL / 6) for (let i = 0; i < N; i++) { const [z0, y0] = arc(i), [z1, y1] = arc(i + 1); g.quad([x - .15, y1 + .12, z1], [x - .15, y0 + .12, z0], [x + .15, y0 + .12, z0], [x + .15, y1 + .12, z1], '#1f8a55', { id: .55 }); }
   for (const [x, z, d] of [[H - 26, 15, 1], [-H + 26, 15, -1], [H - 26, -15, 1], [-H + 26, -15, -1]]) { for (let i = 0; i < 12; i++) g.box(x + d * i * 1.05, 7.4 - (i + 1) * .617, z, 1.1, .617, 3, '#ece8dc', { top: '#efe9da' }); for (const s of [1.6, -1.6]) { const y0 = 7.4, y1 = .6; const A = [x - d * .5, y0, z + s], B = [x + d * 12, y1, z + s], C = [x + d * 12, y1 + 1, z + s], E = [x - d * .5, y0 + 1, z + s]; GL.quad(A, B, C, E, '#a9dfe8', { n: [0, 0, 1] }); } g.box(x + d * 5.4, 6.2, z, 14, .16, 3.8, '#1f8a55', { r: 0 }); for (const q of [.6, 11]) for (const s of [1.6, -1.6]) g.box(x + d * q, q > 5 ? .2 : 6.7, z + s, .14, q > 5 ? 6 : -.4, .14, '#7d8891'); }
   g.M = null; GL.M = null; const dirz = (x, z) => [cx + x * Math.cos(r) + z * Math.sin(r), cz - x * Math.sin(r) + z * Math.cos(r)];
-  for (const [x, s] of [[0, 1], [0, -1], [48, 1], [-48, -1]]) { const p = dirz(x, s * 12.35); sign({ t: 'মিরপুর ১০', e: 'Mirpur 10', x: p[0], y: 9.0, z: p[1], w: 17, h: 2.6, r: r + (s < 0 ? Math.PI : 0), bg: '#f7f5ec', fg: '#17614a', ctr: [cx, cz] }); }
+  for (const [x, s] of [[0, 1], [0, -1], [48, 1], [-48, -1]]) { const p = dirz(x, s * 12.35); sign({ t: S.q[2], e: S.q[3], x: p[0], y: 9.0, z: p[1], w: 17, h: 2.6, r: r + (s < 0 ? Math.PI : 0), bg: '#f7f5ec', fg: '#17614a', ctr: [cx, cz] }); }
   return { cx, cz, r, L };
 }
 export function buildLandmarks(g, D, sign, props) {

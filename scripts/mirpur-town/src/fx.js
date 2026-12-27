@@ -1,5 +1,6 @@
 // What the little helicopters can throw: water and colour that splash, tracers at balloons and kites in the sky, and flower petals.
 import * as THREE from 'three';
+import { edge, clampIn } from './world.js';
 import { Geo } from './geo.js';
 import { keepId, U } from './ink.js';
 import { inst, place } from './town.js';
@@ -18,7 +19,7 @@ export class Fx {
   show(v) { this.on = v; this.bm.visible = this.km.visible = false; if (!v) { this.tg = []; this.shots = []; } }
   // targets float at the helicopter's own height, so nobody ever has to aim down
   targets(o) { this.bm.visible = this.km.visible = true; for (let i = 0; i < 18; i++) this.tg.push(this.fresh({ i, k: i > 11 }, o, 1)); }
-  fresh(t, o, first) { const a = o.h + (r01() - .5) * (first ? 3.6 : 2.4), d = 80 + r01() * 190; let x = o.x + Math.cos(a) * d, z = o.z - Math.sin(a) * d; const q = Math.hypot(x + 70, z + 35); if (q > 520) { x = -70 + (x + 70) / q * 500 * Math.sqrt(r01()); z = -35 + (z + 35) / q * 500 * Math.sqrt(r01()); } Object.assign(t, { x, z, y: o.y + (r01() - .5) * 9, a: r01() * 6.283, s: .2, dead: 0 }); const m = t.k ? this.km : this.bm, i = t.k ? t.i - 12 : t.i; C.set(pick(HOLI)); m.geometry.attributes.iCol.setXYZ(i, C.r, C.g, C.b); m.geometry.attributes.iCol.needsUpdate = true; return t; }
+  fresh(t, o, first) { const a = o.h + (r01() - .5) * (first ? 3.6 : 2.4), d = 80 + r01() * 190; let x = o.x + Math.cos(a) * d, z = o.z - Math.sin(a) * d; if (edge(x, z) < 12) { const [X, Z] = clampIn(x, z), q = Math.hypot(X - o.x, Z - o.z) || 1, k = Math.max(0, q - 40) / q; x = o.x + (X - o.x) * k; z = o.z + (Z - o.z) * k; } Object.assign(t, { x, z, y: o.y + (r01() - .5) * 9, a: r01() * 6.283, s: .2, dead: 0 }); const m = t.k ? this.km : this.bm, i = t.k ? t.i - 12 : t.i; C.set(pick(HOLI)); m.geometry.attributes.iCol.setXYZ(i, C.r, C.g, C.b); m.geometry.attributes.iCol.needsUpdate = true; return t; }
   bits(x, y, z, n, cols, o) { for (let i = 0; i < n; i++) { const p = this.p[this.pi], c = C.set(pick(cols)); this.pm.geometry.attributes.iCol.setXYZ(this.pi, c.r, c.g, c.b); this.pi = (this.pi + 1) % this.n; const a = r01() * 6.283, v = (o.v || 6) * (.35 + r01() * .75); Object.assign(p, { t: (o.t || 1) * (.7 + r01() * .5), T: 1, x: x + (r01() - .5) * (o.w || 0), y: y + (r01() - .5) * (o.w || 0) * .4, z: z + (r01() - .5) * (o.w || 0), vx: Math.cos(a) * v + (o.vx || 0), vz: Math.sin(a) * v + (o.vz || 0), vy: (o.vy || 0) * (.6 + r01() * .7), g: o.g ?? 16, fl: o.fl || 0, s: (o.s || 1) * (.7 + r01() * .6), a: r01() * 6, b: r01() * 6, fy: o.fy ?? .25 }); } this.pm.geometry.attributes.iCol.needsUpdate = true; this.live = 1; }
   // height of whatever is under this point: a roof or the road
   top(x, z, y) { this.ray.set(P3.set(x, y, z), DOWN); this.ray.far = y; const h = this.ray.intersectObjects(this.T.blocks, false)[0]; return h ? h.point.y + .06 : .2; }

@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 export const U = {
   uT: { value: 0 }, uN: { value: 0 }, uGrow: { value: 0 }, uFold: { value: 0 },
-  uFocus: { value: new THREE.Vector3(0, 0, 60) }, uRect: { value: new THREE.Vector4(-640, -570, 500, 500) }, uCut: { value: new THREE.Vector4(0, 0, -1, 0) }, uHQ: { value: 0 }, uDet: { value: new THREE.Vector3(0, 0, 1) }, 
+  uFocus: { value: new THREE.Vector3(0, 0, 60) }, uRect: { value: new THREE.Vector4(-1480, -1500, 900, 1900) }, uCut: { value: new THREE.Vector4(0, 0, -1, 0) }, uHQ: { value: 0 }, uDet: { value: new THREE.Vector3(0, 0, 1) }, 
 };
 const VH = `
 attribute float aId; varying float vId; varying vec3 vW;
@@ -21,7 +21,7 @@ uniform float uT,uGrow,uFold; uniform vec3 uFocus,uDet;
 #else
  attribute vec2 aC; attribute vec4 aW; varying vec4 vWn;
 #endif
-float growK(vec2 c){float d=length(c-vec2(-4.,-16.));float k=clamp((uGrow*1500.-d)/220.,0.,1.);
+float growK(vec2 c){float d=length(c-vec2(-4.,-16.));float k=clamp((uGrow*2100.-d)/220.,0.,1.);
  float e=1.-pow(1.-k,3.);return e+sin(k*3.14159)*.10*k;}
 float foldK(vec2 c){float f=smoothstep(uFocus.z,uFocus.z+7.,distance(c,uFocus.xy));return mix(1.,.04,f*uFold);}
 `;
@@ -81,7 +81,7 @@ vec3 sky(vec3 d){ vec3 up=mix(vec3(.95,.94,.88),vec3(.40,.65,.90),pow(clamp(d.y,
 vec3 room(vec3 o,vec3 d,vec3 sz,float r,float shop){
  vec3 t3=(step(vec3(0.),d)*sz-o)/(d+vec3(1e-5)); float t=min(t3.x,min(t3.y,t3.z)); vec3 p=o+d*t;
  vec3 w=mix(vec3(.96,.86,.70),mix(vec3(.72,.86,.84),vec3(.95,.74,.66),step(.5,fract(r*7.3))),step(.35,fract(r*3.7)));
- if(t3.y<=t) return d.y>0.?vec3(1.,.98,.92)*(1.-.25*smoothstep(0.,1.6,length(p.xz-sz.xz*.5))):vec3(.55,.40,.30);
+ t+=1e-3; if(t3.y<=t) return d.y>0.?vec3(1.,.98,.92)*(1.-.25*smoothstep(0.,1.6,length(p.xz-sz.xz*.5))):vec3(.55,.40,.30);
  if(t3.z<=t){ // back wall: a dark sofa and a picture at home, stocked shelves in a shop
   if(shop>.5){ float row=floor(p.y/.55); vec2 q=vec2(floor(p.x/.38),row); float k=h2(q+r*31.); vec3 g=.5+.5*cos(6.283*(k+vec3(0.,.33,.67))); return mix(g*.75+.22,vec3(.42,.30,.22),step(.8,fract(p.y/.55))); }
   float sofa=step(p.y,1.)*step(sz.x*.18,p.x)*step(p.x,sz.x*.82); float pic=step(1.5,p.y)*step(p.y,2.2)*step(sz.x*.36,p.x)*step(p.x,sz.x*.62);
@@ -101,7 +101,7 @@ const FC = `
  float kd=vWn.w; kdR=kd;
  if(kd>.5){
   float sd=floor(vWn.z+.5); vec2 p=vWn.xy; vec2 fw=fwidth(p);
-  if(kd<2.5||kd>7.5){ // homes, homes with a shop below, and (8) glass office fronts
+  if(kd<2.5||(kd>7.5&&kd<8.5)){ // homes, homes with a shop below, and (8) glass office fronts
    sd=floor(vWn.z+.02); float fh=3.1; float cw=2.9+(vWn.z-sd)*2.6; float off=step(7.5,kd);
    vec2 c=vec2(p.x/cw,p.y/fh); vec2 id=floor(c); vec2 f=fract(c); vec2 w=fwidth(c)*.7+.002;
    float lod=1.-smoothstep(.14,.36,max(w.x,w.y));
@@ -153,6 +153,19 @@ const FC = `
    float ln=min(min(abs(y-3.),abs(y-9.)),abs(y-16.)); a*=mix(.55,1.,smoothstep(.05,.22+fw.y,ln));
    float dots=0.*step(.90,h2(floor(vec2(p.x*.8,p.y*1.3))))*step(3.,y)*step(y,9.); a*=1.-.3*dots*(1.-smoothstep(.2,.7,fw.x));
    diffuseColor.rgb=a;
+  }else if(kd<9.5){ // one real window pane, set behind a real frame: p runs in metres from its corner
+   float r=h1(vWn.z+.37); vec3 V=normalize(vW-cameraPosition); vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); vec3 Tn=normalize(cross(vec3(0.,1.,0.),N));
+   float lod=1.-smoothstep(.25,.9,max(fw.x,fw.y)); float cx=p.x/.98; float mu=max(smoothstep(.45-fw.x,.45+fw.x*.3,abs(fract(cx)-.5)),smoothstep(.05+fw.y,.02,abs(p.y-1.12)))*lod;
+   vec3 tint=diffuseColor.rgb; vec3 inr=mix(vec3(.20,.29,.36),vec3(.34,.42,.47),r); vec3 lc=mix(vec3(1.,.80,.50),vec3(.86,.93,1.),step(.45,r)); vec3 nin=lc*.9;
+   if(uHQ>.5&&lod>.35){ vec3 q=room(vec3(mod(p.x,2.9),p.y+.8,0.),vec3(dot(V,Tn),V.y,max(-dot(V,N),.02)),vec3(2.9,3.1,3.6),r,0.); float bl=step(.62,r)*step(1.2-r*.7,p.y)*(.88+.12*sin(p.y*46.)*(1.-smoothstep(.015,.05,fw.y))); q=mix(q,vec3(.86,.90,.90),bl); inr=mix(inr,q*.46,lod); nin=mix(nin,q*lc*1.2,lod); }
+   float F=.16+.84*pow(1.-clamp(-dot(V,N),0.,1.),4.); vec3 rf=sky(reflect(V,N)); vec3 g=mix(inr*mix(vec3(1.),tint*1.9,.72),rf*mix(vec3(1.),tint*1.7,.55),min(1.,F+.22)); float lit=step(.34,r);
+   gA=1.-mu; gC=g; glow=(nin*lit+rf*F*.4)*(1.-mu); diffuseColor.rgb=mix(tint*.6,vec3(.90,.92,.92),mu); gR=.06; gM=0.;
+  }else if(kd<10.5){ // brickwork
+   vec2 q=vec2(p.x/.36,p.y/.12); q.x+=.5*mod(floor(q.y),2.); vec2 w=fwidth(q); float l=1.-smoothstep(.3,1.1,max(w.x*.6,w.y)); vec2 f=fract(q); float m=1.-bx(f,vec2(.035,.09),vec2(.965,.91),w*.6+.01);
+   diffuseColor.rgb*=1.+l*((h2(floor(q))-.5)*.20); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.78+vec3(.13,.11,.10),m*l*.75);
+  }else if(kd<11.5){ // an open corridor behind a white iron grille
+   float a=max(1.-bx(vec2(fract(p.x/.26)),vec2(.16),vec2(.84),vec2(fw.x/.26)+.01),1.-bx(vec2(fract(p.y/.62)),vec2(.07),vec2(.93),vec2(fw.y/.62)+.01)); float l=1.-smoothstep(.12,.42,fw.x/.26*.5);
+   float dp=smoothstep(2.1,.2,p.y); vec3 bk=mix(diffuseColor.rgb,diffuseColor.rgb*.62,dp); diffuseColor.rgb=mix(bk,vec3(.93,.91,.85),mix(.34,a,l)); glow=vec3(1.,.78,.48)*.55*(1.-mix(.34,a,l));
   }
  }
 #endif

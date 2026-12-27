@@ -175,3 +175,5 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;padding:5
 @media (max-width:600px){[data-s=bar] #p-bell{position:absolute;right:88px;bottom:100px}}
 @media (max-height:520px) and (orientation:landscape){#kk-hud{top:10px;left:50%;width:min(400px,46vw)}#wheel{width:140px;height:140px}#p-gas{height:112px}#p-brk{height:76px}:is([data-in=drive],[data-in=fly]) #ride{top:60px}#p-catch{bottom:140px}.kk.inside #say{top:72px}.kk #b-lang{display:none}#kk-hud{left:calc(50% - 20px)}.kk.inside #kk-msg,.inside #kk-msg{top:112px}#kk-msg{padding:7px 16px 5px;font-size:14px}#kk-msg b{font-size:16px}.kk:is([data-in=drive],[data-in=fly]) #ride{top:62px}#kk-win{align-items:start}}
 @media (prefers-reduced-motion:reduce){#kk-cel{animation:none}}
+.acts button.hot{background:var(--red);color:#fff;margin-bottom:6px}.acts button.hot svg{color:#fff}.acts button.hot:hover{background:color-mix(in srgb,var(--red) 88%,#000)}
+@media (max-width:760px){.acts button.hot{grid-column:1/-1;margin:0 0 4px}}
