@@ -14,6 +14,7 @@ export class Lights {
     for (const s of T.stalls) { pool(s.x, s.z, 6.5, WARM, .72); dot(s.x + Math.cos(s.h) * .3, 2.12, s.z - Math.sin(s.h) * .3, '#ffd9a0', 1.5); }
     // the campus: tall white lights at the gate, in the court and along Road 5
     if (T.camp) for (const s of T.camp.spots) { pool(s.x, s.z, 24, COOL, .80); dot(s.x + 1.2, 6.4, s.z + 1.2, '#eef4ff', 3); }
+    for (const [x, z, r, c, a] of T.glows || []) { pool(x, z, r, c, a); dot(x, 2.6, z, `rgb(${c})`, 1.7); } for (const [x, z, y0, y1, c] of T.fest || []) for (let y = y0; y < y1; y += 1.05) dot(x, y, z, c, .86);
     // a dim glow over ordinary lanes, so no street is a black hole
     for (const e of T.edges) { if (e.z === 1 && e.ty > 2) continue; for (let i = 0; i < e.P.length - 1; i++) { const [a, b] = e.P[i], [d, f] = e.P[i + 1], l = Math.hypot(d - a, f - b); for (let t = 9; t < l; t += 26) { const x = a + (d - a) * t / l, z = b + (f - b) * t / l; if (e.ty > 2 && R() < .72) { pool(x, z, 11, R() < .5 ? WARM : COOL, .34); dot(x + (R() - .5) * e.w, 5.3, z + (R() - .5) * e.w, '#ffe3b8', 1.6); } } } }
     // houses dressed for a wedding: strings of coloured bulbs down the front
