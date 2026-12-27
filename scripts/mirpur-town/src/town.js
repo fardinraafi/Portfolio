@@ -119,7 +119,7 @@ export function buildTown(scene, D, lite) {
     const S = []; for (let z = -1530; z <= 1110; z += 10) { if (Math.abs(z + 16) < 46) continue; const o = off(Math.max(-1496, Math.min(1076, z))); if (o !== null) S.push([z, o]); } const at = z => { let s = 0, w = 0; for (const [a, o] of S) { const k = Math.exp(-((a - z) ** 2) / 1300); s += o * k; w += k; } return w > 1e-9 ? s / w : 0; }, pt = z => [X(z) + at(z), z];
     // every station stands on a straight piece of line
     const ST = STOPS.map(q => { const [a, b] = q[0] === -147.5 ? [-233, -62] : [q[0] - 85, q[0] + 85]; return { q, a: pt(a), b: pt(b), z0: a, z1: b }; }), P = []; for (let z = -1540; z <= 1120; z += 20) { const s = ST.find(s => z > s.z0 - 12 && z < s.z1 + 12); if (s) { if (!s.in) { P.push(s.a, s.b); s.in = 1; } continue; } P.push(pt(z)); } D.metro = P; D.stations = ST; D.stn = [ST[1].a, ST[1].b]; }
-  buildLandmarks(B, D, sign, prop); T.st = buildMetro(B, D, sign, GL); B.bev = 0;
+  buildLandmarks(B, D, sign, prop); T.sts = buildMetro(B, D, sign, GL); T.st = T.sts[1]; B.bev = 0;
   { // same buffers, 25 index blocks: whatever is off screen is never drawn
     T.bmat = inkMat({ defs: { WIN: 1 } }); T.bcut = inkMat({ defs: { WIN: 1, CUT: 1 } }); T.bmat.shadowSide = T.bcut.shadowSide = THREE.DoubleSide; const dm = T.bdep = depthMat(); T.blocks = [];
     T.cut = (B, sx, sz, near) => { const full = B.build(), src = full.index.array, M = new Map(), small = new Uint8Array(src.length), P = B.p, C = B.ct; for (const [a, b] of B.fine) small.fill(1, a, b); // parapets and kerbs sit in blocks of their own, left out of the far view

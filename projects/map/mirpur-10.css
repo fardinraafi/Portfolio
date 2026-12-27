@@ -16,6 +16,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .skip{position:absolute;left:-999px;z-index:20;background:var(--paper);padding:10px 16px}.skip:focus{left:12px;top:12px}
+/* ---- a pinch belongs to the map: the page itself never zooms */
+html,body,#stage,#stage *{touch-action:pan-x pan-y}#stage #marks,#stage #marks *,#stage #c{touch-action:none}#stage #top,#stage #tools,#stage #tools *,#stage #hint,#stage #pad,#stage #pad *,#stage #stick,#stage #stick *,#stage #load{touch-action:none}
 /* ---- stage */
 #stage{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity .7s}.ready #c{opacity:1}.inside #c{cursor:grab}.inside #c:active{cursor:grabbing}
@@ -224,3 +226,9 @@ html:not(.kk):not(.inside) #kk-msg{bottom:calc(max(22px,env(safe-area-inset-bott
 @media (max-width:900px){#fare{left:10px;top:116px;transform:none;font-size:15.500px;min-height:40px;max-width:calc(100vw - 20px)}#fare-t{overflow:hidden;text-overflow:ellipsis}.kk-pop.cash{font-size:19px}#talk{font-size:16px}}
 @media (max-width:600px){[data-s=bar] #p-fast{position:absolute;right:0;bottom:152px;width:70px;height:70px}}
 @media (max-height:520px) and (orientation:landscape){#fare{top:62px;left:50%;right:auto;transform:translateX(-50%)}#b-pet{bottom:20px}[data-s=bar] #p-fast{position:static;width:64px;height:64px}}
+
+/* stuck in traffic: a small way back onto the road, louder when you clearly need it */
+#p-reset{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:calc(max(22px,env(safe-area-inset-bottom) + 14px) + 196px);z-index:6;display:flex;align-items:center;gap:0;height:46px;min-width:46px;padding:0 10px;border:3px solid #26262e;border-radius:14px;background:#fffdf6;color:#26262e;font-weight:700;font-size:16px;white-space:nowrap}
+#p-reset svg{width:22px;height:22px;stroke-width:2.4}#p-reset span{max-width:0;overflow:hidden;transition:max-width .25s,margin .25s}#p-reset.hot{background:#f6cb4f;animation:kkIn .25s}#p-reset.hot span{max-width:190px;margin-left:8px;padding-top:3px}
+[data-s=bar] #p-reset{bottom:calc(max(22px,env(safe-area-inset-bottom) + 14px) + 100px)}#p-reset[hidden]{display:none}
+@media (max-height:520px) and (orientation:landscape){#p-reset{bottom:176px}[data-s=bar] #p-reset{bottom:112px}}

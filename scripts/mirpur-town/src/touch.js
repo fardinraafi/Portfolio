@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 const UP = new THREE.Vector3(0, 1, 0), PL = new THREE.Plane(UP, 0);
 export class Fingers {
-  constructor(canvas, cam, ctl, o) { Object.assign(this, { cam, ctl, o, F: new Map(), g: null, vx: 0, vy: 0, last: null }); ctl.touches = { ONE: -1, TWO: -1 }; this.ray = new THREE.Raycaster(); this.n = new THREE.Vector2();
-    const on = (t, f) => canvas.addEventListener(t, e => { if (e.pointerType !== 'touch') return; const r = canvas.getBoundingClientRect(); f.call(this, e, e.clientX - r.left, e.clientY - r.top); }); on('pointerdown', this.down); on('pointermove', this.move); on('pointerup', this.up); on('pointercancel', this.up); }
+  constructor(stage, canvas, cam, ctl, o) { Object.assign(this, { cam, ctl, o, F: new Map(), g: null, vx: 0, vy: 0, last: null }); ctl.touches = { ONE: -1, TWO: -1 }; this.ray = new THREE.Raycaster(); this.n = new THREE.Vector2();
+    const on = (t, f) => stage.addEventListener(t, e => { if (e.pointerType !== 'touch' || !(e.target === canvas || this.F.has(e.pointerId) || (e.target.closest && e.target.closest('#marks')))) return; /* a pinch may start on a name tag */ const r = canvas.getBoundingClientRect(); f.call(this, e, e.clientX - r.left, e.clientY - r.top); }); on('pointerdown', this.down); on('pointermove', this.move); on('pointerup', this.up); on('pointercancel', this.up); }
   size() { return this.o.size(); }
   at(x, y) { const [W, H] = this.size(), D = this.cam.position.distanceTo(this.ctl.target); this.cam.updateMatrixWorld(); this.n.set(x / W * 2 - 1, 1 - y / H * 2); this.ray.setFromCamera(this.n, this.cam); const p = this.ray.ray.intersectPlane(PL, new THREE.Vector3()); return p && p.distanceTo(this.cam.position) < D * 4 ? p : null; }
   start() { if (this.live) return; this.live = 1; this.ctl.dispatchEvent({ type: 'start' }); }
@@ -20,7 +20,7 @@ export class Fingers {
     else if (this.F.size === 2 && this.g) { const g = this.g, p = this.pair(), da = Math.atan2(Math.sin(p.a - g.s.a), Math.cos(p.a - g.s.a)); if (!g.how) { const z = Math.abs(Math.log(p.d / g.s.d)), dx = Math.abs(p.x - g.s.x), dy = Math.abs(p.y - g.s.y); if (dy > 16 && dy > dx * 1.6 && z < .1 && Math.abs(da) < .16) g.how = 'tilt'; else if (z > .07 || Math.abs(da) > .2 || dx > 18) g.how = 'pinch'; else return; this.start(); Object.assign(g, p); return; }
       if (g.how === 'tilt') this.tilt(-(p.y - g.y) * .006); else { if (!this.o.orbit()) this.slide(g.x, g.y, p.x, p.y); this.zoom(g.d / p.d, p.x, p.y); if (g.tw || Math.abs(da) > .2) { if (g.tw) this.turn(Math.atan2(Math.sin(p.a - g.a), Math.cos(p.a - g.a)), p.x, p.y); g.tw = 1; } } g.d = p.d; g.a = p.a; g.x = p.x; g.y = p.y; } }
   up(e, x, y) { const f = this.F.get(e.pointerId); this.F.delete(e.pointerId); if (!f) return; if (this.F.size === 1) { const r = [...this.F.values()][0]; r.go = 1; r.t = e.timeStamp; this.vx = this.vy = 0; this.g = null; return; } if (this.F.size) return; this.live = 0; if (e.timeStamp - f.t > 70 || this.g) this.vx = this.vy = 0; this.g = null;
-    if (e.type === 'pointerup' && !f.go && !this.o.busy()) { const L = this.last; if (L && e.timeStamp - L.t < 330 && Math.hypot(x - L.x, y - L.y) < 44) { this.last = null; this.o.double(x, y, this.at(x, y)); } else this.last = { t: e.timeStamp, x, y }; } else this.last = null; }
+    if (e.type === 'pointerup' && e.target === canvas && !f.go && !this.o.busy()) { const L = this.last; if (L && e.timeStamp - L.t < 330 && Math.hypot(x - L.x, y - L.y) < 44) { this.last = null; this.o.double(x, y, this.at(x, y)); } else this.last = { t: e.timeStamp, x, y }; } else this.last = null; }
   // a flick keeps gliding and settles
   tick(dt) { if (this.F.size || Math.hypot(this.vx, this.vy) < .03) return; const [W, H] = this.size(); this.slide(W / 2, H * .55, W / 2 + this.vx * dt * 1000, H * .55 + this.vy * dt * 1000); const k = Math.exp(-dt * 4.2); this.vx *= k; this.vy *= k; }
 }
