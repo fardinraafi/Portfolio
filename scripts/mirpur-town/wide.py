@@ -1,9 +1,9 @@
-# The wider map: Mirpur 11 to Shewrapara along the metro, and west to BUBT in Rupnagar.
+# The wider map: Mirpur 11 to Kazipara along the metro, and west to BUBT in Rupnagar.
 # Reads osm-wide.txt.gz and mirpur-10-data.json, writes mirpur-10-wide.json. Run after prep.py and shops.py.
 import gzip,json,math,random,collections,re
 D=json.load(open('../../projects/map/mirpur-10-data.json'))
 CORE=(-640,-570,500,500)
-OUT=[(-1480,-1090),(-650,-1090),(-600,-1500),(-110,-1500),(40,-570),(500,-570),(500,500),(410,500),(900,1730),(900,1900),(500,1900),(20,500),(-640,500),(-640,90),(-1480,90)]
+OUT=[(-1480,-1090),(-650,-1090),(-600,-1500),(-110,-1500),(40,-570),(500,-570),(500,500),(410,500),(641,1080),(219,1080),(20,500),(-640,500),(-640,90),(-1480,90)]
 FINE=(-1362,-668,-1060,-398)  # the streets around BUBT, drawn with the same care as Mirpur 10
 def dec(a):
     o=[];x=y=0
@@ -187,7 +187,7 @@ def at(P,y):
     for a,b in zip(P,P[1:]):
         if min(a[1],b[1])<=y<=max(a[1],b[1]) and a[1]!=b[1]: return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])
 metro=[]
-for y in range(-1540,1941,40):
+for y in range(-1540,1141,40):
     x=[v for v in(at(P,y) for P in rl) if v is not None]
     if x: metro.append((sum(x)/len(x),y))
 print('metro',metro[0],metro[-1],len(metro))
