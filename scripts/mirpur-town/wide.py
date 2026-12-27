@@ -4,7 +4,7 @@ import gzip,json,math,random,collections,re
 D=json.load(open('../../projects/map/mirpur-10-data.json'))
 CORE=(-640,-570,500,500)
 OUT=[(-1480,-1090),(-650,-1090),(-600,-1500),(-110,-1500),(40,-570),(500,-570),(500,500),(410,500),(641,1080),(219,1080),(20,500),(-640,500),(-640,90),(-1480,90)]
-FINE=(-1362,-668,-1060,-398)  # the streets around BUBT, drawn with the same care as Mirpur 10
+FINE=(-1362,-722,-1060,-332)  # the streets around BUBT, drawn with the same care as Mirpur 10
 def dec(a):
     o=[];x=y=0
     for i in range(0,len(a),2): x+=a[i];y+=a[i+1];o.append((x/2,y/2))

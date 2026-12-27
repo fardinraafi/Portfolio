@@ -18,7 +18,7 @@ Personal portfolio of **Fardin Rahman Khan Raafi**, Marketing Executive at Augme
 
 ## Projects
 
-- **[Mirpur 10 in miniature](https://fardinraafi.com/projects/map/mirpur-10)** - a 3D miniature of my part of Dhaka from Mirpur 11 to Kazipara and west to Rupnagar, with 21 landmark stories and photos, a hand-modelled BUBT campus to walk through ([direct link](https://fardinraafi.com/projects/map/bubt)), a metro you can ride, a station to walk through, footpath shops, any vehicle to drive, helicopters to fly, sunset, night and rain, and Kutta Khoj, a hunt for 30 street dogs
+- **[Mirpur 10 in miniature](https://fardinraafi.com/projects/map/mirpur-10)** - a 3D miniature of my part of Dhaka from Mirpur 11 to Kazipara and west to Rupnagar, with 21 landmark stories and photos, a hand-modelled BUBT campus to walk through ([direct link](https://fardinraafi.com/projects/map/bubt)), a metro you can ride, a station to walk through, footpath shops, any vehicle to drive, helicopters to fly, sunset, night, rain, a match day at the stadium, a photo mode, and Kutta Khoj, a hunt for 30 street dogs
 - **[Hook Lab](https://fardinraafi.com/projects/hook-lab)** - scores your first line for scroll-stopping power, with rewrites and 38 hook formulas
 - **[Swipe the Hook](https://fardinraafi.com/projects/swipe-the-hook)** - Tinder-style game, swipe right on good hooks, left on bad ones
 - **[Caption Maker](https://fardinraafi.com/projects/caption-maker)** - AI captions and hashtags in 7 styles

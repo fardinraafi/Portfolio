@@ -6,14 +6,14 @@ import { signMesh, fit } from './signs.js';
 import { M } from './models.js';
 import { tube } from './folk.js';
 const GOLD = '#d9a53a', TARP = ['#3f74c9', '#b9b4a8', '#2f62b8', '#d9d2c0'], PK = ['#e2574c', '#8fbf58', '#f2c54b', '#3f74c9', '#e08a3a', '#c5404f', '#7a4fa0'];
-export function buildRoad7(T, D, scene, { inst, place, lite }) {
-  const E = T.edges.filter(e => e.n >= 0 && T.names[e.n][1] === 'Road 7' && e.P.every(p => p[0] < -1190 && p[0] > -1440 && p[1] < -400 && p[1] > -490)); if (!E.length) return; const main = E.reduce((a, b) => { const x = e => Math.max(e.P[0][0], e.P[e.P.length - 1][0]); return x(b) > x(a) ? b : a; }), P = main.P[0][0] > main.P[main.P.length - 1][0] ? main.P : main.P.slice().reverse(), HW = main.w / 2, rnd = rng(707);
+// everything needed to dress one street by hand: P runs along its middle, w is its width. Used for Road 7 here and for the streets around it in lanes.js
+export function kit(T, D, g, P, w, rnd, big) { const HW = w / 2;
   const cum = [0]; for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const LEN = cum[cum.length - 1];
   const C = k => { let i = 0; while (i < P.length - 2 && cum[i + 1] < k) i++; const l = cum[i + 1] - cum[i], t = (k - cum[i]) / l, ux = (P[i + 1][0] - P[i][0]) / l, uz = (P[i + 1][1] - P[i][1]) / l; return [P[i][0] + ux * l * t, P[i][1] + uz * l * t, ux, uz]; };
   // s = 1 is the north side (the right hand, walking away from BUBT), s = -1 the south side. o = metres from the middle of the road
   const pt = (k, s, o) => { const [x, z, ux, uz] = C(k), nx = -uz, nz = ux; /* n points north here: walking west, right hand */ return [x + nx * s * o * NS, z + nz * s * o * NS]; }; const NS = (() => { const [, , ux] = C(20); return ux < 0 ? 1 : -1; })();
   const gap = (k, s) => { for (let g = 2.2; g < 11; g += .1) { const p = pt(k, s, g); if (T.inB(p[0], p[1])) return g; } return 11; };
-  const g = new Geo(), big = [], fl = [], fine = f => { const a = g.x.length; f(); g.fine.push([a, g.x.length]); };
+  const fine = f => { const a = g.x.length; f(); g.fine.push([a, g.x.length]); };
   // stand a thing against the building front: +z looks at the road, +x to the right of somebody facing the wall
   const put = (k, s, f, o) => { let G = o; if (!G) { G = Math.min(gap(k - 1, s), gap(k, s), gap(k + 1, s)); if (G > 9) G = 5.2; } const p = pt(k, s, G - .04), c = pt(k, s, 0), r = Math.atan2(c[0] - p[0], c[1] - p[1]); g.at(p[0], p[1]); g.xf(p[0], 0, p[1], r); f(Math.max(.8, G - HW - .8), p, r, G); g.xf(0, 0, 0, 0); };
   // real shops, from the open map and from boards read in street photos. They can be tapped like every other named shop
@@ -29,6 +29,10 @@ export function buildRoad7(T, D, scene, { inst, place, lite }) {
   const cloth = (x, y, w, col) => { const n = 6; for (let i = 0; i < n; i++) { const a = x + w * i / n, b = a + w / n, z = i => .5 + Math.sin(i * 1.7) * .09, q = i => .9 + Math.sin(i * 2.3) * .22; quad([a, y - q(i), z(i)], [b, y - q(i + 1), z(i + 1)], [b, y, .46], [a, y, .46], col); quad([b, y - q(i + 1), z(i + 1) - .02], [a, y - q(i), z(i) - .02], [a, y, .44], [b, y, .44], '#a9602f'); } };
   const counter = (x, col, c2) => { g.box(x, 0, .62, 1.3, .92, .5, col); front(x - .5, x + .5, .2, .75, .88, c2); g.box(x, .92, .62, 1.4, .06, .56, '#d9b98a'); for (let i = 0; i < 5; i++) g.cyl(x - .5 + i * .22, .98, .62, .07, .07, .2, 7, ['#e8b04a', '#c96f4a', '#f4efe2', '#b9d08a', '#e2574c'][i]); g.cyl(x + .5, .98, .55, .13, .1, .24, 9, '#c9ced4'); };
 
+  return { LEN, C, pt, gap, fine, put, sg, quad, front, tarp, chips, stool, bench, shut, pot, gate, posters, planter, cloth, counter, HW }; }
+export function buildRoad7(T, D, scene, { inst, place, lite }) {
+  const E = T.edges.filter(e => e.n >= 0 && T.names[e.n][1] === 'Road 7' && e.P.every(p => p[0] < -1190 && p[0] > -1440 && p[1] < -400 && p[1] > -490)); if (!E.length) return; const main = E.reduce((a, b) => { const x = e => Math.max(e.P[0][0], e.P[e.P.length - 1][0]); return x(b) > x(a) ? b : a; }), P = main.P[0][0] > main.P[main.P.length - 1][0] ? main.P : main.P.slice().reverse(), HW = main.w / 2, rnd = rng(707);
+  const g = new Geo(), big = [], fl = [], { LEN, C, pt, gap, fine, put, sg, quad, front, tarp, chips, stool, bench, shut, pot, gate, posters, planter, cloth, counter } = kit(T, D, g, P, main.w, rnd, big);
   const N = 1, Z = -1; // north, south
   // ----- the corner facing the university
   put(9.5, N, (d, p, r) => { tarp(4, d, TARP[0]); fine(() => { chips(-1.7, .95, 4); chips(1.0, .95, 3, 2.05, 6); counter(-.2, '#2f7fae', '#f2c54b'); }); front(-1.9, 1.9, .1, 2.5, .04, '#4a3b38'); sg(p, r, 0, 3.1, .12, 3.9, .7, { t: 'সোলেমান জেনারেল স্টোর', shop: ['Department store', 0, 'Soleman General Store'], bg: '#2f62b8', fg: '#ffffff' }); });

@@ -6,7 +6,7 @@
 @font-face{font-family:"Hind Siliguri";font-weight:600;font-display:swap;src:url(/fonts/hind-siliguri-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122}
 @font-face{font-family:"Hind Siliguri";font-weight:700;font-display:swap;src:url(/fonts/hind-siliguri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122}
 @font-face{font-family:Galada;font-weight:400;font-display:swap;src:url(/fonts/galada-bengali-400-normal.woff2) format("woff2");unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
-:root{--paper:#fffdf6;--desk:#dbe9f1;--ink:#26262e;--soft:#66646f;--line:#26262e;--hair:rgba(38,38,46,.14);--red:#c23a31;--green:#1c7a5c;--gold:#f6cb4f;--sh:0 2px 0 rgba(38,38,46,.9);color-scheme:light}
+:root{--paper:#fffdf6;--desk:#f3ecdc;--ink:#26262e;--soft:#66646f;--line:#26262e;--hair:rgba(38,38,46,.14);--red:#c23a31;--green:#1c7a5c;--gold:#f6cb4f;--sh:0 2px 0 rgba(38,38,46,.9);color-scheme:light}
 .night{--paper:#1d2340;--desk:#171c36;--ink:#eef0ff;--soft:#b3bae0;--line:#5a66a0;--hair:rgba(180,190,240,.22);--red:#ff8f7f;--green:#7fd9b3;--sh:none;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.6 "Hind Siliguri",system-ui,sans-serif;transition:background-color .5s}
@@ -194,3 +194,18 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;padding:5
 .dusk{--desk:#f1cfa8}.rain{--desk:#cdd3d8}.night.rain{--desk:#171c36}
 .kk-pop.hit{color:#fffdf6;background:#c23a31;padding:3px 12px 1px;border-radius:9px;text-shadow:none;font-size:19px}
 #top .sub,#top #live{text-shadow:0 0 5px var(--paper),0 0 5px var(--paper),0 0 12px var(--paper)}#top #live{color:var(--ink)}
+
+/* the page is only the map. The stories stay in the file for the landmark cards, search engines and browsers without 3D */
+.js:not(.no3d),.js:not(.no3d) body{height:100%;overflow:hidden;overscroll-behavior:none}.js:not(.no3d) #stories{display:none}.js:not(.no3d) #stage{height:100vh;height:100dvh}
+#panel{animation:pin .34s cubic-bezier(.2,.85,.3,1)}#panel.out{animation:pout .28s cubic-bezier(.5,0,.9,.4) forwards}@keyframes pin{from{transform:translateX(105%)}}@keyframes pout{to{transform:translateX(105%)}}
+@media (max-width:900px){@keyframes pin{from{transform:translateY(105%)}}@keyframes pout{to{transform:translateY(105%)}}}@media (prefers-reduced-motion:reduce){#panel,#panel.out{animation:none}}
+
+/* names of the neighbourhoods */
+.ar{position:absolute;left:0;top:0;font-weight:700;font-size:19px;line-height:1.2;white-space:nowrap;color:var(--ink);text-shadow:0 0 4px var(--paper),0 0 4px var(--paper),0 0 9px var(--paper);opacity:0;transition:opacity .3s;pointer-events:none}.ar.on{opacity:.92}@media (max-width:900px){.ar{font-size:15px}}
+/* match score */
+#score{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:12px;height:46px;padding:0 4px 0 18px;border-radius:12px;background:#17614a;color:#fff;white-space:nowrap;font-size:16px}#score b{font-size:19px;line-height:1;padding-top:3px}#score span{opacity:.86;padding-top:2px}#score strong{padding:2px 12px 0;border-radius:8px;background:var(--gold);color:#26262e;font-size:18px;animation:rise .3s}#sc-x{width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff}
+.inside #score,.paneled #score,.kk #score,.shoot #score{display:none}@media (max-width:900px){#score{top:64px;height:42px;font-size:14px;gap:9px;padding-left:13px}#score b{font-size:16px}}
+/* photo mode */
+#photo{position:absolute;inset:0;z-index:9;pointer-events:none}#photo button{position:absolute;pointer-events:auto;border:0;padding:0}#ph-go{left:50%;bottom:max(30px,env(safe-area-inset-bottom));width:68px;height:68px;margin-left:-34px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(20,20,28,.55),0 0 0 7px #fff}#ph-go:active{transform:scale(.92)}#ph-x{right:max(18px,env(safe-area-inset-right));top:18px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:rgba(20,20,28,.6);color:#fff}#ph-f{position:absolute;inset:0;background:#fff;opacity:0}#ph-f.go{animation:flash .45s ease-out}@keyframes flash{from{opacity:.85}}
+.shoot #top,.shoot #tools,.shoot #nav,.shoot #marks,.shoot #b-ex,.shoot #hint,.shoot #osm,.shoot .kk-btn,.shoot #ride,.shoot #pad,.shoot #stick,.shoot #todo,.shoot #say,.shoot #tip,.shoot #go-walk,.shoot #kk-hud{display:none!important}
+@media (max-width:900px){#b-cam{display:none}}

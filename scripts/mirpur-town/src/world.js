@@ -1,5 +1,5 @@
 // The outline of the model. It is no longer a square: Mirpur 10 in the middle, the metro strip from Mirpur 11 to just past Kazipara, and west to Rupnagar.
-export const CORE = [-640, -570, 500, 500], FINE = [-1362, -668, -1060, -398];
+export const CORE = [-640, -570, 500, 500], FINE = [-1362, -722, -1060, -332];
 export const OUT = [[-1480, -1090], [-650, -1090], [-600, -1500], [-110, -1500], [40, -570], [500, -570], [500, 500], [410, 500], [641, 1080], [219, 1080], [20, 500], [-640, 500], [-640, 90], [-1480, 90]];
 export const BB = [-1480, -1500, 641, 1080];
 const N = OUT.length;

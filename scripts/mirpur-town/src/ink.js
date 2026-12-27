@@ -4,14 +4,17 @@ import * as THREE from 'three';
 export const U = {
   uT: { value: 0 }, uN: { value: 0 }, uGrow: { value: 0 }, uFold: { value: 0 },
   uFocus: { value: new THREE.Vector3(0, 0, 60) }, uRect: { value: new THREE.Vector4(-1480, -1500, 641, 1080) }, uCut: { value: new THREE.Vector4(0, 0, -1, 0) }, uHQ: { value: 0 }, uDet: { value: new THREE.Vector3(0, 0, 1) },
-  uNs: { value: null }, uD: { value: 0 }, uRa: { value: 0 }, uSd: { value: new THREE.Vector3(-350, 620, 415).normalize() }, // noise picture, sunset, rain, where the sun stands
+  uNs: { value: null }, uLM: { value: null }, uLB: { value: new THREE.Vector4(0, 0, 1, 1) }, uMa: { value: 0 }, uCh: { value: 0 }, uD: { value: 0 }, uRa: { value: 0 }, uSd: { value: new THREE.Vector3(-350, 620, 415).normalize() }, // noise picture, sunset, rain, where the sun stands
 
 };
 const VH = `
 attribute float aId; varying float vId; varying vec3 vW;
-uniform float uT,uGrow,uFold; uniform vec3 uFocus,uDet;
+uniform float uT,uGrow,uFold,uRa,uCh; uniform vec3 uFocus,uDet;
 #ifdef INST
  attribute vec3 iCol; attribute float iPh; attribute float aTint;
+ #ifdef CROWD
+  attribute float aSw;
+ #endif
  #ifdef SWING
   attribute float aSw; attribute float iMv;
  #endif
@@ -28,6 +31,14 @@ float foldK(vec2 c){float f=smoothstep(uFocus.z,uFocus.z+7.,distance(c,uFocus.xy
 `;
 const VB = `
 vec3 transformed=vec3(position);
+#ifdef CROWD
+ { float an=atan(instanceMatrix[3].z-2.,instanceMatrix[3].x+513.),wv=pow(max(0.,cos(an-uT*.8)),30.)*(1.-uCh),up=clamp(uCh+wv,0.,1.); // arms fly up when they cheer, and a wave goes round in between
+  if(aSw>8.){ transformed.z+=sin(position.x*3.4-uT*9.+iPh*30.)*.16*min(1.,position.x); transformed.x+=sin(uT*2.4+iPh*40.)*position.y*.16; }
+  else { if(aSw>4.) transformed.y-=.52*(1.-up); transformed.y+=max(0.,sin(uT*(6.+iPh*3.)+iPh*40.))*(.03+.30*uCh)+wv*.34; } }
+#endif
+#ifdef SWAY
+ { float w=smoothstep(1.5,7.,position.y)*(.10+.16*uRa); transformed.x+=sin(uT*1.3+iPh*40.+position.y*.35+position.z)*w; transformed.z+=cos(uT*1.05+iPh*23.+position.x)*w*.7; } // a light wind, stronger in the rain
+#endif
 #ifdef INST
  #ifdef SWING
   if(abs(aSw)>1.) transformed.x+=sign(aSw)*sin(uT*9.+iPh*40.)*iMv*max(0.,1.34-position.y)*.42; else transformed.x+=aSw*sin(uT*9.+iPh*40.)*iMv*max(0.,.75-position.y)*.55;
@@ -68,7 +79,7 @@ const VW = `
  vW=(modelMatrix*q).xyz;}
 `;
 const FH = `
-varying float vId; varying vec3 vW; uniform float uN,uT,uD,uRa; uniform vec4 uRect,uCut; uniform vec3 uSd; uniform sampler2D uNs;
+varying float vId; varying vec3 vW; uniform float uN,uT,uD,uRa; uniform vec4 uRect,uCut; uniform vec3 uSd; uniform sampler2D uNs,uLM; uniform vec4 uLB; uniform float uMa;
 #ifdef WIN
  varying vec4 vWn;
 #endif
@@ -124,7 +135,7 @@ const FC = `
     float fr=bx(f,vec2(wd-.028,.312),vec2(1.-wd+.028,.80),w); float win=bx(f,vec2(wd,.34),vec2(1.-wd,.78),w);
     win*=1.-(1.-smoothstep(.006,.012+w.x,abs(f.x-.5)))*lod; // the bar between the two sliding panes
     float sill=bx(f,vec2(wd-.05,.285),vec2(1.-wd+.05,.315),w);
-    wall=mix(wall,mix(vec3(.97,.96,.93),vec3(.34,.27,.24),step(.62,h1(sd*4.1))),max(fr,sill)*lod*(1.-win)); gl=win; lit=step(.52,h2(id+sd*29.+3.));
+    wall=mix(wall,mix(vec3(.97,.96,.93),vec3(.34,.27,.24),step(.62,h1(sd*4.1))),max(fr,sill)*lod*(1.-win)); gl=win; lit=step(.52,h2(id+sd*29.+3.)); { float k=h1(r*91.+3.); lc*=(.50+.62*k)*mix(.74,1.10,smoothstep(.34,.78,f.y)); if(k>.92) lc=vec3(.40,.60,1.)*(.62+.30*step(.5,fract(uT*1.7+k*40.))*step(.4,fract(uT*.61+k*9.))); } // some rooms dim, some bright, a few lit by a television
    }
    float gm=gl*lod;
    if(gm>.01){
@@ -183,7 +194,7 @@ const FC = `
 #ifndef ROOM
  else { // plain concrete and plaster: roofs, stair huts, boundary walls, the metro line
   vec3 wn0=normalize((vec4(vNormal,0.)*viewMatrix).xyz); vec2 q=abs(wn0.y)>.6?vW.xz:vec2(vW.x*wn0.z-vW.z*wn0.x,vW.y); vec4 n0=texture2D(uNs,q*.027); float lum=dot(diffuseColor.rgb,vec3(.33)); float ok=step(.05,vW.y)*smoothstep(.32,.55,lum);
-  if(wn0.y>.6) diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.80,.77),(smoothstep(.600,.612,n0.r*.6+n0.g*.4)*.55+smoothstep(.575,.587,n0.r*.6+n0.g*.4)*.35)*ok*step(2.,vW.y)); // dried rain on flat roofs, with a clear edge so it never looks like a shadow
+  if(wn0.y>.6) diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.90,.90,.885),(smoothstep(.600,.612,n0.r*.6+n0.g*.4)*.55+smoothstep(.575,.587,n0.r*.6+n0.g*.4)*.35)*ok*step(2.,vW.y)); // dried rain on flat roofs, with a clear edge so it never looks like a shadow
   else { float st=texture2D(uNs,vec2(q.x*.031,q.y*.022)).a; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.60,.59,.57),(smoothstep(.62,.92,st)*.26+smoothstep(1.7,.1,vW.y+(n0.g-.5)*1.6)*.34)*ok); }
   if(uHQ>.5){ float fd=max(fwidth(q.x),fwidth(q.y)); if(fd<.06) diffuseColor.rgb*=.93+.14*texture2D(uNs,q*.6).b; }
  }
@@ -207,12 +218,14 @@ const FO = `
    vec3 N=normalize(vec3(rn.x*.22*pud,1.,rn.y*.22*pud)); float F=.16+.84*pow(1.-clamp(-dot(V,N),0.,1.),3.); wR=sky(reflect(V,N)); alb*=1.-.35*pud; wet*=F; wR+=ri*.20*max(pud,.12); } }
 #endif
  vec3 spec=reflectedLight.directSpecular*.30*(1.-uRa)+reflectedLight.indirectSpecular*.34;
+ vec3 st=vec3(0.); if(uN+uD>.01){ vec2 lp=vW.xz+wn.xz*2.2; vec3 lm=texture2D(uLM,(lp-uLB.xy)*uLB.zw).rgb; float hy=max(vW.y,0.); st=lm*lm*1.05*exp(-hy*.17)*mix(1.,.86,clamp(wn.y,0.,1.))+lm*vec3(1.,.78,.55)*.13*exp(-hy*.055); // light from the lamps, shops and stalls around this spot
+  st+=vec3(.95,.98,1.)*uMa*.60*(1.-smoothstep(74.,132.,distance(vW.xz,vec2(-513.,2.))))*mix(.62,1.,clamp(wn.y,0.,1.)); } // floodlights on match night
  vec3 day=alb*(amb+sc*sh)+spec*(1.-gA);
- day=mix(day,gC*mix(.80,1.06,clamp(sh*1.4,0.,1.))+reflectedLight.directSpecular*.5*(1.-uRa),gA); day+=glow*uD*.55*step(.02,max(glow.r,glow.b));
+ day=mix(day,gC*mix(.80,1.06,clamp(sh*1.4,0.,1.))+reflectedLight.directSpecular*.5*(1.-uRa),gA); day+=alb*st*uD*.45*(1.-gA); day+=glow*uD*.55*step(.02,max(glow.r,glow.b));
  day=day/(1.+max(day-.92,0.)*.6); // roll the brightest whites off gently
- vec3 st=vec3(1.,.60,.30)*.36*exp(-max(vW.y,0.)*.20)*(1.-.35*clamp(wn.y,0.,1.)); // lamp light hanging in the streets
+
  day=mix(day,wR,wet); // the film of water
- vec3 ngt=alb*(vec3(.19,.235,.43)*(.72+.45*sh)*ao+st)*(1.-gA)+spec*.10+glow; ngt=mix(ngt,wR+st*.5,wet);
+ vec3 ngt=alb*(vec3(.180,.225,.41)*(.70+.62*sh)*ao+min(st,vec3(.80,.72,.62)))*(1.-gA)+spec*.10+glow; ngt=ngt/(1.+max(ngt-.62,0.)*.95); ngt=mix(ngt,wR+st*.5,wet);
 #ifdef ROOM
  float sf=.955+.04*wn.y+.03*wn.x-.018*abs(wn.z);
  day=alb*sf; ngt=mix(alb*vec3(1.,.97,.91)*sf*.9,alb,step(4.5,kdR)*step(kdR,5.5));

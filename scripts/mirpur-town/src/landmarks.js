@@ -59,7 +59,7 @@ export function buildLandmarks(g, D, sign, props) {
   for (const [x0, z0, x1, z1] of [[17, -4, 20.5, 12], [-15, 3, -27, 7], [-22, -25, -34, -22], [7, -37, 18, -39.5], [7, -37, 3, -52]]) { const l = Math.hypot(x1 - x0, z1 - z0), r = Math.atan2(-(z1 - z0), x1 - x0), n = Math.round(l / .9); for (let i = 0; i < n; i++) { const t = (i + .5) / n; g.box(x0 + (x1 - x0) * t, 5.7 * (1 - t), z0 + (z1 - z0) * t, .95, .4, 2.4, dk, { r }); } }
   // 3 stadium
   c('stadium'); { const cx = -513, cz = 2, n = 72, T = 7, ang = i => i / n * 6.2832; const ri = [], ro = []; for (let i = 0; i <= n; i++) { ri.push(ray(A.pitch, cx, cz, ang(i)) * 1.03 + 2); ro.push(Math.max(ri[i] + 16, ray(A.stadium, cx, cz, ang(i)))); }
-    const pt = (i, r, y) => [cx + Math.cos(ang(i)) * r, y, cz + Math.sin(ang(i)) * r]; const field = []; for (let i = 0; i < n; i++) { const p = pt(i, ri[i] - .5, 0); field.push([p[0], p[2]]); } g.flat(field, .3, '#a5c97f');
+    D.stand = { ri, ro, n, T }; const pt = (i, r, y) => [cx + Math.cos(ang(i)) * r, y, cz + Math.sin(ang(i)) * r]; const field = []; for (let i = 0; i < n; i++) { const p = pt(i, ri[i] - .5, 0); field.push([p[0], p[2]]); } g.flat(field, .3, '#a5c97f');
     for (let k = 9; k > 0; k--) { const F = []; for (let i = 0; i < n; i++) { const p = pt(i, (ri[i] - 7) * k / 9.5, 0); F.push([p[0], p[2]]); } g.flat(F, .3 + (10 - k) * .02, k % 2 ? '#9cc275' : '#b1d28c', null, .5 + (k % 2) * .004); }
     const rope = []; for (let i = 0; i <= n; i++) { const p = pt(i, ri[i] - 7, 0); rope.push([p[0], p[2]]); } g.ribbon(rope, .7, .56, '#fffdf4');
     g.box(cx + 2, .55, cz, 3.2, .06, 22, '#e2cda0', { r: .42 }); for (const s of [1, -1]) g.box(cx + 2 + s * 9.2 * Math.sin(.42), .6, cz + s * 9.2 * Math.cos(.42), .5, .8, .12, '#7b5b45', { r: .42 });
