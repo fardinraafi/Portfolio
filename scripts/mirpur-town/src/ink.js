@@ -154,11 +154,11 @@ const FC = `
    float dots=0.*step(.90,h2(floor(vec2(p.x*.8,p.y*1.3))))*step(3.,y)*step(y,9.); a*=1.-.3*dots*(1.-smoothstep(.2,.7,fw.x));
    diffuseColor.rgb=a;
   }else if(kd<9.5){ // one real window pane, set behind a real frame: p runs in metres from its corner
-   float r=h1(vWn.z+.37); vec3 V=normalize(vW-cameraPosition); vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); vec3 Tn=normalize(cross(vec3(0.,1.,0.),N));
+   float r=h1(floor(vWn.z+.5)+.37); vec3 V=normalize(vW-cameraPosition); vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); vec3 Tn=normalize(cross(vec3(0.,1.,0.),N));
    float lod=1.-smoothstep(.25,.9,max(fw.x,fw.y)); float cx=p.x/.98; float mu=max(smoothstep(.45-fw.x,.45+fw.x*.3,abs(fract(cx)-.5)),smoothstep(.05+fw.y,.02,abs(p.y-1.12)))*lod;
    vec3 tint=diffuseColor.rgb; vec3 inr=mix(vec3(.20,.29,.36),vec3(.34,.42,.47),r); vec3 lc=mix(vec3(1.,.80,.50),vec3(.86,.93,1.),step(.45,r)); vec3 nin=lc*.9;
    if(uHQ>.5&&lod>.35){ vec3 q=room(vec3(mod(p.x,2.9),p.y+.8,0.),vec3(dot(V,Tn),V.y,max(-dot(V,N),.02)),vec3(2.9,3.1,3.6),r,0.); float bl=step(.62,r)*step(1.2-r*.7,p.y)*(.88+.12*sin(p.y*46.)*(1.-smoothstep(.015,.05,fw.y))); q=mix(q,vec3(.86,.90,.90),bl); inr=mix(inr,q*.46,lod); nin=mix(nin,q*lc*1.2,lod); }
-   float F=.16+.84*pow(1.-clamp(-dot(V,N),0.,1.),4.); vec3 rf=sky(reflect(V,N)); vec3 g=mix(inr*mix(vec3(1.),tint*1.9,.72),rf*mix(vec3(1.),tint*1.7,.55),min(1.,F+.22)); float lit=step(.34,r);
+   float F=.16+.84*pow(1.-clamp(-dot(V,N),0.,1.),4.); vec3 rf=sky(reflect(V,N)); vec3 g=mix(inr*mix(vec3(1.),tint*1.9,.72),rf*mix(vec3(1.),tint*1.7,.55),min(1.,F+.22)); { float k=abs(fract((p.x+p.y*.55)*.34+r*3.)-.5); float sh=smoothstep(.33,.36,k)*(1.-smoothstep(.43,.46,k))+.6*smoothstep(.47,.48,k); g+=vec3(.55,.68,.76)*sh*.16*dot(rf,vec3(.33)); g*=.86+.2*smoothstep(0.,2.2,p.y); } float lit=step(.34,r);
    gA=1.-mu; gC=g; glow=(nin*lit+rf*F*.4)*(1.-mu); diffuseColor.rgb=mix(tint*.6,vec3(.90,.92,.92),mu); gR=.06; gM=0.;
   }else if(kd<10.5){ // brickwork
    vec2 q=vec2(p.x/.36,p.y/.12); q.x+=.5*mod(floor(q.y),2.); vec2 w=fwidth(q); float l=1.-smoothstep(.3,1.1,max(w.x*.6,w.y)); vec2 f=fract(q); float m=1.-bx(f,vec2(.035,.09),vec2(.965,.91),w*.6+.01);

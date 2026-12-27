@@ -4,6 +4,8 @@
 - `prep.py`: turns `osm.txt` into `projects/map/mirpur-10-data.json`
 - `shops.py`: adds the real shop names from `osm.txt` to the data, spelled in Bangla. Run it after `prep.py`
 - `osm-wide.txt.gz` and `wide.py`: the wider map (Mirpur 11 to Kazipara, and west to Rupnagar). `wide.py` joins its roads to the old ones and writes `projects/map/mirpur-10-wide.json`. Run it after `shops.py`. The outline of the model is in both `wide.py` (`OUT`) and `src/world.js`, keep them the same
+- `src/road7.js`: Road 7 in Rupnagar, dressed by hand from street photos, with real shop names. `wide.py` moves its centre line to the middle of the gap between the houses
+- `src/touch.js`: finger gestures on phones
 - `src/campus.js`: BUBT, modelled by hand from photos: buildings, gates, banners, parked vehicles, the students' paths and where feet may go (`T.camp`)
 - `src/`: the 3D town (`world` outline and stations, `town` ground, buildings and signs, `stalls` footpath, `landmarks`, `sim` traffic, trains and aircraft, `inside` coach, cab, station and walking, `pilot` driving and flying, `pack` the dogs, `fx` what helicopters throw, `street` paving and drains, `folk` people, `rides` vehicles, `sound`, `ink` the look (materials, window rooms, glass, contact shade, glow, tilt shift), `details` procedural balconies, AC units and roof clutter, `main` controls). Bundle with `npm i three@0.160.0 esbuild earcut` then
   `npx esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=../../projects/map/mirpur-10.js`

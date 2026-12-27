@@ -77,6 +77,11 @@ for l in L:
     ln=int(l[2]) if l[2].isdigit() else 0;ow='ow' in l[3]
     for P in clip(pts(l[5])): rd.append(dict(t=MAP.get(l[1],l[1]),w=width(l[1],ln,ow),ow=ow or l[1].endswith('_link'),n=nm(l[4]),P=P,jn='jn' in l[3]))
 print('roads',len(rd),'unnamed',miss.most_common(12))
+for r in rd:  # Road 7 in Rupnagar: the map drew it hard against the houses on the north side, so move it to the middle of the gap
+    P=r['P']
+    if P[0][0]<P[-1][0]: P=P[::-1]
+    if r['n']>=0 and names[r['n']][1]=='Road 7' and math.dist(P[0],(-1195,-485))<4:
+        a,b=P[0],P[1];l=math.dist(a,b);u=((b[0]-a[0])/l,(b[1]-a[1])/l);r['P']=[a]+[(a[0]+u[0]*k+u[1]*o,a[1]+u[1]*k-u[0]*o) for k,o in((8,1.5),(30,1.6),(45,1.2),(75,1.1),(100,1.2),(125,1.0),(140,.4))]+P[1:];print('road 7',[(round(x),round(y)) for x,y in r['P']])
 segs=[(i,j) for i,r in enumerate(rd) for j in range(len(r['P'])-1)];cuts=collections.defaultdict(list);G=collections.defaultdict(list)
 for i,j in segs:
     a,b=rd[i]['P'][j],rd[i]['P'][j+1]
@@ -152,7 +157,7 @@ for P,w,t in RS:
 def rdp(P,e):
     if len(P)<3: return P
     d,i=max((segd(*P[i],P[0],P[-1])[0],i) for i in range(1,len(P)-1));return [P[0],P[-1]] if d<e else rdp(P[:i+1],e)[:-1]+rdp(P[i:],e)
-CAMP=[(-1184,-533),(-1181,-564),(-1148,-542),(-1128,-552),(-1122,-535),(-1175,-486),(-1157,-490),(-1196,-452)]  # drawn by hand in src/campus.js (the last one is a plain neighbour)
+CAMP=[(-1184,-533),(-1181,-564),(-1148,-542),(-1175,-486),(-1157,-490),(-1196,-452)]  # drawn by hand in src/campus.js (the last one is a plain neighbour)
 random.seed(77);fine=[];far=[];q=lambda v:int(round(v*2))
 def enc(P):
     o=[];px=py=0
@@ -191,8 +196,13 @@ for y in range(-1540,1141,40):
     x=[v for v in(at(P,y) for P in rl) if v is not None]
     if x: metro.append((sum(x)/len(x),y))
 print('metro',metro[0],metro[-1],len(metro))
-K={k[1]:i for i,k in enumerate(D['kinds'])};shop=[[x,z,K[k],bn,en] for x,z,k,bn,en in [
- (-1211,-486,'Pharmacy','এম মেডিসিন কর্নার','M Medicine Corner'),(-1212,-486,'Department store','সোলেমান জেনারেল স্টোর','Soleman General Store'),(-1218,-485,'Hairdresser','রিলাক্স হেয়ার কাটার','Relux Hair Cutter'),(-1227,-481,'Restaurant','আল মদিনা হোটেল','Al Madina Hotel'),(-1229,-480,'Books','বুক ভিলেজ লাইব্রেরি','Book Village Library'),(-1231,-479,'Dry cleaning','কাদের ড্রাই ক্লিনার্স','Kadir Dry Cleaners'),(-1233,-488,'Cafe','ক্যাফে বারিস্তা','Cafe Barista'),(-1205,-475,'Corner shop','শারমিন জেনারেল স্টোর','Sharmin General Store'),(-1232,-470,'Tea stall','আবুল মোল্লা টি স্টোর','Abul Molla Tea Store'),(-1328,-445,'Corner shop','শাহ জালাল জেনারেল স্টোর','Shah Zalal General Store'),(-1350,-438,'Tea stall','দোয়েল টি স্টোর','Doyel Tea Store'),(-1236,-541,'Dry cleaning','ক্লিন কেয়ার লন্ড্রি','Clean Care Laundry'),(-1225,-545,'Fast food','তূর্য ফাস্টফুড','Turzo Fastfood'),(-1228,-555,'Pharmacy','জিনিল ফার্মেসি','Jinil Pharmacy'),(-1231,-554,'Photocopy','ডিজিটাল প্রেস','Digital Press'),(-1213,-600,'Tailor','সাজ ঘর','Saj Ghor'),(-1206,-584,'Pharmacy','আপন ফার্মেসি','Apon Pharmacy')]]
-areas=[['wood',enc([(-1050,-640),(-1000,-618),(-940,-585),(-900,-556),(-872,-515),(-856,-440),(-866,-385),(-908,-366),(-962,-388),(-1012,-436),(-1030,-470),(-1050,-500),(-1052,-560)])],['pitch',enc([(-1150,-280),(-1069,-300),(-1060,-262),(-1140,-242)])],['play',enc([(-1329,-622),(-1303,-630),(-1296,-606),(-1322,-599)])],['pitch',enc([(-708,-175),(-660,-186),(-650,-130),(-697,-120)])],['grave',enc([(-176,-745),(-90,-765),(-60,-660),(-120,-640),(-160,-660)])]]
+K={k[1]:i for i,k in enumerate(D['kinds'])};kk=lambda k:K.get(k) if k in K else (print('no kind',k) or K['Corner shop']);shop=[[x,z,kk(k),bn,en] for x,z,k,bn,en in [
+ (-1213,-489,'Pharmacy','এম মেডিসিন কর্নার','M Medicine Corner'),(-1216,-500,'Bakery','ভাগ্যকুল সুইটস এন্ড বেকারি','Vaggokul Sweets & Bakery'),(-1212,-508,'Fast food','টেস্টি ট্রিট','Tasty Treat'),(-1217,-512,'Cafe','স্টার কমিক ক্যাফে','Star Comic Cafe'),(-1214,-496,'Hotel','সুপার হোস্টেল','Super Hostel'),
+ (-1205,-473,'Corner shop','শারমিন জেনারেল স্টোর','Sharmin General Store'),(-1202,-455,'Gym','আলফা স্ট্রেংথ জিম','Alpha Strength Gym'),(-1208,-437,'Restaurant','মোল্লার হোটেল','Mollar Hotel'),
+ (-1392,-436,'Restaurant','শিলাস কিচেন','Shila’s Kitchen'),(-1357,-510,'Restaurant','ফুড টাচ','Food Touch'),
+ (-1306,-417,'Restaurant','শখের ঘর','Shokher Ghor'),(-1300,-413,'Fast food','কফি এক্সপ্রেস এন্ড ফাস্ট ফুড','Coffee Express & Fast Food'),(-1267,-426,'Jewellery','ইজালেবেল','IzaLabel'),(-1138,-475,'Restaurant','পাফড রাইস ফ্যাক্টরি','Puffed Rice Factory'),(-1177,-436,'Laundry','হাওলাদার ওয়াশিং প্ল্যান্ট','Howladar Washing Plant'),
+ (-1317,-497,'Clothes','মেড এন্ড নুন ক্রিয়েশনস','Meed & Noon Creations'),(-1286,-524,'Books','আজমীর ফকির বুকস লাইব্রেরি','Azmir Fakir Books Library'),(-1236,-541,'Dry cleaning','ক্লিন কেয়ার লন্ড্রি','Clean Care Laundry'),(-1228,-539,'Corner shop','রূপনগর ভ্যারাইটিজ স্টোর','Rupnagor Varieties Store'),(-1225,-545,'Fast food','তূর্য ফাস্টফুড','Turzo Fastfood'),(-1228,-555,'Pharmacy','জিনিল ফার্মেসি','Jinil Pharmacy'),(-1290,-564,'Computers','ডাটা রিকোভারি স্টেশন','Data Recovery Station'),
+ (-1270,-594,'Shop','মিরপুর জেনারেল হাসপাতাল','Mirpur General Hospital'),(-1270,-582,'Corner shop','তৌফিক্স বার্ডস','Toufiq’s Birds'),(-1220,-598,'Gifts','হলমার্ক গিফট শপ','Hallmark Gift Shop'),(-1206,-584,'Pharmacy','আপন ফার্মেসি','Apon Pharmacy'),(-1213,-600,'Tailor','সাজ ঘর','Saj Ghor'),(-1268,-601,'Fast food','বাইট বাজ','Bite Buzz'),(-1263,-622,'Restaurant','ডোরাস ডেলিক্যাসি','DORA’s Delicacy')]]
+areas=[['water',enc([(-1478,-428),(-1445,-440),(-1364,-464),(-1373,-505),(-1380,-505),(-1377,-470),(-1445,-448),(-1478,-437)])],['wood',enc([(-1050,-640),(-1000,-618),(-940,-585),(-900,-556),(-872,-515),(-856,-440),(-866,-385),(-908,-366),(-962,-388),(-1012,-436),(-1030,-470),(-1050,-500),(-1052,-560)])],['pitch',enc([(-1150,-280),(-1069,-300),(-1060,-262),(-1140,-242)])],['play',enc([(-1329,-622),(-1303,-630),(-1296,-606),(-1322,-599)])],['pitch',enc([(-708,-175),(-660,-186),(-650,-130),(-697,-120)])],['grave',enc([(-176,-745),(-90,-765),(-60,-660),(-120,-640),(-160,-660)])]]
 J=dict(out=[v for p in OUT for v in p],fine=FINE,names=names[len(D['names']):],nodes=enc(nodes[N0:]),edges=edges,b=fine,far=far,metro=enc(metro),shop=shop,areas=areas)
 s=json.dumps(J,ensure_ascii=False,separators=(',',':'));open('../../projects/map/mirpur-10-wide.json','w').write(s);print(len(s),len(gzip.compress(s.encode())))
