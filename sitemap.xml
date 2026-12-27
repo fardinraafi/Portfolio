@@ -212,4 +212,10 @@
     <image:image><image:loc>https://fardinraafi.com/misc_img/og/mirpur-10-v6.jpg</image:loc></image:image>
     <image:image><image:loc>https://fardinraafi.com/misc_img/og/bubt-map-v4.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://fardinraafi.com/projects/myroom</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://fardinraafi.com/misc_img/og/myroom-v1.jpg</image:loc></image:image>
+  </url>
 </urlset>

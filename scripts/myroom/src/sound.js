@@ -1,0 +1,27 @@
+// All sound is made here with Web Audio: a soft lo-fi loop for the speakers and small everyday noises.
+let A, out, muted = false, noise; const later = [];
+export const audio = () => { if (!A) { try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } out = A.createGain(); out.gain.value = muted ? 0 : 1; const c = A.createDynamicsCompressor(); out.connect(c); c.connect(A.destination); noise = A.createBuffer(1, A.sampleRate * 2, A.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } if (A.state === 'suspended') A.resume(); return A; };
+export const mute = v => { muted = v; if (out) out.gain.setTargetAtTime(v ? 0 : 1, A.currentTime, .05); }; export const isMuted = () => muted;
+export const sleep = v => { if (A) v ? A.suspend() : A.resume(); };
+const env = (n, t, a, p, d) => { n.gain.setValueAtTime(.0001, t); n.gain.exponentialRampToValueAtTime(p, t + a); n.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
+export function tone(f, d = .15, v = .1, type = 'sine', when = 0, to, bus) { if (!audio()) return; const t = when || A.currentTime, o = A.createOscillator(), g = A.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d); env(g, t, .006, v, d); o.connect(g); g.connect(bus || out); o.start(t); o.stop(t + d + .1); }
+export function hiss(d = .1, v = .1, f = 1800, q = .8, when = 0, type = 'bandpass', bus, a = .004) { if (!audio()) return; const t = when || A.currentTime, s = A.createBufferSource(), g = A.createGain(), b = A.createBiquadFilter(); s.buffer = noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; env(g, t, a, v, d); s.connect(b); b.connect(g); g.connect(bus || out); s.start(t, Math.random()); s.stop(t + d + a + .1); }
+export const fx = {
+  click: () => { hiss(.03, .16, 2600, 1.2); tone(180, .03, .06, 'square'); }, tap: () => tone(420, .06, .05, 'triangle'), pop: () => tone(300, .1, .1, 'sine', 0, 700), wood: () => { tone(150, .1, .22, 'triangle', 0, 90); hiss(.05, .08, 700); }, knock: () => { [0, .16, .34].forEach(d => setTimeout(fx.wood, d * 1000)); },
+  cloth: () => hiss(.4, .07, 1100, .5, 0, 'bandpass', 0, .12), slide: () => hiss(.5, .1, 520, .7, 0, 'bandpass', 0, .15), plop: () => { tone(500, .09, .1, 'sine', 0, 240); setTimeout(() => tone(620, .08, .06, 'sine', 0, 300), 90); }, glass: () => { tone(2100, .5, .05); tone(3150, .4, .03); }, chime: () => [659, 784, 988].forEach((f, i) => setTimeout(() => tone(f, .5, .06, 'triangle'), i * 90)), squeak: () => tone(820, .16, .03, 'sawtooth', 0, 1150), alarm: () => { for (let i = 0; i < 8; i++) setTimeout(() => tone(1500, .05, .06, 'square'), i * 95); }, zap: () => hiss(.28, .12, 3000, .3), tick: () => hiss(.02, .03, 3600, 3), type: () => hiss(.025, .1, 2100 + Math.random() * 900, 1.5), car: () => tone(90, .7, .1, 'sawtooth', 0, 210), bell: () => { tone(1318, 1, .06); tone(1976, .8, .025); },
+  train: () => { if (!audio()) return; hiss(5, .13, 260, .4, 0, 'lowpass', 0, 2.2); hiss(4, .02, 2400, .6, 0, 'bandpass', 0, 2.4); }
+};
+// the lo-fi loop: warm chords, a lazy beat, a little dust
+let play = null; export let beat = { t: 0 };
+export function music(on) {
+  if (!on) { if (play) { play.g.gain.setTargetAtTime(.0001, A.currentTime, .15); const p = play; clearInterval(p.id); setTimeout(() => { try { p.d.stop(); p.g.disconnect(); } catch (e) { } }, 900); play = null; } return; }
+  if (play || !audio()) return; const g = A.createGain(), lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1900; g.gain.value = .0001; g.gain.setTargetAtTime(.75, A.currentTime, .4); lp.connect(g); g.connect(out);
+  const d = A.createBufferSource(), dg = A.createGain(), db = A.createBiquadFilter(); d.buffer = noise; d.loop = true; db.type = 'highpass'; db.frequency.value = 5200; dg.gain.value = .0045; d.connect(db); db.connect(dg); dg.connect(g); d.start();
+  const S = 60 / 74 / 4, m = n => 440 * Math.pow(2, (n - 69) / 12), CH = [[50, 57, 60, 64, 65], [43, 53, 59, 62, 64], [48, 55, 59, 64, 67], [45, 55, 60, 64, 67], [41, 53, 57, 60, 64], [40, 52, 55, 59, 62], [50, 57, 60, 64, 65], [43, 53, 57, 59, 64]], ME = [76, 0, 0, 74, 0, 72, 0, 0, 0, 0, 69, 0, 72, 0, 0, 0]; let n = 0, t = A.currentTime + .1;
+  const ep = (f, at, len, v) => { for (const [k, a] of [[1, 1], [2, .22], [3, .07]]) { const o = A.createOscillator(), q = A.createGain(); o.type = 'sine'; o.frequency.value = f * k; o.detune.value = Math.sin(n) * 6; env(q, at, .012, v * a, len); o.connect(q); q.connect(lp); o.start(at); o.stop(at + len + .1); } };
+  const step = () => { while (t < A.currentTime + .35) { const s = n % 16, bar = Math.floor(n / 16), c = CH[bar % 8], sw = s % 2 ? S * .3 : 0, at = t + sw;
+    if (s === 0 || s === 10) c.slice(1).forEach((k, i) => ep(m(k), at + i * .014, s ? 1.1 : 1.9, s ? .035 : .055)); if (s === 0 || s === 7) tone(m(c[0]), .5, .16, 'triangle', at, 0, lp); if (s === 0 || s === 7 || s === 10) { tone(120, .16, .34, 'sine', at, 46, g); } if (s === 4 || s === 12) hiss(.13, .11, 1700, .6, at, 'bandpass', lp); if (s % 2 === 0) hiss(.03, s % 4 ? .022 : .035, 7000, .8, at, 'highpass', g);
+    if (bar % 4 > 1 && ME[s] && (bar * 7 + s) % 5) ep(m(ME[s] + (bar % 8 > 5 ? -2 : 0)), at, .7, .035); if (s % 4 === 0) later.push(at); t += S; n++; } while (later.length && later[0] < A.currentTime) { later.shift(); beat.t = performance.now(); } };
+  step(); play = { g, d, id: setInterval(step, 90) };
+}
+export const playing = () => !!play;
