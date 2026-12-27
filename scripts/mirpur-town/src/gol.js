@@ -192,5 +192,5 @@ export function buildGol(T, D, scene, { inst, place, lite }) {
   // the red double-decker and a tired blue bus waiting for passengers, a row of rickshaws
   out.g = g; out.big = big; out.art = art;
   // the ten faces are placed by faces.js, which also adds what they stand on
-  out.done = () => { T.cut(g, 48, 48); T.tris += g.x.length / 3; const m = signMesh(big, 2048, 1024, 104), A = art.filter(q => /^art/.test(q.t)), B = art.filter(q => /^wall/.test(q.t)), a = new THREE.Group(); a.add(signMesh(A, 2048, lite ? 1024 : 2048, lite ? 200 : 226)); if (B.length) a.add(signMesh(B, 2048, 1024, lite ? 300 : 500)); scene.add(m, a); out.tick.push((t, d) => { m.visible = d < 1500; a.visible = d < 1700; }); };
+  out.done = () => { T.cut(g, 132, 132, 330); T.tris += g.x.length / 3; const m = signMesh(big, 2048, 1024, 104), A = art.filter(q => /^art/.test(q.t)), B = art.filter(q => /^wall/.test(q.t)), a = new THREE.Group(); a.add(signMesh(A, 2048, lite ? 1024 : 2048, lite ? 200 : 226)); if (B.length) a.add(signMesh(B, 2048, 1024, lite ? 300 : 500)); scene.add(m, a); out.tick.push((t, d) => { m.visible = d < 1500; a.visible = d < 1700; }); };
 }
