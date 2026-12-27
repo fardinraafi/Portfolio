@@ -1,7 +1,7 @@
 // Things that move. Forward is +x, wheels on y = 0, metres. tint = 1 parts take the per-vehicle colour.
 import { Geo } from './geo.js';
 import { FOLK, head } from './folk.js';
-import { RIDES } from './rides.js';
+import { RIDES, LOWR } from './rides.js';
 const T = '#2b2a33', G = '#b4d0dc', W = '#ffffff';
 const wheel = (g, x, z, r, w = .22) => { g.tint = 0; g.cyl(x, r, z - w / 2, r, r, w, 9, T, { axis: 'z', capCol: '#8d8c94' }); };
 function body(g, l, w, y, h, c, o) { g.tint = 1; g.box(0, y, 0, l, h, w, c || W, o); g.tint = 0; }
@@ -44,11 +44,10 @@ export const M = {
 };
 RIDES.head = head; for (const k in RIDES) if (k !== 'head') M[k] = RIDES[k]; for (const k in FOLK) M[k] = () => { const g = new Geo(); FOLK[k](g); g.tint = g.swing = 0; return g; }; // the detailed versions take over
 // far away nobody can tell: a few boxes stand in for the full model
-const B2 = (l, w, y, h, cy, ch, cl, cx = 0, top) => () => { const g = new Geo(); g.tint = 1; g.box(0, y, 0, l, h, w, W); g.tint = 0; g.box(cx, cy, 0, cl, ch, w * .92, G); if (top) { g.tint = 1; g.box(cx, cy + ch, 0, cl, .1, w * .94, W); } return g; };
 export const LOW = {
   palm() { return M.palm(); }, pole() { const g = new Geo(); g.box(0, 0, 0, .22, 8.2, .22, '#a7a29a', { tx: .7, tz: .7 }); g.box(0, 7.2, 0, .12, .12, 1.7, '#8d877f'); return g; },
-  car: B2(4.2, 1.72, .2, .74, .94, .58, 2.1, -.25, 1), micro: B2(4.6, 1.75, .2, .9, 1.1, .68, 4, -.1, 1), cng: B2(2.5, 1.32, .2, .75, .95, .7, 1.9, -.2, 1), auto: B2(2.6, 1.1, .3, .4, .7, 1, 1.9, -.2, 1), bus: B2(9.6, 2.42, .3, 1.15, 1.45, .92, 9.5, 0, 1), truck: B2(6.4, 2.1, .4, 1.4, 1.35, .6, 1.4, 2.5), amb: B2(4.9, 1.8, .2, 1.05, 1.25, .9, 4.2, -.2, 1),
-  rick() { const g = new Geo(); g.box(.2, .3, 0, 2.2, .3, .8, '#4a4754'); g.tint = 1; g.box(-.7, .7, 0, 1, 1.35, 1, W, { tx: .8 }); g.tint = 0; g.box(.7, .5, 0, .4, 1.3, .4, '#e8e2d2'); return g; },
+  ...LOWR,
+  rick() { const g = new Geo(); g.box(.2, .3, 0, 2.2, .3, .8, '#4a4754'); g.tint = 1; g.blob(-.62, 1.35, 0, .6, .72, .56, W, 0, 1); g.tint = 0; g.box(-.62, .5, 0, .8, .5, .9, '#c8324a'); g.box(.6, .8, 0, .36, .95, .36, '#dfe7d6', { tx: .6, tz: .7 }); for (const [x, z] of [[1.35, 0], [-.6, .6], [-.6, -.6]]) g.cyl(x, .42, z - .03, .42, .42, .06, 9, '#2b2830', { axis: 'z', capCol: '#77747e' }); return g; },
   moto() { const g = new Geo(); g.tint = 1; g.box(0, .15, 0, 1.6, .55, .3, W); g.tint = 0; g.box(-.2, .7, 0, .4, .95, .4, '#4a6d8c'); return g; },
   person() { const g = new Geo(); g.box(0, 0, 0, .34, .78, .34, '#4d5570'); g.tint = 1; g.box(0, .74, 0, .46, .72, .5, W, { tx: .6, tz: .6 }); g.tint = 0; g.box(0, 1.44, 0, .28, .36, .28, '#3a2a2a'); return g; },
   woman() { const g = new Geo(); g.tint = 1; g.box(0, 0, 0, .58, 1.4, .58, W, { tx: .5, tz: .5 }); g.box(-.02, 1.4, 0, .32, .36, .32, '#f0f0f0'); g.tint = 0; return g; },

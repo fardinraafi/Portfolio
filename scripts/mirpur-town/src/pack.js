@@ -1,6 +1,7 @@
 // The dogs of Mirpur 10. Nine live here all the time; thirty more, each with a title, come out for Kutta Khoj.
 // They walk, run, sniff, sleep, eat, chase each other and spin after their own tails. A mother leads two pups.
 import * as THREE from 'three';
+import { shade } from './shade.js';
 import { Geo } from './geo.js';
 import { inst, place } from './town.js';
 const r01 = Math.random, wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -66,7 +67,7 @@ const foodGeo = () => { const g = new Geo(); g.bev = .02; g.box(0, 0, 0, .78, .0
 export class Pack {
   constructor(scene, sim, list, game) { this.sim = sim; this.game = game; const n = list.length, geo = dogGeo(); this.big = 2;
     this.po = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); this.po.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('iPo', this.po); const ac = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); geo.setAttribute('iAc', ac);
-    this.m = inst(geo, n, scene, { defs: { INST: 1, DOG: 1, CLIPR: 1 }, dyn: 1 }); this.L = []; const c = new THREE.Color();
+    this.m = inst(geo, n, scene, { defs: { INST: 1, DOG: 1, CLIPR: 1 }, dyn: 1 }); shade(this.m, { INST: 1, DOG: 1, CLIPR: 1 }, scene); this.L = []; const c = new THREE.Color();
     list.forEach((q, i) => { c.set(q[2]); geo.attributes.iCol.setXYZ(i, c.r, c.g, c.b); ac.array[i] = q[4] || 0; this.L.push({ kind: game ? 'g' : 'd', i, id: i, n: q, role: q[3], acts: DOING, home: game ? null : HOME[i], sc: q[3] === 'pup' ? .56 : q[0] === 'মহামান্য মোটু' ? 1.12 : 1, x: 0, z: 0, h: 0, st: 1, sp: 1.25, trip: 0, ph: r01() * 6, am: 0, hd: 0, ly: 0, bk: 0, ox: 0, oz: 0, oy: 0, tr: [], gone: 0, jt: 0 }); });
     let boss = null, k = 0; for (const p of this.L) { if (p.role === 'lead' || p.role === 'mum') { boss = p; k = 0; } else if (p.role === 'tail' || p.role === 'pup') { p.boss = game ? boss : this.L.find(q => q.role === 'lead'); p.k = ++k; } }
     const eaters = this.L.filter(p => p.role === 'eat'); eaters.forEach((p, i) => { p.food = i; }); this.fm = inst(foodGeo(), Math.max(1, eaters.length), scene, { defs: { INST: 1, CLIPR: 1 }, dyn: 1 }); this.fm.count = eaters.length; this.scatter(); }

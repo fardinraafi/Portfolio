@@ -6,7 +6,7 @@
 @font-face{font-family:"Hind Siliguri";font-weight:600;font-display:swap;src:url(/fonts/hind-siliguri-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122}
 @font-face{font-family:"Hind Siliguri";font-weight:700;font-display:swap;src:url(/fonts/hind-siliguri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122}
 @font-face{font-family:Galada;font-weight:400;font-display:swap;src:url(/fonts/galada-bengali-400-normal.woff2) format("woff2");unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
-:root{--paper:#fffdf6;--desk:#f3ecdc;--ink:#26262e;--soft:#66646f;--line:#26262e;--hair:rgba(38,38,46,.14);--red:#c23a31;--green:#1c7a5c;--gold:#f6cb4f;--sh:0 2px 0 rgba(38,38,46,.9);color-scheme:light}
+:root{--paper:#fffdf6;--desk:#dbe9f1;--ink:#26262e;--soft:#66646f;--line:#26262e;--hair:rgba(38,38,46,.14);--red:#c23a31;--green:#1c7a5c;--gold:#f6cb4f;--sh:0 2px 0 rgba(38,38,46,.9);color-scheme:light}
 .night{--paper:#1d2340;--desk:#171c36;--ink:#eef0ff;--soft:#b3bae0;--line:#5a66a0;--hair:rgba(180,190,240,.22);--red:#ff8f7f;--green:#7fd9b3;--sh:none;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.6 "Hind Siliguri",system-ui,sans-serif;transition:background-color .5s}
@@ -187,3 +187,10 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;padding:5
 @media (max-width:900px){#todo{left:0;right:0;bottom:78px;width:auto;padding:10px 0 12px;border-radius:0;background:none;box-shadow:none}#todo h2{display:inline-block;margin:0 0 8px 12px;padding:6px 48px 4px 14px;border-radius:10px;background:var(--paper);font-size:16px;box-shadow:0 6px 18px rgba(38,38,46,.14)}#todo #td-x{right:auto;left:0;top:7px;position:relative;display:inline-grid;margin-left:-44px;vertical-align:top;width:40px;height:36px;top:0}
 #todo>div{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 12px 6px;scrollbar-width:none}#todo>div::-webkit-scrollbar{display:none}#todo div button{flex:0 0 142px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-height:92px;padding:12px 12px 9px;border-radius:14px;background:var(--paper);font-size:15.500px;scroll-snap-align:start;scroll-margin-left:12px;box-shadow:0 6px 18px rgba(38,38,46,.14)}#todo div svg{width:26px;height:26px}.todo .kk-btn{display:none}.todo #nav{top:42%}}
 @media (max-height:520px) and (orientation:landscape){#todo div button{min-height:64px}.todo #nav{display:none}}
+
+/* time of day and rain */
+#b-day i{display:none}#b-day[data-t="0"] .t0,#b-day[data-t="1"] .t1,#b-day[data-t="2"] .t2{display:grid;place-items:center}#b-rain[aria-pressed=true],#n-rain[aria-pressed=true]{background:#2a6f9e;color:#fff}
+#n-rain{display:none!important}@media (max-width:900px){#b-rain{display:none}#n-rain{display:grid!important}}
+.dusk{--desk:#f1cfa8}.rain{--desk:#cdd3d8}.night.rain{--desk:#171c36}
+.kk-pop.hit{color:#fffdf6;background:#c23a31;padding:3px 12px 1px;border-radius:9px;text-shadow:none;font-size:19px}
+#top .sub,#top #live{text-shadow:0 0 5px var(--paper),0 0 5px var(--paper),0 0 12px var(--paper)}#top #live{color:var(--ink)}

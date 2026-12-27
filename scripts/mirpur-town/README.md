@@ -9,6 +9,7 @@
 - `src/campus.js`: BUBT, modelled by hand from photos: buildings, gates, banners, parked vehicles, the students' paths and where feet may go (`T.camp`)
 - `src/`: the 3D town (`world` outline and stations, `town` ground, buildings and signs, `stalls` footpath, `landmarks`, `sim` traffic, trains and aircraft, `inside` coach, cab, station and walking, `pilot` driving and flying, `pack` the dogs, `fx` what helicopters throw, `street` paving and drains, `folk` people, `rides` vehicles, `sound`, `ink` the look (materials, window rooms, glass, contact shade, glow, tilt shift), `details` procedural balconies, AC units and roof clutter, `main` controls). Bundle with `npm i three@0.160.0 esbuild earcut` then
   `npx esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=../../projects/map/mirpur-10.js`
+- `src/sky.js`: noise picture, sky, clouds, sunset, rain, umbrellas. `src/shade.js`: hard shadows of everything that moves. `src/ink.js`: all surface shaders, wall stains, wet ground, puddle mirrors
 - `page.py`: stories, sources and SEO, writes `projects/map/mirpur-10.html`. Bump `ver.txt` whenever the JS, CSS or data changes
 - `projects/map/mirpur-10.css` is edited directly
 
