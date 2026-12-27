@@ -12,15 +12,16 @@ import { CARDS } from './cards.js';
 const $ = s => document.querySelector(s), V3 = (...a) => new T.Vector3(...a), { W, L, H } = ROOM, inFrame = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-if (inFrame) { document.documentElement.classList.add('inframe'); $('#load').innerHTML = '<p class="deep">You are in my room, looking at my monitor, which shows my room. Let us stop there.</p>'; } else start().catch(e => { console.error(e); $('#load').innerHTML = '<p class="deep">The room could not open on this device. It needs WebGL, please try another browser.</p>'; });
+if (inFrame) { document.documentElement.classList.add('inframe'); $('#load').innerHTML = '<p class="deep">You are in my room, looking at my monitor, which shows my room. Let us stop there.</p>'; } else start().catch(e => { console.error(e); const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (x) { return false; } })(); $('#load').innerHTML = gl ? '<p class="deep">The room did not load fully. Check the connection and <a href="">try again</a>.</p>' : '<p class="deep">This browser has no 3D graphics (WebGL), so the room cannot open here. Please try another browser.</p><p><a href="/projects">Back to projects</a></p>'; });
 
 async function start() {
-  const canvas = $('#c'), R = new T.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });  R.info.autoReset = false;
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .08, 420), q = '?v=' + document.documentElement.dataset.v;
+  const q = '?v=' + document.documentElement.dataset.v;
   const bar = $('#bar'), prog = v => bar.style.transform = `scaleX(${v})`;
   const img = src => new Promise((y, n) => { const i = new Image(); i.onload = () => y(i); i.onerror = n; i.src = src; });
   const data = (async () => { const r = await fetch('/projects/myroom-data.bin' + q), n = +r.headers.get('content-length') || 1.7e6; if (!r.ok) throw Error('data'); if (!r.body) return new Uint8Array(await r.arrayBuffer()); const rd = r.body.getReader(), a = []; let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; a.push(value); got += value.length; prog(Math.min(.9, got / n * .9)); } const o = new Uint8Array(got); let k = 0; for (const c of a) { o.set(c, k); k += c.length; } return o; })();
   const [raw, photos, l0, l1, l2, l3, shot] = await Promise.all([data, img('/projects/myroom-photos.webp' + q), ...[0, 1, 2, 3].map(i => img(`/projects/myroom-light${i}.webp${q}`)), img('/projects/myroom-screen.webp').catch(() => null), document.fonts ? Promise.race([Promise.all(['600 20px "DM Sans"', '700 20px "DM Sans"', '600 20px "Clash Display"'].map(f => document.fonts.load(f).catch(() => 0))), new Promise(r => setTimeout(r, 1500))]) : 0]);
+  const canvas = $('#c'), R = new T.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });  R.info.autoReset = false;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .08, 420);
   prog(.95); await new Promise(r => setTimeout(r, 20));
   const bin = raw[0] === 31 && raw[1] === 139 ? gunzipSync(raw) : raw, buf = bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length), jl = new DataView(buf).getUint32(0, true), meta = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, jl))), B0 = 4 + jl;
 

@@ -1,6 +1,6 @@
 """Writes projects/myroom.html. Bump VER whenever the script, styles, data or light change."""
 import json, os
-VER = '1'; U = 'https://fardinraafi.com/projects/myroom'; IMG = 'https://fardinraafi.com/misc_img/og/myroom-v1.jpg'
+VER = '2'; U = 'https://fardinraafi.com/projects/myroom'; IMG = 'https://fardinraafi.com/misc_img/og/myroom-v1.jpg'
 T = 'My Room in 3D: walk into where I work | Fardin Raafi'; D = 'My real room in Dhaka, rebuilt in 3D from phone photos. Turn on the fan, feed the fish, flip TV channels, watch the metro from the window and use my computer.'
 ld = {'@context': 'https://schema.org', '@graph': [
     {'@id': 'https://fardinraafi.com/#website', '@type': 'WebSite', 'url': 'https://fardinraafi.com/', 'name': 'Fardin Rahman Khan Raafi'},
