@@ -334,6 +334,10 @@
       "destination": "/api/admin?__r=gh"
     },
     {
+      "source": "/api/notes",
+      "destination": "/api/admin?__r=notes"
+    },
+    {
       "source": "/api/track",
       "destination": "/api/admin?__r=track"
     }

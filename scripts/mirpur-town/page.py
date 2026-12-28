@@ -319,6 +319,7 @@ H=f'''<!DOCTYPE html>
 </div>
 <p id="say" role="status"></p>
 <p id="talk" hidden role="status"></p>
+<a id="psst" href="/projects/myroom" hidden>Psst.. Come in!</a>
 <div id="fare" hidden role="status"><svg id="fare-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 20l7-4 7 4z"/></svg><span id="fare-t"></span><i id="fare-c" hidden></i><b id="fare-m">৳০</b><p id="fare-k" hidden></p></div>
 <div id="play" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="pl-h"><div>
 <div class="pl-top"><h2 id="pl-h">{two('আজ কোনটা চালাবেন?','What will you drive?')}</h2><button type="button" class="ic" id="pl-x" {al('বন্ধ করুন','Close')}>{I['x']}</button></div>

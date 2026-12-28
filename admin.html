@@ -513,6 +513,10 @@ VIEWS.wall = async (m) => {
         if (!all.length) $('wl').outerHTML = window.UI ? UI.empty('🎨', 'No marks yet', 'When visitors draw on the wall, their marks appear here.', { label: 'Open the wall', href: '/visitors' }) : '<p class="mut">No marks yet.</p>';
         $('wm').hidden = !d.more;
     };
+    // the sticky notes on the wall of My Room
+    m.insertAdjacentHTML('beforeend', head('Sticky notes in My Room', '<a class="btn ghost sm" href="/projects/myroom#notes" target="_blank">Open the room ↗</a>') + '<div class="card" id="rn"><p class="mut">Loading…</p></div>');
+    fetch('/api/notes').then(r => r.json()).then(d => { const l = d.notes || []; $('rn').innerHTML = l.length ? '<table><thead><tr><th>Note</th><th>From</th><th>When</th><th><span class="sr">Actions</span></th></tr></thead><tbody>' + l.map(x => `<tr><td>${esc(x.msg)}</td><td>${esc(x.name || 'No name')}</td><td>${fmt(x.t)}</td><td class="r"><button class="btn ghost sm" data-note="${esc(x.id)}">Delete</button></td></tr>`).join('') + '</tbody></table>' : '<p class="mut">No notes yet.</p>'; }).catch(() => { $('rn').innerHTML = '<p class="mut">The notes did not load.</p>'; });
+    $('rn').onclick = async e => { const id = e.target.dataset.note; if (!id || !(await UIc('Take this note off the wall? It disappears for everyone.', { title: 'Delete note?', ok: 'Delete', danger: true }))) return; await api('/api/notes?id=' + encodeURIComponent(id), { method: 'DELETE' }); e.target.closest('tr').remove(); toast('Note deleted', { type: 'ok' }); };
     $('wm').onclick = () => { page++; load(); };
     $('wl').onclick = async e => {
         const id = e.target.dataset.del; if (!id) return;

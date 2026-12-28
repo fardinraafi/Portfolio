@@ -17,4 +17,7 @@ export const P = {
 };
 export const ROOM = { W: 3.75, L: 4.4, H: 2.95 };
 export const WIN = { x0: 1.5, x1: 3.2, y0: 1.0, y1: 2.25 };
+// things the model, the light and the page all need to agree on: how far the aquarium table moved, the wall lamp, and the ring light you can fly through
+export const TZ = .8, SCZ = 2.66, RING = { x: .8, y: 1.52, z: 1.45, a: .3, r: .2 };
+export const SHELF = { x: 3.553, z: .4, s: 1.12 };
 export const LIGHTS = ['tube', 'bulb', 'sconce', 'ring', 'lamp', 'tank', 'monitor', 'tv', 'sky', 'study', 'laptop', 'sun'];

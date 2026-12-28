@@ -1,7 +1,7 @@
 // Turns the model into what the page loads: projects/myroom-data.bin (gzipped geometry) and myroom-light.webp (baked light).
 // node build.mjs [rays] [direct samples]   needs three, the compiled bake.c and python with opencv
 import fs from 'fs'; import { execFileSync } from 'child_process'; import zlib from 'zlib';
-import { parts, tris, samples, rects, hits, nodes, movs, surfs, blocks, uvScale } from './src/kit.mjs'; import { KEYS } from './src/model.mjs'; import { WIN, ROOM, LIGHTS } from './src/atlas.js';
+import { parts, tris, samples, rects, hits, nodes, movs, surfs, blocks, uvScale } from './src/kit.mjs'; import { KEYS } from './src/model.mjs'; import { WIN, ROOM, LIGHTS, TZ, SCZ, RING, SHELF } from './src/atlas.js';
 const WORK = process.env.WORK || '/tmp/myroom', OUT = process.env.OUT || new URL('../../projects/', import.meta.url).pathname, RAYS = process.argv[2] || '8', DIR = process.argv[3] || '4'; fs.mkdirSync(WORK, { recursive: true });
 // pack the light rectangles
 const AW = 1536; const sorted = [...rects].sort((a, b) => b.m - a.m); let x = 0, y = 0, rowH = 0;
@@ -14,11 +14,11 @@ for (let z = 0; z < PG[2]; z++) for (let y = 0; y < PG[1]; y++) for (let x = 0; 
 // where the light comes from. [group, type(0 rect,1 ball,2 sun), o, u, v, radius]
 const q = (g, o, u, v) => [g, 0, ...o, ...u, ...v, 0], b = (g, c, r) => [g, 1, ...c, 0, 0, 0, 0, 0, 0, r], Ls = [];
 Ls.push(q(0, [1.1, 2.335, .083], [1.2, 0, 0], [0, .05, 0]), q(0, [1.1, 2.388, .083], [1.2, 0, 0], [0, 0, -.03]), q(0, [1.1, 2.332, .053], [1.2, 0, 0], [0, 0, .03]));
-Ls.push(b(1, [.125, 2.42, 2.62], .037)); for (const s of [-1, 1]) Ls.push(b(2, [ROOM.W - .1, 2.42, 2.1 + s * .1], .05));
-{ const a = Math.PI / 2 - .25, n = [Math.sin(a), 0, Math.cos(a)], r = [Math.cos(a), 0, -Math.sin(a)]; for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3, c = [.42 + n[0] * .05 + r[0] * Math.cos(t) * .155, 1.47 + Math.sin(t) * .155, 1.55 + n[2] * .05 + r[2] * Math.cos(t) * .155]; Ls.push(q(3, [c[0] - r[0] * .03, c[1] - .03, c[2] - r[2] * .03], [r[0] * .06, 0, r[2] * .06], [0, .06, 0])); } }
-Ls.push(b(4, [3.6, 1.015, 1.24], .038)); Ls.push(q(5, [3.53, .717 + .288, 1.1], [0, 0, -.34], [.04, 0, 0])); Ls.push(b(5, [3.44, .9, .85], .02), b(5, [3.44, .9, 1.02], .02));
+Ls.push(b(1, [.125, 2.42, 2.62], .037)); for (const s of [-1, 1]) Ls.push(b(2, [ROOM.W - .1, 2.42, SCZ + s * .1], .05));
+{ const a = RING.a, n = [Math.sin(a), 0, Math.cos(a)], r = [Math.cos(a), 0, -Math.sin(a)]; for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3, c = [RING.x + n[0] * .05 + r[0] * Math.cos(t) * RING.r, RING.y + Math.sin(t) * RING.r, RING.z + n[2] * .05 + r[2] * Math.cos(t) * RING.r]; Ls.push(q(3, [c[0] - r[0] * .03, c[1] - .03, c[2] - r[2] * .03], [r[0] * .06, 0, r[2] * .06], [0, .06, 0])); } }
+Ls.push(b(4, [3.6, 1.015, 1.24 + TZ], .038)); Ls.push(q(5, [3.53, .717 + .288, 1.1 + TZ], [0, 0, -.34], [.04, 0, 0])); Ls.push(b(5, [3.44, .9, .85 + TZ], .02), b(5, [3.44, .9, 1.02 + TZ], .02));
 Ls.push(q(6, [1.9, .93, .19], [.6, 0, 0], [0, .338, 0])); Ls.push(q(7, [1.085, 1.44, .062], [.95, 0, 0], [0, .535, 0]));
-Ls.push(q(8, [WIN.x1, WIN.y0, ROOM.L + .16], [WIN.x0 - WIN.x1, 0, 0], [0, WIN.y1 - WIN.y0, 0])); Ls.push(q(9, [3.33, 1.817, .24], [.06, 0, 0], [0, 0, .06].map(v => -v)).map((v, i) => i === 10 ? .06 : v)); { const l = Ls[Ls.length - 1]; if (l[5] * l[10] < 0) l[10] *= -1; }
+Ls.push(q(8, [WIN.x1, WIN.y0, ROOM.L + .16], [WIN.x0 - WIN.x1, 0, 0], [0, WIN.y1 - WIN.y0, 0])); { const s = SHELF.s, lx = .125, lz = .02, X = SHELF.x - lz * s, Z = SHELF.z + lx * s, l = q(9, [X - .03, (1.6 + .2175) * s, Z - .03], [.06, 0, 0], [0, 0, .06]); Ls.push(l); }
 { const c = Math.cos(.28), s = Math.sin(.28), px = 1.68 - .118 * s, pz = .35 - .118 * c; Ls.push(q(10, [px - .165 * c + .02 * s, .81, pz + .165 * s + .02 * c], [.33 * c, 0, -.33 * s], [0, .2, 0])); }
 Ls.push([11, 2, .18, .62, .76, 0, 0, 0, 0, 0, 0, 0]);
 const f32 = a => Buffer.from(new Float32Array(a).buffer), head = Buffer.from(new Int32Array([tris.length, all.length, Ls.length]).buffer);
