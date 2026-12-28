@@ -1,7 +1,7 @@
 """Writes projects/myroom.html. Bump VER whenever the script, styles, data or light change."""
 import json, os
-VER = '3'; U = 'https://fardinraafi.com/projects/myroom'; IMG = 'https://fardinraafi.com/misc_img/og/myroom-v2.jpg'
-T = 'My Room in 3D: walk into where I work | Fardin Raafi'; D = 'My real room in Dhaka, rebuilt in 3D from phone photos. Walk around in it, move the chair, drive the toy car, bat on the TV, feed the fish and use my computer.'
+VER = '4'; U = 'https://fardinraafi.com/projects/myroom'; IMG = 'https://fardinraafi.com/misc_img/og/myroom-v3.jpg'
+T = 'My Room in 3D: walk into where I work | Fardin Raafi'; D = 'My real room in Dhaka, rebuilt in 3D from phone photos. Drive a toy car up the walls, fly a jet at mosquitoes, pull my lanyards, stack the pillows and use my computer.'
 ld = {'@context': 'https://schema.org', '@graph': [
     {'@id': 'https://fardinraafi.com/#website', '@type': 'WebSite', 'url': 'https://fardinraafi.com/', 'name': 'Fardin Rahman Khan Raafi'},
     {'@id': 'https://fardinraafi.com/#person', '@type': 'Person', 'name': 'Fardin Rahman Khan Raafi', 'url': 'https://fardinraafi.com/'},
@@ -24,14 +24,15 @@ H = f'''<!DOCTYPE html>
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Fardin Rahman Khan Raafi">
 <meta property="og:url" content="{U}">
 <meta property="og:title" content="Come into my room (it is in 3D)">
-<meta property="og:description" content="Walk in, move the chair, throw a pillow, drive the toy car, bat on the TV. Everything can be touched.">
+<meta property="og:description" content="Drive a toy car up the walls, fly a jet at mosquitoes, pull the lanyards, throw a pillow. Everything can be touched.">
 <meta property="og:image" content="{IMG}"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:alt" content="A 3D model of Fardin Raafi's room: the desk with a glowing monitor, a car poster, a bookshelf, an aquarium and warm lamps">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fardin_raafi">
 <meta name="twitter:title" content="Come into my room (it is in 3D)">
-<meta name="twitter:description" content="Walk in, move the chair, throw a pillow, drive the toy car, bat on the TV.">
+<meta name="twitter:description" content="Drive a toy car up the walls, fly a jet at mosquitoes, pull the lanyards, throw a pillow.">
 <meta name="twitter:image" content="{IMG}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preload" as="fetch" crossorigin href="/projects/myroom-data.bin?v={VER}">
+<link rel="preload" as="image" type="image/webp" href="/projects/myroom-loading.webp" fetchpriority="high">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=2">
 <link rel="stylesheet" href="/projects/myroom.css?v={VER}">
@@ -52,9 +53,13 @@ H = f'''<!DOCTYPE html>
 </div>
 <div id="moods" hidden><p>Set the mood</p><div class="g"><button data-m="auto">Natural</button><button data-m="study">Study</button><button data-m="movie">Movie</button><button data-m="cosy">Cosy</button><button data-m="party">Party</button><button data-m="dark">Load shedding</button></div><p>Picture quality</p><div class="g q"><button data-q="2">Best</button><button data-q="1">Medium</button><button data-q="0">Light</button></div></div>
 <div class="acts"><button class="chip" id="tidy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l-4 9M7 13h7l2 7H5z"/></svg>Tidy up</button><button class="chip" id="photo" aria-label="Take a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button class="chip go" id="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M3 21h18M14 6l5 2v13M11 13v.01"/></svg>Step inside</button></div>
-<div id="hud" hidden><b id="hudn"></b><span id="hudt"></span></div>
+<div id="hud" hidden><b id="hudn"></b><span id="hudt"></span><em id="hudx"></em></div>
+<div id="shout" aria-live="polite"></div>
+<div id="end" hidden><p>The mosquitoes win</p><b id="ends"></b><span id="endt"></span><div><button id="again">Fly again</button><button id="stop">Back to the room</button></div></div>
 <div id="pad" hidden aria-label="Move"><i></i></div>
-<div id="flash" aria-hidden="true"></div>
+<div id="gbtn" hidden><button id="gr" class="s" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7 7 0 1 1-.5 4"/></svg></button><button id="gs" class="s">Swap car</button><button id="gb">Boost</button><button id="gf">Fire</button><button id="gj">Jump</button></div>
+<div id="flash" aria-hidden="true"></div><div id="ouch" aria-hidden="true"></div><div id="veil" aria-hidden="true"></div>
+<div id="news" hidden></div><div id="newsbar" hidden></div>
 <button id="bat" hidden>Bat</button>
 <nav class="nav" aria-label="Turn around the room">
   <div id="plan">
@@ -68,8 +73,8 @@ H = f'''<!DOCTYPE html>
 <div id="tip" hidden></div>
 <div id="say" role="status"></div>
 <aside id="card" aria-live="polite" inert></aside>
-<div id="load"><h1>My room</h1><div class="line"><div id="bar"></div></div></div>
-<main class="sr"><h2>My room in 3D</h2><p>{D}</p><p>Things to try: drag the chair and the pillows, step inside and walk around, drive the red toy car and collect the stars, bat in the cricket game on the TV, scramble the cube, throw the paper balls into the bin, change the mood of the room, the ceiling fan, the tube light, the wall lamps, the TV with eight made-up channels, the aquarium, the speakers with a lo-fi loop, the curtain and the window with the metro line, the wardrobe, the pendulum clock on Dhaka time, the toy shelf and the computer, which opens this website inside the room.</p></main>
+<div id="load" data-p="0"><div class="pic"><img src="/projects/myroom-loading.webp" width="1800" height="945" alt="My room in 3D at night: a desk, a TV, a bookshelf, an aquarium and a bed"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><i class="tx"></i></div><div class="ld"><p id="loads">Looking for the keys</p><div class="line"><div id="bar"></div></div></div></div>
+<main class="sr"><h2>My room in 3D</h2><p>{D}</p><p>Things to try: drag the chair and the pillows, step inside and walk around, drive two toy cars over the furniture and up the walls and build bridges, fly the toy jet and shoot mosquitoes, pull and throw ten real event lanyards, turn the podcast mic, stack ten wooden blocks, watch live Bangladesh news on the TV, see the room through its own live camera, walk out of the door to Kazipara metro, bat in the cricket game on the TV, scramble the cube, throw the paper balls into the bin, change the mood of the room, the ceiling fan, the tube light, the wall lamps, the TV with nine channels, the aquarium, the speakers with a lo-fi loop, the curtain and the window with the metro line, the wardrobe, the pendulum clock on Dhaka time, the toy shelf and the computer, which opens this website inside the room.</p></main>
 <noscript><p>This room needs JavaScript and WebGL. The rest of the site works without it: <a href="/projects">see my projects</a>.</p></noscript>
 <script src="/projects/myroom.js?v={VER}" defer></script>
 <script>

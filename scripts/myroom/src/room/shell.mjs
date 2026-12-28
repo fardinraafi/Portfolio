@@ -79,10 +79,8 @@ tag('w1', () => {
   // his GT-R artwork on boards
   const px = [2.105, 2.327, 2.497, 2.667], pw = [.22, .168, .168, .168], ph = [.315, .366, .41, .315], pt = [1.985, 2.012, 2.045, 1.978];
   for (let i = 0; i < 4; i++) at(px[i] + pw[i] / 2, pt[i] - ph[i] / 2, .014, 0, () => { box(0, -ph[i] / 2, -.006, pw[i] - .0015, ph[i], .012, { c: 0xe8d8d0, skip: ['front'] }); photo('p' + (i + 1), pw[i] - .0015, ph[i], { g: .2, dens: .009 }); }); hit('poster', [2.1, 1.6, 0], [2.83, 2.05, .03]);
-  // lanyards: cards to be replaced later
-  at(2.78, 1.42, .015, 0, () => { ball(0, .02, .005, .006, { c: CHROME, g: .8 });
-    [['lanA', 'cardT', -.05, .0, .26], ['lanB', 'cardB', .0, .004, .3], ['lanC', 'cardR', .052, .008, .24]].forEach(([l, c, x, z, len]) => { node('ln' + c, 0, .02, z, () => { at(x * .5, .02 - len / 2, z, 0, () => decal(l, .018, len, { seg: 8 }), 0, x * 1.9); at(x * .95, .02 - len - .004, z + .003, 0, () => { box(0, -.008, 0, .008, .014, .004, { c: CHROME, g: .85, seg: 1 }); }); at(x * 1.5, .02 - len - .062, z + .002, 0, () => { decal(c, .066, .09, { g: .5, seg: 4 }); box(0, -.047, -.002, .07, .094, .002, { c: 0xe9eef2, g: .5, seg: 1 }); }, 0, x * .8); }, { occ: false }); });
-    hit('lanyards', [-.12, -.38, 0], [.12, .04, .04]); });
+  // the peg rail for the lanyards. The lanyards themselves are ropes made by the page (src/lanyards.js)
+  at(2.72, 1.545, 0, 0, () => { box(0, -.016, .006, .43, .032, .012, { m: 'dark', c: 0xd9b9a8, g: .5, b: .003, rot: 1 }); for (const s of [-1, 1]) screw(s * .2, 0, .0125, .0035); for (let i = 0; i < 10; i++) { const x = (i - 4.5) * .041; rod([x, 0, .01], [x, .003, .032], .0032, { c: BRASS, g: .88, n: 12 }); ball(x, .003, .033, .0052, { c: BRASS, g: .9, n: 14, n2: 10 }); } });
   // tube light in its batten
   at(1.7, 2.36, .03, 0, () => { box(0, -.038, -.004, 1.25, .076, .042, { c: WHITE, g: .4, b: .005 }); for (const s of [-1, 1]) box(s * .614, -.036, .03, .022, .072, .046, { c: 0xe4e4e2, g: .4, b: .004 }); hit('tube', [-.63, -.07, -.02], [.63, .07, .07]); });
   using({ mat: 'glow', occ: false }, () => { const g = new T.CylinderGeometry(.024, .024, 1.206, 18, 1, true); g.rotateZ(PI / 2); at(1.7, 2.36, .066, 0, () => geo(g, { c: 0xffffff, g: 0 })); });
