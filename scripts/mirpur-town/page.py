@@ -365,6 +365,7 @@ H=f'''<!DOCTYPE html>
 </div>
 </section>
 </main>
+<p id="by" lang="en">Made by <a href="https://fardinraafi.com/" rel="author">Fardin Raafi</a></p>
 <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
 <script src="/projects/map/mirpur-10.js?v={V}" defer></script>
 </body>
