@@ -4,7 +4,7 @@ import { Geo } from './geo.js';
 const seg = (px, pz, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = dx * dx + dz * dz, t = l ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / l)) : 0; return [Math.hypot(px - a[0] - t * dx, pz - a[1] - t * dz), t]; };
 // nearest road to a point, quick enough to ask many times a frame. Returns [distance past its edge, road, x, z] like near()
 export function roadGrid(E) {
-  const C = 32, X0 = -1520, Z0 = -1540, N = 110, cell = Array.from({ length: N * N }, () => []), M = 18, c = (v, o) => Math.max(0, Math.min(N - 1, Math.floor((v - o) / C)));
+  const C = 32, X0 = -1780, Z0 = -1540, N = 112, cell = Array.from({ length: N * N }, () => []), M = 18, c = (v, o) => Math.max(0, Math.min(N - 1, Math.floor((v - o) / C)));
   for (const e of E) for (let i = 0; i < e.P.length - 1; i++) { const p = e.P[i], q = e.P[i + 1]; for (let x = c(Math.min(p[0], q[0]) - M, X0); x <= c(Math.max(p[0], q[0]) + M, X0); x++) for (let z = c(Math.min(p[1], q[1]) - M, Z0); z <= c(Math.max(p[1], q[1]) + M, Z0); z++) cell[x + z * N].push([p, q, e]); }
   return (x, z, skip) => { let b = [1e9]; for (const [p, q, e] of cell[c(x, X0) + c(z, Z0) * N]) { if (e === skip) continue; const [d, t] = seg(x, z, p, q); if (d - e.w / 2 < b[0]) b = [d - e.w / 2, e, p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; } return b; };
 }

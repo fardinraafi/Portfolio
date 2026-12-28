@@ -11,7 +11,7 @@ import { shade } from './shade.js';
 const BD = '০১২৩৪৫৬৭৮৯';
 export const bnum = s => String(s).replace(/\d/g, d => BD[d]);
 const pick = a => a[Math.random() * a.length | 0], r01 = Math.random;
-const ARMS = [[[-391, -1500], 'পল্লবী', 'Pallabi'], [[425, 1080], 'ফার্মগেট', 'Farmgate'], [[-640, 290], 'গাবতলী', 'Gabtoli'], [[500, 55], 'কচুক্ষেত', 'Kachukhet']];
+const ARMS = [[[-391, -1500], 'পল্লবী', 'Pallabi'], [[425, 1080], 'ফার্মগেট', 'Farmgate'], [[-1567, 1100], 'গাবতলী', 'Gabtoli'], [[500, 55], 'কচুক্ষেত', 'Kachukhet']];
 // a crowd in two versions: the full model for whoever is close to the eye, a few boxes for everyone further off
 const LE = new THREE.Euler(0, 0, 0, 'YXZ'), LM = new THREE.Matrix4(), LQ = new THREE.Quaternion(), LP = new THREE.Vector3(), LS = new THREE.Vector3();
 // lean a vehicle: roll to its side, pitch onto its nose

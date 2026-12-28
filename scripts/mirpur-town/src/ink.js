@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 export const U = {
   uT: { value: 0 }, uN: { value: 0 }, uGrow: { value: 0 }, uFold: { value: 0 },
-  uFocus: { value: new THREE.Vector3(0, 0, 60) }, uRect: { value: new THREE.Vector4(-1480, -1500, 641, 1080) }, uCut: { value: new THREE.Vector4(0, 0, -1, 0) }, uHQ: { value: 0 }, uDet: { value: new THREE.Vector3(0, 0, 1) },
+  uFocus: { value: new THREE.Vector3(0, 0, 60) }, uRect: { value: new THREE.Vector4(-1740, -1500, 641, 1110) }, uCut: { value: new THREE.Vector4(0, 0, -1, 0) }, uHQ: { value: 0 }, uDet: { value: new THREE.Vector3(0, 0, 1) },
   uNs: { value: null }, uLM: { value: null }, uLB: { value: new THREE.Vector4(0, 0, 1, 1) }, uMa: { value: 0 }, uCh: { value: 0 }, uD: { value: 0 }, uRa: { value: 0 }, uSd: { value: new THREE.Vector3(-350, 620, 415).normalize() }, // noise picture, sunset, rain, where the sun stands
 
 };
