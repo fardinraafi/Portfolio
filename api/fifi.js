@@ -154,8 +154,8 @@ async function stats() {
     return { questions: (o[0] || []).reduce((a, b) => a + (+b || 0), 0), learned: +o[1] || 0 };
 }
 // Boards: Fifi Run (404 page), Viral Rush (/projects/viral-rush) and Kutta Khoj (/projects/map/mirpur-10)
-const GAMES = { run: { key: 'fifi:run', tk: 'fifi:runtk:', max: 3000, perSec: 8 }, viralrush: { key: 'vr:run', tk: 'vr:runtk:', max: 2000000, perSec: 900 }, kutta: { key: 'kk:run', tk: 'kk:runtk:', max: 12000, perSec: 60, ttl: 21600 } };
-const gameOf = g => GAMES[g === 'viralrush' || g === 'kutta' ? g : 'run'];
+const GAMES = { run: { key: 'fifi:run', tk: 'fifi:runtk:', max: 3000, perSec: 8 }, viralrush: { key: 'vr:run', tk: 'vr:runtk:', max: 2000000, perSec: 900 }, kutta: { key: 'kk:run', tk: 'kk:runtk:', max: 12000, perSec: 60, ttl: 21600 }, rush: { key: 'ru:run', tk: 'ru:runtk:', max: 3500, perSec: 18, ttl: 3600 } };
+const gameOf = g => GAMES[g === 'viralrush' || g === 'kutta' || g === 'rush' ? g : 'run'];
 async function board(g) {
     if (!R.enabled) return [];
     const o = await R.pipeline([['ZREVRANGE', gameOf(g).key, '0', '9', 'WITHSCORES']]);

@@ -285,6 +285,7 @@ H=f'''<!DOCTYPE html>
 <button type="button" data-act="flyheli">{I['heli']}<span {lab('হেলিকপ্টার ওড়ান','Fly a helicopter')}></span></button>
 </div></section>
 <p id="hint"><span class="pc" {lab('টেনে ঘোরান, স্ক্রল করে কাছে যান, গাড়িতে ক্লিক করে চালান, রাস্তায় ক্লিক করে হাঁটুন','Drag to turn, scroll to zoom, click a vehicle to drive it or a street to walk')}></span><span class="ph2" {lab('এক আঙুলে টানুন, দুই আঙুলে ছোট-বড় করুন বা ঘোরান, দুবার চাপলে কাছে যাবে','Drag with one finger, pinch or twist with two, double tap to go closer')}></span></p>
+<button type="button" id="b-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><span {lab('খেলুন','Play')}></span></button>
 <button type="button" id="b-ex" aria-expanded="false" aria-controls="menu"><span {lab('ঘুরে দেখুন','Explore Mirpur 10')}>Explore Mirpur 10</span>{I['down']}</button>
 <div id="menu" hidden>
 <div class="acts" role="group" aria-label="Things to do">
@@ -303,7 +304,16 @@ H=f'''<!DOCTYPE html>
 </div>
 <p id="say" role="status"></p>
 <p id="talk" hidden role="status"></p>
-<div id="fare" hidden role="status"><svg id="fare-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 20l7-4 7 4z"/></svg><span id="fare-t"></span><b id="fare-m">৳০</b></div>
+<div id="fare" hidden role="status"><svg id="fare-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 20l7-4 7 4z"/></svg><span id="fare-t"></span><i id="fare-c" hidden></i><b id="fare-m">৳০</b><p id="fare-k" hidden></p></div>
+<div id="play" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="pl-h"><div>
+<div class="pl-top"><h2 id="pl-h">{two('আজ কোনটা চালাবেন?','What will you drive?')}</h2><button type="button" class="ic" id="pl-x" {al('বন্ধ করুন','Close')}>{I['x']}</button></div>
+<div id="pl-v" role="group" {al('গাড়ি বাছুন','Pick a vehicle')}><button type="button" data-k="rick" aria-pressed="true"><img data-src="/misc_img/map/play-rick-v1.webp" alt="" width="480" height="320"><span>{two('রিকশা','Rickshaw')}</span></button><button type="button" data-k="car" aria-pressed="false"><img data-src="/misc_img/map/play-car-v1.webp" alt="" width="480" height="320"><span>{two('গাড়ি','Car')}</span></button><button type="button" data-k="bus" aria-pressed="false"><img data-src="/misc_img/map/play-bus-v1.webp" alt="" width="480" height="320"><span>{two('লোকাল বাস','Local bus')}</span></button></div>
+<ol id="pl-how"><li id="pl-1"></li><li id="pl-2"></li><li id="pl-3"></li></ol>
+<div id="pl-m" role="group" {al('খেলার ধরন','Game mode')}><button type="button" data-m="0" aria-pressed="true"><b>{two('আরামে','Relaxed')}</b>{two('সময়ের তাড়া নেই','No clock')}</button><button type="button" data-m="1" aria-pressed="false"><b>{two('রাশ আওয়ার','Rush hour')}</b>{two('৩ মিনিট, সেরাদের তালিকা','3 minutes, with a leaderboard')}</button></div>
+<button type="button" id="pl-go">{two('গাড়িতে উঠুন','Get in')}</button>
+<details id="pl-gar"><summary><span>{two('গ্যারেজ','Garage')}</span><span id="pl-d"></span><b id="pl-c"></b></summary><ul id="pl-g"></ul></details>
+</div></div>
+<div id="play-end" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="pe-s"><div><p class="pe-k">{two('রাশ আওয়ার শেষ। কামাই হলো','Rush hour is over. You earned')}</p><h2 id="pe-s"></h2><p id="pe-r"></p><p id="pe-b"></p><form id="pe-f"><input id="pe-nm" maxlength="14" minlength="2" autocomplete="nickname" required {al('আপনার নাম','Your name')}><button>{two('নাম তুলুন','Add my name')}</button></form><p id="pe-fm" role="status"></p><h3 id="pe-h" hidden>{two('সেরা চালকেরা','Top drivers')}</h3><ol id="pe-l"></ol><div class="pe-b"><button type="button" id="pe-again">{two('আবার','Again')}</button><button type="button" id="pe-on">{two('আরামে চালান','Drive on, relaxed')}</button><button type="button" id="pe-x">{two('ম্যাপে ফিরুন','Back to the map')}</button></div></div></div>
 <button type="button" id="b-pet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><span {lab('মিনিকে আদর করুন','Pet Mini')}></span></button>
 <div id="score" hidden><b id="sc-n"></b><span id="sc-o"></span><strong id="sc-e" hidden role="status"></strong><button type="button" id="sc-x" {al('ম্যাচ শেষ করুন','End the match')}>{I['x']}</button></div>
 <div id="photo" hidden><i id="ph-f" aria-hidden="true"></i><button type="button" id="ph-go" {al('ছবি সেভ করুন','Save the photo')}></button><button type="button" id="ph-x" {al('ফিরে যান','Go back')}>{I['x']}</button></div>

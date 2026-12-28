@@ -18,7 +18,7 @@ function cleanTesti(t) {
     };
 }
 
-const RUNS = { viralrush: 'vr:run', kutta: 'kk:run' }; // leaderboards besides Fifi Run
+const RUNS = { viralrush: 'vr:run', kutta: 'kk:run', rush: 'ru:run' }; // leaderboards besides Fifi Run
 module.exports = async (req, res) => {
     // /api/gh and /api/track are rewritten here (Hobby plan allows 12 functions)
     if (req.query.__r === 'gh') return require('./_gh.js')(req, res);
