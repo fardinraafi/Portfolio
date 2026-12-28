@@ -213,6 +213,12 @@
     <image:image><image:loc>https://fardinraafi.com/misc_img/og/bubt-map-v4.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://fardinraafi.com/projects/map/metro-line-6</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://fardinraafi.com/misc_img/og/metro-line-6-v1.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://fardinraafi.com/projects/myroom</loc>
     <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>

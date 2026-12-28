@@ -311,6 +311,7 @@ H=f'''<!DOCTYPE html>
 <button type="button" data-act="drive">{I['wheel']}<span {lab('রাস্তায় গাড়ি চালান','Drive on the streets')}></span></button>
 <button type="button" data-act="flyheli">{I['heli']}<span {lab('হেলিকপ্টার ওড়ান','Fly a helicopter')}></span></button>
 <button type="button" data-act="flyplane">{I['plane']}<span {lab('বিমান ওড়ান','Fly a plane')}></span></button>
+<a class="ln6" href="/projects/map/metro-line-6">{I['train']}<span {lab('পুরো মেট্রো লাইন ঘুরুন, উত্তরা থেকে মতিঝিল','Ride the whole metro line, Uttara to Motijheel')}></span></a>
 <button type="button" id="b-train">{I['train']}<span {lab('ট্রেনটা বাইরে থেকে দেখুন','Watch the train go by')}></span></button>
 <button type="button" id="b-dog">{I['dog']}<span {lab('লুকানো কুকুর খুঁজুন','Find the hidden dogs')}></span> <b>{two('৩০টা','30')}</b></button>
 </div>

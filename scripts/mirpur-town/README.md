@@ -16,3 +16,10 @@
 - `projects/map/mirpur-10.css` is edited directly
 
 Another area gets its own extract, its own list in `src/landmarks.js` and its own page under `/projects/map/`.
+
+- `src/play.js`, `src/wear.js`, `src/m1.js`: the passenger game's menu and garage, the road surface near the player, and Sony Square with Mirpur 1
+
+## Metro Line 6
+
+`python3 line6_get.py` then `python3 line6_prep.py <repo>/projects/map/line-6-data.json`, both run from one empty folder, download and squeeze the map data. `python3 line6.py` writes the page (bump `ver6.txt` first). Bundle with
+`npx esbuild src/line6.js --bundle --minify --format=iife --target=es2020 --outfile=../../projects/map/line-6.js`

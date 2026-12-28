@@ -63,6 +63,8 @@ export class Sim {
   }
   rail(s, off) { const P = this.mP, L = this.mL; let i = 0; while (i < L.length - 2 && s > L[i + 1]) i++; const t = (s - L[i]) / (L[i + 1] - L[i]), dx = (P[i + 1][0] - P[i][0]) / (L[i + 1] - L[i]), dz = (P[i + 1][1] - P[i][1]) / (L[i + 1] - L[i]); return [P[i][0] + (P[i + 1][0] - P[i][0]) * t + dz * off, P[i][1] + (P[i + 1][1] - P[i][1]) * t - dx * off, Math.atan2(-dz, dx)]; }
   coach(s, off) { const a = this.rail(s - 7, off), b = this.rail(s + 7, off); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(-(b[1] - a[1]), b[0] - a[0])]; }
+  next(t) { return t.st === 'dwell' ? STOPS[t.at][1] : t.k > 2 ? (t.dir > 0 ? 7 : 3) : STOPS[this.ix(t)][1]; } // where it is, or calls next, on the full line
+  left(t) { return t.k > 2 || t.st === 'dwell' ? 0 : Math.max(0, Math.round((this.stops[this.ix(t)] - t.s) * t.dir)); }
   ix(t) { return t.dir > 0 ? t.k : 2 - t.k; } // which stop comes next, counted from the north
   // seconds until this train opens its doors at Mirpur 10
   due(t, n = 1) { const M1 = t.dir > 0 ? n : 2 - n, st = t.st === 'wait' ? t.t : 0; if (t.st === 'dwell' && t.at === n) return 0; const run = (a, k) => Math.abs(this.stops[n] - a) / 15.5 + (M1 - k) * 22 + 4; if (t.st === 'wait') return st + run(t.dir > 0 ? -70 : this.ml + 70, 0); if (t.k <= M1) return run(t.s, t.k) + (t.st === 'dwell' ? Math.max(0, t.t) : 0); return (t.dir > 0 ? this.ml - t.s : t.s) / 16 + (3 - t.k) * 20 + 26 + run(t.dir > 0 ? -70 : this.ml + 70, 0); }
