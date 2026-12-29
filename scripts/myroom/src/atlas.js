@@ -34,4 +34,4 @@ export const LOOPS = [{ p: [.4, WT, 4.04], d: [0, 0, -1], s: [.06, 0, 0], R: .08
 export const ROAD = { x: 2.4, z: 3.42, a: .86, b: .55, r: .3, w: .09 };
 // dominoes: [x, z, direction the row runs], hurdles, pins
 export const DOMS = [Array.from({ length: 24 }, (_, i) => { const t = i / 23; return [.285 + Math.sin(t * 6.28) * .012, 3.0 + t * .83, WT, -Math.PI / 2 + Math.cos(t * 6.28) * .09]; }), Array.from({ length: 30 }, (_, i) => { const t = i / 29; return [1.86 + t * 1.06, 3.2 + Math.sin(t * 6.28) * .07, 0, -Math.cos(t * 6.28) * .39]; })];
-export const HURD = [3.1, 3.44, 3.78].map(z => [.15, WT, z]), PINS = [[2.84, 0], [2.9, -.028], [2.9, .028], [2.96, -.056], [2.96, 0], [2.96, .056]].map(([x, z]) => [x, 0, 3.56 + z]);
+export const HURD = [3.24, 3.56, 3.88].map(z => [.15, WT, z]), PINS = [[2.84, 0], [2.9, -.028], [2.9, .028], [2.96, -.056], [2.96, 0], [2.96, .056]].map(([x, z]) => [x, 0, 3.56 + z]);

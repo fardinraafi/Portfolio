@@ -1,4 +1,4 @@
-// The big wardrobe, the mirror cabinet, the bulb, the framed calligraphy, the ring light, the rug, the broom.
+// The big wardrobe, the mirror cabinet, the bulb, the ring light, the rug, the broom.
 import { T, S, at, box, face, geo, cyl, ball, lathe, tube, rod, soft, patch, decal, photo, node, hit, using, push, pop, surf, block, mv, duv, tag, V, PI, W, L, CHROME, BLACK, BRASS, GOLD, WHITE, rr, rnd, mould, relief, reseed, garment, cable } from './base.mjs'; import { RING, RAMPS, LOOPS, WT } from '../atlas.js'; import { rampOf, loopOf } from './course.mjs';
 reseed(4242);
 // carved square lattice, height for the relief
@@ -54,8 +54,6 @@ tag('w4', () => {
   { const R2 = { m: 'honey', c: 0xffe0b8, g: .4 }; rod([.552, WT + .016, 2.93], [.552, WT + .016, 4.328], .003, { ...R2, n: 8 }); rod([.04, WT + .016, 4.328], [.552, WT + .016, 4.328], .003, { ...R2, n: 8 }); for (let i = 0; i < 9; i++) cyl(.552, WT, 2.93 + i * .17475, .0032, .02, { ...R2, n: 8 }); for (let i = 0; i < 4; i++) cyl(.04 + i * .17, WT, 4.328, .0032, .02, { ...R2, n: 8 }); }
   hit('dominos', [.262, WT, 2.98], [.31, WT + .045, 3.85]); for (let i = 0; i < 3; i++) for (const s of [-1, 1]) at(.15 + s * .011, WT + .0004, 2.98 + i * .022, s * .75, () => box(0, 0, 0, .034, .0007, .008, { c: 0xf4f1e8, seg: 1 }));
   at(.0, 2.42, 2.62, 0, () => { at(0, 0, 0, 0, () => { const pts = [[0, .0], [.074, .0], [.076, .004], [.07, .012], [.05, .02], [.036, .03], [.034, .038], [0, .038]]; const g = new T.LatheGeometry(pts.map(p => new T.Vector2(...p)), 60), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), r = Math.hypot(p.getX(i), p.getZ(i)), k = 1 + .09 * Math.cos(a * 10) * Math.min(1, r / .06); p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k); } g.computeVertexNormals(); g.rotateZ(-PI / 2); geo(g, { c: 0xd3d8de, g: .9 }); }); rod([.036, 0, 0], [.09, 0, 0], .018, { r2: .027, c: WHITE, g: .4, n: 26 }); hit('bulb', [0, -.09, -.09], [.17, .09, .09]); using({ mat: 'glow', occ: false }, () => ball(.12, 0, 0, .036, { c: 0xffffff, g: 1 / 255, n: 30, n2: 20 })); });
-  // framed calligraphy: looked at, never tapped
-  at(.012, 2.08, 1.86, PI / 2, () => { box(0, -.11, 0, .56, .22, .02, { c: 0x17181b, g: .4, skip: ['front'], b: .003 }); at(0, 0, .0105, 0, () => photo('frame', .56, .22, { g: .4, dens: .007 })); for (const s of [-1, 1]) { box(0, s > 0 ? .102 : -.11, .013, .56, .008, .008, { c: 0x1c1d20, g: .55, b: .002 }); box(s * .276, -.11, .013, .008, .22, .008, { c: 0x1c1d20, g: .55, b: .002 }); } });
  ball(.012, 1.955, 1.2, .006, { c: 0x9aa0a6, g: .7 }); at(.0, .5, 1.12, 0, () => { rod([0, 0, 0], [.02, 0, 0], .008, { c: 0xcfc8b8, n: 14 }); tube([[.02, 0, 0], [.035, .002, 0], [.04, .02, 0]], .005, { c: 0xcfc8b8, n: 12, k: 7 }); });
   // ring light on its stand
   at(RING.x, 0, RING.z, RING.a, () => { const B = { c: 0x1b1c21, g: .5 }; block(-.05, .05, -.05, .05, 0, 1.3);

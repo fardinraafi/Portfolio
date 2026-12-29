@@ -16,7 +16,7 @@ export function makeRoomCam({ R, scene, U, tvS, tagOf, shape, mat, things, befor
     step(t, dt, walk, gap, fanA) {
       if (!on) return; t0 += dt; if (t0 > 9) { t0 = 0; n = (n + 1) % 4; } if (Math.floor(t * 1.4) !== hud) { hud = Math.floor(t * 1.4); label(t, walk); } if (t - last < gap) return; last = t;
       const [, p, to] = CAMS[n]; cam.position.set(...p); if (to) { cam.up.set(0, 1, 0); cam.lookAt(...to); } else { cam.up.set(Math.sin(fanA), 0, Math.cos(fanA)); cam.lookAt(p[0], 0, p[2]); } cam.updateMatrixWorld();
-      if (walk) { you.visible = true; you.position.set(walk.x, walk.y || 0, walk.z); you.rotation.y = walk.yaw; things.light(V3(walk.x, 1.1 + (walk.y || 0), walk.z), m.uniforms.pn.value); }
+      if (walk) { you.visible = true; you.position.set(walk.x, walk.y || 0, walk.z); you.rotation.set(0, walk.yaw, 0); if (walk.pose === 'lie') { you.position.set(1.55, .72, walk.z); you.rotation.set(0, 0, -Math.PI / 2); } else if (walk.pose === 'sit') you.position.y = -.42; things.light(V3(walk.x, 1.1 + (walk.y || 0), walk.z), m.uniforms.pn.value); }
       const back = before(), nx = 1 - cur, rt = R.getRenderTarget(); ov.visible = false; tvS.material.uniforms.map.value = A[cur].texture; R.setRenderTarget(A[nx]); R.clear(); R.render(scene, cam); R.setRenderTarget(rt); cur = nx; tvS.material.uniforms.map.value = A[cur].texture; ov.visible = true; you.visible = false; after(back);
     }
   };
