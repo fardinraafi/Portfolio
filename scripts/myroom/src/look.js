@@ -2,8 +2,13 @@
 import * as T from 'three';
 const v6 = () => Array.from({ length: 6 }, () => new T.Vector3());
 export const U = { I: { value: Array.from({ length: 12 }, () => new T.Vector3()) }, L0: { value: null }, L1: { value: null }, L2: { value: null }, L3: { value: null }, LT: { value: null }, env: { value: null }, refl: { value: 0 }, expo: { value: 1 }, amb: { value: new T.Vector3() }, glow: { value: Array.from({ length: 12 }, () => new T.Vector3()) },
-  kp: { value: [new T.Vector3(), new T.Vector3()] }, kc: { value: [new T.Vector3(), new T.Vector3()] }, time: { value: 0 }, wind: { value: 0 }, rt: { value: null }, rs: { value: new T.Vector2(1, 1) }, rk: { value: 0 }, fine: { value: 1 }, kd: { value: new Float32Array(61) }, kg: { value: new T.Vector3(1, 1, 1) }, fl: { value: 1 } };
-const VS = `attribute vec3 aP;attribute vec4 aN;attribute vec4 aC;attribute vec2 aU;attribute vec2 aR;attribute vec4 aA;attribute vec4 aB;attribute vec4 aD;attribute vec4 aE;uniform float us,open,time,wind;
+  kp: { value: [new T.Vector3(), new T.Vector3()] }, kc: { value: [new T.Vector3(), new T.Vector3()] }, time: { value: 0 }, wind: { value: 0 }, rt: { value: null }, rs: { value: new T.Vector2(1, 1) }, rk: { value: 0 }, fine: { value: 1 }, kd: { value: new Float32Array(61) }, kg: { value: new T.Vector3(1, 1, 1) }, fl: { value: 1 }, tk: { value: new T.Vector2(1.36, 1.17) } };
+const VS = `attribute vec3 aP;attribute vec4 aN;attribute vec4 aC;attribute vec2 aU;
+#ifndef PRB
+attribute vec2 aR;attribute vec4 aA;attribute vec4 aB;attribute vec4 aD;attribute vec4 aE;
+#endif
+
+uniform float us,open,time,wind;
 #ifdef KEYS
 uniform float kd[61];
 #endif
@@ -15,13 +20,31 @@ float hang=clamp((2.36-(p.y))/1.9,0.,1.);p.x*=1.-.72*open;p.z*=1.+1.1*open;p.z+=
 #ifdef KEYS
 p.y-=kd[int(vU.x*4.+.5)]*.0035;
 #endif
-vec4 w=modelMatrix*vec4(p,1.);vP=w.xyz;vN=mat3(modelMatrix)*aN.xyz;vM=aN.xyz;vF=aN.w;vC=aC;vR=aR;vA=aA;vB=aB;vD=aD;vE=aE.xyz*2.;vG=floor(aC.a*255.+.5);gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FS = `uniform vec3 I[12],glow[12],amb,kp[2],kc[2],kg;uniform sampler2D L0,L1,L2,L3,LT,map,nm,rt;uniform samplerCube env;uniform float refl,expo,back,rep,nmS,nmK,rk,fine,mvK,mvA,time,fl,hi;uniform vec2 rs;uniform vec3 pn[6],pr[6];varying vec3 vN,vP,vO,vM;varying vec4 vC;varying vec2 vU,vR;varying float vF;varying vec4 vA,vB,vD;varying vec3 vE;flat in float vG;
+mat4 mm=modelMatrix;
+#ifdef USE_INSTANCING
+mm=modelMatrix*instanceMatrix;
+#endif
+vec4 w=mm*vec4(p,1.);vP=w.xyz;vN=mat3(mm)*aN.xyz;vM=aN.xyz;vF=aN.w;vC=aC;
+#ifdef USE_INSTANCING_COLOR
+vC.rgb*=instanceColor;
+#endif
+
+#ifndef PRB
+vR=aR;vA=aA;vB=aB;vD=aD;vE=aE.xyz*2.;
+#else
+vR=vec2(0.);vA=vB=vD=vec4(0.);vE=vec3(1.);
+#endif
+vG=floor(aC.a*255.+.5);gl_Position=projectionMatrix*viewMatrix*w;}`;
+const FS = `uniform vec2 tk;uniform vec3 I[12],glow[12],amb,kp[2],kc[2],kg;uniform sampler2D L0,L1,L2,L3,LT,map,nm,rt;uniform samplerCube env;uniform float refl,expo,back,rep,nmS,nmK,rk,fine,mvK,mvA,time,fl,hi;uniform vec2 rs;uniform vec3 pn[6],pr[6];varying vec3 vN,vP,vO,vM;varying vec4 vC;varying vec2 vU,vR;varying float vF;varying vec4 vA,vB,vD;varying vec3 vE;flat in float vG;
 #ifdef KEYS
 uniform float kd[61];
 #endif
 float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-vec3 film(vec3 x){x*=expo;x=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);return pow(clamp(x,0.,1.),vec3(1./2.2));}
+// film curve: bright things fade softly to white and keep their colour on the way, like a real camera
+vec3 film(vec3 x){x*=expo*1.72;
+x=mat3(.842479062,.0423282422,.0423756950,.0784335999,.878468636,.0784336,.0792237451,.0791661274,.879142973)*max(x,1e-6);x=clamp((log2(x)+12.47393)/16.5,0.,1.);
+vec3 a=x*x,b=a*a;x=15.5*b*a-40.14*b*x+31.96*b-6.868*a*x+.4298*a+.1191*x-.00232;float l=dot(x,vec3(.2126,.7152,.0722));x=pow(max(x,0.),vec3(tk.x));l=pow(max(l,0.),tk.x);x=l+(x-l)*tk.y;
+x=mat3(1.19687900,-.0528968517,-.0529716355,-.0980208811,1.15190313,-.0980434501,-.0990297440,-.0989611768,1.15107367)*x;return clamp(x,0.,1.);}
 vec3 six(vec3 p[6],vec3 n){vec3 q=n*n;return q.x*(n.x>0.?p[0]:p[1])+q.y*(n.y>0.?p[2]:p[3])+q.z*(n.z>0.?p[4]:p[5]);}
 void main(){vec3 al=pow(vC.rgb,vec3(2.2));float g=vC.a;vec3 n=normalize(vN);float side=(gl_FrontFacing?1.:-1.)*fl;
 #ifdef TWO
@@ -33,6 +56,12 @@ vec4 t=texture2D(map,vU*rep);
 if(t.a<.5)discard;
 #endif
 vec3 tl=pow(t.rgb,vec3(2.2));al*=tl;
+#ifdef FLOOR
+al*=.95+.09*hs(floor(vU*rep+.001));/* no two tiles are the same */
+#endif
+#ifdef NM
+g*=.82+.3*t.g;
+#endif
 #endif
 #ifdef GLOW
 int k=int(vG);vec3 c=al*(amb*.8+glow[k]);
@@ -77,11 +106,11 @@ vec3 o=al*E*(1.-me*.75);o+=sp*mix(vec3(.05+.12*pow(1.-ndv,4.)),al*1.4+.05,me);
 #ifdef CUR
 {float an=pow(max(0.,1.-abs(dot(nb,normalize(normalize(kp[0]-vP)-v))*-1.+0.)),1.);float s2=pow(max(0.,dot(nb,normalize(normalize(kp[0]-vP)-v))),14.);o+=al*(kc[0]*.55*s2*min(1.,lu*2.)+E*pow(1.-ndv,2.)*.5);}
 #endif
-if(refl>0.&&g>.02){vec3 r=reflect(v,nb);vec3 k=(mix(vec3(-.02),vec3(3.77,2.97,4.42),step(0.,r))-vP)/r;float q=max(.0,min(min(k.x,k.y),k.z));vec3 hp=vP+r*q-vec3(1.875,1.4,2.2);float fr=pow(1.-max(0.,dot(-v,nb)),5.);vec3 e=textureLod(env,hp,max(2.2*me,(1.-g)*5.2)).rgb;e=e*e*(1.1+e*1.1);vec3 rw=mix(vec3((.038+.55*fr)*smoothstep(0.,.45,g)),al*1.5+.08,me);
+if(refl>0.&&g>.02){float so=clamp(lu/(dot(amb,vec3(.3,.55,.15))*.55+.015),.1,1.);/* dark corners do not mirror a bright room */vec3 r=reflect(v,nb);vec3 k=(mix(vec3(-.02),vec3(3.77,2.97,4.42),step(0.,r))-vP)/r;float q=max(.0,min(min(k.x,k.y),k.z));vec3 hp=vP+r*q-vec3(1.875,1.4,2.2);float fr=pow(1.-max(0.,dot(-v,nb)),5.);vec3 e=textureLod(env,hp,max(2.2*me,(1.-g)*5.2)).rgb;e=e*e*(1.1+e*1.1);vec3 rw=mix(vec3((.038+.55*fr)*smoothstep(0.,.45,g)),al*1.5+.08,me);
 #ifdef FLOOR
 if(rk>0.){vec2 su=gl_FragCoord.xy*rs;float w=.0016+.0035*hs(vP.xz*40.);vec2 j=(nb.xz-n.xz)*.03;vec3 f=vec3(0.);for(int i=0;i<5;i++){float an=float(i)*2.4+hs(gl_FragCoord.xy)*6.28;vec2 ofs=vec2(cos(an),sin(an))*sqrt(float(i)/5.)*w*vec2(1.,1.8);vec3 s=texture2D(rt,vec2(su.x,su.y)+j+ofs).rgb;f+=s*s*(1.1+s*1.1);}f/=5.;e=mix(e,f,rk);rw=vec3(.085+.6*fr);}
 #endif
-o+=e*rw;}
+o+=e*rw*so;}
 #ifdef KEYS
 {int id=int(vU.x*4.+.5);vec3 rb=.5+.5*cos(time*.9-float(id)*.35+vec3(0.,2.1,4.2));o+=kg*rb*(1.-smoothstep(0.,.5,vU.y))*.55+kg*rb*kd[id]*.5;}
 #endif

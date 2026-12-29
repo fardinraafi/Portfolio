@@ -1,6 +1,6 @@
 // Seven made-up channels drawn by hand on a small canvas, plus two real ones: live Bangladesh news and the room camera (live.js).
-export const IDS = ['cricket', 'live', 'news', 'cha', 'weather', 'fish', 'shop', 'cam', 'off'];
-export const NAMES = ['Gully Cricket Live', 'Bangladesh News, Live', 'Late Night News', 'Cha with Mama', 'Weather, Same Again', 'Fish TV', 'Shop Till You Drop', 'Room Cam', 'Load Shedding'];
+export const IDS = ['cam', 'live', 'cricket', 'news', 'cha', 'weather', 'fish', 'shop', 'off'];
+export const NAMES = ['Room Cam, Live', 'Bangladesh News, Live', 'Gully Cricket', 'Late Night News', 'Cha with Mama', 'Weather, Same Again', 'Fish TV', 'Shop Till You Drop', 'Load Shedding'];
 const F = "'DM Sans',sans-serif", W = 512, H = 288;
 export function makeTV({ store, fx } = {}) {
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let bump = 0;
@@ -27,12 +27,11 @@ export function makeTV({ store, fx } = {}) {
     t => { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#2f7fd0'); q.addColorStop(1, '#8fd0ea'); g.fillStyle = q; g.fillRect(0, 0, W, H); O(110, 104, 44 + Math.sin(t * 2) * 3, '#ffd23f'); T('38\u00b0', 180, 92, 72, '#fff'); T('Feels like: a rice cooker', 182, 140, 18, '#fff', 'left', 500); ['MON', 'TUE', 'WED', 'THU', 'FRI'].forEach((d, i) => { B(24 + i * 94, 180, 86, 88, 'rgba(255,255,255,.22)'); T(d, 67 + i * 94, 196, 13, '#fff', 'center'); O(67 + i * 94, 222, 12, '#ffd23f'); T('Hot', 67 + i * 94, 252, 15, '#fff', 'center'); }); },
     t => { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#2b6f9c'); q.addColorStop(1, '#0c2f3c'); g.fillStyle = q; g.fillRect(0, 0, W, H); B(0, 244, W, 44, '#57492c'); for (let i = 0; i < 9; i++) { g.strokeStyle = '#7fbf3a'; g.lineWidth = 7; g.beginPath(); g.moveTo(30 + i * 60, 250); g.quadraticCurveTo(30 + i * 60 + Math.sin(t + i) * 18, 200, 30 + i * 60 + Math.sin(t * 1.2 + i) * 26, 160 + i % 3 * 20); g.stroke(); } for (let i = 0; i < 4; i++) { const d = i % 2 ? 1 : -1, x = ((t * (26 + i * 9) + i * 170) % 640) - 60, X = d > 0 ? x : W - x, y = 70 + i * 42 + Math.sin(t * 2 + i) * 8, s = i === 1 ? 1.7 : 1; g.fillStyle = i % 2 ? '#fff' : '#ff9a3d'; g.beginPath(); g.ellipse(X, y, 24 * s, 14 * s, 0, 0, 7); g.moveTo(X - d * 20 * s, y); g.lineTo(X - d * 40 * s, y - 12 * s + Math.sin(t * 12) * 4); g.lineTo(X - d * 40 * s, y + 12 * s); g.fill(); O(X + d * 12 * s, y - 3, 3, '#111'); } T('Tonight: they swim left.', 18, 24, 18, '#fff'); T('Tomorrow: right.', 18, 48, 18, '#cfe8f2', 'left', 500); },
     t => { B(0, 0, W, H, '#f7d64a'); g.save(); g.translate(256, 116); for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.fillStyle = i % 2 ? '#f9e07a' : '#f7d64a'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-60, 400); g.lineTo(60, 400); g.fill(); } g.restore(); g.save(); g.translate(256, 120 + Math.sin(t * 3) * 6); g.rotate(Math.sin(t * 1.4) * .12); g.fillStyle = '#e5484d'; g.beginPath(); g.moveTo(-90, 30); g.lineTo(-86, -34); g.quadraticCurveTo(-50, -20, -28, -36); g.quadraticCurveTo(10, 0, 74, 6); g.quadraticCurveTo(100, 14, 96, 32); g.fill(); B(-94, 30, 192, 16, '#fff'); g.strokeStyle = '#fff'; g.lineWidth = 5; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-22 + i * 18, -26 + i * 9); g.lineTo(-10 + i * 18, -36 + i * 11); g.stroke(); } g.restore(); B(0, 196, W, 92, '#1b1b2f'); T('Buy the left shoe,', 20, 222, 24, '#fff'); T('get the right one FREE', 20, 254, 24, '#f7d64a'); const s = 59 - Math.floor(t) % 60; T('00:' + String(s).padStart(2, '0'), W - 20, 240, 34, '#ff6b6b', 'right'); },
-    null,
     t => { B(0, 0, W, H, '#050506'); if (t % 9 < .16) B(0, 0, W, H, '#1d1d22'); O(256, 214, 10, `rgba(255,180,80,${.5 + .3 * Math.sin(t * 9)})`, 18); B(248, 226, 16, 40, '#e8e0cc'); T('Programme will resume', 256, 110, 24, '#6d6d78', 'center'); T('when the power does.', 256, 140, 24, '#6d6d78', 'center'); }
-  ];
+  ], ORDER = [null, ch[1], ch[0], ...ch.slice(2)];
   const st = { canvas: c, on: false, i: 0, get id() { return IDS[st.i]; }, flip() { bump = .35; }, bat() { const G = game; if (!G.on || G.end) { Object.assign(G, { on: 1, end: 0, runs: 0, wk: 0, balls: 12 }); bowl(); return; } swing(G.t); }, game, draw(t, dt) {
     if (!st.on) { B(0, 0, W, H, '#07080b'); return; } if (bump > 0) { bump -= dt; const d = g.getImageData(0, 0, W, H), a = d.data; for (let i = 0; i < a.length; i += 4) { const v = Math.random() * 200; a[i] = a[i + 1] = a[i + 2] = v; a[i + 3] = 255; } g.putImageData(d, 0, 0); return; }
-    if (st.i !== 0 && game.on) { game.on = 0; game.end = 0; game.runs = 47; game.wk = 2; bowl(); } if (IDS[st.i] === 'cam') return;
-    ch[st.i](t, dt); } };
+    if (IDS[st.i] !== 'cricket' && game.on) { game.on = 0; game.end = 0; game.runs = 47; game.wk = 2; bowl(); } if (IDS[st.i] === 'cam') return;
+    ORDER[st.i](t, dt); } };
   return st;
 }

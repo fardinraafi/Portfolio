@@ -17,6 +17,7 @@ Ls.push(q(0, [1.1, 2.335, .083], [1.2, 0, 0], [0, .05, 0]), q(0, [1.1, 2.388, .0
 Ls.push(b(1, [.125, 2.42, 2.62], .037)); for (const s of [-1, 1]) Ls.push(b(2, [ROOM.W - .1, 2.42, SCZ + s * .1], .05));
 { const a = RING.a, n = [Math.sin(a), 0, Math.cos(a)], r = [Math.cos(a), 0, -Math.sin(a)]; for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3, c = [RING.x + n[0] * .05 + r[0] * Math.cos(t) * RING.r, RING.y + Math.sin(t) * RING.r, RING.z + n[2] * .05 + r[2] * Math.cos(t) * RING.r]; Ls.push(q(3, [c[0] - r[0] * .03, c[1] - .03, c[2] - r[2] * .03], [r[0] * .06, 0, r[2] * .06], [0, .06, 0])); } }
 Ls.push(b(4, [3.6, 1.015, 1.24 + TZ], .038)); Ls.push(q(5, [3.53, .717 + .288, 1.1 + TZ], [0, 0, -.34], [.04, 0, 0])); Ls.push(b(5, [3.44, .9, .85 + TZ], .02), b(5, [3.44, .9, 1.02 + TZ], .02));
+for (const z of [2.68, 4.12]) Ls.push(q(5, [1.45, .337, z + .0035], [0, 0, -.007], [1.88, 0, 0])); // the strips under the bed
 Ls.push(q(6, [1.9, .93, .19], [.6, 0, 0], [0, .338, 0])); Ls.push(q(7, [1.085, 1.44, .062], [.95, 0, 0], [0, .535, 0]));
 Ls.push(q(8, [WIN.x1, WIN.y0, ROOM.L + .16], [WIN.x0 - WIN.x1, 0, 0], [0, WIN.y1 - WIN.y0, 0])); { const s = SHELF.s, lx = .125, lz = .02, X = SHELF.x - lz * s, Z = SHELF.z + lx * s, l = q(9, [X - .03, (1.6 + .2175) * s, Z - .03], [.06, 0, 0], [0, 0, .06]); Ls.push(l); }
 { const c = Math.cos(.28), s = Math.sin(.28), px = 1.68 - .118 * s, pz = .35 - .118 * c; Ls.push(q(10, [px - .165 * c + .02 * s, .81, pz + .165 * s + .02 * c], [.33 * c, 0, -.33 * s], [0, .2, 0])); }
@@ -27,12 +28,12 @@ fs.writeFileSync(WORK + '/in.bin', Buffer.concat([head, flat(tris, 13), flat(all
 if (all.some(s => s.some(v => !Number.isFinite(v)))) { const c = {}; for (const p of parts.values()) p.v.forEach(v => { if (![...v.p, ...v.n].every(Number.isFinite)) c[p.node + '/' + p.tag + '/' + p.mat] = (c[p.node + '/' + p.tag + '/' + p.mat] || 0) + 1; }); console.log('broken points', c); }
 console.log('triangles', tris.length, 'samples', all.length, 'atlas', AW, AH, 'vertices', [...parts.values()].reduce((s, p) => s + p.v.length, 0));
 execFileSync(process.env.BAKE || './bake', [WORK + '/in.bin', WORK + '/out.bin', process.env.THREADS || '2', RAYS, DIR], { stdio: 'inherit' });
-const raw = fs.readFileSync(WORK + '/out.bin'), R = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), G = 12, ST = 28;
+const raw = fs.readFileSync(WORK + '/out.bin'), R = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), G = 12, ST = 29;
 // scale of each light: the bright end becomes 1
 const scale = []; for (let g = 0; g < G; g++) { const v = []; for (let i = own; i < pbase; i += 7) v.push(R[i * ST + g] + R[i * ST + 13 + g]); v.sort((a, b) => a - b); scale.push(Math.max(1e-6, v[Math.floor(v.length * .997)])); }
 // light atlas as floats, python cleans and saves it
 const A = new Float32Array(AW * AH * ST).fill(0); for (let i = 0; i < AW * AH; i++) A[i * ST + G] = 2;
-for (const r of rects) for (let j = 0; j < r.m; j++) for (let i = 0; i < r.n; i++) { const s = (r.base + j * r.n + i) * ST, d = ((r.y + j) * AW + r.x + i) * ST; for (let g = 0; g < G; g++) { A[d + g] = R[s + g] / scale[g]; A[d + 13 + g] = R[s + 13 + g] / scale[g]; } A[d + G] = R[s + G]; for (let k = 0; k < 3; k++) A[d + 25 + k] = R[s + 25 + k]; }
+for (const r of rects) for (let j = 0; j < r.m; j++) for (let i = 0; i < r.n; i++) { const s = (r.base + j * r.n + i) * ST, d = ((r.y + j) * AW + r.x + i) * ST; for (let g = 0; g < G; g++) { A[d + g] = R[s + g] / scale[g]; A[d + 13 + g] = R[s + 13 + g] / scale[g]; } A[d + G] = R[s + G]; for (let k = 0; k < 4; k++) A[d + 25 + k] = R[s + 25 + k]; }
 fs.writeFileSync(WORK + '/atlas.f32', Buffer.from(A.buffer)); fs.writeFileSync(WORK + '/rects.json', JSON.stringify({ w: AW, h: AH, r: rects.map(r => [r.x, r.y, r.n, r.m]) }));
 execFileSync('python3', [new URL('light.py', import.meta.url).pathname, WORK, OUT + 'myroom-light'], { stdio: 'inherit' });
 // bounced light is soft, so neighbouring points that face the same way may share it

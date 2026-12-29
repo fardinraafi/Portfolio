@@ -1,6 +1,6 @@
 """Writes projects/myroom.html. Bump VER whenever the script, styles, data or light change."""
 import json, os
-VER = '5'; U = 'https://fardinraafi.com/projects/myroom'; IMG = 'https://fardinraafi.com/misc_img/og/myroom-v4.jpg'
+VER = '6'; U = 'https://fardinraafi.com/projects/myroom'; IMG = 'https://fardinraafi.com/misc_img/og/myroom-v5.jpg'
 T = 'My Room in 3D: walk into where I work | Fardin Raafi'; D = 'My real room in Dhaka, rebuilt in 3D from phone photos. Drive a toy car up the walls, fly a jet at mosquitoes, pull my lanyards, leave a sticky note on my wall and use my computer.'
 ld = {'@context': 'https://schema.org', '@graph': [
     {'@id': 'https://fardinraafi.com/#website', '@type': 'WebSite', 'url': 'https://fardinraafi.com/', 'name': 'Fardin Rahman Khan Raafi'},
@@ -54,6 +54,7 @@ H = f'''<!DOCTYPE html>
 <div id="moods" hidden><p>Set the mood</p><div class="g"><button data-m="auto">Natural</button><button data-m="study">Study</button><button data-m="movie">Movie</button><button data-m="cosy">Cosy</button><button data-m="party">Party</button><button data-m="dark">Load shedding</button></div><p>Picture quality</p><div class="g q"><button data-q="2">Best</button><button data-q="1">Medium</button><button data-q="0">Light</button></div></div>
 <div class="acts"><button class="chip" id="tidy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l-4 9M7 13h7l2 7H5z"/></svg>Tidy up</button><button class="chip" id="photo" aria-label="Take a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button class="chip go" id="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M3 21h18M14 6l5 2v13M11 13v.01"/></svg>Step inside</button></div>
 <div id="hud" hidden><b id="hudn"></b><span id="hudt"></span><em id="hudx"></em></div>
+<div id="how" hidden></div>
 <div id="shout" aria-live="polite"></div>
 <div id="end" hidden><p>The mosquitoes win</p><b id="ends"></b><span id="endt"></span><div><button id="again">Fly again</button><button id="stop">Back to the room</button></div></div>
 <div id="pad" hidden aria-label="Move"><i></i></div>
@@ -78,7 +79,7 @@ H = f'''<!DOCTYPE html>
 <div id="say" role="status"></div>
 <aside id="card" aria-live="polite" inert></aside>
 <div id="load" data-p="0"><div class="pic"><img src="/projects/myroom-loading.webp" width="1800" height="945" alt="My room in 3D at night: a desk, a TV, a bookshelf, an aquarium and a bed"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><i class="tx"></i></div><div class="ld"><p id="loads">Looking for the keys</p><div class="line"><div id="bar"></div></div></div></div>
-<main class="sr"><h2>My room in 3D</h2><p>{D}</p><p>Things to try: drag the chair and the pillows, step inside and walk around, drive two toy cars over the furniture and up the walls and build bridges, fly the toy jet and shoot mosquitoes, write a sticky note that stays on the wall above the aquarium, pull and throw ten real event lanyards, turn the podcast mic, stack ten wooden blocks, watch live Bangladesh news on the TV, see the room through its own live camera, walk out of the door to Kazipara metro, bat in the cricket game on the TV, scramble the cube, throw the paper balls into the bin, change the mood of the room, the ceiling fan, the tube light, the wall lamps, the TV with nine channels, the aquarium, the speakers with a lo-fi loop, the curtain and the window with the metro line, the wardrobe, the pendulum clock on Dhaka time, the toy shelf and the computer, which opens this website inside the room.</p></main>
+<main class="sr"><h2>My room in 3D</h2><p>{D}</p><p>Things to try: drag the chair and the pillows, step inside and walk around, drive two toy cars over the furniture and up the walls and build bridges, take them over a stunt course on top of the wardrobe and round a race track under the bed, fly the toy jet and shoot mosquitoes, write a sticky note that stays on the wall above the aquarium, pull and throw ten real event lanyards, turn the podcast mic, stack ten wooden blocks, watch live Bangladesh news on the TV, see the room through its own live camera, walk out of the door to Kazipara metro, bat in the cricket game on the TV, scramble the cube, throw the paper balls into the bin, change the mood of the room, the ceiling fan, the tube light, the wall lamps, the TV with nine channels, the aquarium, the speakers with a lo-fi loop, the curtain and the window with the metro line, the wardrobe, the pendulum clock on Dhaka time, the toy shelf and the computer, which opens this website inside the room.</p></main>
 <noscript><p>This room needs JavaScript and WebGL. The rest of the site works without it: <a href="/projects">see my projects</a>.</p></noscript>
 <script src="/projects/myroom.js?v={VER}" defer></script>
 <script>

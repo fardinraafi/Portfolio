@@ -198,3 +198,10 @@ body[data-shot=tv] #say { bottom: 96px; } body.news #say { bottom: auto !importa
 @media (max-height: 460px) { #plan { display: none; } body.in #say { bottom: 14px; } .os-card { width: 62%; } }
 @media (prefers-reduced-motion: reduce) { #dots i { animation: none; } #card, #say { transition: none; } }
 .inframe .top, .inframe .nav, .inframe #c { display: none; }
+/* what to do at the start of a game */
+#how { position: fixed; z-index: 6; left: 50%; top: calc(max(14px, env(safe-area-inset-top)) + 112px); transform: translateX(-50%); width: min(420px, calc(100vw - 28px)); padding: 14px 18px 16px; border-radius: 12px; background: var(--panel); color: var(--ink); text-align: center; box-shadow: 0 10px 30px rgba(20, 8, 6, .35); }
+#how h2 { margin: 0 0 4px; font: 600 22px/1.2 'Clash Display', 'DM Sans', sans-serif; color: var(--maroon); } #how p { margin: 0 0 4px; font-size: 14.5px; line-height: 1.4; }
+#how div { display: flex; gap: 8px; justify-content: center; margin-top: 10px; } #how button { min-height: 42px; padding: 0 14px; border-radius: 9px; background: var(--maroon); color: #fff4e0; font: 700 14px/1 'DM Sans', sans-serif; white-space: nowrap; } #how button:active { transform: translateY(1px); }
+@media (max-width: 420px) { #how button { padding: 0 11px; font-size: 13px; } }
+@media (max-height: 460px) { #how { top: 58px; left: 14px; transform: none; width: 300px; padding: 10px 14px; } }
+#how:not([hidden]) ~ #shout { visibility: hidden; }

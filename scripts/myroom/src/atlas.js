@@ -21,3 +21,17 @@ export const WIN = { x0: 1.5, x1: 3.2, y0: 1.0, y1: 2.25 };
 export const TZ = .8, SCZ = 2.66, RING = { x: .8, y: 1.52, z: 1.45, a: .3, r: .2 };
 export const SHELF = { x: 3.553, z: .4, s: 1.12 };
 export const LIGHTS = ['tube', 'bulb', 'sconce', 'ring', 'lamp', 'tank', 'monitor', 'tv', 'sky', 'study', 'laptop', 'sun'];
+
+// The toy car playgrounds: on top of the wardrobe (WT) and under the bed. The model draws them, the car drives on them.
+// ramp: ax runs along x or z, from the low end to the high end, c and w are the middle and half width across it
+export const WT = 1.991, UB = { x0: 1.325, x1: 3.48, z0: 2.66, z1: 4.18, h: .37, door: [2.8, 3.72], dw: .08, dh: .13 };
+export const RAMPS = [
+  { ax: 'z', lo: 2.5, hi: 2.888, c: .15, w: .06, y: 1.861, h: .13 }, { ax: 'z', lo: 3.86, hi: 3.67, c: .43, w: .06, y: WT, h: .052, kick: 1 }, { ax: 'z', lo: 3.22, hi: 3.45, c: .43, w: .06, y: WT, h: .052 },
+  { ax: 'x', lo: 2.86, hi: 2.66, c: 3.97, w: .08, y: 0, h: .055, kick: 1 }, { ax: 'x', lo: 2.2, hi: 2.44, c: 3.97, w: .08, y: 0, h: .055 }
+];
+// loop: p where it starts, d the way in, s how far it shifts sideways, R radius
+export const LOOPS = [{ p: [.4, WT, 4.04], d: [0, 0, -1], s: [.06, 0, 0], R: .085 }, { p: [2.32, 0, 2.835], d: [1, 0, 0], s: [0, 0, .068], R: .125 }];
+export const ROAD = { x: 2.4, z: 3.42, a: .86, b: .55, r: .3, w: .09 };
+// dominoes: [x, z, direction the row runs], hurdles, pins
+export const DOMS = [Array.from({ length: 24 }, (_, i) => { const t = i / 23; return [.285 + Math.sin(t * 6.28) * .012, 3.0 + t * .83, WT, -Math.PI / 2 + Math.cos(t * 6.28) * .09]; }), Array.from({ length: 30 }, (_, i) => { const t = i / 29; return [1.86 + t * 1.06, 3.2 + Math.sin(t * 6.28) * .07, 0, -Math.cos(t * 6.28) * .39]; })];
+export const HURD = [3.1, 3.44, 3.78].map(z => [.15, WT, z]), PINS = [[2.84, 0], [2.9, -.028], [2.9, .028], [2.96, -.056], [2.96, 0], [2.96, .056]].map(([x, z]) => [x, 0, 3.56 + z]);
